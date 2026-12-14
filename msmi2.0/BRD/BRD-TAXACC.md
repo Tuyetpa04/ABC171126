@@ -89,6 +89,7 @@
 |Tài khoản CQT|Tài khoản/mật khẩu do cơ quan thuế cấp để đăng nhập Cổng HĐĐT; mSMI lưu để đăng nhập thay mặt người dùng|
 |Tài khoản thuế|Cách gọi của HDSD v1 cho tài khoản CQT/MST được quản lý trong mSMI; dùng trong màn Khai báo ngày kê khai|
 |MST|Mã số thuế|
+|Retry\-After|Thông tin do máy chủ trả về trong HTTP Response, chỉ định khoảng thời gian hoặc thời điểm mà client cần chờ trước khi gửi lại yêu cầu\.|
 |Luồng đồng bộ / Nhóm cấu hình|5 luồng: bán ra, bán ra MTT, mua vào, mua vào MTT, TNCN; mỗi luồng một cờ và một ngày bắt đầu trên tài khoản|
 |Ngày bắt đầu đồng bộ|Mốc ngày lập sớm nhất cần đồng bộ của một luồng; do TAXACC lưu, SYNC đọc|
 |Token|Phiên đăng nhập hợp lệ của tài khoản với Cổng HĐĐT; có token thì coi là đã kết nối|
@@ -169,7 +170,7 @@ stateDiagram-v2
 |---|---|
 |TAXACC\-BR\-001|Username tài khoản CQT được cắt khoảng trắng đầu/cuối; không được rỗng và không được chứa khoảng trắng\.|
 |TAXACC\-BR\-002|Mỗi tài khoản có 5 luồng: bán ra, bán ra MTT, mua vào, mua vào MTT và TNCN\. Mỗi luồng một cờ và một ngày bắt đầu\. Bật luồng nào thì bắt buộc có ngày bắt đầu của luồng đó\. Ngày bắt đầu đồng bộ không được lớn hơn ngày hiện tại\. Khi sửa cấu hình, ngày bắt đầu chỉ được giữ nguyên hoặc điều chỉnh về trước ngày đã lưu của chính luồng đó, không được đẩy về sau\. |
-|TAXACC\-BR\-003|Lưu tài khoản và đăng nhập Cổng HĐĐT là hai bước\. Lưu thành công không đồng nghĩa đã kết nối\. Hệ thống đăng nhập sau khi tạo mới, đổi mật khẩu, hoặc khi tài khoản chưa có token\. Đăng nhập thành công khi có phiên hợp lệ\. Thất bại thì ghi lỗi và cập nhật trạng thái\. Thử lại theo TAXACC\-BR\-011\.|
+|TAXACC\-BR\-003|Lưu tài khoản và đăng nhập Cổng HĐĐT là hai bước\. Lưu thành công không đồng nghĩa đã kết nối\. Hệ thống đăng nhập sau khi tạo mới, đổi mật khẩu, hoặc khi tài khoản chưa có token\. Đăng nhập thành công khi có phiên hợp lệ\. Thất bại thì ghi lỗi và cập nhật trạng thái\. Thử lại theo TAXACC\-BR\-007\.|
 |TAXACC\-BR\-004|Trạng thái hiển thị theo thứ tự ưu tiên: Mật khẩu hết hạn, rồi Đã kết nối, rồi Chưa kết nối\. Trạng thái được suy từ thông tin tài khoản, không phải kiểm tra phiên CQT theo thời gian thực\.|
 |TAXACC\-BR\-005|Cấu hình hiển thị phải có số thứ tự cho mọi dòng và phải còn ít nhất một MST hiển thị\. Ẩn chỉ loại tài khoản khỏi danh sách thông thường, thông báo rõ tài khoản vẫn đồng bộ và vẫn tính bản quyền\. Tài khoản ẩn vẫn đồng bộ nếu đủ điều kiện \(SYNC\-BR\-013\), vẫn tính bản quyền và vẫn thuộc phạm vi cảnh báo mất kết nối hoặc mật khẩu hết hạn\.|
 |TAXACC\-BR\-006|Đăng xuất CQT cần xác nhận\. Người được đăng xuất theo mục 8\.1\. Thao tác chỉ hủy phiên CQT, không ảnh hưởng phiên đăng nhập mSMI\. Khi đăng xuất CQT, hệ thống tắt `auto_login` và tắt cờ 5 luồng trên tài khoản, cấu hình đồng bộ của SYNC không đổi\. Khi kết nối lại phải bật lại luồng nếu có nhu cầu\. Job SYNC đang chạy của tài khoản chuyển sang trạng thái Chờ phiên theo SYNC\-BR\-016\.|
@@ -216,15 +217,16 @@ stateDiagram-v2
 
 #### A\. Đăng nhập Cổng HĐĐT \(giữ tại TAXACC\)
 
-|Mã|Loại lỗi|Tự động thử lại|Cách xử lý|
-|---|---|---|---|
-|A1|Sai tài khoản/mật khẩu<br>|Không|Dừng tự đăng nhập, thông báo EU; Admin/Agent cập nhật mật khẩu|
-|A2|Mật khẩu CQT hết hạn|Không|Hiển thị trạng thái Mật khẩu hết hạn và cảnh báo|
-|A3|Tài khoản bị CQT khóa/ngừng|Không|Dừng, thông báo người dùng liên hệ CQT|
-|A4|Không tải được Captcha|Có, tối đa 3 lần|Thử lấy Captcha lại; Proxy chỉ cân nhắc cho lỗi mạng/lấy Captcha, không dùng để né giới hạn|
-|A5|OCR nhận diện sai Captcha/CQT từ chối Captcha|Có, tối đa 3 lần trong cùng lượt đăng nhập|Lấy Captcha mới và nhận diện lại|
-|A6|Lỗi mạng/Cổng CQT bảo trì/timeout|Có, tối đa 3 lần trong lượt đăng nhập|Mỗi lần cách nhau 5 phút|
-|A7|CQT giới hạn truy cập|Có điều kiện|Chờ hết thời gian CQT thông báo; nếu không có thời gian thì dùng tham số cấu hình hệ thống **\[CẦN XÁC NHẬN – Q\-16: trước đây là tham số Administrator ở màn quản trị đồng bộ, nay màn đó thuộc SYNC\]**; không đổi IP để vượt giới hạn|
+|Mã|Loại lỗi|Mô tả|Retry tự động|Thời gian chờ|Cách xử lý|Retry thủ công|
+|---|---|---|---|---|---|---|
+|A1|Sai tên đăng nhập/ mật khẩu|Thông tin tên đăng nhập/ mật khẩu không chính xác<br>|Không|Không áp dụng|Thông báo người dùng kiểm tra lại thông tin|Có\. Sau khi người dùng cập nhật/xác nhận lại tên đăng nhập/ mật khẩu|
+|A2|Tài khoản bị khóa|CQT từ chối đăng nhập do tài khoản bị khóa |Không|Đến khi CQT mở khóa<br>|Thông báo người dùng liên hệ CQT<br>|Có|
+|A3|Không tải được CAPTCHA|Không lấy được tài nguyên CAPTCHA<br>|Có, tối đa 3 lần tải lại|Theo cấu hình, ví dụ 5 giây|Thử tải lại CAPTCHA; nếu vẫn lỗi thì dừng và ghi log|Có|
+|A4|CAPTCHA không hợp lệ|CAPTCHA tải thiếu, lỗi định dạng hoặc không thể sử dụng|Có, tối đa 3 lần tải lại|Theo cấu hình, ví dụ 5 giây|Yêu cầu CAPTCHA mới; nếu tiếp tục lỗi thì dừng|Có|
+|A5|CQT yêu cầu xác minh bổ sung|CQT yêu cầu thêm bước xác minh|Không|Không áp dụng|Tạm dừng, thông báo người dùng thực hiện xác minh|Có|
+|A6|Timeout kết nối|Không nhận được phản hồi từ CQT trong thời gian quy định|Có, tối đa 3 lần|1 phút, 5 phút, 15 phút|Thử lại theo lịch; hết số lần thì dừng và thông báo|Có, sau thời gian chờ|
+|A7|CQT lỗi máy chủ/bảo trì|CQT trả lỗi máy chủ hoặc tạm ngừng dịch vụ|Có, tối đa 3 lần|1 phút, 5 phút, 15 phút hoặc theo `Retry-After`|Thử lại có giới hạn; nếu tiếp tục lỗi thì dừng|Có, sau thời gian chờ|
+|A8|CQT giới hạn tần suất|CQT từ chối yêu cầu do gửi quá nhiều |Có, theo `Retry-After`|Theo thời gian CQT trả về|Tạm dừng gửi yêu cầu, không retry liên tục|Có, sau thời gian giới hạn|
 
 ### 8\.3 Các loại hóa đơn
 
