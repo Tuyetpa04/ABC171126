@@ -49,7 +49,7 @@
 |STT|Phân hệ (mSMI 2.0)|Tên chức năng triển khai|Mục đích triển khai|
 |---|---|---|---|
 |1|TBSS – Quản lý thông báo|Tra cứu danh sách thông báo 04/SS|Tra cứu thông báo theo tài khoản thuế, chiều Mua vào/Bán ra, nhóm phiên bản và các điều kiện lọc được hỗ trợ. Danh sách mặc định hiển thị chiều Bán ra; người dùng có thể chuyển sang Mua vào.|
-|2|TBSS – Quản lý thông báo|Xem bản in thông báo 04/SS|Cho phép người dùng xem bản in được kết xuất theo đúng phiên bản XML của thông báo. TBSS không xây dựng màn hình chi tiết thông báo riêng.|
+|2|TBSS – Quản lý thông báo|Xem bản in thông báo 04/SS|Cho phép người dùng xem bản in được kết xuất theo đúng phiên bản XML của thông báo.|
 |3|TBSS – Quản lý thông báo|In thông báo 04/SS|Cho phép người dùng in bản in 04/SS đang xem.|
 |4|TBSS – Nghiệp vụ tiếp nhận dữ liệu|Tiếp nhận, phân loại và liên kết thông báo 04/SS|TBSS gửi yêu cầu đồng bộ 04/SS sang SYNC và tiếp nhận dữ liệu SYNC cung cấp. TBSS phân loại chiều theo MST và dữ liệu hóa đơn; tìm/liên kết theo từng dòng hóa đơn. Thông báo không xác định được chiều vẫn được bảo toàn dữ liệu nhưng không tự đưa vào danh sách Mua vào hoặc Bán ra.|
 
