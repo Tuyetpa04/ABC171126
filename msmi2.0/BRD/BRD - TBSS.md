@@ -52,7 +52,7 @@
 |2|TBSS – Quản lý thông báo|Xem bản in thông báo 04/SS|Cho phép người dùng xem bản in được kết xuất theo đúng phiên bản XML của thông báo.|
 |3|TBSS – Quản lý thông báo|Tải bản in/XML thông báo 04/SS|Cho phép người dùng tải bản in và/hoặc tệp XML gốc của thông báo 04/SS.|
 |4|TBSS – Nghiệp vụ tiếp nhận dữ liệu|Đồng bộ thủ công thông báo 04/SS|Cho phép người dùng khởi tạo đồng bộ thủ công tại màn hình TBSS, chọn khoảng thời gian và gửi yêu cầu sang SYNC. SYNC thực hiện kết nối CQT, tiếp nhận và cung cấp dữ liệu cho TBSS.|
-|5|TBSS – Nghiệp vụ tiếp nhận dữ liệu|Tiếp nhận, phân loại và liên kết thông báo 04/SS với hóa đơn|TBSS tiếp nhận thông báo 04/SS từ cơ chế tự động hoặc kết quả đồng bộ thủ công; phân loại chiều và liên kết với hóa đơn đã tồn tại. Khi hóa đơn mới được đồng bộ về, TBSS tìm các thông báo 04/SS đã tồn tại để phân loại nếu cần và bổ sung liên kết phù hợp.|
+|5|TBSS – Phân loại 04/SS và liên kết 04/SS với hóa đơn|Phân loại và liên kết thông báo 04/SS mới|TBSS tiếp nhận thông báo 04/SS từ cơ chế tự động hoặc kết quả đồng bộ thủ công; phân loại chiều và liên kết với hóa đơn đã tồn tại. Khi hóa đơn mới được đồng bộ về, TBSS tìm các thông báo 04/SS đã tồn tại để phân loại nếu cần và bổ sung liên kết phù hợp.|
 
 ## 2.2. Ngoài phạm vi triển khai (Out of Scope)
 
