@@ -113,21 +113,21 @@
 
 ## 2\.2\. TBSS\-UC\-002
 
-### TBSS\-FR\-002 – Xem bản thể hiện thông báo 04/SS
+### TBSS\-FR\-002 – Xem bản in thông báo 04/SS
 
 |Thuộc tính|Mô tả chi tiết|
 |---|---|
 |**Mã chức năng**|TBSS\-FR\-002|
-|**Tên chức năng**|Xem bản thể hiện thông báo 04/SS|
-|**Mô tả ngắn**|Cho phép EU xem bản thể hiện HTML của thông báo theo mẫu 04/SS\-HĐĐT\.|
+|**Tên chức năng**|Xem bản in thông báo 04/SS|
+|**Mô tả ngắn**|Cho phép EU xem bản in của thông báo theo mẫu 04/SS\-HĐĐT\.|
 |**Trigger**|EU chọn thao tác **Xem** tại một dòng thông báo trên danh sách\.|
 |**Vai trò / Quyền hạn**|EU đã đăng nhập, có quyền xem thông báo của tài khoản\.|
 |**Pre\-conditions**|Thông báo tồn tại trong danh sách TBSS\.|
-|**Luồng chính**|**Bước 1:** EU chọn **\[Xem\]** tại dòng thông báo\.<br>**Bước 2:** Hệ thống mở cửa sổ xem và tải bản thể hiện HTML của thông báo\.<br>**Bước ****3****:** EU xem, có thể chọn **\[In\]** \(FR\-003\) hoặc **\[Đóng\]**\.|
-|**Luồng ngoại lệ**|**EX\-01 – Bước 2:** Không tải được bản thể hiện → báo “Không thể tải bản thể hiện thông báo”, đóng cửa sổ\.|
+|**Luồng chính**|**Bước 1:** EU chọn **\[Xem\]** tại dòng thông báo\.<br>**Bước 2:** Hệ thống mở cửa sổ xem và tải bản in của thông báo\.<br>**Bước ****3****:** EU xem, có thể chọn **\[In\]** \(FR\-003\) hoặc **\[Đóng\]**\.|
+|**Luồng ngoại lệ**|**EX\-01 – Bước 2:** Không tải được bản in → báo “Không thể tải bản in thông báo”, đóng cửa sổ\.|
 |**Luồng thay thế**|**AF\-01:** EU chọn **\[Đóng\]** → đóng cửa sổ, quay lại danh sách giữ nguyên điều kiện lọc\.|
 |**Post\-conditions**|Không thay đổi dữ liệu\.|
-|**Phản hồi hệ thống**|Hiển thị bản thể hiện hoặc thông báo lỗi\.|
+|**Phản hồi hệ thống**|Hiển thị bản in hoặc thông báo lỗi\.|
 |**Quy tắc nghiệp vụ**|BR-009: PBan 2.0.0 đọc tính chất từ TCTBao/TChat. BR-016: PBan 2.1.x không suy diễn tính chất từ Loai. BR-010, BR-017: bảo toàn XML và kết xuất theo đúng phiên bản. BR-013: bản in không điều hướng sang INVOIC.|
 |**Tiêu chí chấp nhận (AC)**|**AC-01:** Mở đúng bản in thông báo. **AC-02:** Kết xuất theo PBan XML gốc. **AC-03:** 2.0.0 thể hiện TCTBao/TChat; 2.1.x không dùng Loai thay thế Tính chất. **AC-04:** Không điều hướng sang INVOIC từ bản in. **AC-05:** Lỗi tải bản in được thông báo.|
 
