@@ -18,7 +18,7 @@
 |Ngày|M/S/X|Nội dung sửa đổi|Người sửa đổi|Phiên bản|
 |---|---|---|---|---|
 |28/11/2026|M|Tạo mới tài liệu BRD phân hệ TBSS||V1\.0 – Draft|
-|15/12/2026|S|Cập nhật ranh giới SYNC–TBSS, quy tắc phân loại/liên kết và hỗ trợ các phiên bản 04/SS 2.0.0, 2.1.0, 2.1.1||V1.1 – Draft|
+|15/12/2026|S|Cập nhật ranh giới SYNC–TBSS, tách UC đồng bộ thủ công và xử lý tiếp nhận/phân loại/liên kết hai chiều||V1.2 – Draft|
 
 ---
 
@@ -51,7 +51,8 @@
 |1|TBSS – Quản lý thông báo|Tra cứu danh sách thông báo 04/SS|Tra cứu thông báo theo tài khoản thuế, chiều Mua vào/Bán ra, nhóm phiên bản và các điều kiện lọc được hỗ trợ. Danh sách mặc định hiển thị chiều Bán ra; người dùng có thể chuyển sang Mua vào.|
 |2|TBSS – Quản lý thông báo|Xem bản in thông báo 04/SS|Cho phép người dùng xem bản in được kết xuất theo đúng phiên bản XML của thông báo.|
 |3|TBSS – Quản lý thông báo|In thông báo 04/SS|Cho phép người dùng in bản in 04/SS đang xem.|
-|4|TBSS – Nghiệp vụ tiếp nhận dữ liệu|Đồng bộ, tiếp nhận, phân loại và liên kết thông báo 04/SS|Hỗ trợ hai cơ chế: (1) tự động sau khi hóa đơn được đồng bộ về hệ thống, TBSS nhận dữ liệu 04/SS được chuyển sang mà không gửi yêu cầu đồng bộ; (2) thủ công từ màn hình TBSS, TBSS gửi yêu cầu đồng bộ 04/SS sang SYNC. Với cả hai cơ chế, TBSS thực hiện phân loại chiều theo MST và dữ liệu hóa đơn, sau đó tìm/liên kết theo từng dòng hóa đơn. Thông báo không xác định được chiều vẫn được bảo toàn nhưng không tự đưa vào danh sách Mua vào hoặc Bán ra.|
+|4|TBSS – Nghiệp vụ tiếp nhận dữ liệu|Đồng bộ thủ công thông báo 04/SS|Cho phép người dùng khởi tạo đồng bộ thủ công tại màn hình TBSS, chọn khoảng thời gian và gửi yêu cầu sang SYNC. SYNC thực hiện kết nối CQT, tiếp nhận và cung cấp dữ liệu cho TBSS.|
+|5|TBSS – Nghiệp vụ tiếp nhận dữ liệu|Tiếp nhận, phân loại và liên kết thông báo 04/SS với hóa đơn|TBSS tiếp nhận thông báo 04/SS từ cơ chế tự động hoặc kết quả đồng bộ thủ công; phân loại chiều và liên kết với hóa đơn. Đồng thời, khi hóa đơn mới được đồng bộ về hệ thống, TBSS tìm các thông báo 04/SS đã tồn tại nhưng chưa liên kết được để thực hiện liên kết bổ sung.|
 
 ## 2.2. Ngoài phạm vi triển khai (Out of Scope)
 
@@ -91,35 +92,33 @@
 
 TBSS không trực tiếp kết nối CQT. Hệ thống hỗ trợ hai cơ chế đồng bộ 04/SS:
 
-1. **Đồng bộ tự động sau khi hóa đơn được đồng bộ về hệ thống:** Sau tiến trình đồng bộ hóa đơn, dữ liệu/thông báo 04/SS được chuyển sang TBSS theo cơ chế tích hợp của hệ thống. TBSS không gửi yêu cầu đồng bộ 04/SS sang SYNC trong luồng này; TBSS tiếp nhận dữ liệu, thực hiện phân loại chiều và liên kết hóa đơn.
-2. **Đồng bộ thủ công từ màn hình TBSS:** Người dùng khởi tạo chức năng đồng bộ tại màn hình danh sách TBSS và chọn khoảng thời gian cần đồng bộ 04/SS. TBSS gửi yêu cầu sang SYNC; SYNC thực hiện kết nối CQT, gửi yêu cầu, nhận dữ liệu/phản hồi, lưu XML gốc và xử lý thông báo trùng. Sau đó TBSS tiếp nhận dữ liệu để phân loại chiều và liên kết hóa đơn.
+1. **Đồng bộ tự động sau khi hóa đơn được đồng bộ về hệ thống:** Dữ liệu/thông báo 04/SS được chuyển sang TBSS theo cơ chế tích hợp của hệ thống, không phát sinh yêu cầu đồng bộ 04/SS từ TBSS. TBSS tiếp nhận thông báo, phân loại chiều và tìm hóa đơn đã tồn tại để liên kết. Ngoài ra, khi hóa đơn mới được đồng bộ về hệ thống, TBSS sử dụng thông tin hóa đơn mới để tìm các thông báo 04/SS đã tồn tại nhưng chưa liên kết được và thực hiện liên kết bổ sung.
+2. **Đồng bộ thủ công từ màn hình TBSS:** Người dùng khởi tạo chức năng đồng bộ tại màn hình danh sách TBSS và chọn khoảng thời gian cần đồng bộ 04/SS. TBSS gửi yêu cầu sang SYNC; SYNC thực hiện kết nối CQT, gửi yêu cầu, nhận dữ liệu/phản hồi, lưu XML gốc và xử lý thông báo trùng. Sau đó TBSS tiếp nhận thông báo để phân loại chiều và tìm hóa đơn đã tồn tại để liên kết.
 
-Với cả hai cơ chế, phần xử lý nghiệp vụ tại TBSS thống nhất: đọc MST gửi 04/SS và danh sách hóa đơn trong thông báo; phân loại chiều; tìm và liên kết hóa đơn theo từng dòng; cung cấp dữ liệu cho danh sách TBSS và INVOIC theo phạm vi liên quan.
+Nghiệp vụ liên kết được kích hoạt theo hai sự kiện: (a) thông báo 04/SS mới được tiếp nhận, TBSS tìm hóa đơn đã có trong hệ thống; (b) hóa đơn mới được đồng bộ về, TBSS tìm thông báo 04/SS đã tồn tại nhưng chưa liên kết được. Hai luồng dùng chung bộ khóa và quy tắc đối chiếu theo từng dòng hóa đơn. Việc phân loại chiều chỉ thực hiện khi tiếp nhận thông báo 04/SS.
 
 ~~~mermaid
 flowchart TD
-    A["Hóa đơn được đồng bộ về hệ thống"] --> B["Luồng tự động: dữ liệu 04/SS được chuyển sang TBSS"]
-    C["Người dùng yêu cầu đồng bộ thủ công tại TBSS"] --> D["TBSS gửi yêu cầu và khoảng thời gian sang SYNC"]
-    D --> E["SYNC kết nối CQT, gửi yêu cầu và nhận dữ liệu/phản hồi"]
-    E --> F["SYNC lưu XML gốc, PBan và xử lý thông báo trùng"]
-    F --> G["SYNC cung cấp dữ liệu đồng bộ thủ công cho TBSS"]
-    B --> H["TBSS tiếp nhận dữ liệu 04/SS"]
-    G --> H
-    H --> I["TBSS đọc MST gửi 04/SS và danh sách hóa đơn"]
-    I --> J{"MST tài khoản = MST gửi 04/SS?"}
-    J -->|Có| K["Phân loại Bán ra"]
-    J -->|Không| L["Đối chiếu hóa đơn mua vào theo bộ khóa liên kết"]
-    L --> M{"Có ít nhất một hóa đơn mua vào khớp?"}
-    M -->|Có| N["Phân loại Mua vào"]
-    M -->|Không| O["Để trống chiều phân loại"]
-    K --> P["Tìm và liên kết từng dòng hóa đơn theo bộ khóa"]
-    N --> P
-    O --> Q["Không gán vào danh sách Mua vào/Bán ra"]
-    P --> R{"Dòng hóa đơn tìm thấy?"}
-    R -->|Có| S["Ghi nhận liên kết dòng hóa đơn"]
-    R -->|Không| T["Để trống liên kết của dòng"]
-    S --> U["Hiển thị thông báo theo chiều đã phân loại"]
-    T --> U
+    A["Hóa đơn mới được đồng bộ về hệ thống"] --> B["Tìm thông báo 04/SS đã tồn tại nhưng chưa liên kết"]
+    B --> C["Đối chiếu theo bộ khóa và liên kết bổ sung nếu khớp"]
+    D["Thông báo 04/SS mới được chuyển sang TBSS tự động"] --> G["TBSS tiếp nhận thông báo"]
+    E["Người dùng yêu cầu đồng bộ thủ công tại TBSS"] --> F["TBSS gửi yêu cầu và khoảng thời gian sang SYNC"]
+    F --> H["SYNC kết nối CQT, gửi yêu cầu và nhận dữ liệu/phản hồi"]
+    H --> I["SYNC lưu XML gốc, PBan, xử lý trùng và cung cấp dữ liệu cho TBSS"]
+    I --> G
+    G --> J["TBSS đọc MST gửi 04/SS và phân loại chiều"]
+    J --> K{"MST tài khoản = MST gửi 04/SS?"}
+    K -->|Có| L["Phân loại Bán ra"]
+    K -->|Không| M["Đối chiếu hóa đơn mua vào theo bộ khóa"]
+    M --> N{"Có ít nhất một hóa đơn mua vào khớp?"}
+    N -->|Có| O["Phân loại Mua vào"]
+    N -->|Không| P["Để trống chiều phân loại; không đưa vào danh sách Mua vào/Bán ra"]
+    L --> Q["Tìm hóa đơn đã tồn tại theo từng dòng thông báo"]
+    O --> Q
+    P --> R["Bảo toàn thông báo, chưa gán chiều"]
+    Q --> S{"Tìm thấy hóa đơn khớp?"}
+    S -->|Có| T["Ghi nhận liên kết dòng hóa đơn"]
+    S -->|Không| U["Để trống liên kết dòng; có thể được liên kết bổ sung khi hóa đơn mới về"]
 ~~~
 
 ## 4.2. Nguyên tắc phân loại chiều
@@ -132,8 +131,9 @@ flowchart TD
 ## 4.3. Nguyên tắc tìm và liên kết hóa đơn
 
 - Bộ khóa liên kết gồm: MST người bán (MST lập 04/SS) + ký hiệu mẫu hóa đơn + ký hiệu hóa đơn + số hóa đơn.
-- Thực hiện đối chiếu theo từng hóa đơn/dòng dữ liệu trong thông báo.
-- Dòng tìm thấy hóa đơn phù hợp thì ghi nhận liên kết; dòng không tìm thấy thì để trống liên kết của dòng đó.
+- Khi thông báo 04/SS mới được tiếp nhận, thực hiện đối chiếu từng dòng hóa đơn trong thông báo với các hóa đơn đã tồn tại trong hệ thống; dòng tìm thấy hóa đơn phù hợp thì ghi nhận liên kết, dòng chưa tìm thấy thì để trống liên kết.
+- Khi hóa đơn mới được đồng bộ về hệ thống, tìm các thông báo 04/SS đã tồn tại có dòng hóa đơn chưa liên kết; đối chiếu theo cùng bộ khóa và bổ sung liên kết nếu khớp.
+- Hai chiều xử lý sử dụng chung bộ khóa liên kết; việc không liên kết được tại thời điểm xử lý không làm mất thông báo hoặc dòng hóa đơn. Có thể thực hiện liên kết bổ sung khi đối tượng tương ứng được đồng bộ về sau.
 - Thông báo đã phân loại nhưng chưa liên kết được hóa đơn vẫn hiển thị trong danh sách theo chiều đã phân loại.
 - Một thông báo có thể có nhiều dòng hóa đơn; kết quả liên kết được xác định độc lập cho từng dòng.
 
@@ -144,7 +144,8 @@ flowchart TD
 |TBSS-UC-001|TBSS-FR-001|Tra cứu danh sách thông báo 04/SS|Tra cứu thông báo đã tiếp nhận từ SYNC theo tài khoản thuế, chiều Mua vào/Bán ra, nhóm phiên bản và các điều kiện lọc trên giao diện.|
 |TBSS-UC-002|TBSS-FR-002|Xem bản in thông báo 04/SS|Cho phép người dùng xem bản in 04/SS được kết xuất phù hợp với phiên bản XML; không có màn hình chi tiết thông báo riêng.|
 |TBSS-UC-003|TBSS-FR-003|In thông báo 04/SS|Cho phép người dùng in bản in thông báo đang xem.|
-|TBSS-UC-004|TBSS-FR-004|Đồng bộ thủ công thông báo 04/SS|Cho phép người dùng khởi tạo đồng bộ thủ công tại màn hình TBSS và chọn khoảng thời gian cần đồng bộ 04/SS. TBSS gửi yêu cầu sang SYNC; tiếp nhận kết quả do SYNC cung cấp, sau đó phân loại chiều và liên kết hóa đơn. Cơ chế đồng bộ tự động sau khi hóa đơn được đồng bộ về hệ thống được mô tả riêng, không phát sinh yêu cầu đồng bộ 04/SS từ TBSS.|
+|TBSS-UC-004|TBSS-FR-004|Đồng bộ thủ công thông báo 04/SS|Cho phép người dùng khởi tạo đồng bộ thủ công tại màn hình TBSS, chọn khoảng thời gian và gửi yêu cầu sang SYNC. SYNC thực hiện kết nối CQT, tiếp nhận, lưu trữ và xử lý trùng thông báo; TBSS tiếp nhận dữ liệu SYNC cung cấp. Việc phân loại và liên kết được thực hiện theo TBSS-UC-005.|
+|TBSS-UC-005|TBSS-FR-005|Tiếp nhận, phân loại và liên kết thông báo 04/SS với hóa đơn|Tiếp nhận thông báo 04/SS được chuyển sang TBSS theo cơ chế tự động hoặc do SYNC cung cấp sau đồng bộ thủ công; phân loại chiều và liên kết với hóa đơn đã tồn tại. Khi hóa đơn mới được đồng bộ về, tìm các thông báo 04/SS đã tồn tại nhưng chưa liên kết được để thực hiện liên kết bổ sung. UC này xử lý nghiệp vụ chung cho cả hai cơ chế tiếp nhận.|
 
 # 6. Quy tắc nghiệp vụ (Business Rules)
 
@@ -155,7 +156,8 @@ flowchart TD
 |TBSS-BR-003|Không áp dụng quy tắc bỏ qua thông báo khi MST tài khoản khác MST gửi/lập 04/SS nhưng không tìm thấy hóa đơn mua vào khớp. Trường phân loại chiều và liên kết của thông báo/dòng hóa đơn tương ứng được để trống; dữ liệu thông báo không bị loại bỏ chỉ vì không xác định được chiều.|
 |TBSS-BR-004|Danh sách Mua vào và Bán ra chỉ hiển thị thông báo đã được phân loại theo chiều tương ứng. Thông báo chưa xác định được chiều được bảo toàn trong dữ liệu tiếp nhận nhưng không tự gán vào một trong hai danh sách. Thông báo đã phân loại nhưng chưa liên kết được hóa đơn vẫn hiển thị theo chiều đã phân loại.|
 |TBSS-BR-005|Hệ thống hỗ trợ hai cơ chế đồng bộ 04/SS: (a) đồng bộ tự động sau khi hóa đơn được đồng bộ về hệ thống, trong đó TBSS tiếp nhận dữ liệu 04/SS được chuyển sang, không gửi yêu cầu đồng bộ 04/SS; (b) đồng bộ thủ công do người dùng khởi tạo tại màn hình TBSS, trong đó TBSS gửi yêu cầu và khoảng thời gian cần đồng bộ sang SYNC. Với cơ chế thủ công, SYNC chịu trách nhiệm kết nối CQT, gửi yêu cầu, nhận dữ liệu/phản hồi, lưu XML gốc và xử lý thông báo trùng. Trong cả hai cơ chế, TBSS thực hiện phân loại chiều và liên kết hóa đơn; TBSS không trực tiếp gọi API CQT.|
-|TBSS-BR-006|TBSS thực hiện tìm kiếm hóa đơn liên quan theo từng dòng trong thông báo, sử dụng bộ khóa (MST người bán/MST lập 04/SS, ký hiệu mẫu hóa đơn, ký hiệu hóa đơn, số hóa đơn).|
+|TBSS-BR-006|Khi thông báo 04/SS mới được tiếp nhận, TBSS tìm kiếm hóa đơn đã tồn tại theo từng dòng thông báo, sử dụng bộ khóa (MST người bán/MST lập 04/SS, ký hiệu mẫu hóa đơn, ký hiệu hóa đơn, số hóa đơn).|
+|TBSS-BR-018|Khi hóa đơn mới được đồng bộ về hệ thống, TBSS phải tìm các thông báo 04/SS đã tồn tại có dòng hóa đơn chưa liên kết; đối chiếu theo cùng bộ khóa liên kết và ghi nhận liên kết bổ sung nếu tìm thấy hóa đơn phù hợp. Nếu không tìm thấy thông báo/dòng phù hợp thì không tạo liên kết.|
 |TBSS-BR-007|Khi tìm thấy hóa đơn phù hợp, hệ thống ghi nhận quan hệ liên kết giữa dòng hóa đơn trong thông báo 04/SS và hóa đơn tương ứng để INVOIC có thể truy xuất. Dòng không tìm thấy hóa đơn thì để trống liên kết; việc không liên kết được một dòng không làm mất thông báo hoặc các liên kết của dòng khác.|
 |TBSS-BR-008|Hệ thống không xây dựng chức năng xác định hoặc liên kết hóa đơn mới thay thế cho hóa đơn gốc từ dữ liệu thông báo 04/SS.|
 |TBSS-BR-009|Đối với thông báo có PBan = 2.0.0, tính chất thông báo được đọc từ TCTBao/TChat: 1 – Hủy; 2 – Điều chỉnh; 3 – Thay thế; 4 – Giải trình. Loai là trường riêng, không thay thế cho TCTBao/TChat.|
