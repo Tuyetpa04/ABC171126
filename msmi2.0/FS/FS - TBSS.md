@@ -204,12 +204,12 @@
 
 ## 2.5. TBSS-UC-005
 
-### TBSS-FR-005 – Tiếp nhận, phân loại và liên kết thông báo 04/SS với hóa đơn đã tồn tại
+### TBSS-FR-005 – Phân loại và liên kết thông báo 04/SS mới
 
 |Thuộc tính|Mô tả chi tiết|
 |---|---|
 |**Mã chức năng**|TBSS-FR-005|
-|**Tên chức năng**|Tiếp nhận, phân loại và liên kết thông báo 04/SS với hóa đơn đã tồn tại|
+|**Tên chức năng**|Phân loại và liên kết thông báo 04/SS mới|
 |**Mô tả ngắn**|TBSS tiếp nhận thông báo 04/SS từ SYNC theo cơ chế tự động hoặc sau đồng bộ thủ công; phân loại chiều và tìm/liên kết các hóa đơn đã tồn tại trong hệ thống.|
 |**Trigger**|SYNC chuyển thông báo 04/SS mới sang TBSS theo cơ chế tự động hoặc sau yêu cầu đồng bộ thủ công.|
 |**Vai trò / Quyền hạn**|Xử lý tự động bởi TBSS; EU không thao tác phân loại/liên kết thủ công.|
@@ -222,12 +222,12 @@
 |**Quy tắc nghiệp vụ**|**BR-001:** MST tài khoản trùng MST gửi/lập 04/SS thì phân loại Bán ra. <br>**BR-002:** MST tài khoản khác MST gửi/lập 04/SS chỉ phân loại Mua vào khi tìm thấy ít nhất một hóa đơn mua vào khớp. <br>**BR-003:** Không tìm thấy hóa đơn mua vào khớp thì bảo toàn thông báo ở trạng thái Chưa xác định chiều. <br>**BR-004:** Thông báo chưa xác định chiều không xuất hiện trong danh sách Mua vào/Bán ra. <br>**BR-005:** Thông báo được tiếp nhận từ cơ chế tự động hoặc sau đồng bộ thủ công qua SYNC. <br>**BR-006:** Khi thông báo mới được tiếp nhận, tìm hóa đơn đã tồn tại theo bộ khóa liên kết. <br>**BR-007:** Ghi nhận liên kết hóa đơn tương ứng khi bộ khóa khớp. <br>**BR-009:** Bộ khóa gồm MST người bán trên hóa đơn, ký hiệu mẫu hóa đơn, ký hiệu hóa đơn và số hóa đơn. <br>**BR-013:** Một hóa đơn có thể liên kết với nhiều thông báo 04/SS.|
 |**Tiêu chí chấp nhận (AC)**|**AC-01:** MST tài khoản trùng MST gửi/lập 04/SS → phân loại Bán ra. <br>**AC-02:** MST khác và có hóa đơn mua vào khớp, type là purchase/purchase_sco → phân loại Mua vào. <br>**AC-03:** MST khác nhưng không tìm thấy hóa đơn mua vào → thông báo vẫn được lưu ở trạng thái Chưa xác định chiều và không xuất hiện trong hai danh sách. <br>**AC-04:** Thông báo mới đến → TBSS tìm/liên kết hóa đơn đã tồn tại cho cả chiều Bán ra và Mua vào. <br>**AC-05:** Hóa đơn không khớp vẫn được bảo toàn ở trạng thái chưa liên kết. <br>**AC-06:** Bộ khóa liên kết chỉ gồm MST người bán trên hóa đơn, ký hiệu mẫu hóa đơn, ký hiệu hóa đơn và số hóa đơn; không thêm MST gửi/lập 04/SS. <br>**AC-07:** XML gốc/PBan và chống trùng thông báo do SYNC bảo đảm; TBSS không xử lý trùng thông báo.|
 
-### TBSS-FR-006 – Tự động tìm và bổ sung liên kết 04/SS khi hóa đơn mới được đồng bộ về
+### TBSS-FR-006 – Liên kết thông báo 04/SS với hóa đơn mới
 
 |Thuộc tính|Mô tả chi tiết|
 |---|---|
 |**Mã chức năng**|TBSS-FR-006|
-|**Tên chức năng**|Tự động tìm và bổ sung liên kết 04/SS khi hóa đơn mới được đồng bộ về|
+|**Tên chức năng**|Liên kết thông báo 04/SS với hóa đơn mới|
 |**Mô tả ngắn**|Khi hóa đơn mới được đồng bộ về, TBSS dùng bộ khóa duy nhất của hóa đơn để tìm các thông báo 04/SS đã tồn tại, phân loại nếu thông báo chưa được phân loại và ghi nhận/bổ sung liên kết phù hợp.|
 |**Trigger**|INVOIC/hệ thống phát sinh sự kiện hóa đơn mới được đồng bộ về.|
 |**Vai trò / Quyền hạn**|Xử lý tự động bởi TBSS; EU không thao tác phân loại/liên kết thủ công.|
