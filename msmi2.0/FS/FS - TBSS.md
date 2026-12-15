@@ -110,7 +110,16 @@
 |BỘ LỌC – Loại hóa đơn|Dropdown|Mua vào / Bán ra; mặc định Bán ra.|
 |BỘ LỌC – Ngày thông báo|Date range|Chọn khoảng ngày thông báo.|
 |CỘT DANH SÁCH – Tính chất|Chỉ áp dụng cho 2.0.0|Đọc từ TCTBao/TChat. Với 2.1.x không dùng Loai thay thế Tính chất; cách hiển thị cột theo thiết kế giao diện được phê duyệt.|
-|CỘT DANH SÁCH – Các cột|Table phân trang|Theo giao diện hiện tại phiên bản 2.0.0: STT, Ngày thông báo, Kết quả, Ký hiệu, Số hóa đơn, Ngày hóa đơn, Tính chất, Lý do, MST người bán, Tên người bán. Đây là nhóm cột hiển thị, tách biệt với các trường bộ lọc.|
+|CỘT DANH SÁCH – STT|Column|Số thứ tự dòng.|
+|CỘT DANH SÁCH – Ngày thông báo|Column|Ngày thông báo 04/SS.|
+|CỘT DANH SÁCH – Kết quả|Column|Kết quả xử lý thông báo.|
+|CỘT DANH SÁCH – Ký hiệu|Column|Ký hiệu hóa đơn được thông báo.|
+|CỘT DANH SÁCH – Số hóa đơn|Column|Số hóa đơn được thông báo.|
+|CỘT DANH SÁCH – Ngày hóa đơn|Column|Ngày hóa đơn được thông báo.|
+|CỘT DANH SÁCH – Tính chất|Column|Chỉ áp dụng cho PBan 2.0.0, đọc từ TCTBao/TChat; PBan 2.1.x không dùng Loai thay thế Tính chất. Cách hiển thị tại tab 2.1.x theo thiết kế được phê duyệt.|
+|CỘT DANH SÁCH – Lý do|Column|Lý do thông báo sai sót.|
+|CỘT DANH SÁCH – MST người bán|Column|MST người bán trên hóa đơn.|
+|CỘT DANH SÁCH – Tên người bán|Column|Tên người bán trên hóa đơn.|
 ---
 
 ## 2\.2\. TBSS\-UC\-002
@@ -121,17 +130,17 @@
 |---|---|
 |**Mã chức năng**|TBSS\-FR\-002|
 |**Tên chức năng**|Xem bản in thông báo 04/SS|
-|**Mô tả ngắn**|Cho phép EU xem bản in của thông báo theo mẫu 04/SS\-HĐĐT\.|
+|**Mô tả ngắn**|Cho phép EU mở và xem bản in của thông báo theo đúng phiên bản XML; chức năng này chỉ phục vụ xem, không thực hiện in hoặc tải tệp.|
 |**Trigger**|EU chọn thao tác **Xem** tại một dòng thông báo trên danh sách\.|
 |**Vai trò / Quyền hạn**|EU đã đăng nhập, có quyền xem thông báo của tài khoản\.|
 |**Pre\-conditions**|Thông báo tồn tại trong danh sách TBSS\.|
-|**Luồng chính**|**Bước 1:** EU chọn **\[Xem\]** tại dòng thông báo\.<br>**Bước 2:** Hệ thống mở cửa sổ xem và tải bản in của thông báo\.<br>**Bước 3:** EU xem bản in và chọn **[Đóng]** để quay lại danh sách.|
+|**Luồng chính**|**Bước 1:** EU chọn **\[Xem\]** tại dòng thông báo\.<br>**Bước 2:** Hệ thống mở cửa sổ và hiển thị bản in của thông báo theo PBan.<br>**Bước 3:** EU xem bản in và chọn **[Đóng]** để quay lại danh sách.|
 |**Luồng ngoại lệ**|**EX\-01 – Bước 2:** Không tải được bản in → báo “Không thể tải bản in thông báo”, đóng cửa sổ\.|
 |**Luồng thay thế**|**AF\-01:** EU chọn **\[Đóng\]** → đóng cửa sổ, quay lại danh sách giữ nguyên điều kiện lọc\.|
 |**Post\-conditions**|Không thay đổi dữ liệu\.|
-|**Phản hồi hệ thống**|Hiển thị bản in hoặc thông báo lỗi\.|
+|**Phản hồi hệ thống**|Hiển thị bản in trên cửa sổ xem hoặc thông báo lỗi.|
 |**Quy tắc nghiệp vụ**|BR-009: PBan 2.0.0 đọc tính chất từ TCTBao/TChat. BR-016: PBan 2.1.x không suy diễn tính chất từ Loai. BR-010, BR-017: bảo toàn XML và kết xuất theo đúng phiên bản. BR-013: bản in không điều hướng sang INVOIC.|
-|**Tiêu chí chấp nhận (AC)**|**AC-01:** Mở đúng bản in thông báo. **AC-02:** Kết xuất theo PBan XML gốc. **AC-03:** 2.0.0 thể hiện TCTBao/TChat; 2.1.x không dùng Loai thay thế Tính chất. **AC-04:** Không điều hướng sang INVOIC từ bản in. **AC-05:** Lỗi tải bản in được thông báo.|
+|**Tiêu chí chấp nhận (AC)**|**AC-01:** Mở đúng bản in thông báo. **AC-02:** Hiển thị theo PBan XML gốc. **AC-03:** 2.0.0 thể hiện TCTBao/TChat; 2.1.x không dùng Loai thay thế Tính chất. **AC-04:** Chức năng chỉ xem, không có thao tác in/tải tệp tại cửa sổ này và không điều hướng sang INVOIC. **AC-05:** Lỗi tải/hiển thị bản in được thông báo.|
 
 ---
 
