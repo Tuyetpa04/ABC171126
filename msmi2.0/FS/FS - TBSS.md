@@ -103,23 +103,31 @@
 ![Image](https://internal-api-drive-stream-sg.larksuite.com/space/api/box/stream/download/authcode/?code=MGUzNTczNjM5YmI4MzgwNjJlMjM1ZWE5MzY2Mzg5N2JfNjdlYWIxZmIyOWIzNjY3MjkyN2I4ZTQzYWViZDFlYTFfSUQ6NzcxMzc4MTM3OTA0MDgyNTEwNV8xNzk2MzU3Mzk2OjE3OTY0NDM3OTZfVjM)
 ![Image](https://internal-api-drive-stream-sg.larksuite.com/space/api/box/stream/download/authcode/?code=MDM5ZjUzNDRjOTY2NjJhOWYwYzU1OTkzMTRlN2FkYTNfNDUyOWY1OTc5MWE2Njg3YzE3NWE1MTcxNTY4Yjg0NzdfSUQ6NzcxMzc4MTYwMDQxNjIwNjYwMV8xNzk2MzU3Mzk2OjE3OTY0NDM3OTZfVjM)
 
-|Mục / Component|Kiểu|Chi tiết|
+|BỘ LỌC|Kiểu|Chi tiết|
 |---|---|---|
-|BỘ LỌC – Tài khoản thuế|Dropdown|Chọn tài khoản thuế; là một trong các điều kiện lọc danh sách.|
-|Nhóm phiên bản|Hai tab|Định dạng mới (2.1.0, 2.1.1) và định dạng cũ (2.0.0); tab mới mặc định.|
-|BỘ LỌC – Loại hóa đơn|Dropdown|Mua vào / Bán ra; mặc định Bán ra.|
-|BỘ LỌC – Ngày thông báo|Date range|Chọn khoảng ngày thông báo.|
-|CỘT DANH SÁCH – Tính chất|Chỉ áp dụng cho 2.0.0|Đọc từ TCTBao/TChat. Với 2.1.x không dùng Loai thay thế Tính chất; cách hiển thị cột theo thiết kế giao diện được phê duyệt.|
-|CỘT DANH SÁCH – STT|Column|Số thứ tự dòng.|
-|CỘT DANH SÁCH – Ngày thông báo|Column|Ngày thông báo 04/SS.|
-|CỘT DANH SÁCH – Kết quả|Column|Kết quả xử lý thông báo.|
-|CỘT DANH SÁCH – Ký hiệu|Column|Ký hiệu hóa đơn được thông báo.|
-|CỘT DANH SÁCH – Số hóa đơn|Column|Số hóa đơn được thông báo.|
-|CỘT DANH SÁCH – Ngày hóa đơn|Column|Ngày hóa đơn được thông báo.|
-|CỘT DANH SÁCH – Tính chất|Column|Chỉ áp dụng cho PBan 2.0.0, đọc từ TCTBao/TChat; PBan 2.1.x không dùng Loai thay thế Tính chất. Cách hiển thị tại tab 2.1.x theo thiết kế được phê duyệt.|
-|CỘT DANH SÁCH – Lý do|Column|Lý do thông báo sai sót.|
-|CỘT DANH SÁCH – MST người bán|Column|MST người bán trên hóa đơn.|
-|CỘT DANH SÁCH – Tên người bán|Column|Tên người bán trên hóa đơn.|
+|Tài khoản thuế|Dropdown|Chọn tài khoản thuế cần tra cứu.|
+|Loại hóa đơn|Dropdown|Chọn Mua vào/Bán ra; mặc định Bán ra.|
+|Ngày thông báo|Date range|Chọn khoảng ngày thông báo.|
+|Kết quả|Dropdown tại dòng lọc đầu tiên của danh sách|Lọc theo kết quả xử lý thông báo.|
+|Ký hiệu|Text input tại dòng lọc đầu tiên của danh sách|Nhập ký hiệu hóa đơn cần tìm.|
+|Số hóa đơn|Text input tại dòng lọc đầu tiên của danh sách|Nhập số hóa đơn cần tìm.|
+|Tính chất|Dropdown tại dòng lọc đầu tiên của danh sách|Lọc theo TCTBao/TChat; áp dụng cho PBan 2.0.0. Với PBan 2.1.x không dùng Loai thay thế Tính chất.|
+|Lý do|Text input tại dòng lọc đầu tiên của danh sách|Nhập nội dung lý do cần tìm.|
+|MST người bán|Text input tại dòng lọc đầu tiên của danh sách|Nhập MST người bán trên hóa đơn.|
+|Tên người bán|Text input tại dòng lọc đầu tiên của danh sách|Nhập tên người bán trên hóa đơn.|
+
+|CỘT HIỂN THỊ|Kiểu|Chi tiết|
+|---|---|---|
+|STT|Column|Số thứ tự dòng.|
+|Ngày thông báo|Column|Ngày thông báo 04/SS.|
+|Kết quả|Column|Kết quả xử lý thông báo; có bộ lọc tại dòng đầu tiên của danh sách.|
+|Ký hiệu|Column|Ký hiệu hóa đơn được thông báo; có bộ lọc tại dòng đầu tiên của danh sách.|
+|Số hóa đơn|Column|Số hóa đơn được thông báo; có bộ lọc tại dòng đầu tiên của danh sách.|
+|Ngày hóa đơn|Column|Ngày hóa đơn được thông báo.|
+|Tính chất|Column|Chỉ áp dụng cho PBan 2.0.0, đọc từ TCTBao/TChat; PBan 2.1.x không dùng Loai thay thế Tính chất; có bộ lọc tại dòng đầu tiên của danh sách khi áp dụng.|
+|Lý do|Column|Lý do thông báo sai sót; có bộ lọc tại dòng đầu tiên của danh sách.|
+|MST người bán|Column|MST người bán trên hóa đơn; có bộ lọc tại dòng đầu tiên của danh sách.|
+|Tên người bán|Column|Tên người bán trên hóa đơn; có bộ lọc tại dòng đầu tiên của danh sách.|
 ---
 
 ## 2\.2\. TBSS\-UC\-002
@@ -136,7 +144,7 @@
 |**Pre\-conditions**|Thông báo tồn tại trong danh sách TBSS\.|
 |**Luồng chính**|**Bước 1:** EU chọn **\[Xem\]** tại dòng thông báo\.<br>**Bước 2:** Hệ thống mở cửa sổ và hiển thị bản in của thông báo theo PBan.<br>**Bước 3:** EU xem bản in và chọn **[Đóng]** để quay lại danh sách.|
 |**Luồng ngoại lệ**|**EX\-01 – Bước 2:** Không tải được bản in → báo “Không thể tải bản in thông báo”, đóng cửa sổ\.|
-|**Luồng thay thế**|**AF\-01:** EU chọn **\[Đóng\]** → đóng cửa sổ, quay lại danh sách giữ nguyên điều kiện lọc\.|
+|**Luồng thay thế**|Không có.|
 |**Post\-conditions**|Không thay đổi dữ liệu\.|
 |**Phản hồi hệ thống**|Hiển thị bản in trên cửa sổ xem hoặc thông báo lỗi.|
 |**Quy tắc nghiệp vụ**|BR-009: PBan 2.0.0 đọc tính chất từ TCTBao/TChat. BR-016: PBan 2.1.x không suy diễn tính chất từ Loai. BR-010, BR-017: bảo toàn XML và kết xuất theo đúng phiên bản. BR-013: bản in không điều hướng sang INVOIC.|
@@ -158,7 +166,7 @@
 |**Pre-conditions**|Thông báo tồn tại trong danh sách TBSS; XML gốc/PBan đã được SYNC lưu và cung cấp.|
 |**Luồng chính**|**Bước 1:** EU chọn [Tải bản in] hoặc [Tải XML] tại dòng thông báo. **Bước 2:** Hệ thống xác định PBan. **Bước 3:** Nếu tải bản in, hệ thống kết xuất tệp theo đúng phiên bản XML; nếu tải XML, hệ thống tải XML gốc đã lưu. **Bước 4:** Trình duyệt tải tệp về thiết bị của EU.|
 |**Luồng ngoại lệ**|**EX-01:** Không tìm thấy XML gốc hoặc PBan không hợp lệ → thông báo không thể tải dữ liệu. **EX-02:** Kết xuất/tải tệp thất bại → thông báo lỗi và cho phép EU thao tác lại.|
-|**Luồng thay thế**|**AF-01:** EU chọn [Tải bản in] → tải tệp bản in theo PBan. **AF-02:** EU chọn [Tải XML] → tải XML gốc, không chuyển đổi nội dung XML.|
+|**Luồng thay thế**|Không có. Các lựa chọn tải bản in hoặc tải XML đã được mô tả trong Luồng chính.|
 |**Post-conditions**|Tệp được tải về; dữ liệu thông báo không thay đổi.|
 |**Phản hồi hệ thống**|Tải tệp bản in hoặc XML gốc; hiển thị thông báo lỗi nếu không thành công.|
 |**Quy tắc nghiệp vụ**|BR-010, BR-017: bảo toàn XML và kết xuất theo đúng phiên bản; không làm thay đổi ý nghĩa dữ liệu nguồn.|
@@ -206,7 +214,7 @@
 |**Trigger**|SYNC chuyển thông báo mới tự động; SYNC cung cấp thông báo sau đồng bộ thủ công; hoặc hóa đơn mới được đồng bộ về INVOIC.|
 |**Vai trò / Quyền hạn**|Xử lý tự động bởi TBSS; EU không thao tác phân loại/liên kết thủ công.|
 |**Pre-conditions**|SYNC cung cấp thông báo cùng XML gốc/PBan; có MST tài khoản để phân loại; dữ liệu INVOIC có thể tra cứu nếu đã tồn tại.|
-|**Luồng chính A – Tiếp nhận thông báo mới**|**Bước 1:** TBSS tiếp nhận thông báo 04/SS đã được SYNC lưu trong cơ sở dữ liệu và chuyển sang TBSS, theo cơ chế tự động hoặc sau yêu cầu đồng bộ thủ công. **Bước 2:** Việc lưu XML gốc/PBan và xử lý chống trùng đã do SYNC thực hiện; TBSS chỉ xử lý nghiệp vụ phân loại chiều và tìm hóa đơn liên kết. **Bước 3:** TBSS so sánh MST tài khoản với MST gửi/lập 04/SS. Nếu trùng, phân loại Bán ra. Nếu khác, kiểm tra có hóa đơn mua vào khớp bộ khóa hay không; có ít nhất một hóa đơn mua vào khớp thì phân loại Mua vào, nếu không thì để Chưa xác định chiều. **Bước 4:** Với thông báo đã xác định chiều, TBSS tìm và liên kết hóa đơn đã tồn tại theo bộ khóa duy nhất của hóa đơn trong thông báo: MST người bán trên hóa đơn + ký hiệu mẫu hóa đơn + ký hiệu hóa đơn + số hóa đơn. Việc tìm/liên kết áp dụng cho cả thông báo Bán ra và Mua vào. **Bước 5:** Hóa đơn khớp được ghi nhận liên kết; hóa đơn chưa khớp vẫn được giữ trong thông báo ở trạng thái chưa liên kết để xử lý khi hóa đơn được đồng bộ về sau.|
+|**Luồng chính A – Tiếp nhận thông báo mới**|**Bước 1:** TBSS tiếp nhận thông báo 04/SS đã được SYNC lưu trong cơ sở dữ liệu và chuyển sang TBSS, theo cơ chế tự động hoặc sau yêu cầu đồng bộ thủ công. **Bước 2:** TBSS so sánh MST tài khoản với MST gửi/lập 04/SS. Nếu trùng, phân loại Bán ra. Nếu khác, kiểm tra có hóa đơn mua vào khớp bộ khóa hay không; có ít nhất một hóa đơn mua vào khớp thì phân loại Mua vào, nếu không thì để Chưa xác định chiều. **Bước 3:** Với thông báo đã xác định chiều, TBSS tìm và liên kết hóa đơn đã tồn tại theo bộ khóa duy nhất của hóa đơn trong thông báo: MST người bán trên hóa đơn + ký hiệu mẫu hóa đơn + ký hiệu hóa đơn + số hóa đơn. Việc tìm/liên kết áp dụng cho cả thông báo Bán ra và Mua vào. **Bước 4:** Hóa đơn khớp được ghi nhận liên kết; hóa đơn chưa khớp vẫn được giữ trong thông báo ở trạng thái chưa liên kết để xử lý khi hóa đơn được đồng bộ về sau.|
 |**Luồng chính B – Hóa đơn mới được đồng bộ về**|**Bước 1:** INVOIC/hệ thống phát sinh sự kiện hóa đơn mới được đồng bộ về. **Bước 2:** TBSS sử dụng bộ khóa duy nhất của hóa đơn mới để tìm kiếm các thông báo 04/SS đã tồn tại có chứa hóa đơn đó; không quét lần lượt toàn bộ dòng thông báo và không chỉ giới hạn ở thông báo chưa có liên kết. **Bước 3:** Với mỗi thông báo tìm được, TBSS kiểm tra trạng thái phân loại. Nếu thông báo chưa được phân loại, TBSS thực hiện phân loại theo quy tắc tại Luồng A dựa trên MST tài khoản, MST gửi/lập 04/SS và loại hóa đơn. **Bước 4:** TBSS ghi nhận hoặc bổ sung liên kết giữa hóa đơn mới và thông báo tìm được, kể cả trường hợp thông báo đã có liên kết với hóa đơn khác; không tạo quan hệ trùng. **Bước 5:** Nếu không tìm thấy thông báo phù hợp, không phát sinh liên kết.|
 |**Luồng ngoại lệ**|**EX-01 – Luồng A, B:** Dữ liệu thông báo/hóa đơn thiếu trường khóa hoặc không đọc được → không phân loại/liên kết dữ liệu đó; ghi nhận lỗi, không ảnh hưởng dữ liệu khác. **EX-02 – Luồng A:** Thiếu MST tài khoản hoặc MST gửi/lập 04/SS → bảo toàn thông báo, để Chưa xác định chiều và chưa liên kết theo chiều. **EX-03 – Luồng A, B:** Không tìm thấy hóa đơn/thông báo khớp bộ khóa → giữ nguyên dữ liệu chưa liên kết, không xóa thông báo hoặc hóa đơn.|
 |**Luồng thay thế**|**AF-01 – Luồng A:** Thông báo đã được phân loại → giữ nguyên chiều và tiếp tục tìm/liên kết hóa đơn còn thiếu, không phân loại lại. **AF-02 – Luồng A:** Thông báo có nhiều hóa đơn → xử lý từng hóa đơn theo bộ khóa; lỗi một hóa đơn không dừng các hóa đơn khác. **AF-03 – Luồng B:** Hóa đơn mới được tham chiếu trong nhiều thông báo → liên kết với tất cả thông báo phù hợp. **AF-04 – Luồng B:** Thông báo đã có liên kết với hóa đơn khác → vẫn bổ sung liên kết nếu bộ khóa khớp và quan hệ chưa tồn tại.|
