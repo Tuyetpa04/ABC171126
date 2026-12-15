@@ -18,126 +18,150 @@
 |Ngày|M/S/X|Nội dung sửa đổi|Người sửa đổi|Phiên bản|
 |---|---|---|---|---|
 |28/11/2026|M|Tạo mới tài liệu BRD phân hệ TBSS||V1\.0 – Draft|
+|15/12/2026|S|Cập nhật ranh giới SYNC–TBSS, quy tắc phân loại/liên kết và hỗ trợ các phiên bản 04/SS 2.0.0, 2.1.0, 2.1.1||V1.1 – Draft|
 
 ---
 
-# 1\. Căn cứ pháp lý \& Bối cảnh Kinh doanh \(Legal Basis \& Context\)
+# 1. Căn cứ pháp lý & Bối cảnh Kinh doanh (Legal Basis & Context)
 
-## 1\.1\. Căn cứ pháp lý \& Bối cảnh Kinh doanh \(Legal Basis \& Context\)
+## 1.1. Căn cứ pháp lý & tài liệu nghiệp vụ
 
-### Căn cứ nghiệp vụ/tài liệu
+- **Nghị định số 254/2026/NĐ-CP**: căn cứ pháp lý về hóa đơn điện tử, chứng từ điện tử theo bộ quy định được nêu trong tài liệu thống nhất nghiệp vụ.
+- **Thông tư số 91/2026/TT-BTC**: căn cứ về hướng dẫn nghiệp vụ và mẫu 04/SS-HĐĐT. Thông tư và mẫu biểu không được xem là đặc tả cấu trúc XML của phiên bản 2.1.1.
+- **Quyết định số 1233/QĐ-CT ngày 27/08/2026**: căn cứ kỹ thuật về thành phần dữ liệu nghiệp vụ và phương thức truyền nhận với CQT; quy định giai đoạn tiếp nhận song song thông điệp 2.1.0 và 2.1.1.
+- **Quyết định số 1450/QĐ-TCT** và các văn bản sửa đổi, bổ sung liên quan: căn cứ đối chiếu cấu trúc dữ liệu phiên bản 2.0.0, trong đó có các trường TCTBao/TChat, dshdon và dữ liệu trạng thái liên quan.
+- Đặc tả XML/XSD chính thức của từng phiên bản 04/SS là căn cứ để đọc, ánh xạ dữ liệu. Mapping chi tiết trường Loai của 2.1.0 và 2.1.1 chưa được chốt trong phạm vi tài liệu hiện tại.
 
-- **Nghị định số 123/2020/NĐ\-CP** ngày 19/10/2020 của Chính phủ quy định về hóa đơn, chứng từ, và **Nghị định số 70/2025/NĐ\-CP** ngày 20/03/2025 sửa đổi, bổ sung một số điều của Nghị định 123/2020/NĐ\-CP \(quy định cụ thể về xử lý hóa đơn điện tử có sai sót và **Mẫu số 04/SS\-HĐĐT** – Thông báo hóa đơn điện tử có sai sót\)\.
-
-- **Thông tư số 91/2026/TT\-BTC** \(thay thế Thông tư 78/2021/TT\-BTC\) của Bộ Tài chính hướng dẫn thực hiện một số điều của Luật Quản lý thuế và Nghị định 123/2020/NĐ\-CP \(được sửa đổi, bổ sung bởi Nghị định 70/2025/NĐ\-CP\) về hóa đơn, chứng từ điện tử, quy định mẫu biểu và các trường hợp thông báo sai sót theo Mẫu 04/SS\-HĐĐT\.
-
-- **Quyết định số 1450/QĐ\-TCT** ngày 07/10/2021 của Tổng cục Thuế \(và các quyết định sửa đổi, bổ sung chuẩn định dạng dữ liệu hóa đơn điện tử hiện hành\) quy định về thành phần chứa dữ liệu nghiệp vụ hóa đơn điện tử và phương thức truyền nhận với Cơ quan Thuế \(cấu trúc XML của thông báo 04/SS\-HĐĐT, các thẻ `tchat`, `dshdon`, mã trạng thái phản hồi `ttxly`, `kqtnhan` của thông báo tiếp nhận Mẫu 01/TB\-SSĐT\)\.
-
-## 1\.2\. Bối cảnh \& Giá trị mang lại
+## 1.2. Bối cảnh & Giá trị mang lại
 
 |Yếu tố|Nội dung chi tiết|
 |---|---|
-|**Bối cảnh \(Context\)**|Trong quá trình quản lý hóa đơn điện tử, doanh nghiệp có thể phát sinh hoặc tiếp nhận thông báo 04/SS liên quan đến hóa đơn mua vào/bán ra\. Kế toán cần tra cứu được các thông báo đã đồng bộ, xem nội dung và đối chiếu với hóa đơn liên quan\. HDSD hiện có mô tả màn hình quản lý Thông báo 04SS trong nhóm Quản lý hóa đơn\.|
-|**Nhu cầu của Doanh nghiệp \(Business Needs\)**|1\. **Tra cứu tập trung:** Tra cứu thông báo 04/SS theo tài khoản thuế, loại hóa đơn và ngày thông báo\. <br>2\. **Theo dõi dữ liệu đồng bộ:** Nhận thông báo tự động sau tiến trình đồng bộ hóa đơn hoặc chủ động đồng bộ tại màn hình danh sách TBSS\. <br>3\. **Đối chiếu nội dung:** Xem bản thể hiện thông báo để kiểm tra nội dung và các hóa đơn được kê khai trong thông báo\. <br>4\. **Lưu/in chứng từ:** In bản thể hiện phục vụ đối chiếu, lưu trữ nghiệp vụ\. <br>5\. **Nhận diện trên hóa đơn:** Nhận biết nhanh hóa đơn có thông báo 04/SS liên quan và truy xuất được thông báo đó từ màn hình hóa đơn\.|
-|**Giá trị mang lại \(Values\)**|1\. **Tập trung dữ liệu:** Các thông báo đã đồng bộ được quản lý tại một phân hệ\. <br>2\. **Hỗ trợ kiểm soát:** Kế toán dễ nhận biết và tra cứu thông báo liên quan đến hóa đơn\. <br>3\. **Tăng khả năng đối chiếu:** Có thể xem/in bản thể hiện thông báo để kiểm tra thông tin\. <br>4\. **Liên thông chức năng:** Dữ liệu liên kết được ghi nhận ngay khi đồng bộ để INVOIC sử dụng, không cần màn hình quản lý liên kết độc lập trong TBSS\.|
+|**Bối cảnh (Context)**|Doanh nghiệp cần quản lý tập trung các thông báo 04/SS liên quan đến hóa đơn mua vào/bán ra. Dữ liệu thông báo được đồng bộ với CQT thông qua phân hệ SYNC; TBSS tiếp nhận dữ liệu do SYNC cung cấp để phân loại, liên kết hóa đơn, tra cứu và xem bản in.|
+|**Nhu cầu của Doanh nghiệp (Business Needs)**|1. **Tra cứu tập trung:** Tra cứu thông báo 04/SS theo tài khoản thuế, chiều Mua vào/Bán ra và điều kiện lọc trên giao diện. <br>2. **Đồng bộ dữ liệu:** Người dùng có thể khởi tạo yêu cầu đồng bộ 04/SS tại màn hình TBSS; TBSS chuyển yêu cầu sang SYNC. <br>3. **Phân loại và đối chiếu:** Tự động xác định chiều thông báo theo MST và dữ liệu hóa đơn; tìm, liên kết từng hóa đơn được kê khai trong thông báo. <br>4. **Xem và in chứng từ:** Xem bản in 04/SS phù hợp với phiên bản XML của thông báo để phục vụ đối chiếu, lưu trữ nghiệp vụ.|
+|**Giá trị mang lại (Values)**|1. **Tập trung dữ liệu:** Thông báo 04/SS được quản lý tập trung trong mSMI. <br>2. **Phân định trách nhiệm:** SYNC phụ trách kết nối và đồng bộ với CQT; TBSS phụ trách nghiệp vụ quản lý thông báo. <br>3. **Hỗ trợ kiểm soát:** Kế toán tra cứu được thông báo theo chiều và nhận biết các hóa đơn đã/chưa liên kết. <br>4. **Bảo toàn dữ liệu:** XML gốc và phiên bản thông điệp được bảo toàn để phục vụ tra cứu, xem và in.|
 
-# 2\. Phạm vi hệ thống
+# 2. Phạm vi hệ thống
 
-**Phạm vi triển khai:** Phân hệ TBSS thuộc mSMI 2\.0, tập trung vào quản lý các thông báo 04/SS đã được đồng bộ về hệ thống và cung cấp dữ liệu liên quan cho phân hệ INVOIC\.
+**Phạm vi triển khai:** Phân hệ TBSS thuộc mSMI 2.0, tiếp nhận dữ liệu thông báo 04/SS do SYNC đồng bộ với CQT cung cấp; thực hiện phân loại chiều Mua vào/Bán ra, tìm và liên kết hóa đơn, tra cứu danh sách, xem bản in và in thông báo.
 
-## 2\.1\. Trong phạm vi triển khai \(In Scope\)
+## 2.1. Trong phạm vi triển khai (In Scope)
 
-|STT|Phân hệ \(mSMI 2\.0\)|Tên chức năng triển khai|Mục đích triển khai|
+|STT|Phân hệ (mSMI 2.0)|Tên chức năng triển khai|Mục đích triển khai|
 |---|---|---|---|
-|1|TBSS – Quản lý thông báo<br>|Tra cứu danh sách thông báo 04/SS|Cho phép kế toán tra cứu thông báo đã đồng bộ theo tài khoản thuế, chiều Mua vào/Bán ra và các điều kiện lọc được hỗ trợ trên giao diện\.|
-|2|TBSS – Quản lý thông báo|Xem bản thể hiện thông báo 04/SS|Cho phép kế toán mở và xem bản thể hiện HTML của thông báo 04/SS\.|
-|3|TBSS – Quản lý thông báo|In thông báo 04/SS|Cho phép kế toán in bản thể hiện thông báo thông qua chức năng in\.|
-|4|TBSS – Đồng bộ dữ liệu|Đồng bộ thông báo 04/SS \(gồm phân loại chiều và liên kết hóa đơn gốc\)|Đồng bộ thủ công tại màn hình danh sách TBSS và đồng bộ tự động sau khi hoàn tất đồng bộ hóa đơn \(có lịch chạy, retry\)\. Trong quá trình đồng bộ: xác định chiều Mua vào/Bán ra theo MST và dữ liệu hóa đơn; thông báo đủ điều kiện thì lưu, tìm hóa đơn gốc theo bộ khóa và ghi nhận liên kết\.|
+|1|TBSS – Quản lý thông báo|Tra cứu danh sách thông báo 04/SS|Tra cứu thông báo theo tài khoản thuế, chiều Mua vào/Bán ra, nhóm phiên bản và các điều kiện lọc được hỗ trợ. Danh sách mặc định hiển thị chiều Bán ra; người dùng có thể chuyển sang Mua vào.|
+|2|TBSS – Quản lý thông báo|Xem bản in thông báo 04/SS|Cho phép người dùng xem bản in được kết xuất theo đúng phiên bản XML của thông báo. TBSS không xây dựng màn hình chi tiết thông báo riêng.|
+|3|TBSS – Quản lý thông báo|In thông báo 04/SS|Cho phép người dùng in bản in 04/SS đang xem.|
+|4|TBSS – Nghiệp vụ tiếp nhận dữ liệu|Tiếp nhận, phân loại và liên kết thông báo 04/SS|TBSS gửi yêu cầu đồng bộ 04/SS sang SYNC và tiếp nhận dữ liệu SYNC cung cấp. TBSS phân loại chiều theo MST và dữ liệu hóa đơn; tìm/liên kết theo từng dòng hóa đơn. Thông báo không xác định được chiều vẫn được bảo toàn dữ liệu nhưng không tự đưa vào danh sách Mua vào hoặc Bán ra.|
 
-## 2\.2\. Ngoài phạm vi triển khai \(Out of Scope\)
+## 2.2. Ngoài phạm vi triển khai (Out of Scope)
 
-- Xây dựng chức năng xác định, tìm kiếm hoặc liên kết hóa đơn mới thay thế cho hóa đơn gốc từ thông báo 04/SS\.
+- TBSS trực tiếp kết nối CQT, gọi API CQT, quản lý phiên/token hoặc thực hiện truyền nhận dữ liệu với CQT; các trách nhiệm này thuộc SYNC và các phân hệ liên quan.
+- Xây dựng chức năng lập mới và gửi thông báo 04/SS lên CQT.
+- Xây dựng chức năng xác định, tìm kiếm hoặc liên kết hóa đơn mới thay thế cho hóa đơn gốc từ thông báo 04/SS.
+- Xây dựng màn hình chi tiết thông báo riêng hoặc chức năng xem thông tin hóa đơn trực tiếp từ bản in 04/SS, điều hướng từ bản in sang hóa đơn tại INVOIC.
+- Đặc tả chức năng quản lý tài khoản thuế, token hoặc cấu hình kết nối CQT thuộc phạm vi TAXACC.
+- Thay đổi quy trình nghiệp vụ của CQT.
 
-- Xây dựng chức năng xem thông tin hóa đơn trực tiếp từ bản thể hiện 04/SS, điều hướng từ bản thể hiện 04/SS sang hóa đơn tại INVOIC\.
-
-- Chức năng lập mới và gửi thông báo 04/SS lên CQT trong phạm vi hiện tại\.
-
-- Đặc tả chức năng quản lý tài khoản thuế, token hoặc cấu hình kết nối CQT thuộc phạm vi TAXACC\.
-
-- Thay đổi quy trình nghiệp vụ của CQT\.
-
-# 3\. Thuật ngữ / Từ viết tắt
+# 3. Thuật ngữ / Từ viết tắt
 
 |Thuật ngữ|Giải thích|
 |---|---|
-|TBSS|Phân hệ quản lý Thông báo hóa đơn sai sót \(Mẫu 04/SS\-HĐĐT\) trong mSMI\.|
-|04/SS\-HĐĐT|Mẫu thông báo hóa đơn điện tử có sai sót\.|
-|CQT|Cơ quan Thuế\.|
-|EU \(End User\)|Người dùng cuối/khách hàng sử dụng mSMI\.|
-|Kế toán viên|Người dùng nghiệp vụ thực hiện tra cứu, xem và in thông báo 04/SS\.|
-|INVOIC|Phân hệ quản lý hóa đơn\.|
-|TAXACC|Phân hệ quản lý tài khoản/kết nối thuế\.|
-|Hóa đơn gốc|Hóa đơn được kê khai trong thông báo 04/SS là hóa đơn có sai sót hoặc có nội dung cần xử lý\.|
-|Thông báo Mua vào|Thông báo 04/SS thuộc chiều hóa đơn mua vào theo cách phân loại của hệ thống\.|
-|Thông báo Bán ra|Thông báo 04/SS thuộc chiều hóa đơn bán ra theo cách phân loại của hệ thống\.|
-|`dshdon`|Danh sách hóa đơn được kê khai trong thông báo 04/SS;|
-|`tchat`|Mã tính chất sai sót của dòng hóa đơn trong thông báo 04/SS: 1 – Hủy; 2 – Điều chỉnh; 3 – Thay thế; 4 – Giải trình|
-|Bộ khóa đối chiếu|Gồm MST bán, mẫu số hóa đơn, ký hiệu hóa đơn và số hóa đơn\.|
-|`type`|Trường phân loại hóa đơn trong dữ liệu INVOIC; các giá trị `purchase` và `purchase_sco` được dùng để nhận diện hóa đơn mua vào theo quy tắc phân loại chiều đã chốt\.|
-|`tbssRefId`|Tên trường tham chiếu thông báo 04/SS |
+|TBSS|Phân hệ quản lý thông báo hóa đơn sai sót (Mẫu 04/SS-HĐĐT) trong mSMI.|
+|SYNC|Phân hệ/dịch vụ chịu trách nhiệm kết nối, gửi yêu cầu, nhận dữ liệu/phản hồi từ CQT và lưu dữ liệu đồng bộ.|
+|04/SS-HĐĐT|Thông báo hóa đơn điện tử có sai sót.|
+|CQT|Cơ quan Thuế.|
+|EU (End User)|Người dùng cuối/khách hàng sử dụng mSMI.|
+|Kế toán viên|Người dùng nghiệp vụ thực hiện tra cứu, xem bản in và in thông báo 04/SS.|
+|INVOIC|Phân hệ quản lý hóa đơn.|
+|TAXACC|Phân hệ quản lý tài khoản/kết nối thuế.|
+|Hóa đơn gốc|Hóa đơn được kê khai trong thông báo 04/SS là hóa đơn có sai sót hoặc có nội dung cần xử lý.|
+|Thông báo Mua vào|Thông báo 04/SS được phân loại thuộc chiều hóa đơn mua vào theo quy tắc nghiệp vụ TBSS.|
+|Thông báo Bán ra|Thông báo 04/SS được phân loại thuộc chiều hóa đơn bán ra theo quy tắc nghiệp vụ TBSS.|
+|PBan|Trường trong XML gốc dùng để nhận diện phiên bản thông điệp 04/SS.|
+|Loai|Trường có ý nghĩa phụ thuộc phiên bản XML; không đồng nhất với TCTBao/TChat.|
+|TCTBao/TChat|Chỉ tiêu tính chất thông báo của phiên bản 2.0.0, thể hiện Hủy/Điều chỉnh/Thay thế/Giải trình theo danh mục áp dụng.|
+|dshdon|Danh sách hóa đơn được kê khai trong thông báo 04/SS.|
+|Bộ khóa liên kết hóa đơn|MST người bán (MST lập 04/SS), ký hiệu mẫu hóa đơn, ký hiệu hóa đơn và số hóa đơn.|
+|type|Trường phân loại hóa đơn trong dữ liệu INVOIC; purchase và purchase_sco được dùng để nhận diện hóa đơn mua vào theo quy tắc phân loại đã chốt.|
+|tbssRefId|Tên trường tham chiếu thông báo 04/SS trong dữ liệu liên kết.|
 
-# 4\. Luồng nghiệp vụ
+# 4. Luồng nghiệp vụ
 
-## 4\.1\. Luồng nghiệp vụ tổng quan
+## 4.1. Luồng nghiệp vụ tổng quan
 
-```mermaid
+TBSS không trực tiếp kết nối CQT. Luồng xử lý gồm hai phần trách nhiệm:
+
+1. **Đồng bộ dữ liệu – SYNC:** SYNC thực hiện kết nối CQT, gửi yêu cầu, nhận dữ liệu/phản hồi, lưu XML gốc và xử lý nhận diện thông báo trùng. Khi người dùng khởi tạo đồng bộ tại TBSS, TBSS chuyển yêu cầu sang SYNC; người dùng chọn khoảng thời gian cần đồng bộ 04/SS.
+2. **Xử lý nghiệp vụ – TBSS:** TBSS tiếp nhận dữ liệu SYNC cung cấp, đọc MST gửi 04/SS và danh sách hóa đơn trong thông báo; phân loại chiều; tìm và liên kết hóa đơn theo từng dòng; cung cấp dữ liệu cho danh sách TBSS và INVOIC theo phạm vi liên quan.
+
+~~~mermaid
 flowchart TD
-    A["Bắt đầu đồng bộ hóa đơn / đồng bộ thủ công TBSS"] --> B["Lấy thông báo 04/SS từ CQT"]
-    B --> C["Đọc MST gửi 04/SS và danh sách hóa đơn trong thông báo"]
-    C --> D{"MST tài khoản = MST gửi 04/SS?"}
-    D -->|Có| E["Xác định chiều Bán ra"]
-    D -->|Không| F["Đối chiếu danh sách hóa đơn tài khoản theo bộ khóa"]
-    F --> G{"Có ít nhất 1 hóa đơn khớp và type = purchase hoặc purchase_sco?"}
-    G -->|Có| H["Xác định chiều Mua vào"]
-    G -->|Không| I["Bỏ qua, không đồng bộ thông báo"]
-    E --> J["Lưu thông báo 04/SS"]
-    H --> J
-    J --> K["Tìm hóa đơn gốc liên quan theo bộ khóa"]
-    K --> L{"Tìm thấy hóa đơn liên quan?"}
-    L -->|Có| M["Ghi nhận liên kết ngay trong quá trình đồng bộ"]
-    L -->|Không| N["Không ghi nhận liên kết"]
-    M --> O["Cung cấp dữ liệu liên kết cho INVOIC"]
-    N --> P["Kết thúc xử lý thông báo"]
-    O --> P
-    P --> Q["Hiển thị thông báo trong danh sách TBSS"]
-```
+    A["Người dùng thao tác Đồng bộ 04/SS tại TBSS"] --> B["TBSS gửi yêu cầu và khoảng thời gian sang SYNC"]
+    B --> C["SYNC kết nối CQT, gửi yêu cầu và nhận dữ liệu/phản hồi"]
+    C --> D["SYNC lưu XML gốc, PBan và xử lý thông báo trùng"]
+    D --> E["SYNC cung cấp dữ liệu đã đồng bộ cho TBSS"]
+    E --> F["TBSS đọc MST gửi 04/SS và danh sách hóa đơn"]
+    F --> G{"MST tài khoản = MST gửi 04/SS?"}
+    G -->|Có| H["Phân loại Bán ra"]
+    G -->|Không| I["Đối chiếu hóa đơn mua vào theo bộ khóa liên kết"]
+    I --> J{"Có ít nhất một hóa đơn mua vào khớp?"}
+    J -->|Có| K["Phân loại Mua vào"]
+    J -->|Không| L["Để trống chiều phân loại"]
+    H --> M["Tìm và liên kết từng dòng hóa đơn theo bộ khóa"]
+    K --> M
+    L --> N["Không gán vào danh sách Mua vào/Bán ra"]
+    M --> O{"Dòng hóa đơn tìm thấy?"}
+    O -->|Có| P["Ghi nhận liên kết dòng hóa đơn"]
+    O -->|Không| Q["Để trống liên kết của dòng"]
+    P --> R["Hiển thị thông báo theo chiều đã phân loại"]
+    Q --> R
+~~~
 
-# 5\. Danh sách Module \& Phân rã chức năng
+## 4.2. Nguyên tắc phân loại chiều
+
+- Nếu MST tài khoản đang được xử lý trùng MST gửi/lập 04/SS thì phân loại thông báo thuộc chiều **Bán ra**.
+- Nếu MST tài khoản khác MST gửi/lập 04/SS, TBSS chỉ phân loại **Mua vào** khi tìm thấy ít nhất một hóa đơn mua vào khớp theo bộ khóa liên kết.
+- Nếu MST tài khoản khác MST gửi/lập 04/SS nhưng không tìm thấy hóa đơn mua vào khớp, để trống trường phân loại; không bỏ qua hoặc loại bỏ thông báo khỏi dữ liệu đã được SYNC tiếp nhận.
+- Thông báo chưa xác định được chiều không tự động xuất hiện trong danh sách Mua vào hoặc Bán ra.
+
+## 4.3. Nguyên tắc tìm và liên kết hóa đơn
+
+- Bộ khóa liên kết gồm: MST người bán (MST lập 04/SS) + ký hiệu mẫu hóa đơn + ký hiệu hóa đơn + số hóa đơn.
+- Thực hiện đối chiếu theo từng hóa đơn/dòng dữ liệu trong thông báo.
+- Dòng tìm thấy hóa đơn phù hợp thì ghi nhận liên kết; dòng không tìm thấy thì để trống liên kết của dòng đó.
+- Thông báo đã phân loại nhưng chưa liên kết được hóa đơn vẫn hiển thị trong danh sách theo chiều đã phân loại.
+- Một thông báo có thể có nhiều dòng hóa đơn; kết quả liên kết được xác định độc lập cho từng dòng.
+
+# 5. Danh sách Module & Phân rã chức năng
 
 |UC|FR|Tên chức năng|Mô tả ngắn gọn FR|
 |---|---|---|---|
-|TBSS\-UC\-001<br>|TBSS\-FR\-001|Tra cứu danh sách thông báo 04/SS|Cho phép kế toán tra cứu danh sách thông báo đã đồng bộ theo tài khoản thuế, chiều Mua vào/Bán ra và các điều kiện lọc trên giao diện\.|
-|TBSS\-UC\-002|TBSS\-FR\-002|Xem bản thể hiện thông báo 04/SS|Cho phép kế toán chọn một thông báo và xem bản thể hiện HTML\.|
-|TBSS\-UC\-003|TBSS\-FR\-003|In thông báo 04/SS|Cho phép kế toán in bản thể hiện thông báo đang xem\.|
-|TBSS\-UC\-004|TBSS\-FR\-004|Đồng bộ thông báo 04/SS \(gồm phân loại chiều và liên kết hóa đơn gốc\)|Đồng bộ thủ công \(nút tại màn hình danh sách TBSS\) và tự động \(sau đồng bộ hóa đơn, có lịch, retry\)\. Trong quá trình đồng bộ: xác định chiều Mua vào/Bán ra theo MST và bộ khóa; bỏ qua thông báo không đủ điều kiện; lưu thông báo đủ điều kiện, tìm hóa đơn gốc và ghi nhận liên kết nếu tìm thấy\.|
+|TBSS-UC-001|TBSS-FR-001|Tra cứu danh sách thông báo 04/SS|Tra cứu thông báo đã tiếp nhận từ SYNC theo tài khoản thuế, chiều Mua vào/Bán ra, nhóm phiên bản và các điều kiện lọc trên giao diện.|
+|TBSS-UC-002|TBSS-FR-002|Xem bản in thông báo 04/SS|Cho phép người dùng xem bản in 04/SS được kết xuất phù hợp với phiên bản XML; không có màn hình chi tiết thông báo riêng.|
+|TBSS-UC-003|TBSS-FR-003|In thông báo 04/SS|Cho phép người dùng in bản in thông báo đang xem.|
+|TBSS-UC-004|TBSS-FR-004|Yêu cầu đồng bộ, tiếp nhận và xử lý thông báo 04/SS|TBSS gửi yêu cầu đồng bộ sang SYNC; tiếp nhận dữ liệu SYNC cung cấp, phân loại chiều và liên kết hóa đơn theo quy tắc nghiệp vụ. Kết nối CQT, lưu XML gốc và xử lý trùng thuộc SYNC.|
 
-# 6\. Quy tắc nghiệp vụ \(Business Rules\)
+# 6. Quy tắc nghiệp vụ (Business Rules)
 
 |Mã BR|Quy tắc nghiệp vụ|
 |---|---|
-|TBSS\-BR\-001|Hệ thống xác định chiều thông báo 04/SS theo MST tài khoản và MST gửi 04/SS\. Nếu hai MST trùng nhau, thông báo thuộc chiều Bán ra\.|
-|TBSS\-BR\-002|Nếu MST tài khoản khác MST gửi 04/SS, hệ thống đối chiếu danh sách hóa đơn của tài khoản với danh sách hóa đơn trong 04/SS theo bộ khóa gồm MST bán, mẫu số hóa đơn, ký hiệu hóa đơn và số hóa đơn\. Nếu có ít nhất một hóa đơn khớp và `type` là `purchase` hoặc `purchase_sco`, thông báo thuộc chiều Mua vào\.|
-|TBSS\-BR\-003|Nếu MST tài khoản khác MST gửi 04/SS nhưng không tồn tại hóa đơn nào khớp theo bộ khóa và điều kiện `type = purchase` hoặc `purchase_sco`, hệ thống bỏ qua và không đồng bộ thông báo 04/SS đó\.|
-|TBSS\-BR\-004|Danh sách TBSS quản lý các thông báo 04/SS đã được hệ thống đồng bộ thành công; thông báo không đủ điều kiện phân loại chiều theo TBSS\-BR\-01 đến TBSS\-BR\-03 không được tiếp nhận vào danh sách\.|
-|TBSS\-BR\-005|Thông báo 04/SS được đồng bộ thủ công từ giao diện danh sách TBSS\. Đồng bộ tự động được đề xuất thực hiện sau khi đồng bộ hóa đơn tự động hoàn tất, theo lịch cấu hình và có cơ chế retry\.|
-|TBSS\-BR\-006|Khi đồng bộ một thông báo đủ điều kiện, hệ thống thực hiện tìm kiếm hóa đơn gốc liên quan ngay trong quy trình đồng bộ, theo bộ khóa `(MST bán, mẫu số hóa đơn, ký hiệu hóa đơn, số hóa đơn)`\.|
-|TBSS\-BR\-007|Khi tìm thấy hóa đơn gốc phù hợp, hệ thống ghi nhận quan hệ liên kết giữa thông báo 04/SS và hóa đơn gốc để INVOIC có thể truy xuất thông báo liên quan\. Chỉ các dòng hóa đơn trong thông báo khớp với hóa đơn của tài khoản mới được liên kết; dòng không khớp không ghi nhận liên kết\. |
-|TBSS\-BR\-008|Hệ thống không xây dựng chức năng xác định hoặc liên kết hóa đơn mới thay thế cho hóa đơn gốc từ dữ liệu thông báo 04/SS\.|
-|TBSS\-BR\-009|Mỗi dòng hóa đơn sai sót trong thông báo có mã tính chất `tchat`: `1` – Hủy; `2` – Điều chỉnh; `3` – Thay thế; `4` – Giải trình\.|
-|TBSS\-BR\-010|Dữ liệu thông báo 04/SS phải được lưu trữ nguyên vẹn dưới định dạng XML gốc của CQT; hệ thống hỗ trợ sinh bản thể hiện trực quan \(HTML/PDF\) mô phỏng đúng mẫu in chuẩn Nghị định 123\.|
-|TBSS\-BR\-011|Trạng thái phản hồi CQT của thông báo được quản lý theo dữ liệu trạng thái thực tế\. Mapping giữa các trường `ttxly`, `kqtnhan` và nhãn hiển thị: Tiếp nhận, Không tiếp nhận, Thông tin chung lỗi\.|
-|TBSS\-BR\-013|Bản thể hiện chỉ để xem nội dung; không có thao tác mở/xem thông tin hóa đơn hoặc điều hướng sang INVOIC\.|
-|TBSS\-BR\-012|Một hóa đơn có thể liên kết với nhiều thông báo 04/SS\. |
+|TBSS-BR-001|Hệ thống xác định chiều thông báo 04/SS theo MST tài khoản và MST gửi/lập 04/SS. Nếu hai MST trùng nhau, thông báo thuộc chiều Bán ra.|
+|TBSS-BR-002|Nếu MST tài khoản khác MST gửi/lập 04/SS, hệ thống chỉ phân loại thông báo thuộc chiều Mua vào khi tìm thấy ít nhất một hóa đơn mua vào khớp theo bộ khóa gồm MST người bán (MST lập 04/SS), ký hiệu mẫu hóa đơn, ký hiệu hóa đơn và số hóa đơn. Hóa đơn đối chiếu phải được nhận diện là hóa đơn mua vào theo type = purchase hoặc purchase_sco.|
+|TBSS-BR-003|Không áp dụng quy tắc bỏ qua thông báo khi MST tài khoản khác MST gửi/lập 04/SS nhưng không tìm thấy hóa đơn mua vào khớp. Trường phân loại chiều và liên kết của thông báo/dòng hóa đơn tương ứng được để trống; dữ liệu thông báo không bị loại bỏ chỉ vì không xác định được chiều.|
+|TBSS-BR-004|Danh sách Mua vào và Bán ra chỉ hiển thị thông báo đã được phân loại theo chiều tương ứng. Thông báo chưa xác định được chiều được bảo toàn trong dữ liệu tiếp nhận nhưng không tự gán vào một trong hai danh sách. Thông báo đã phân loại nhưng chưa liên kết được hóa đơn vẫn hiển thị theo chiều đã phân loại.|
+|TBSS-BR-005|Người dùng có thể khởi tạo đồng bộ thủ công tại màn hình danh sách TBSS và chọn khoảng thời gian cần đồng bộ 04/SS. TBSS chỉ gửi yêu cầu sang SYNC; SYNC chịu trách nhiệm kết nối CQT, gửi yêu cầu, nhận dữ liệu/phản hồi, lưu XML gốc và xử lý thông báo trùng. TBSS không trực tiếp gọi API CQT.|
+|TBSS-BR-006|TBSS thực hiện tìm kiếm hóa đơn liên quan theo từng dòng trong thông báo, sử dụng bộ khóa (MST người bán/MST lập 04/SS, ký hiệu mẫu hóa đơn, ký hiệu hóa đơn, số hóa đơn).|
+|TBSS-BR-007|Khi tìm thấy hóa đơn phù hợp, hệ thống ghi nhận quan hệ liên kết giữa dòng hóa đơn trong thông báo 04/SS và hóa đơn tương ứng để INVOIC có thể truy xuất. Dòng không tìm thấy hóa đơn thì để trống liên kết; việc không liên kết được một dòng không làm mất thông báo hoặc các liên kết của dòng khác.|
+|TBSS-BR-008|Hệ thống không xây dựng chức năng xác định hoặc liên kết hóa đơn mới thay thế cho hóa đơn gốc từ dữ liệu thông báo 04/SS.|
+|TBSS-BR-009|Đối với thông báo có PBan = 2.0.0, tính chất thông báo được đọc từ TCTBao/TChat: 1 – Hủy; 2 – Điều chỉnh; 3 – Thay thế; 4 – Giải trình. Loai là trường riêng, không thay thế cho TCTBao/TChat.|
+|TBSS-BR-010|XML gốc của thông báo phải được bảo toàn cùng thông tin phiên bản PBan. Hệ thống nhận diện phiên bản từ PBan và lựa chọn cách kết xuất bản in phù hợp: 2.0.0 theo cấu trúc/mẫu tương ứng 2.0.0; 2.1.0 và 2.1.1 theo cấu trúc/mẫu tương ứng nhóm 2.1.x. Việc chuẩn hóa dữ liệu không được làm mất hoặc thay đổi ý nghĩa XML nguồn.|
+|TBSS-BR-011|Trạng thái phản hồi CQT được tiếp nhận theo dữ liệu trạng thái SYNC cung cấp. Mapping giữa các trường ttxly, kqtnhan và nhãn hiển thị gồm Tiếp nhận, Không tiếp nhận, Thông tin chung lỗi theo mapping trạng thái đã được xác nhận của hệ thống.|
+|TBSS-BR-012|Một hóa đơn có thể liên kết với nhiều thông báo 04/SS.|
+|TBSS-BR-013|Bản in 04/SS chỉ phục vụ xem và in nội dung thông báo; không có thao tác mở/xem thông tin hóa đơn hoặc điều hướng sang INVOIC từ bản in.|
+|TBSS-BR-014|Hệ thống hỗ trợ ba phiên bản thông điệp 04/SS: 2.0.0, 2.1.0 và 2.1.1. Phân nhóm giao diện theo PBan, không theo ngày lập thông báo hoặc ngày đồng bộ.|
+|TBSS-BR-015|Danh sách TBSS có hai tab: “04/SS – Định dạng mới (2.1.0, 2.1.1)” và “04/SS – Định dạng cũ (2.0.0)”. Tab định dạng mới là tab mặc định. Hai tab dùng chung module và dữ liệu nghiệp vụ nền, không tạo hai quy trình đồng bộ hoặc hai kho dữ liệu riêng.|
+|TBSS-BR-016|Đối với PBan = 2.1.0 hoặc 2.1.1, không có TCTBao/TChat theo cấu trúc 2.0.0. Không suy diễn tính chất Hủy/Điều chỉnh/Thay thế/Giải trình từ trường Loai; ý nghĩa Loai phải được đọc theo đặc tả đúng phiên bản. Mapping chi tiết Loai của 2.1.0 và 2.1.1 chỉ được chốt khi có đặc tả XML/XSD chính thức.|
+|TBSS-BR-017|Đối với 2.0.0, bản in sử dụng cách kết xuất tương ứng phiên bản 2.0.0. Đối với 2.1.0 và 2.1.1, bản in sử dụng cách kết xuất của phiên bản tương ứng; nếu có khác biệt riêng giữa hai phiên bản thì căn cứ đặc tả và mẫu biểu tương ứng. Thông báo đã lưu phải tiếp tục xem/in được sau mốc chuyển đổi phiên bản.|
 
 # 7\. Tài liệu liên quan
 
