@@ -210,13 +210,13 @@
 |Mã NFR|Nhóm|Yêu cầu|FR áp dụng|
 |---|---|---|---|
 |NFR\-01|Hiệu năng|Truy vấn danh sách phân trang, không tải toàn bộ dữ liệu; chỉ tiêu thời gian đáp ứng chưa xác định|FR\-001|
-|NFR\-02|Hiệu năng|Đồng bộ tự động không làm chậm tiến trình đồng bộ hóa đơn; đối chiếu bộ khóa phải dùng truy vấn có chỉ mục\.|FR\-004|
-|NFR\-03|Độ tin cậy|Không tạo thông báo hoặc liên kết trùng khi đồng bộ lại/retry; lỗi một thông báo không làm mất các thông báo khác\.|FR\-004|
-|NFR\-04|Toàn vẹn dữ liệu|XML gốc được lưu nguyên vẹn; bản thể hiện nhất quán với XML\.|FR\-002, FR\-004|
+|NFR\-02|Hiệu năng|Tiếp nhận thông báo và xử lý liên kết hai chiều không làm chậm tiến trình đồng bộ hóa đơn; đối chiếu bộ khóa phải dùng truy vấn có chỉ mục\.|FR\-005|
+|NFR\-03|Độ tin cậy|Không tạo thông báo hoặc liên kết trùng khi SYNC đồng bộ lại/retry; lỗi một thông báo không làm mất các thông báo khác\.|FR\-004, FR\-005|
+|NFR\-04|Toàn vẹn dữ liệu|XML gốc và PBan được bảo toàn; bản in nhất quán với phiên bản XML nguồn; thông báo chưa xác định chiều/chưa liên kết không bị loại bỏ\.|FR\-002, FR\-005|
 |NFR\-05|Bảo mật|Người dùng chỉ truy cập thông báo của tài khoản thuế được phân quyền \(kể cả khi gọi trực tiếp URL bản thể hiện\)\.|FR\-001, FR\-002, FR\-003|
-|NFR\-06|Khả năng giám sát|Ghi log phiên đồng bộ: thời điểm, tài khoản, số thông báo nhận/bỏ qua/lỗi, số liên kết, lý do lỗi; không ghi token/mật khẩu\.|FR\-004|
-|NFR\-07|Khả dụng|Lỗi kết nối CQT được ghi nhận và có cơ chế retry; không ảnh hưởng các phân hệ khác\.|FR\-004|
-|NFR\-08|Khả năng sử dụng|Thông báo lỗi/validation rõ nguyên nhân; giao diện giữ thao tác tương tự v1 để người dùng cũ không phải học lại\.|FR\-001…FR\-004|
+|NFR\-06|Khả năng giám sát|Ghi nhận kết quả yêu cầu đồng bộ thủ công và log tiếp nhận/liên kết: tài khoản, số thông báo nhận/lỗi, số dòng đã/chưa liên kết, lý do lỗi; không ghi token/mật khẩu\.|FR\-004, FR\-005|
+|NFR\-07|Khả dụng|Lỗi kết nối CQT do SYNC ghi nhận và retry; TBSS tiếp nhận trạng thái/kết quả SYNC, không trực tiếp retry kết nối CQT\.|FR\-004|
+|NFR\-08|Khả năng sử dụng|Thông báo lỗi/validation rõ nguyên nhân; giao diện giữ thao tác tương tự v1 để người dùng cũ không phải học lại\.|FR\-001…FR\-005|
 
 ---
 
