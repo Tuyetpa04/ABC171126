@@ -143,10 +143,10 @@ flowchart TD
 |---|---|---|---|
 |TBSS-UC-001|TBSS-FR-001|Tra cứu danh sách thông báo 04/SS|Tra cứu thông báo đã tiếp nhận từ SYNC theo tài khoản thuế, chiều Mua vào/Bán ra, nhóm phiên bản và các điều kiện lọc trên giao diện.|
 |TBSS-UC-002|TBSS-FR-002|Xem bản in thông báo 04/SS|Cho phép người dùng xem bản in 04/SS được kết xuất phù hợp với phiên bản XML; không có màn hình chi tiết thông báo riêng.|
-|TBSS-UC-003|TBSS-FR-003|In thông báo 04/SS|Cho phép người dùng in bản in thông báo đang xem.|
+|TBSS-UC-003|TBSS-FR-003|Tải bản in/XML thông báo 04/SS|Cho phép người dùng tải bản in và/hoặc tệp XML gốc của thông báo 04/SS theo dữ liệu, phiên bản được lưu trong hệ thống.|
 |TBSS-UC-004|TBSS-FR-004|Đồng bộ thủ công thông báo 04/SS|Cho phép người dùng khởi tạo đồng bộ thủ công tại màn hình TBSS, chọn khoảng thời gian và gửi yêu cầu sang SYNC. SYNC thực hiện kết nối CQT, tiếp nhận, lưu trữ và xử lý trùng thông báo; TBSS tiếp nhận dữ liệu SYNC cung cấp. Việc phân loại và liên kết được thực hiện theo TBSS-UC-005.|
-|TBSS-UC-005|TBSS-FR-005|Tiếp nhận, phân loại và liên kết thông báo 04/SS với hóa đơn đã tồn tại|Tiếp nhận thông báo 04/SS từ SYNC; phân loại chiều và tìm/liên kết hóa đơn đã tồn tại trong hệ thống.|\n|TBSS-UC-006|TBSS-FR-006|Tự động tìm và bổ sung liên kết 04/SS khi hóa đơn mới được đồng bộ về|Dùng bộ khóa duy nhất của hóa đơn mới để tìm các thông báo 04/SS đã tồn tại, có hoặc chưa có dòng hóa đơn liên kết; phân loại nếu cần và bổ sung liên kết phù hợp.|
-
+|TBSS-UC-005|TBSS-FR-005|Tiếp nhận, phân loại và liên kết thông báo 04/SS với hóa đơn đã tồn tại|Tiếp nhận thông báo 04/SS từ SYNC; phân loại chiều và tìm/liên kết hóa đơn đã tồn tại trong hệ thống cho cả chiều Mua vào và Bán ra.|
+|TBSS-UC-006|TBSS-FR-006|Tự động tìm và bổ sung liên kết 04/SS khi hóa đơn mới được đồng bộ về|Dùng bộ khóa duy nhất của hóa đơn mới để tìm các thông báo 04/SS đã tồn tại, có hoặc chưa có dòng hóa đơn liên kết; phân loại nếu cần và bổ sung liên kết phù hợp.|
 # 6. Quy tắc nghiệp vụ (Business Rules)
 
 |Mã BR|Quy tắc nghiệp vụ|
