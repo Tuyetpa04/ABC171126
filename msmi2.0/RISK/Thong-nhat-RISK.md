@@ -117,8 +117,8 @@
 ### Công việc
 - [x] Kết quả kiểm tra hóa đơn gồm hai giá trị: **Cảnh báo (màu cam)** và **Hợp lệ (màu xanh)** (đã xác nhận; xem SCOPE-28).
 - [x] “Thiếu file XML” và “Thiếu thông tin kiểm chứng” là các trường hợp thuộc kết quả **Cảnh báo**, không phải kết quả độc lập (đã xác nhận; xem SCOPE-28).
-- [ ] Chốt cách xử lý khi một hóa đơn có nhiều vi phạm cùng lúc.
-- [ ] Chốt việc một vi phạm có đủ làm hóa đơn thành Cảnh báo hay có tiêu chí chỉ hiển thị thông tin mà không ảnh hưởng kết quả.
+- [x] Nếu một hóa đơn có từ hai vi phạm trở lên, chỉ cần phát hiện ít nhất một vi phạm là kết luận hóa đơn Cảnh báo (màu cam); xem SCOPE-29.
+- [x] Một vi phạm đã đủ làm hóa đơn thành Cảnh báo; không đặt ngoại lệ chỉ hiển thị thông tin trong quy tắc tổng hợp kết quả ở quyết định này.
 - [ ] Chốt thứ tự ưu tiên màu đại diện khi có nhiều vi phạm; BR-013 hiện nêu Đỏ > Cam > Vàng.
 - [ ] Phân biệt kết quả kiểm tra thực tế, trạng thái ẩn cảnh báo và kết quả hiển thị trên từng màn hình/báo cáo/tờ khai.
 - [ ] Chốt cách biểu diễn trạng thái khi kiểm tra chưa chạy, đang chạy, lỗi hoặc chỉ kiểm tra được một phần (nếu có).
@@ -446,6 +446,7 @@ Chỉ coi là sẵn sàng khi có đủ các đầu ra tối thiểu sau:
 | SCOPE-25 | Cách hiểu sáu loại vi phạm trong tài liệu nguồn | **“Sáu loại vi phạm” là sáu nhóm tiêu chí kiểm tra độc lập.** | Người dùng xác nhận tại phiên làm việc ngày 16/12/2026. | Đã chốt |
 | SCOPE-26 | Danh sách sáu nhóm tiêu chí kiểm tra RISK | **Giữ nguyên sáu nhóm tiêu chí kiểm tra độc lập theo đúng danh sách hiện tại trong BRD; không tự ý thêm, bớt hoặc gộp/tách nhóm ở bước này.** | Người dùng xác nhận tại phiên làm việc ngày 16/12/2026. | Đã chốt |
 | SCOPE-27 | Phạm vi áp dụng của sáu nhóm tiêu chí kiểm tra | **Cả sáu nhóm tiêu chí kiểm tra đều áp dụng cho cả hóa đơn điện tử thông thường và hóa đơn MTT.** | Người dùng xác nhận tại phiên làm việc ngày 16/12/2026. | Đã chốt |\n| SCOPE-28 | Kết quả kiểm tra và phân loại trường hợp thiếu dữ liệu | **Kết quả kiểm tra hóa đơn gồm hai giá trị: Cảnh báo (màu cam) và Hợp lệ (màu xanh). “Thiếu file XML” và “Thiếu thông tin kiểm chứng” thuộc kết quả Cảnh báo, không phải kết quả độc lập.** | Người dùng xác nhận tại phiên làm việc ngày 16/12/2026. | Đã chốt |
+| SCOPE-29 | Quy tắc tổng hợp nhiều vi phạm | **Chỉ cần hóa đơn có ít nhất một vi phạm thì kết luận hóa đơn là Cảnh báo (màu cam); không cần có từ hai vi phạm trở lên mới chuyển thành Cảnh báo.** | Người dùng xác nhận tại phiên làm việc ngày 16/12/2026. | Đã chốt |
 
 ### 2.2. Phạm vi áp dụng của quyết định
 
@@ -468,6 +469,7 @@ Chỉ coi là sẵn sàng khi có đủ các đầu ra tối thiểu sau:
 - Với tất cả mã không có kết quả tra cứu trong lượt tra cứu Excel, bất kể nguyên nhân không có kết quả, ghi “Chưa có thông tin” vào cột “Tình trạng”, hiển thị màu vàng và giữ dòng trong danh sách kết quả; mã không hợp lệ vẫn áp dụng trạng thái riêng theo SCOPE-21 và SCOPE-22.
 - “Sáu loại vi phạm” được hiểu là **sáu nhóm tiêu chí kiểm tra độc lập**; giữ nguyên danh sách sáu nhóm như BRD hiện tại theo SCOPE-25 và SCOPE-26.
 - Cả sáu nhóm tiêu chí đều áp dụng cho **hóa đơn điện tử thông thường và hóa đơn MTT** theo SCOPE-27.\n- Kết quả kiểm tra hóa đơn gồm **Cảnh báo (màu cam)** và **Hợp lệ (màu xanh)**; “Thiếu file XML” và “Thiếu thông tin kiểm chứng” thuộc kết quả Cảnh báo theo SCOPE-28.
+- Chỉ cần phát hiện **ít nhất một vi phạm** trong hóa đơn thì kết luận hóa đơn là **Cảnh báo (màu cam)** theo SCOPE-29.
 - Khi tra cứu một mã MST hoặc CMND/CCCD mà không tìm thấy thông tin, màn hình hiển thị thông báo “Không tìm thấy dữ liệu”.
 - Khi tra cứu một mã gặp lỗi kỹ thuật hoặc dịch vụ tra cứu không phản hồi, màn hình hiển thị thông báo riêng “Tra cứu thất bại, vui lòng thử lại”.
 - Khi tra cứu nhiều mã bằng Excel, lỗi kỹ thuật ở một số mã không làm dừng toàn bộ lượt tra cứu; hệ thống tiếp tục tra cứu các mã còn lại.
