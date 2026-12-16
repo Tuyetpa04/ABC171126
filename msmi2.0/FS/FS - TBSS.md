@@ -17,8 +17,8 @@
 
 |Phiên bản|Ngày|Mô tả thay đổi|Người thực hiện|Trạng thái|
 |---|---|---|---|---|
-|v1\.0|28/11/2026|Tạo mới FS phân hệ TBSS dựa trên BRD TBSS|BA|Draft|
-|v1.1|15/12/2026|Cập nhật theo BRD: tách đồng bộ thủ công và tiếp nhận/phân loại/liên kết; bổ sung liên kết hai chiều, phiên bản 04/SS|BA|Draft|
+|v0.1|28/11/2026|Tạo mới FS phân hệ TBSS dựa trên BRD TBSS|BA|Draft|
+|v0.2|16/12/2026|Cập nhật theo BRD: điều hướng từ số hóa đơn trên thông báo 04/SS sang màn hình chi tiết hóa đơn gốc tại INVOIC; thống nhất phạm vi và tiêu chí nghiệm thu|BA|Draft|
 
 ---
 
@@ -33,8 +33,8 @@
 |Trong phạm vi|Ngoài phạm vi|
 |---|---|
 |Tra cứu danh sách 04/SS theo tài khoản thuế, chiều và nhóm phiên bản (TBSS-FR-001)|Lập mới và gửi 04/SS lên CQT|
-|Xem bản in theo phiên bản XML (TBSS-FR-002)|Xây dựng màn hình chi tiết thông báo riêng|
-|Tải bản in/XML 04/SS (TBSS-FR-003)|Xem thông tin hóa đơn hoặc điều hướng sang INVOIC từ bản in|
+|Xem bản thể hiện theo phiên bản XML; nhấn số hóa đơn để mở chi tiết hóa đơn gốc tại INVOIC (TBSS-FR-002)|Xây dựng màn hình chi tiết thông báo riêng|
+|Tải bản in/XML 04/SS (TBSS-FR-003)|Điều hướng sang INVOIC từ bản in hoặc xây dựng màn hình chi tiết thông báo riêng|
 |Đồng bộ thủ công tại TBSS, gửi yêu cầu sang SYNC (TBSS-FR-004)|TBSS trực tiếp kết nối/gọi API CQT hoặc quản lý phiên/token|
 |Tiếp nhận, phân loại và liên kết khi tiếp nhận 04/SS (TBSS-FR-005); tự động tìm và bổ sung liên kết khi hóa đơn mới được đồng bộ về (TBSS-FR-006)|Xác định/liên kết hóa đơn mới thay thế hóa đơn gốc|
 |Cung cấp dữ liệu liên kết để INVOIC truy xuất|Hiển thị icon và xem 04/SS tại chi tiết hóa đơn (FS INVOIC)|
@@ -138,17 +138,17 @@
 |---|---|
 |**Mã chức năng**|TBSS\-FR\-002|
 |**Tên chức năng**|Xem bản in thông báo 04/SS|
-|**Mô tả ngắn**|Cho phép EU mở và xem bản in của thông báo theo đúng phiên bản XML; chức năng này chỉ phục vụ xem, không thực hiện in hoặc tải tệp.|
+|**Mô tả ngắn**|Cho phép EU mở và xem bản thể hiện của thông báo theo đúng phiên bản XML; tại bảng chi tiết, số hóa đơn được hiển thị dưới dạng liên kết để mở màn hình chi tiết hóa đơn gốc tương ứng tại INVOIC. Cửa sổ xem chỉ phục vụ xem, không thực hiện in trực tiếp hoặc tải tệp.|
 |**Trigger**|EU chọn thao tác **Xem** tại một dòng thông báo trên danh sách\.|
 |**Vai trò / Quyền hạn**|EU đã đăng nhập, có quyền xem thông báo của tài khoản\.|
 |**Pre\-conditions**|Thông báo tồn tại trong danh sách TBSS\.|
-|**Luồng chính**|**Bước 1:** EU chọn **\[Xem\]** tại dòng thông báo\. <br>**Bước 2:** Hệ thống mở cửa sổ và hiển thị bản in của thông báo theo PBan. <br>**Bước 3:** EU xem bản in và chọn **[Đóng]** để quay lại danh sách.|
+|**Luồng chính**|**Bước 1:** EU chọn **\[Xem\]** tại dòng thông báo\. <br>**Bước 2:** Hệ thống mở cửa sổ và hiển thị bản thể hiện của thông báo theo PBan. <br>**Bước 3:** EU nhấn vào số hóa đơn trong bảng chi tiết để mở màn hình chi tiết của hóa đơn gốc tương ứng tại INVOIC. <br>**Bước 4:** EU đóng màn hình/cửa sổ chi tiết hóa đơn để quay lại cửa sổ xem thông báo 04/SS; EU có thể chọn **[Đóng]** để quay lại danh sách.|
 |**Luồng ngoại lệ**|**EX\-01 – Bước 2:** Không tải được bản in → báo “Không thể tải bản in thông báo”, đóng cửa sổ\.|
 |**Luồng thay thế**|Không có.|
 |**Post\-conditions**|Không thay đổi dữ liệu\.|
 |**Phản hồi hệ thống**|Hiển thị bản in trên cửa sổ xem hoặc thông báo lỗi.|
-|**Quy tắc nghiệp vụ**|**BR-009**: PBan 2.0.0 đọc tính chất từ TCTBao/TChat. <br>**BR-010**: PBan 2.1.x không suy diễn tính chất từ Loai. <br>**BR-011**, <br>**BR-015**: bảo toàn XML và kết xuất theo đúng phiên bản. <br>**BR-014**: bản in không điều hướng sang INVOIC.|
-|**Tiêu chí chấp nhận (AC)**|**AC-01:** Mở đúng bản in thông báo. <br>**AC-02:** Hiển thị theo PBan XML gốc. <br>**AC-03:** 2.0.0 thể hiện TCTBao/TChat; 2.1.x không dùng Loai thay thế Tính chất. <br>**AC-04:** Chức năng chỉ xem, không có thao tác in/tải tệp tại cửa sổ này và không điều hướng sang INVOIC. <br>**AC-05:** Lỗi tải/hiển thị bản in được thông báo.|
+|**Quy tắc nghiệp vụ**|**BR-009**: PBan 2.0.0 đọc tính chất từ TCTBao/TChat. <br>**BR-010**: PBan 2.1.x không suy diễn tính chất từ Loai. <br>**BR-011**, <br>**BR-015**: bảo toàn XML và kết xuất theo đúng phiên bản. <br>**BR-014**: số hóa đơn trong bảng chi tiết của cửa sổ xem là liên kết điều hướng đến hóa đơn gốc tương ứng tại INVOIC.|
+|**Tiêu chí chấp nhận (AC)**|**AC-01:** Mở đúng bản in thông báo. <br>**AC-02:** Hiển thị theo PBan XML gốc. <br>**AC-03:** 2.0.0 thể hiện TCTBao/TChat; 2.1.x không dùng Loai thay thế Tính chất. <br>**AC-04:** Cửa sổ xem không có thao tác in trực tiếp hoặc tải tệp; khi nhấn vào số hóa đơn trong bảng chi tiết, hệ thống mở đúng màn hình chi tiết hóa đơn gốc tương ứng tại INVOIC. <br>**AC-05:** Lỗi tải/hiển thị bản in được thông báo.|
 
 ---
 
