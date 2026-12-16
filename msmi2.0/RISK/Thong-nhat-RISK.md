@@ -421,18 +421,20 @@ Chỉ coi là sẵn sàng khi có đủ các đầu ra tối thiểu sau:
 |---|---|---|---|---|
 | SCOPE-01 | Chiều hóa đơn RISK kiểm tra | **Chỉ kiểm tra hóa đơn mua vào. Không kiểm tra hóa đơn bán ra.** | Người dùng chốt phương án A tại phiên làm việc ngày 16/12/2026. | Đã chốt |
 | SCOPE-02 | Loại hóa đơn thuộc phạm vi kiểm tra | **Bao gồm cả hóa đơn điện tử thông thường và hóa đơn MTT.** | Người dùng xác nhận tại phiên làm việc ngày 16/12/2026. | Đã chốt |
+| SCOPE-03 | Xử lý hóa đơn thuộc danh sách 1.500 doanh nghiệp | **Không tự động phân bổ hóa đơn vào chỉ tiêu khấu trừ của tờ khai 01/GTGT cho đến khi kế toán trưởng xác nhận.** | Người dùng xác nhận tại phiên làm việc ngày 16/12/2026. | Đã chốt |
 
 ### 2.2. Phạm vi áp dụng của quyết định
 
 - RISK chỉ thực hiện kiểm tra rủi ro trên **hóa đơn mua vào**; chiều hóa đơn bán ra nằm ngoài phạm vi.
 - Phạm vi loại hóa đơn bao gồm **hóa đơn điện tử thông thường và hóa đơn MTT**.
 - Việc MTT thiếu trường dữ liệu nào, tiêu chí nào được áp dụng/bỏ qua và cách tổng hợp kết quả sẽ được chốt riêng ở các bước nghiệp vụ tiếp theo; quyết định này chưa xác nhận chi tiết xử lý đó.
+- Với hóa đơn thuộc **danh sách 1.500 doanh nghiệp**, hệ thống **không tự động phân bổ** hóa đơn vào chỉ tiêu khấu trừ của tờ khai 01/GTGT cho đến khi **kế toán trưởng xác nhận**.
+- Quyết định hiện tại chốt điểm kiểm soát đối với **tự động phân bổ**; chưa suy rộng thành quy tắc khóa các thao tác khác như gán kê khai, lập tờ khai hoặc thao tác phân bổ thủ công.
 
 ### 2.3. Nội dung chưa chốt
 
 Các nội dung dưới đây chưa được người dùng xác nhận trong bước này, vì vậy **chưa ghi thành quyết định nghiệp vụ**:
-- Phạm vi loại hóa đơn (hóa đơn điện tử thông thường và/hoặc hóa đơn MTT).
-- RISK có được phép chặn thao tác kê khai, khấu trừ hoặc phân bổ hay chỉ cảnh báo.
+- Có chặn thao tác khác ngoài việc tự động phân bổ vào chỉ tiêu khấu trừ 01/GTGT hay không (ví dụ: gán kê khai, lập tờ khai, phân bổ thủ công).
 - Ownership của chức năng tra cứu MST/CMND/CCCD và thao tác ẩn/hiện cảnh báo.
 - Ranh giới trách nhiệm chi tiết giữa RISK, INVOIC và module báo cáo/kê khai.
 - Chủ thể quản lý, cập nhật dữ liệu CQT và danh sách 1.500 doanh nghiệp.
@@ -441,7 +443,8 @@ Các nội dung dưới đây chưa được người dùng xác nhận trong b�
 
 - [x] Chốt chiều hóa đơn: chỉ mua vào.
 - [x] Chốt loại hóa đơn: hóa đơn điện tử thông thường và hóa đơn MTT.
-- [ ] Chốt nguyên tắc cảnh báo và quyền chặn thao tác nghiệp vụ.
+- [x] Chốt nguyên tắc không tự động phân bổ vào chỉ tiêu khấu trừ 01/GTGT đối với hóa đơn thuộc danh sách 1.500 cho đến khi kế toán trưởng xác nhận.
+- [ ] Làm rõ các thao tác khác có bị chặn hay không.
 - [ ] Chốt phạm vi chức năng tra cứu và ẩn/hiện cảnh báo.
 - [ ] Chốt ranh giới module và trách nhiệm dữ liệu/tích hợp.
 
