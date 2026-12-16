@@ -419,22 +419,23 @@ Chỉ coi là sẵn sàng khi có đủ các đầu ra tối thiểu sau:
 |---|---|---|---|---|
 | SCOPE-01 | Chiều hóa đơn RISK kiểm tra | **Chỉ kiểm tra hóa đơn mua vào. Không kiểm tra hóa đơn bán ra.** | Người dùng chốt phương án A tại phiên làm việc ngày 16/12/2026. | Đã chốt |
 | SCOPE-02 | Loại hóa đơn thuộc phạm vi kiểm tra | **Bao gồm cả hóa đơn điện tử thông thường và hóa đơn MTT.** | Người dùng xác nhận tại phiên làm việc ngày 16/12/2026. | Đã chốt |
-| SCOPE-03 | Xử lý hóa đơn thuộc danh sách 1.500 doanh nghiệp | **Không tự động phân bổ hóa đơn vào chỉ tiêu khấu trừ của tờ khai 01/GTGT cho đến khi kế toán trưởng xác nhận.** | Người dùng xác nhận tại phiên làm việc ngày 16/12/2026. | Đã chốt |
-| SCOPE-04 | Hành động sau khi kế toán trưởng xác nhận | **Chỉ gỡ trạng thái chặn; kế toán vẫn phải tự thực hiện phân bổ hóa đơn vào chỉ tiêu khấu trừ của tờ khai 01/GTGT.** | Người dùng xác nhận tại phiên làm việc ngày 16/12/2026. | Đã chốt |
+| SCOPE-03 | Xử lý hóa đơn thuộc danh sách 1.500 doanh nghiệp trên tờ khai 01/GTGT | **Hóa đơn thuộc danh sách 1.500 doanh nghiệp chưa được kế toán trưởng xác nhận không được đưa vào tờ khai 01/GTGT.** | Người dùng điều chỉnh và xác nhận lại tại phiên làm việc ngày 16/12/2026. | Đã chốt |
+| SCOPE-04 | Hành động sau khi kế toán trưởng xác nhận | **Sau khi kế toán trưởng xác nhận, hóa đơn đủ điều kiện được đưa vào tờ khai; kế toán viên phải tải lại trang và thực hiện lại thao tác lập tờ khai vì lần lập trước chưa được lưu.** | Người dùng mô tả và xác nhận quy trình tại phiên làm việc ngày 16/12/2026. | Đã chốt |
 | SCOPE-05 | Thông tin lưu vết xác nhận của kế toán trưởng | **Lưu người xác nhận và thời điểm xác nhận.** | Người dùng chọn phương án A tại phiên làm việc ngày 16/12/2026. | Đã chốt |
-| SCOPE-06 | Chặn thao tác gán hóa đơn vào kỳ kê khai | **Đối với hóa đơn thuộc danh sách 1.500 doanh nghiệp, chặn thao tác gán hóa đơn vào kỳ kê khai cho đến khi kế toán trưởng xác nhận.** | Người dùng xác nhận tại phiên làm việc ngày 16/12/2026. | Đã chốt |
-| SCOPE-07 | Lập và lưu tờ khai 01/GTGT | **Cho phép lập/nhập dữ liệu tờ khai 01/GTGT nhưng không cho lưu tờ khai khi còn hóa đơn thuộc danh sách 1.500 doanh nghiệp chưa được kế toán trưởng xác nhận.** | Người dùng xác nhận tại phiên làm việc ngày 16/12/2026. | Đã chốt |
+| SCOPE-06 | Gán hóa đơn vào kỳ kê khai | **Hóa đơn thuộc danh sách 1.500 doanh nghiệp vẫn được phép gán vào kỳ kê khai; chỉ không được đưa vào tờ khai 01/GTGT khi chưa được kế toán trưởng xác nhận.** | Người dùng điều chỉnh và xác nhận lại tại phiên làm việc ngày 16/12/2026. | Đã chốt |
+| SCOPE-07 | Lập và lưu tờ khai 01/GTGT | **Khi người dùng chọn thông tin lập tờ khai, hệ thống lấy các hóa đơn và tính toán, đồng thời thông báo nếu còn hóa đơn thuộc danh sách 1.500 doanh nghiệp chưa được kế toán trưởng xác nhận. Kế toán viên vẫn được lập/kiểm tra tờ khai nhưng khi nhấn Lưu, hệ thống phải kiểm tra lại; chỉ cho lưu khi không còn hóa đơn thuộc danh sách này chưa được xác nhận.** | Người dùng mô tả và xác nhận quy trình tại phiên làm việc ngày 16/12/2026. | Đã chốt |
 
 ### 2.2. Phạm vi áp dụng của quyết định
 
 - RISK chỉ thực hiện kiểm tra rủi ro trên **hóa đơn mua vào**; chiều hóa đơn bán ra nằm ngoài phạm vi.
 - Phạm vi loại hóa đơn bao gồm **hóa đơn điện tử thông thường và hóa đơn MTT**.
 - Việc MTT thiếu trường dữ liệu nào, tiêu chí nào được áp dụng/bỏ qua và cách tổng hợp kết quả sẽ được chốt riêng ở các bước nghiệp vụ tiếp theo; quyết định này chưa xác nhận chi tiết xử lý đó.
-- Với hóa đơn thuộc **danh sách 1.500 doanh nghiệp**, hệ thống **không tự động phân bổ** hóa đơn vào chỉ tiêu khấu trừ của tờ khai 01/GTGT cho đến khi **kế toán trưởng xác nhận**.
-- Sau khi kế toán trưởng xác nhận, hệ thống **chỉ gỡ trạng thái chặn**; kế toán vẫn phải **tự thực hiện thao tác phân bổ** hóa đơn vào chỉ tiêu khấu trừ của tờ khai 01/GTGT.
-- Với hóa đơn thuộc **danh sách 1.500 doanh nghiệp**, hệ thống **chặn thao tác gán hóa đơn vào kỳ kê khai** cho đến khi **kế toán trưởng xác nhận**.
-- Người dùng **được phép lập/nhập dữ liệu tờ khai 01/GTGT nhưng không được lưu tờ khai** khi còn hóa đơn thuộc danh sách 1.500 doanh nghiệp chưa được kế toán trưởng xác nhận.
-- Quyết định hiện tại chỉ xác nhận chặn lưu tờ khai; không suy diễn thành chặn thao tác mở màn hình, nhập liệu hoặc các thao tác khác.
+- Với hóa đơn thuộc **danh sách 1.500 doanh nghiệp**, nếu chưa được **kế toán trưởng xác nhận** thì không được đưa vào tờ khai 01/GTGT.
+- Sau khi kế toán trưởng xác nhận, hóa đơn được phép đưa vào tờ khai 01/GTGT.
+- Hóa đơn thuộc **danh sách 1.500 doanh nghiệp vẫn được phép gán vào kỳ kê khai**; việc gán kỳ không đồng nghĩa với được đưa hóa đơn vào tờ khai 01/GTGT.
+- Khi người dùng chọn thông tin lập tờ khai, hệ thống lấy các hóa đơn và tính toán; nếu còn hóa đơn thuộc danh sách 1.500 doanh nghiệp chưa được kế toán trưởng xác nhận thì thông báo cho người dùng.
+- Kế toán viên vẫn được lập/kiểm tra tờ khai. Khi nhấn **Lưu**, hệ thống kiểm tra lại và chỉ cho lưu nếu không còn hóa đơn thuộc danh sách 1.500 doanh nghiệp chưa được xác nhận.
+- Sau khi kế toán trưởng xác nhận các hóa đơn còn thiếu, kế toán viên phải tải lại trang và thực hiện lại thao tác lập tờ khai; lần lập trước chưa được lưu.
 
 ### 2.3. Nội dung chưa chốt
 
@@ -448,10 +449,10 @@ Các nội dung dưới đây chưa được người dùng xác nhận trong b�
 
 - [x] Chốt chiều hóa đơn: chỉ mua vào.
 - [x] Chốt loại hóa đơn: hóa đơn điện tử thông thường và hóa đơn MTT.
-- [x] Chốt nguyên tắc không tự động phân bổ vào chỉ tiêu khấu trừ 01/GTGT đối với hóa đơn thuộc danh sách 1.500 cho đến khi kế toán trưởng xác nhận.
+- [x] Chốt nguyên tắc hóa đơn thuộc danh sách 1.500 chưa được kế toán trưởng xác nhận không được đưa vào tờ khai 01/GTGT.
 - [x] Chốt lưu người xác nhận và thời điểm kế toán trưởng xác nhận.
-- [x] Chốt chặn thao tác gán hóa đơn vào kỳ kê khai đối với hóa đơn thuộc danh sách 1.500 cho đến khi kế toán trưởng xác nhận.
-- [x] Chốt thao tác lập và lưu tờ khai: được phép lập/nhập dữ liệu nhưng không được lưu khi còn hóa đơn thuộc danh sách 1.500 chưa được kế toán trưởng xác nhận.
+- [x] Chốt hóa đơn thuộc danh sách 1.500 vẫn được phép gán vào kỳ kê khai; chỉ chặn đưa vào tờ khai 01/GTGT khi chưa được kế toán trưởng xác nhận.
+- [x] Chốt luồng lập/lưu tờ khai: hệ thống lấy hóa đơn và tính toán khi chọn thông tin lập; cảnh báo nếu còn hóa đơn 1.500 chưa xác nhận; kiểm tra lại tại thời điểm nhấn Lưu và chỉ cho lưu khi không còn hóa đơn chưa xác nhận. Sau khi xác nhận, kế toán viên tải lại trang và lập lại tờ khai.
 - [ ] Chốt phạm vi chức năng tra cứu và ẩn/hiện cảnh báo.
 - [ ] Chốt ranh giới module và trách nhiệm dữ liệu/tích hợp.
 
