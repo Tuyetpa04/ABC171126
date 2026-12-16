@@ -451,7 +451,7 @@ Chỉ coi là sẵn sàng khi có đủ các đầu ra tối thiểu sau:
 | SCOPE-31 | Thứ tự hiển thị các vi phạm | **Khi một hóa đơn có nhiều vi phạm, hiển thị các vi phạm theo đúng thứ tự sáu nhóm tiêu chí kiểm tra trong BRD hiện tại.** | Người dùng xác nhận tại phiên làm việc ngày 16/12/2026. | Đã chốt |
 | SCOPE-32 | Kết quả khi không phát hiện vi phạm | **Nếu hóa đơn không có vi phạm ở cả sáu nhóm tiêu chí kiểm tra thì kết luận là Hợp lệ (màu xanh).** | Người dùng xác nhận tại phiên làm việc ngày 16/12/2026. | Đã chốt |
 | SCOPE-33 | Xử lý khi không đủ dữ liệu cho một hoặc nhiều tiêu chí kiểm tra | **Nếu không đủ dữ liệu để kiểm tra một hoặc nhiều tiêu chí thì kết luận hóa đơn là Cảnh báo (màu cam), đồng thời vẫn tiếp tục kiểm tra các tiêu chí còn lại có đủ dữ liệu.** | Người dùng xác nhận tại phiên làm việc ngày 16/12/2026. | Đã chốt |### 2.2. Phạm vi áp dụng của quyết định
-
+| SCOPE-34 | Hiển thị khi vừa có vi phạm vừa có tiêu chí thiếu dữ liệu | **Khi hóa đơn vừa có vi phạm được phát hiện, vừa có một hoặc nhiều tiêu chí không đủ dữ liệu kiểm tra, màn hình hiển thị tất cả vi phạm đã phát hiện và thông tin về các tiêu chí không đủ dữ liệu.** | Người dùng xác nhận tại phiên làm việc ngày 16/12/2026. | Đã chốt |
 - RISK chỉ thực hiện kiểm tra rủi ro trên **hóa đơn mua vào**; chiều hóa đơn bán ra nằm ngoài phạm vi.
 - Phạm vi loại hóa đơn bao gồm **hóa đơn điện tử thông thường và hóa đơn MTT**.
 - Việc MTT thiếu trường dữ liệu nào, tiêu chí nào được áp dụng/bỏ qua và cách tổng hợp kết quả sẽ được chốt riêng ở các bước nghiệp vụ tiếp theo; quyết định này chưa xác nhận chi tiết xử lý đó.
@@ -474,6 +474,7 @@ Chỉ coi là sẵn sàng khi có đủ các đầu ra tối thiểu sau:
 - Chỉ cần phát hiện **ít nhất một vi phạm** trong hóa đơn thì kết luận hóa đơn là **Cảnh báo (màu cam)** theo SCOPE-29.
 - Khi hóa đơn không có vi phạm ở cả sáu nhóm tiêu chí kiểm tra, kết luận là **Hợp lệ (màu xanh)** theo SCOPE-32.
 - Nếu không đủ dữ liệu để kiểm tra một hoặc nhiều tiêu chí, kết luận hóa đơn là **Cảnh báo (màu cam)**; hệ thống vẫn tiếp tục kiểm tra các tiêu chí còn lại có đủ dữ liệu theo SCOPE-33.
+- Khi hóa đơn vừa có vi phạm, vừa có tiêu chí không đủ dữ liệu kiểm tra, màn hình hiển thị **tất cả vi phạm đã phát hiện** và **thông tin về các tiêu chí không đủ dữ liệu** theo SCOPE-34.
 - Khi hóa đơn có nhiều vi phạm, màn hình hiển thị **tất cả các vi phạm được phát hiện**, theo SCOPE-30; thứ tự hiển thị tuân theo **thứ tự sáu nhóm tiêu chí kiểm tra trong BRD hiện tại**, theo SCOPE-31.
 - Khi tra cứu một mã MST hoặc CMND/CCCD mà không tìm thấy thông tin, màn hình hiển thị thông báo “Không tìm thấy dữ liệu”.
 - Khi tra cứu một mã gặp lỗi kỹ thuật hoặc dịch vụ tra cứu không phản hồi, màn hình hiển thị thông báo riêng “Tra cứu thất bại, vui lòng thử lại”.
