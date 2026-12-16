@@ -22,6 +22,7 @@
 |16/12/2026|S|Làm rõ dữ liệu liên kết 04/SS phục vụ INVOIC truy xuất; bỏ thuật ngữ `tbssRefId` khỏi bảng thuật ngữ||v0.3 – Draft|
 |16/12/2026|S|Làm rõ BR-010: Loại thông báo trên màn hình định dạng mới được ánh xạ từ trường XML Loai thành Thông báo/Giải trình||v0.4 – Draft|
 |16/12/2026|S|Làm rõ màn hình tra cứu là Danh sách 04/SS theo từng hóa đơn; mỗi dòng tương ứng một hóa đơn trong dshdon||v0.5 – Draft|
+|16/12/2026|S|Thống nhất căn cứ ánh xạ XML Loai theo BR-010 và xác định mốc chuyển đổi phiên bản tại ngày 01/06/2025 theo Nghị định 70/2025/NĐ-CP||v0.6 – Draft|
 
 ---
 
@@ -33,7 +34,7 @@
 - **Thông tư số 91/2026/TT-BTC**: căn cứ về hướng dẫn nghiệp vụ và mẫu 04/SS-HĐĐT. Thông tư và mẫu biểu không được xem là đặc tả cấu trúc XML của phiên bản 2.1.1.
 - **Quyết định số 1233/QĐ-CT ngày 27/08/2026**: căn cứ kỹ thuật về thành phần dữ liệu nghiệp vụ và phương thức truyền nhận với CQT; quy định giai đoạn tiếp nhận song song thông điệp 2.1.0 và 2.1.1.
 - **Quyết định số 1450/QĐ-TCT** và các văn bản sửa đổi, bổ sung liên quan: căn cứ đối chiếu cấu trúc dữ liệu phiên bản 2.0.0, trong đó có các trường TCTBao/TChat, dshdon và dữ liệu trạng thái liên quan.
-- Đặc tả XML/XSD chính thức của từng phiên bản 04/SS là căn cứ để đọc, ánh xạ dữ liệu. Mapping chi tiết trường Loai của 2.1.0 và 2.1.1 chưa được chốt trong phạm vi tài liệu hiện tại.
+- Đặc tả XML/XSD chính thức của từng phiên bản 04/SS là căn cứ để đọc và xác định giá trị nguồn. Đối với PBan 2.1.0 và 2.1.1, trường XML `Loai` được ánh xạ thành **Loại thông báo** với hai giá trị hiển thị **Thông báo** và **Giải trình** theo TBSS-BR-010; việc đối chiếu giá trị/mã XML cụ thể được thực hiện theo XML/XSD tương ứng của từng phiên bản.
 
 ## 1.2. Bối cảnh & Giá trị mang lại
 
@@ -167,7 +168,7 @@ flowchart TD
 |TBSS-BR-012|Trạng thái phản hồi CQT được tiếp nhận theo dữ liệu trạng thái SYNC cung cấp. Mapping giữa các trường ttxly, kqtnhan và nhãn hiển thị gồm Tiếp nhận, Không tiếp nhận, Thông tin chung lỗi theo mapping trạng thái đã được xác nhận của hệ thống.|
 |TBSS-BR-013|Một hóa đơn có thể liên kết với nhiều thông báo 04/SS.|
 |TBSS-BR-014|Tại cửa sổ xem thông báo 04/SS, số hóa đơn trong bảng chi tiết là liên kết có thể nhấn; khi người dùng nhấn vào số hóa đơn, hệ thống mở màn hình chi tiết của hóa đơn gốc tương ứng tại phân hệ INVOIC. Hành vi này chỉ điều hướng đến hóa đơn gốc, không tạo màn hình chi tiết thông báo riêng. Cửa sổ xem không có thao tác in trực tiếp hoặc tải tệp; việc tải bản in/XML thực hiện theo FR-003.|
-|TBSS-BR-015|Đối với 2.0.0, bản in sử dụng cách kết xuất tương ứng phiên bản 2.0.0. Đối với 2.1.0 và 2.1.1, bản in sử dụng cách kết xuất của phiên bản tương ứng; nếu có khác biệt riêng giữa hai phiên bản thì căn cứ đặc tả và mẫu biểu tương ứng. Thông báo đã lưu phải tiếp tục xem/in được sau mốc chuyển đổi phiên bản.|
+|TBSS-BR-015|Đối với 2.0.0, bản in sử dụng cách kết xuất tương ứng phiên bản 2.0.0. Đối với 2.1.0 và 2.1.1, bản in sử dụng cách kết xuất của phiên bản tương ứng; nếu có khác biệt riêng giữa hai phiên bản thì căn cứ đặc tả và mẫu biểu tương ứng. Thông báo đã lưu phải tiếp tục xem/in được sau mốc chuyển đổi phiên bản ngày **01/06/2025** (ngày Nghị định **70/2025/NĐ-CP** có hiệu lực).|
 |TBSS-BR-016|Khi hóa đơn mới được đồng bộ về hệ thống, TBSS sử dụng bộ khóa duy nhất của hóa đơn mới để tìm các thông báo 04/SS đã tồn tại, bao gồm thông báo có hoặc chưa có dòng hóa đơn liên kết. Với thông báo chưa được phân loại, TBSS thực hiện phân loại theo quy tắc nghiệp vụ tương ứng; nếu đủ điều kiện và bộ khóa khớp thì ghi nhận hoặc bổ sung liên kết. Không tạo quan hệ liên kết trùng.|
 |TBSS-BR-017|Màn hình tra cứu có tên **Danh sách 04/SS theo từng hóa đơn**. Mỗi dòng danh sách tương ứng với một hóa đơn được kê khai trong `dshdon` của thông báo 04/SS. Một thông báo có nhiều hóa đơn thì hiển thị thành nhiều dòng; các thông tin cấp thông báo được hiển thị lặp lại trên các dòng hóa đơn tương ứng để phục vụ tra cứu. |
 # 7\. Tài liệu liên quan
