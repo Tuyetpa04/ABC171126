@@ -419,7 +419,7 @@ Chỉ coi là sẵn sàng khi có đủ các đầu ra tối thiểu sau:
 
 | ID | Nội dung | Quyết định | Căn cứ xác nhận | Trạng thái |
 |---|---|---|---|---|
-| SCOPE-01 | Chiều hóa đơn RISK kiểm tra | **Chỉ kiểm tra hóa đơn mua vào. Không kiểm tra hóa đơn bán ra.** | Người dùng chốt phương án A tại phiên làm việc ngày 16/12/2026. | <badge>Đã chốt</badge> |
+| SCOPE-01 | Chiều hóa đơn RISK kiểm tra | **Chỉ kiểm tra hóa đơn mua vào. Không kiểm tra hóa đơn bán ra.** | Người dùng chốt phương án A tại phiên làm việc ngày 16/12/2026. | Đã chốt |
 
 ### 2.2. Phạm vi áp dụng của quyết định
 
