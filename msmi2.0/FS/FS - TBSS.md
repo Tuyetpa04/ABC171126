@@ -19,6 +19,7 @@
 |---|---|---|---|---|
 |v0.1|28/11/2026|Tạo mới FS phân hệ TBSS dựa trên BRD TBSS|BA|Draft|
 |v0.2|16/12/2026|Cập nhật theo BRD: điều hướng từ số hóa đơn trên thông báo 04/SS sang màn hình chi tiết hóa đơn gốc tại INVOIC; thống nhất phạm vi và tiêu chí nghiệm thu|BA|Draft|
+|v0.3|16/12/2026|Làm rõ dữ liệu liên kết 04/SS do TBSS quản lý để INVOIC truy xuất; bỏ khai báo thuật ngữ `tbssRefId`|BA|Draft|
 
 ---
 
@@ -37,7 +38,7 @@
 |Tải bản in/XML 04/SS (TBSS-FR-003)|Điều hướng sang INVOIC từ bản in hoặc xây dựng màn hình chi tiết thông báo riêng|
 |Đồng bộ thủ công tại TBSS, gửi yêu cầu sang SYNC (TBSS-FR-004)|TBSS trực tiếp kết nối/gọi API CQT hoặc quản lý phiên/token|
 |Tiếp nhận, phân loại và liên kết khi tiếp nhận 04/SS (TBSS-FR-005); tự động tìm và bổ sung liên kết khi hóa đơn mới được đồng bộ về (TBSS-FR-006)|Xác định/liên kết hóa đơn mới thay thế hóa đơn gốc|
-|Cung cấp dữ liệu liên kết để INVOIC truy xuất|Hiển thị icon và xem 04/SS tại chi tiết hóa đơn (FS INVOIC)|
+|Quản lý quan hệ liên kết 04/SS – hóa đơn gốc và cung cấp dữ liệu liên kết để INVOIC truy xuất (`hasTbss`, `tbssInfo`)|Hiển thị icon và xem 04/SS tại chi tiết hóa đơn (FS INVOIC)|
 ||Quản lý tài khoản thuế/token/kết nối CQT (TAXACC)|
 
 ## 1\.3\. Tài liệu tham chiếu
