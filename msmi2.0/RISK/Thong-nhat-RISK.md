@@ -426,6 +426,7 @@ Chỉ coi là sẵn sàng khi có đủ các đầu ra tối thiểu sau:
 | SCOPE-07 | Lập và lưu tờ khai 01/GTGT | **Khi người dùng chọn thông tin lập tờ khai, hệ thống lấy các hóa đơn và tính toán; nếu còn hóa đơn thuộc danh sách 1.500 doanh nghiệp chưa được kế toán trưởng xác nhận thì thông báo và hiển thị danh sách cụ thể các hóa đơn đó. Kế toán viên vẫn được lập/kiểm tra tờ khai nhưng khi nhấn Lưu, hệ thống phải kiểm tra lại; chỉ cho lưu khi không còn hóa đơn thuộc danh sách này chưa được xác nhận.** | Người dùng mô tả và xác nhận quy trình tại phiên làm việc ngày 16/12/2026. | Đã chốt |
 | SCOPE-08 | Thông tin hiển thị trong danh sách hóa đơn chưa được xác nhận | **Danh sách chỉ cần hiển thị thông tin nhận diện hóa đơn; không cần hiển thị trạng thái xác nhận riêng hoặc người đã xác nhận.** | Người dùng xác nhận tại phiên làm việc ngày 16/12/2026. | Đã chốt |
 | SCOPE-09 | Phạm vi chức năng tra cứu MST/CMND/CCCD | **Chức năng tra cứu MST và CMND/CCCD tiếp tục thuộc phạm vi module RISK trong mSMI 2.0.** | Người dùng xác nhận tại phiên làm việc ngày 16/12/2026. | Đã chốt |
+| SCOPE-10 | Thao tác tra cứu MST/CMND/CCCD | **Giữ đầy đủ các thao tác hiện tại: nhập một mã, tra cứu, import Excel để tra cứu nhiều mã và xuất Excel. Tra cứu nhiều mã bắt buộc thực hiện bằng import Excel, không hỗ trợ nhập tay nhiều mã.** | Người dùng xác nhận và làm rõ tại phiên làm việc ngày 16/12/2026. | Đã chốt |
 
 ### 2.2. Phạm vi áp dụng của quyết định
 
@@ -444,7 +445,7 @@ Chỉ coi là sẵn sàng khi có đủ các đầu ra tối thiểu sau:
 
 Các nội dung dưới đây chưa được người dùng xác nhận trong bước này, vì vậy **chưa ghi thành quyết định nghiệp vụ**:
 - Các thao tác khác ngoài những nội dung đã chốt tại SCOPE-03, SCOPE-06 và SCOPE-07.
-- Quy tắc chi tiết, phạm vi dữ liệu và cách vận hành chức năng tra cứu MST/CMND/CCCD (đã chốt chức năng tiếp tục thuộc RISK; chi tiết nghiệp vụ chưa chốt) và thao tác ẩn/hiện cảnh báo.
+- Quy tắc chi tiết và phạm vi dữ liệu tra cứu MST/CMND/CCCD (đã chốt thao tác ở mức tổng quát tại SCOPE-09 và SCOPE-10; chi tiết xử lý chưa chốt) và thao tác ẩn/hiện cảnh báo.
 - Ranh giới trách nhiệm chi tiết giữa RISK, INVOIC và module báo cáo/kê khai.
 - Chủ thể quản lý, cập nhật dữ liệu CQT và danh sách 1.500 doanh nghiệp.
 
