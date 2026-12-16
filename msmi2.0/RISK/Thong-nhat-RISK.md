@@ -432,6 +432,7 @@ Chỉ coi là sẵn sàng khi có đủ các đầu ra tối thiểu sau:
 | SCOPE-13 | Mã tra cứu không thành công trong file Excel kết quả | **Không đưa các mã tra cứu không thành công (không tìm thấy hoặc lỗi tra cứu) vào file Excel kết quả.** | Người dùng xác nhận tại phiên làm việc ngày 16/12/2026. | Đã chốt |
 | SCOPE-14 | Thông báo khi tra cứu một mã không tìm thấy dữ liệu | **Màn hình hiển thị thông báo “Không tìm thấy dữ liệu” khi tra cứu một mã MST hoặc CMND/CCCD mà không tìm thấy thông tin.** | Người dùng xác nhận tại phiên làm việc ngày 16/12/2026. | Đã chốt |
 | SCOPE-15 | Thông báo khi tra cứu một mã gặp lỗi kỹ thuật | **Màn hình hiển thị thông báo riêng “Tra cứu thất bại, vui lòng thử lại” khi dịch vụ tra cứu gặp lỗi kỹ thuật hoặc không phản hồi.** | Người dùng xác nhận tại phiên làm việc ngày 16/12/2026. | Đã chốt |
+| SCOPE-16 | Tiếp tục tra cứu Excel khi một số mã gặp lỗi kỹ thuật | **Khi tra cứu nhiều mã bằng Excel, nếu một số mã gặp lỗi kỹ thuật thì hệ thống vẫn tiếp tục tra cứu các mã còn lại.** | Người dùng xác nhận tại phiên làm việc ngày 16/12/2026. | Đã chốt |
 
 ### 2.2. Phạm vi áp dụng của quyết định
 
@@ -448,6 +449,7 @@ Chỉ coi là sẵn sàng khi có đủ các đầu ra tối thiểu sau:
 - Các mã tra cứu không thành công (không tìm thấy hoặc lỗi tra cứu) không được đưa vào file Excel kết quả.
 - Khi tra cứu một mã MST hoặc CMND/CCCD mà không tìm thấy thông tin, màn hình hiển thị thông báo “Không tìm thấy dữ liệu”.
 - Khi tra cứu một mã gặp lỗi kỹ thuật hoặc dịch vụ tra cứu không phản hồi, màn hình hiển thị thông báo riêng “Tra cứu thất bại, vui lòng thử lại”.
+- Khi tra cứu nhiều mã bằng Excel, lỗi kỹ thuật ở một số mã không làm dừng toàn bộ lượt tra cứu; hệ thống tiếp tục tra cứu các mã còn lại.
 - Kế toán viên vẫn được lập/kiểm tra tờ khai. Khi nhấn **Lưu**, hệ thống kiểm tra lại và chỉ cho lưu nếu không còn hóa đơn thuộc danh sách 1.500 doanh nghiệp chưa được xác nhận.
 - Sau khi kế toán trưởng xác nhận các hóa đơn còn thiếu, kế toán viên phải tải lại trang và thực hiện lại thao tác lập tờ khai; lần lập trước chưa được lưu.
 
