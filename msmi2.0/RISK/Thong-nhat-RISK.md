@@ -423,6 +423,7 @@ Chỉ coi là sẵn sàng khi có đủ các đầu ra tối thiểu sau:
 | SCOPE-04 | Hành động sau khi kế toán trưởng xác nhận | **Chỉ gỡ trạng thái chặn; kế toán vẫn phải tự thực hiện phân bổ hóa đơn vào chỉ tiêu khấu trừ của tờ khai 01/GTGT.** | Người dùng xác nhận tại phiên làm việc ngày 16/12/2026. | Đã chốt |
 | SCOPE-05 | Thông tin lưu vết xác nhận của kế toán trưởng | **Lưu người xác nhận và thời điểm xác nhận.** | Người dùng chọn phương án A tại phiên làm việc ngày 16/12/2026. | Đã chốt |
 | SCOPE-06 | Chặn thao tác gán hóa đơn vào kỳ kê khai | **Đối với hóa đơn thuộc danh sách 1.500 doanh nghiệp, chặn thao tác gán hóa đơn vào kỳ kê khai cho đến khi kế toán trưởng xác nhận.** | Người dùng xác nhận tại phiên làm việc ngày 16/12/2026. | Đã chốt |
+| SCOPE-07 | Lập và lưu tờ khai 01/GTGT | **Cho phép lập/nhập dữ liệu tờ khai 01/GTGT nhưng không cho lưu tờ khai khi còn hóa đơn thuộc danh sách 1.500 doanh nghiệp chưa được kế toán trưởng xác nhận.** | Người dùng xác nhận tại phiên làm việc ngày 16/12/2026. | Đã chốt |
 
 ### 2.2. Phạm vi áp dụng của quyết định
 
@@ -432,12 +433,13 @@ Chỉ coi là sẵn sàng khi có đủ các đầu ra tối thiểu sau:
 - Với hóa đơn thuộc **danh sách 1.500 doanh nghiệp**, hệ thống **không tự động phân bổ** hóa đơn vào chỉ tiêu khấu trừ của tờ khai 01/GTGT cho đến khi **kế toán trưởng xác nhận**.
 - Sau khi kế toán trưởng xác nhận, hệ thống **chỉ gỡ trạng thái chặn**; kế toán vẫn phải **tự thực hiện thao tác phân bổ** hóa đơn vào chỉ tiêu khấu trừ của tờ khai 01/GTGT.
 - Với hóa đơn thuộc **danh sách 1.500 doanh nghiệp**, hệ thống **chặn thao tác gán hóa đơn vào kỳ kê khai** cho đến khi **kế toán trưởng xác nhận**.
-- Việc chặn thao tác lập tờ khai hoặc các thao tác khác chưa được xác nhận trong các quyết định hiện tại.
+- Người dùng **được phép lập/nhập dữ liệu tờ khai 01/GTGT nhưng không được lưu tờ khai** khi còn hóa đơn thuộc danh sách 1.500 doanh nghiệp chưa được kế toán trưởng xác nhận.
+- Quyết định hiện tại chỉ xác nhận chặn lưu tờ khai; không suy diễn thành chặn thao tác mở màn hình, nhập liệu hoặc các thao tác khác.
 
 ### 2.3. Nội dung chưa chốt
 
 Các nội dung dưới đây chưa được người dùng xác nhận trong bước này, vì vậy **chưa ghi thành quyết định nghiệp vụ**:
-- Có chặn thao tác khác ngoài việc tự động phân bổ vào chỉ tiêu khấu trừ 01/GTGT hay không (ví dụ: gán kê khai, lập tờ khai).
+- Các thao tác khác ngoài những nội dung đã chốt tại SCOPE-03, SCOPE-06 và SCOPE-07.
 - Ownership của chức năng tra cứu MST/CMND/CCCD và thao tác ẩn/hiện cảnh báo.
 - Ranh giới trách nhiệm chi tiết giữa RISK, INVOIC và module báo cáo/kê khai.
 - Chủ thể quản lý, cập nhật dữ liệu CQT và danh sách 1.500 doanh nghiệp.
@@ -449,7 +451,7 @@ Các nội dung dưới đây chưa được người dùng xác nhận trong b�
 - [x] Chốt nguyên tắc không tự động phân bổ vào chỉ tiêu khấu trừ 01/GTGT đối với hóa đơn thuộc danh sách 1.500 cho đến khi kế toán trưởng xác nhận.
 - [x] Chốt lưu người xác nhận và thời điểm kế toán trưởng xác nhận.
 - [x] Chốt chặn thao tác gán hóa đơn vào kỳ kê khai đối với hóa đơn thuộc danh sách 1.500 cho đến khi kế toán trưởng xác nhận.
-- [ ] Làm rõ thao tác lập tờ khai có bị chặn hay không.
+- [x] Chốt thao tác lập và lưu tờ khai: được phép lập/nhập dữ liệu nhưng không được lưu khi còn hóa đơn thuộc danh sách 1.500 chưa được kế toán trưởng xác nhận.
 - [ ] Chốt phạm vi chức năng tra cứu và ẩn/hiện cảnh báo.
 - [ ] Chốt ranh giới module và trách nhiệm dữ liệu/tích hợp.
 
