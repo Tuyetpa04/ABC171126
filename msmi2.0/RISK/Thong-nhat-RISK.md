@@ -16,7 +16,7 @@
 
 | Bước | Nội dung | Trạng thái | Người phụ trách | Ngày chốt / Biên bản |
 |---|---|---|---|---|
-| 1 | Rà soát nguồn và căn cứ | ☐ Chưa làm | | |
+| 1 | Rà soát nguồn và căn cứ | ◐ Đã rà soát nguồn hiện có; còn thiếu nguồn gốc/backend | BA | 16/12/2026 |
 | 2 | Chốt phạm vi RISK | ☐ Chưa làm | | |
 | 3 | Chốt danh mục tiêu chí kiểm tra | ☐ Chưa làm | | |
 | 4 | Chốt kết quả kiểm tra và cách tổng hợp | ☐ Chưa làm | | |
@@ -320,3 +320,92 @@ Chỉ coi là sẵn sàng khi có đủ các đầu ra tối thiểu sau:
 - [ ] Các vấn đề mở có quyết định hoặc được ghi nhận minh bạch là chưa chốt.
 
 **Lưu ý:** Checklist này là kế hoạch làm việc và danh sách điểm cần xác nhận dựa trên BRD/FS hiện tại; không phải bản thay thế BRD và không tự biến các đề xuất thành yêu cầu đã duyệt.
+
+
+### Kết quả thực hiện Bước 1 – Rà soát nguồn và căn cứ
+
+**Ngày thực hiện:** 16/12/2026  
+**Phạm vi đã kiểm tra:** BRD-RISK, FS-RISK trên GitHub; bộ DOC-v2.0 phần RISK; tài liệu frontend as-is; mã nguồn frontend được cung cấp; file bối cảnh dự án và file khai báo repository.
+
+**Trạng thái:** Đã rà soát các nguồn hiện có. Chưa thể kết luận Bước 1 hoàn tất tuyệt đối vì thiếu một số tài liệu gốc được các tài liệu RISK dẫn chiếu (chi tiết tại mục 1.5).
+
+#### 1.1. Danh mục nguồn đã kiểm tra
+
+| Nguồn | Phiên bản / dấu hiệu nhận diện | Nội dung đã kiểm tra | Giá trị sử dụng | Giới hạn |
+|---|---|---|---|---|
+| `msmi2.0/RISK/BRD-RISK.md` | v0.1, ngày 25/11/2026, trạng thái Draft | Toàn bộ tài liệu: bối cảnh, phạm vi, luồng, UC/FR, BR-001 đến BR-013, phụ lục | Nguồn yêu cầu RISK hiện hành trong repository | Chưa có phê duyệt; một số quy tắc và dẫn chiếu chưa nhất quán |
+| `msmi2.0/RISK/FS-RISK.md` | v0.1, ngày 25/11/2026, trạng thái Draft | Toàn bộ FR-001 đến FR-005, luồng, ngoại lệ, AC, NFR | Đặc tả chi tiết hiện tại để đối chiếu với BRD | Chưa có phê duyệt; có điểm diễn giải khác BRD và có nội dung cần làm rõ |
+| `DOC-v2.0/03-modules/risk/DOC-04-business-rules.md` | v2.0, ngày 08/11/2026, Baseline Unified v2.0 | Danh mục và chi tiết BR-001 đến BR-006 | Căn cứ nghiệp vụ RISK trong bộ DOC-v2.0 | Có quy tắc cũ/khác với BRD hiện tại; không thể tự động coi toàn bộ là yêu cầu đã duyệt |
+| `DOC-v2.0/03-modules/risk/DOC-05-use-cases.md` | v2.0, ngày 08/11/2026 | UC-001 đến UC-004 | Đối chiếu phạm vi và luồng use case | Có UC và hành vi không còn tương ứng với BRD/FS v0.1 |
+| `DOC-v2.0/03-modules/risk/DOC-06-srs.md` | v2.0, ngày 08/11/2026 | FR-001 đến FR-005 và mô tả chi tiết | Đối chiếu yêu cầu chức năng, dữ liệu và xử lý | Một số mô tả mâu thuẫn với BRD/FS hiện tại, cần xác định nội dung nào được kế thừa |
+| `DOC-v2.0/03-modules/risk/DOC-07-acceptance-criteria.md` | v2.0, ngày 08/11/2026 | AC-001 đến AC-004 | Đối chiếu tiêu chí nghiệm thu đã có trong baseline | Có kịch bản khóa kê khai và chỉ tập trung hóa đơn mua vào, khác định hướng BRD hiện tại |
+| Frontend as-is: `docs/as-is/01-pham-vi-he-thong.md` | Snapshot frontend commit `6fe08922d289c57569537559c387d21bababfc41` | Phạm vi màn hình hóa đơn, tra cứu MST/CCCD, tình trạng doanh nghiệp | Nhận diện các màn hình và thao tác đang được ghi nhận | Là tài liệu mô tả FE; không chứng minh toàn bộ xử lý backend |
+| Frontend as-is: `02-luong-nghiep-vu/04-hoa-don.md`, `03-quy-tac-va-trang-thai/03-hoa-don.md`, `10-danh-muc-trang-thai.md`, `05-phu-thuoc-be-api/03-hoa-don-va-tep.md`, `05-phu-thuoc-be-api/07-hop-thu-danh-muc-va-tra-cuu.md` | Cùng snapshot nêu trên | Ẩn cảnh báo, tra cứu MST/CCCD, trường `warning.status`, `hide_status`, API FE gọi | Bằng chứng hành vi FE as-is ở mức code/documentation | Không xác nhận thuật toán đánh giá rủi ro backend |
+| Frontend source: `src/app/hoa-don/List.tsx`, `View.tsx`, `InvoicesService.ts`, các trang tra cứu MST/CCCD | Snapshot `frontend-main-src.zip`, commit ghi trong archive là `f4bb22955b6eadf688a6229495d68cfe6ab87544` | Nút ẩn/hiện cảnh báo, gọi PATCH `hide_status`, các màn hình hóa đơn và tra cứu | Kiểm chứng một số thao tác FE trực tiếp trong source | Chưa có backend source trong các file được cung cấp; không kết luận xử lý phía server |
+
+#### 1.2. Bảng đối chiếu theo chủ đề
+
+| Chủ đề | BRD-RISK v0.1 | FS-RISK v0.1 | DOC-v2.0 RISK | Frontend as-is / source | Nhận định và việc cần xử lý |
+|---|---|---|---|---|---|
+| Phạm vi hóa đơn | Mua vào và bán ra; hóa đơn thường và MTT | Mua/bán, thường/MTT | Các mô tả cốt lõi tập trung hóa đơn mua vào/người bán | FE có danh sách mua vào và bán ra, dùng chung component List/View | BRD/FS đang mở rộng so với baseline DOC-v2.0. Cần xác nhận đây là chủ trương v2 đã chốt; FE hiện có hai chiều không đồng nghĩa backend đã kiểm tra rủi ro cả hai chiều |
+| Danh mục tiêu chí | Nêu sáu nhóm/loại ở phần phạm vi; BR-004 đến BR-009 phân rã thành nhiều quy tắc | FR-002 mô tả các bước: MST, thời gian hoạt động, danh sách 1.500, tthai, XML/chữ ký/tên, ngày ký-ngày lập | DOC-04 có sáu BR: pháp lý MST, blacklist, trạng thái hóa đơn, mốc thời gian, XML/chữ ký, tên/địa chỉ | Tài liệu FE as-is không xác nhận có engine kiểm tra đầy đủ các tiêu chí này | Cần lập một danh mục tiêu chí duy nhất và làm rõ “sáu loại” là sáu nhóm hay sáu rule; không gộp rule có nguồn dữ liệu/điều kiện khác nhau |
+| MST đối chiếu | BR-001: mua vào dùng MST người bán; bán ra dùng MST người mua | FR-002 bước 1 áp dụng cho pháp lý, thời gian hoạt động và danh sách 1.500; AC-01 nhắc BR-004/005/006 | DOC-04 chủ yếu dùng `nbmst` của người bán và hóa đơn mua vào | FE có tra cứu MST/CCCD độc lập và mở tình trạng doanh nghiệp từ hóa đơn | Cần PO xác nhận phạm vi mua/bán và từng tiêu chí; DOC-v2.0 không đủ căn cứ để suy rộng quy tắc hai chiều |
+| Trạng thái pháp lý NNT | BR-004 dẫn bảng 8.2; bảng có mã 00,01,02,03,04,05,06,07,09 | FR-002 dẫn bảng mã BRD 8.1 (có vẻ nhầm số mục); AC-01/02 có chỗ dẫn mã BR khác | DOC-04 mô tả các mã 00,01,02,03,05 và cách gán màu khác bảng BRD | FE as-is có màn tra cứu MST và chuẩn hóa nhãn trạng thái, nhưng tài liệu FE không xác nhận đầy đủ bảng mã cảnh báo RISK | Cần PO duyệt bảng mã và cách diễn giải. Cần sửa tham chiếu mục trong FS sau khi thống nhất |
+| Danh sách 1.500 DN | BR-006 cảnh báo nhưng không chặn gán kê khai/lập tờ khai | FR-002 AC-03 ghi rõ không khóa gán kê khai/lập tờ khai | DOC-04 BR-002 và DOC-06 FR-002 mô tả khóa tự động phân bổ/khấu trừ; DOC-07 AC-001 yêu cầu kế toán dừng thanh toán/không kê khai | FE as-is không cung cấp bằng chứng xác nhận có/không khóa từ backend | Đây là khác biệt nghiệp vụ trọng yếu. Hướng BRD v0.1 là không chặn; cần PO xác nhận quyết định thay đổi so với DOC-v2.0 và ghi nguồn quyết định |
+| Trạng thái `tthai` | BR-007 cảnh báo hóa đơn đã bị thay thế/điều chỉnh/hủy; bảng 8.1 đánh dấu mã 4,5,6 bất thường | FR-002 bước 5 dùng nhóm đã bị thay thế/điều chỉnh/hủy | DOC-04 BR-003 diễn giải mã 2,3,4 là bị điều chỉnh/thay thế/hủy; các nhãn/mã khác với bảng BRD | FE as-is có trạng thái `tthai` và mở hóa đơn liên quan cho một tập trạng thái; tài liệu FE cảnh báo không tự suy diễn state machine | Cần xác nhận bảng mã chuẩn từ nguồn dữ liệu CQT và phân biệt “hóa đơn thay thế/điều chỉnh” với “hóa đơn bị thay thế/điều chỉnh” |
+| XML/chữ ký số/tên chủ thể | BR-008 kiểm tra hash, chứng thư, tên người bán so với CSDL Thuế và tên người mua so với `account.company_name` | FR-002 bước 6 nói kiểm tra người bán theo vai trò đối tác; AC-05 lại so khớp cả người bán và người mua với hai nguồn nêu trong BR-008 | DOC-04/06 mô tả kiểm tra XML, chữ ký và so khớp tên/địa chỉ, nhưng mô tả thuật toán/nguồn chưa đồng nhất với BRD | FE có luồng upload/kiểm tra XML nhưng tài liệu as-is nhấn mạnh không coi FE là bộ tự xác minh chữ ký độc lập | Cần PO/Dev xác nhận nguồn so sánh từng bên, phạm vi kiểm tra chữ ký và algorithm thực tế; không mô tả FE là đã xác thực chữ ký nếu chỉ gọi API |
+| Ngày lập và ngày ký | BR-009: lập > ký là cảnh báo bất thường; lập < ký là cần xác nhận; bằng nhau hợp lệ | FR-002 AC-06: lập > ký Đỏ; lập < ký Cam; bằng nhau hợp lệ | DOC-v2.0 không thấy rule tương ứng được mô tả rõ như BR-009 | Không tìm thấy bằng chứng FE as-is xác định rule này | Cần PO xác nhận ý nghĩa nghiệp vụ và mức màu; đồng thời rà soát lỗi lặp ký hiệu (b) trong BR-009 |
+| Thiếu XML / thiếu dữ liệu | BR-002 quy định chỉ hai kết quả Cảnh báo/Hợp lệ; BR-003 mô tả “Thiếu file XML” và “Thiếu thông tin kiểm chứng” | FR-002 EX-02/03/04 coi thiếu XML là cảnh báo Cam; MTT có trường hợp bỏ qua; trường hợp thiếu khác trả “Thiếu thông tin kiểm chứng” | DOC-v2.0 RISK không thể hiện đầy đủ mô hình ngoại lệ giống BRD/FS hiện tại | FE as-is có quy trình crawl/tải XML và nhánh thiếu XML, nhưng đây là luồng lấy file, không phải kết luận RISK | Cần xác định đây là loại vi phạm, kết quả kiểm tra hay trạng thái chưa kiểm tra; tách lỗi tải file khỏi kết quả đánh giá rủi ro |
+| Ẩn/hiện cảnh báo | BR-011 nói ẩn chỉ thay đổi hiển thị, không đổi kết quả thực tế/vi phạm; BR-012 hiện lại thì đánh giá lại | FR-004 ghi kết quả hiển thị thành Hợp lệ; FR-005 bỏ ẩn và đánh giá lại | DOC-05 UC-004 yêu cầu nhập lý do, lưu origin_status và loại khỏi dashboard | FE List yêu cầu xác nhận khi ẩn nhiều; View có nút ẩn/hiện; gọi PATCH `hide_status`; tài liệu as-is ghi handler không đổi `tthai` hoặc `ttxly` | Có khác biệt rõ giữa DOC-v2.0, BRD và FE. BRD v0.1 gần với hành vi FE hơn DOC-05 về việc không nhập lý do; cần xác nhận backend lưu gì và kết quả hiển thị ở các điểm tích hợp |
+| Lịch kiểm tra/retry | BR-010: chạy ngay sau đồng bộ; MST lỗi 5 phút/thành công 2 ngày; dữ liệu hóa đơn lỗi 5 phút/thành công 8 giờ | FR-001 trigger và EX-01 mô tả kiểm tra ngay/retry 5 phút; chưa mô tả chi tiết từng loại nguồn như BR-010 | DOC-v2.0 nêu quét định kỳ nhưng không có lịch tương đương rõ trong tài liệu đã kiểm tra | FE as-is có đồng bộ/crawl nhưng không chứng minh lịch job RISK backend | Cần xác minh với Dev/backend; không dùng luồng crawl FE để suy ra lịch job RISK |
+| Tra cứu MST/CCCD | BRD mô tả nhập một/nhiều mã, Excel và xuất Excel | FR-003 mô tả nhập một/nhiều mã, import Excel, khử trùng, xuất Excel | DOC-05/06 mô tả API tra cứu trực tuyến và dữ liệu trả về, nhưng khác tên API/nguồn | FE as-is có hai tab MST và CMND/CCCD, nhập tay/Excel, tra cứu và xuất Excel; MST dùng endpoint manager; CCCD có proxy và fallback theo nhánh lỗi | Có bằng chứng FE cho chức năng tra cứu; cần giữ rõ khác biệt MST và CCCD về API, fallback và xử lý không tìm thấy |
+| Tích hợp hiển thị | BRD nói kết quả hiển thị trên INVOIC, báo cáo và tờ khai; RISK không chặn thao tác kê khai | FR-001 AC-05 yêu cầu kết quả thống nhất ở điểm hiển thị đã tích hợp | DOC-v2.0 mô tả Dashboard/giám sát thuế và khóa gợi ý khấu trừ | FE as-is thể hiện `warning.status` ở danh sách hóa đơn và bảng kê; có màn Tình trạng doanh nghiệp | Cần chốt trường dữ liệu và nguồn hiển thị chính thức; bằng chứng FE chỉ cho biết một số nơi đọc `warning.status`, không xác nhận toàn bộ đồng bộ backend |
+
+#### 1.3. Các sai khác / vấn đề đã phát hiện cần ghi nhận
+
+| ID tạm | Vấn đề | Căn cứ | Phân loại | Hướng xử lý đề xuất (chưa phải quyết định nghiệp vụ) |
+|---|---|---|---|---|
+| SRC-01 | DOC-v2.0 mô tả khóa khấu trừ/gán kê khai khi thuộc danh sách 1.500, trong khi BRD/FS v0.1 nói không chặn | DOC-04 BR-002, DOC-06 FR-002, DOC-07 AC-001 vs BRD BR-006, FS FR-002 AC-03 | Khác biệt nghiệp vụ cần PO xác nhận | Xác nhận quyết định v2 và căn cứ thay đổi; sau đó thống nhất toàn bộ tài liệu |
+| SRC-02 | DOC-v2.0 tập trung người bán/hóa đơn mua vào, BRD/FS v0.1 mở rộng cả mua vào và bán ra | DOC-04/05/06 vs BRD Scope, BR-001, FS FR-002 | Khác biệt phạm vi | PO xác nhận phạm vi chính thức; Dev xác nhận nguồn dữ liệu/logic hai chiều |
+| SRC-03 | Mã `tthai` trong DOC-v2.0 khác bảng mã ở BRD | DOC-04 BR-003 vs BRD phụ lục 8.1 | Mâu thuẫn dữ liệu tham chiếu | Xác minh từ schema/nguồn CQT hoặc backend; PO duyệt bảng mã chuẩn |
+| SRC-04 | Bảng mã tình trạng NNT và mức màu giữa DOC-v2.0 và BRD khác nhau | DOC-04 BR-001 vs BRD phụ lục 8.2 | Mâu thuẫn quy tắc | Chốt danh mục mã, nhãn, màu và tiêu chí nào làm cảnh báo |
+| SRC-05 | DOC-05 UC-004 yêu cầu nhập lý do khi ẩn; BRD/FS và FE as-is không yêu cầu | DOC-05 UC-004 vs BRD BR-011, FS FR-004, FE source | Khác biệt nghiệp vụ/hành vi | PO xác nhận bỏ yêu cầu nhập lý do hay giữ lại; nếu bỏ, cần ghi rõ quyết định |
+| SRC-06 | BRD/FS mô tả hai kết quả Cảnh báo/Hợp lệ nhưng thêm các trường hợp “Thiếu XML”, “Thiếu thông tin kiểm chứng” | BRD BR-002/003; FS FR-002 EX-02/04 | Mâu thuẫn mô hình trạng thái | Chuyển thành issue cần chốt ở Bước 4; chưa sửa bằng suy luận |
+| SRC-07 | Nguồn so sánh tên người mua/người bán chưa thống nhất | BRD BR-008 vs FS FR-002 bước 6 và AC-05 vs DOC-04 BR-006 | Thiếu nhất quán nguồn dữ liệu | Lập ma trận từng bên và nguồn; PO/Dev xác nhận |
+| SRC-08 | DOC-v2.0, BRD và FS dùng mã BR/FR/UC khác hệ thống; traceability có nguy cơ sai | DOC-04/05/06 vs BRD/FS v0.1 | Lỗi cấu trúc/truy vết | Lập mapping mã cũ ↔ mã hiện tại, không giữ nguyên tham chiếu sai |
+| SRC-09 | BRD phụ lục dẫn chiếu sai mã BR: bảng tthai ghi BR-006 trong khi quy tắc trạng thái là BR-007; bảng tình trạng NNT ghi BR-003 trong khi quy tắc pháp lý là BR-004 | BRD phụ lục 8.1, 8.2; BR-004, BR-007 | Lỗi biên tập/truy vết | Sửa khi cập nhật BRD sau khi chốt danh mục rule |
+| SRC-10 | FS FR-002 bước 2 dẫn bảng mã ở BRD mục 8.1, trong khi bảng tình trạng NNT ở mục 8.2; AC-01 dẫn BR không khớp tiêu chí | FS FR-002; BRD phụ lục | Lỗi tham chiếu | Sửa đồng bộ sau khi chốt danh mục |
+| SRC-11 | DOC-05 UC-003 mô tả tab đối soát hóa đơn bị thay đổi và liên kết song song, nhưng BRD/FS v0.1 không có UC riêng tương ứng | DOC-05 UC-003 vs BRD/FS | Khác biệt phạm vi/chức năng | PO xác nhận có đưa chức năng liên kết hóa đơn thay thế/điều chỉnh vào RISK hay thuộc INVOIC/TBSS |
+| SRC-12 | BRD BR-009 có ký hiệu (b) bị lặp cho điều kiện ngày lập < ngày ký và ngày lập = ngày ký | BRD BR-009 | Lỗi biên tập | Sửa ký hiệu sau khi xác nhận nội dung rule |
+| SRC-13 | FE as-is thể hiện `hide_status` là trường riêng và handler không đổi `tthai`/`ttxly`; BRD thuật ngữ mô tả ẩn như chuyển kết quả từ Cảnh báo sang Hợp lệ | FE as-is R-INV-020, source `InvoicesService.patchHideStatus`; BRD mục 3, BR-011 | Khác biệt mô hình dữ liệu/diễn đạt | Giữ riêng kết quả kiểm tra và trạng thái ẩn trong mô hình BRD; xác minh backend |
+| SRC-14 | BRD/FS mô tả lịch retry/job RISK nhưng nguồn FE hiện có không xác nhận lịch chạy backend | BRD BR-010; FS FR-001; frontend as-is | Thiếu bằng chứng nguồn | Yêu cầu Dev cung cấp job/backend source hoặc xác nhận lịch đang vận hành |
+| SRC-15 | Các tiêu chí ngày lập/ngày ký và kiểm tra tên/địa chỉ có trong BRD/FS nhưng không được chứng minh bởi tài liệu FE as-is đã đọc | BRD BR-008/009; FS FR-002 | Chưa có bằng chứng as-is | Xác minh bằng backend/source nghiệp vụ hoặc quyết định PO; không coi FE là căn cứ |
+
+#### 1.4. Bằng chứng FE as-is đã xác minh
+
+1. **Màn hình và chức năng tra cứu:** tài liệu as-is liệt kê `/hoa-don/kiem-tra-mst` với hai tab MST và CMND/CCCD; hỗ trợ nhập tay hoặc upload Excel, tra cứu và xuất Excel. Luồng MST gọi `TaxCodeService.searchTaxCode`; CCCD gọi proxy `searchCMNDv2` và chỉ fallback `searchCMND` khi request reject. Đây là mô tả luồng FE, không phải xác nhận chất lượng hay tính sẵn sàng của nguồn dữ liệu.
+2. **Ẩn cảnh báo nhiều hóa đơn:** tài liệu as-is ghi thao tác chọn dòng → xác nhận → PATCH `hide_status=true`; quy tắc as-is nêu handler không đổi `tthai` hoặc `ttxly`.
+3. **Ẩn/hiện trên chi tiết:** source `src/app/hoa-don/View.tsx` hiển thị nút “Hiện cảnh báo” khi `invoice.warning.hide_status` là true và nút “Ẩn cảnh báo” khi false; thao tác gọi `patchHideStatus(false/true)`.
+4. **API FE:** `src/app/hoa-don/InvoicesService.ts` gọi PATCH `invoices/{id}/hide_status` với payload `{ hide_status }`.
+5. **Hai kết quả hiển thị:** tài liệu danh mục trạng thái as-is ghi `warning.status` có hai nhãn “Cảnh báo” và “Hợp lệ”, nhưng nói rõ tài liệu/source FE không định nghĩa đầy đủ thuật toán backend xác định hợp lệ.
+6. **Các điểm hiển thị:** source FE đọc `warning.status` ở danh sách hóa đơn và bảng kê. Đây là bằng chứng các điểm đọc trường trên FE, không đủ để kết luận quy tắc đồng bộ toàn hệ thống.
+
+#### 1.5. Nguồn chưa có / chưa thể xác minh
+
+- **HDSD mSMI 1.0:** file bối cảnh dự án nêu đây là nguồn thông tin mSMI 1.0; DOC-v2.0 cũng dẫn chiếu HDSD, đặc biệt mục 6.13 và 6.14. Tuy nhiên, trong các file được cung cấp ở phiên làm việc này không có file HDSD.docx. Vì vậy chưa đối chiếu trực tiếp được nội dung HDSD.
+- **Tài liệu gốc “Tính năng phần mềm quản lý rủi ro hóa đơn mSMI.docx”, tài liệu thiết kế CSDL, Document API:** DOC-v2.0 ghi các tài liệu này là căn cứ, nhưng các file gốc không có trong bộ file hiện nhận được. Chưa thể xác minh DOC-v2.0 trích dẫn có chính xác và đầy đủ hay không.
+- **Backend source:** bộ source được cung cấp trong phiên này là frontend. Chưa có `backend/service_risk/`, routes hoặc models để xác minh engine đánh giá, lịch job, dữ liệu lưu và xử lý lỗi.
+- **Repository:** đã truy cập được repository theo đúng khai báo `Tuyetpa04/ABC171126`, nhánh `main`; không chuyển repository.
+
+**Việc cần bổ sung để khép Bước 1:**
+- [ ] Cung cấp HDSD mSMI 1.0 (đặc biệt mục 6.13, 6.14).
+- [ ] Cung cấp tài liệu gốc “Tính năng phần mềm quản lý rủi ro hóa đơn mSMI.docx” nếu còn lưu.
+- [ ] Cung cấp backend source hoặc trích xuất liên quan `service_risk`, job kiểm tra, model cảnh báo và API cập nhật `hide_status`.
+- [ ] PO xác nhận các khác biệt SRC-01, SRC-02, SRC-05, SRC-06, SRC-11; Dev xác nhận SRC-03, SRC-07, SRC-13, SRC-14 và nguồn dữ liệu tương ứng.
+
+#### 1.6. Kết luận Bước 1
+
+- Đã hoàn tất việc đọc và lập đối chiếu trên các nguồn hiện có: BRD, FS, DOC-v2.0 RISK, tài liệu FE as-is và frontend source.
+- Đã xác định các nhóm khác biệt trọng yếu: phạm vi mua/bán; khóa hay không khóa kê khai với danh sách 1.500; mã trạng thái NNT/`tthai`; mô hình kết quả và thiếu dữ liệu; nguồn đối chiếu tên; ẩn/hiện cảnh báo; lịch kiểm tra; traceability UC/FR/BR.
+- **Chưa đánh dấu Bước 1 hoàn thành hoàn toàn** do thiếu HDSD mSMI 1.0, tài liệu nghiệp vụ gốc và backend source. Các kết luận về backend/job vẫn là “chưa xác minh”.
+- Không có nội dung nào trong bảng đối chiếu này tự động trở thành quy tắc nghiệp vụ đã duyệt. Các điểm SRC cần được đưa vào Issue Log và xác nhận ở các bước tiếp theo.
