@@ -197,8 +197,7 @@
 
 ## Bước 7. Chốt quy tắc ẩn và hiện cảnh báo
 
-### Công việc
-- [ ] Xác nhận thao tác ẩn một hóa đơn và ẩn nhiều hóa đơn.
+### Công việc- [ ] Xác nhận thao tác ẩn một hóa đơn và ẩn nhiều hóa đơn.
 - [ ] Xác nhận điều kiện hiển thị hộp thoại xác nhận và việc có/không yêu cầu lý do.
 - [ ] Chốt dữ liệu nào thay đổi khi ẩn: trạng thái hiển thị, kết quả thực tế, danh sách vi phạm và lịch sử.
 - [ ] Chốt phạm vi đồng bộ trạng thái ẩn sang danh sách hóa đơn, báo cáo và tờ khai.
@@ -397,8 +396,7 @@ Chỉ coi là sẵn sàng khi có đủ các đầu ra tối thiểu sau:
 - **Backend source:** bộ source được cung cấp trong phiên này là frontend. Chưa có `backend/service_risk/`, routes hoặc models để xác minh engine đánh giá, lịch job, dữ liệu lưu và xử lý lỗi.
 - **Repository:** đã truy cập được repository theo đúng khai báo `Tuyetpa04/ABC171126`, nhánh `main`; không chuyển repository.
 
-**Việc cần bổ sung để khép Bước 1:**
-- [ ] Cung cấp HDSD mSMI 1.0 (đặc biệt mục 6.13, 6.14).
+**Việc cần bổ sung để khép Bước 1:**- [ ] Cung cấp HDSD mSMI 1.0 (đặc biệt mục 6.13, 6.14).
 - [ ] Cung cấp tài liệu gốc “Tính năng phần mềm quản lý rủi ro hóa đơn mSMI.docx” nếu còn lưu.
 - [ ] Cung cấp backend source hoặc trích xuất liên quan `service_risk`, job kiểm tra, model cảnh báo và API cập nhật `hide_status`.
 - [ ] PO xác nhận các khác biệt SRC-01, SRC-02, SRC-05, SRC-06, SRC-11; Dev xác nhận SRC-03, SRC-07, SRC-13, SRC-14 và nguồn dữ liệu tương ứng.
@@ -423,6 +421,7 @@ Chỉ coi là sẵn sàng khi có đủ các đầu ra tối thiểu sau:
 | SCOPE-02 | Loại hóa đơn thuộc phạm vi kiểm tra | **Bao gồm cả hóa đơn điện tử thông thường và hóa đơn MTT.** | Người dùng xác nhận tại phiên làm việc ngày 16/12/2026. | Đã chốt |
 | SCOPE-03 | Xử lý hóa đơn thuộc danh sách 1.500 doanh nghiệp | **Không tự động phân bổ hóa đơn vào chỉ tiêu khấu trừ của tờ khai 01/GTGT cho đến khi kế toán trưởng xác nhận.** | Người dùng xác nhận tại phiên làm việc ngày 16/12/2026. | Đã chốt |
 | SCOPE-04 | Hành động sau khi kế toán trưởng xác nhận | **Chỉ gỡ trạng thái chặn; kế toán vẫn phải tự thực hiện phân bổ hóa đơn vào chỉ tiêu khấu trừ của tờ khai 01/GTGT.** | Người dùng xác nhận tại phiên làm việc ngày 16/12/2026. | Đã chốt |
+| SCOPE-05 | Thông tin lưu vết xác nhận của kế toán trưởng | **Lưu người xác nhận và thời điểm xác nhận.** | Người dùng chọn phương án A tại phiên làm việc ngày 16/12/2026. | Đã chốt |
 
 ### 2.2. Phạm vi áp dụng của quyết định
 
@@ -446,6 +445,7 @@ Các nội dung dưới đây chưa được người dùng xác nhận trong b�
 - [x] Chốt chiều hóa đơn: chỉ mua vào.
 - [x] Chốt loại hóa đơn: hóa đơn điện tử thông thường và hóa đơn MTT.
 - [x] Chốt nguyên tắc không tự động phân bổ vào chỉ tiêu khấu trừ 01/GTGT đối với hóa đơn thuộc danh sách 1.500 cho đến khi kế toán trưởng xác nhận.
+- [x] Chốt lưu người xác nhận và thời điểm kế toán trưởng xác nhận.
 - [ ] Làm rõ các thao tác khác có bị chặn hay không (ví dụ: gán kê khai, lập tờ khai).
 - [ ] Chốt phạm vi chức năng tra cứu và ẩn/hiện cảnh báo.
 - [ ] Chốt ranh giới module và trách nhiệm dữ liệu/tích hợp.
