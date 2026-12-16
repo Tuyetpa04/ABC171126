@@ -17,7 +17,7 @@
 | Bước | Nội dung | Trạng thái | Người phụ trách | Ngày chốt / Biên bản |
 |---|---|---|---|---|
 | 1 | Rà soát nguồn và căn cứ | ◐ Đã rà soát nguồn hiện có; còn thiếu nguồn gốc/backend | BA | 16/12/2026 |
-| 2 | Chốt phạm vi RISK | ◐ Đã lập phạm vi đề xuất; chờ PO/đầu mối xác nhận 8 quyết định | BA | 16/12/2026 |
+| 2 | Chốt phạm vi RISK | ◐ Đã chốt chiều hóa đơn: chỉ mua vào; các nội dung phạm vi khác đang chờ xác nhận | BA | 16/12/2026 |
 | 3 | Chốt danh mục tiêu chí kiểm tra | ☐ Chưa làm | | |
 | 4 | Chốt kết quả kiểm tra và cách tổng hợp | ☐ Chưa làm | | |
 | 5 | Chốt dữ liệu đầu vào và quy tắc đối chiếu | ☐ Chưa làm | | |
@@ -411,75 +411,37 @@ Chỉ coi là sẵn sàng khi có đủ các đầu ra tối thiểu sau:
 - Không có nội dung nào trong bảng đối chiếu này tự động trở thành quy tắc nghiệp vụ đã duyệt. Các điểm SRC cần được đưa vào Issue Log và xác nhận ở các bước tiếp theo.
 
 
-## Bước 2. Kết quả rà soát và đề xuất phạm vi RISK
+## Bước 2. Chốt phạm vi module RISK
 
-> **Trạng thái:** Đã lập phạm vi đề xuất dựa trên BRD/FS RISK, DOC-v2.0 và tài liệu/mã nguồn FE as-is. **Chưa thể coi là phạm vi đã chốt** vì còn các quyết định cần PO/đầu mối nghiệp vụ xác nhận, đặc biệt là chiều hóa đơn, MTT và quyền chặn nghiệp vụ của blacklist.
+> **Trạng thái:** Đang thực hiện. Chỉ ghi nhận các quyết định đã được người dùng xác nhận; các nội dung chưa xác nhận không được xem là phạm vi đã chốt.
 
-### 2.1. Căn cứ xác định phạm vi
+### 2.1. Quyết định đã chốt
 
-| Nguồn | Nội dung có thể dùng để xác định phạm vi | Giới hạn / lưu ý |
-|---|---|---|
-| BRD-RISK v0.1 | Mô tả RISK kiểm tra hóa đơn mua vào/bán ra; hóa đơn thường và MTT; tra cứu MST/CCCD; ẩn/hiện cảnh báo; không chặn gán kê khai/lập tờ khai. | Đây là phạm vi trong bản BRD đang rà soát, chưa phải quyết định đã được PO xác nhận. |
-| FS-RISK v0.1 | Có các luồng kiểm tra rủi ro, tra cứu một/nhiều MST hoặc CCCD, ẩn cảnh báo và hiện lại cảnh báo. | FS có điểm chưa nhất quán với BRD và cần xác nhận về trạng thái kết quả sau khi ẩn. |
-| DOC-v2.0 RISK | Baseline DOC mô tả trọng tâm kiểm tra hóa đơn mua vào/người bán; blacklist 1.500 DN được mô tả có hành vi ngăn chặn khấu trừ/tự động phân bổ. | Khác đáng kể với BRD-RISK v0.1 về chiều hóa đơn và hành vi chặn; không tự ưu tiên DOC hoặc BRD nếu chưa có quyết định. |
-| FE as-is | Có danh sách hóa đơn mua vào/bán ra; màn tra cứu MST/CMND-CCCD; thao tác ẩn cảnh báo trên danh sách/chi tiết. | Chỉ chứng minh bề mặt chức năng FE và request mà FE gửi; không chứng minh đầy đủ logic kiểm tra ở backend hoặc quy tắc nghiệp vụ đã duyệt. |
+| ID | Nội dung | Quyết định | Căn cứ xác nhận | Trạng thái |
+|---|---|---|---|---|
+| SCOPE-01 | Chiều hóa đơn RISK kiểm tra | **Chỉ kiểm tra hóa đơn mua vào. Không kiểm tra hóa đơn bán ra.** | Người dùng chốt phương án A tại phiên làm việc ngày 16/12/2026. | <badge>Đã chốt</badge> |
 
-### 2.2. Bảng phạm vi đề xuất (để PO xác nhận)
+### 2.2. Phạm vi áp dụng của quyết định
 
-| Nhóm | Phạm vi đề xuất | Phân loại | Căn cứ / vấn đề cần chốt |
-|---|---|---|---|
-| Kiểm tra rủi ro tự động trên hóa đơn mua vào | RISK nhận dữ liệu hóa đơn đã đồng bộ, thực hiện các phép kiểm tra theo danh mục tiêu chí và lưu kết quả/chi tiết vi phạm. | In Scope – đề xuất | Có trong BRD/FS và DOC-v2.0. |
-| Kiểm tra rủi ro tự động trên hóa đơn bán ra | Có thể mở rộng tương tự mua vào, nhưng cần chốt từng tiêu chí có áp dụng hay không và MST đối tác nào được đối chiếu. | Open decision | BRD/FS v0.1 có; DOC-v2.0 hiện tập trung mua vào. Không được mặc định tất cả tiêu chí mua vào áp dụng nguyên trạng cho bán ra. |
-| Hóa đơn điện tử thông thường | Kiểm tra theo các tiêu chí đủ dữ liệu. | In Scope – đề xuất | Có trong BRD/FS. |
-| Hóa đơn khởi tạo từ máy tính tiền (MTT) | Chỉ thực hiện các tiêu chí có dữ liệu tương ứng; quy tắc bỏ qua trường thiếu cần được xác nhận theo từng tiêu chí. | Open decision | BRD/FS có mô tả ngoại lệ MTT; DOC-v2.0 cần đối chiếu/xác nhận phạm vi MTT. |
-| Tình trạng pháp lý MST và thời gian hoạt động | Tra cứu/đối chiếu MST đối tác theo chiều hóa đơn và trả kết quả phục vụ đánh giá rủi ro. | In Scope – đề xuất | Có trong BRD/FS và DOC-v2.0; mã trạng thái và chiều áp dụng còn khác nhau giữa nguồn. |
-| Danh sách 1.500 DN rủi ro cao | Đối chiếu MST với danh sách và tạo cảnh báo/chi tiết căn cứ. | In Scope – đề xuất; hành vi chặn là Open decision | Có trong các nguồn nhưng DOC-v2.0 yêu cầu ngăn chặn khấu trừ/tự động phân bổ, BRD/FS v0.1 nói không chặn gán kê khai/lập tờ khai. |
-| Trạng thái nghiệp vụ hóa đơn (tthai) | Kiểm tra trạng thái bất thường của hóa đơn và lưu cảnh báo. | In Scope – đề xuất | Có trong BRD/FS; bảng mã khác nhau giữa DOC-v2.0 và BRD/FS. |
-| XML, chữ ký số, thông tin chủ thể, ngày lập/ngày ký | Đánh giá các tiêu chí có dữ liệu đầu vào; trả tập vi phạm cho kết quả hóa đơn. | In Scope – đề xuất | Có trong BRD/FS; cần chốt chính xác phép kiểm tra và dữ liệu nguồn ở bước 3–5. |
-| Tra cứu thủ công MST | Người dùng nhập một MST, xem kết quả tra cứu và xuất Excel. | In Scope theo BRD/FS hiện tại; cần xác nhận ownership | FS mô tả chức năng; FE có màn /hoa-don/kiem-tra-mst. Cần xác nhận đây là chức năng RISK hay tiện ích dùng chung của INVOIC. |
-| Tra cứu thủ công CMND/CCCD | Người dùng tra cứu một/nhiều mã và xuất Excel. | In Scope theo BRD/FS hiện tại; cần xác nhận ownership và phạm vi dữ liệu | FS/FE có; DOC-v2.0 RISK không thể hiện rõ trong phần baseline đã rà soát. |
-| Ẩn/hiện cảnh báo | Cho phép người dùng ẩn/hiện cảnh báo theo quyền; không thay đổi trạng thái pháp lý/tthai của hóa đơn. | In Scope – đề xuất | BRD/FS có; FE gửi hide_status. Cách thể hiện kết quả sau khi ẩn đang mâu thuẫn giữa nguồn. |
-| Quản lý hóa đơn, đồng bộ hóa đơn, tải/xem/in XML/PDF | RISK sử dụng dữ liệu do luồng hóa đơn cung cấp, không sở hữu các chức năng quản lý và đồng bộ hóa đơn. | Out of Scope; Dependency với INVOIC | Tài liệu FE as-is cho thấy các luồng này thuộc khu vực hóa đơn; BRD/FS RISK lấy hóa đơn đã đồng bộ làm tiền điều kiện. |
-| Gán/hủy kê khai, lập và nộp tờ khai | Không thuộc chức năng xử lý lõi của RISK; RISK chỉ cung cấp thông tin rủi ro để module nghiệp vụ tiêu thụ. | Out of Scope; Dependency với module kê khai/báo cáo | BRD-RISK v0.1 nêu không chặn thao tác. DOC-v2.0 lại có yêu cầu chặn liên quan blacklist; cần PO quyết định trước khi ghi là nguyên tắc. |
-| Báo cáo/tờ khai hiển thị kết quả RISK | Module báo cáo/tờ khai tiêu thụ kết quả RISK; RISK cần cung cấp trạng thái/chi tiết/metadata theo hợp đồng dữ liệu được thống nhất. | Dependency; chưa xác định RISK có sở hữu màn hình hay không | FS mô tả kết quả xuất hiện trên báo cáo/tờ khai; cần xác nhận module sở hữu giao diện và quy tắc hiển thị. |
-| Phát hành/gửi thông báo sai sót (TBSS), tạo hóa đơn điều chỉnh/thay thế | Không đưa vào RISK nếu RISK chỉ phát hiện và liên kết thông tin; các thao tác nghiệp vụ phát hành/xử lý thuộc luồng hóa đơn tương ứng. | Out of Scope; Dependency | FE as-is thể hiện màn TBSS để xem/in thông báo; chưa có căn cứ RISK sở hữu phát hành/gửi TBSS. |
-| Cấu hình danh mục nguồn ngoài (CQT, blacklist 1.500) | RISK sử dụng dữ liệu/danh mục đã được cung cấp; chức năng quản trị nguồn, nhập/cập nhật danh mục cần xác định chủ sở hữu riêng. | Open decision / Dependency | Các nguồn mô tả việc dùng dữ liệu nhưng chưa xác định rõ module/người vận hành chịu trách nhiệm cập nhật. |
+- RISK chỉ thực hiện kiểm tra rủi ro trên **hóa đơn mua vào**.
+- Chiều hóa đơn bán ra nằm ngoài phạm vi kiểm tra RISK theo quyết định này.
+- Với hóa đơn mua vào, quy tắc xác định đối tượng MST đối chiếu và phạm vi từng tiêu chí sẽ được chốt riêng ở các bước tiếp theo; không suy rộng từ quyết định về chiều hóa đơn.
 
-### 2.3. Ranh giới trách nhiệm module – bản đề xuất
+### 2.3. Nội dung chưa chốt
 
-| Thành phần | Trách nhiệm đề xuất | RISK tương tác như thế nào |
-|---|---|---|
-| INVOIC / quản lý hóa đơn | Đồng bộ, lưu trữ, tìm kiếm, xem chi tiết, tải/xem/in XML/PDF; quản lý dữ liệu hóa đơn và trạng thái pháp lý do nguồn hóa đơn cung cấp. | Cung cấp dữ liệu hóa đơn/metadata/XML; nhận kết quả và chi tiết cảnh báo để hiển thị. |
-| RISK | Chạy các phép kiểm tra theo tiêu chí được duyệt; lưu kết quả, chi tiết vi phạm, thời điểm kiểm tra; quản lý trạng thái ẩn/hiện nếu PO xác nhận thuộc RISK. | Là nguồn nghiệp vụ của kết quả đánh giá rủi ro; không tự thay đổi dữ liệu pháp lý gốc của hóa đơn. |
-| Báo cáo / kê khai | Thực hiện nghiệp vụ báo cáo, gán/hủy kê khai, lập tờ khai theo quy tắc của module sở hữu. | Tiêu thụ kết quả RISK để hiển thị/cảnh báo; việc cho phép hay chặn thao tác phải theo quyết định nghiệp vụ riêng. |
-| Dịch vụ/dữ liệu CQT và danh mục rủi ro | Cung cấp thông tin MST, trạng thái NNT, dữ liệu hóa đơn và danh mục DN rủi ro. | RISK truy vấn/đối chiếu; cần xác định chủ sở hữu tích hợp, cập nhật và xử lý lỗi nguồn. |
-| Người dùng kế toán | Tra cứu, xem cảnh báo và thực hiện thao tác được phân quyền. | Tương tác qua màn hình thuộc INVOIC/RISK; quyền và audit cần chốt ở các bước sau. |
+Các nội dung dưới đây chưa được người dùng xác nhận trong bước này, vì vậy **chưa ghi thành quyết định nghiệp vụ**:
+- Phạm vi loại hóa đơn (hóa đơn điện tử thông thường và/hoặc hóa đơn MTT).
+- RISK có được phép chặn thao tác kê khai, khấu trừ hoặc phân bổ hay chỉ cảnh báo.
+- Ownership của chức năng tra cứu MST/CMND/CCCD và thao tác ẩn/hiện cảnh báo.
+- Ranh giới trách nhiệm chi tiết giữa RISK, INVOIC và module báo cáo/kê khai.
+- Chủ thể quản lý, cập nhật dữ liệu CQT và danh sách 1.500 doanh nghiệp.
 
-### 2.4. Các quyết định phạm vi cần PO/đầu mối nghiệp vụ chốt
+### 2.4. Điều kiện tiếp tục Bước 2
 
-| ID | Câu hỏi cần quyết định | Các phương án / nội dung cần chốt | Ảnh hưởng nếu chưa chốt |
-|---|---|---|---|
-| SCOPE-01 | RISK kiểm tra mua vào, bán ra hay cả hai? | (A) Chỉ mua vào theo DOC-v2.0; (B) cả mua vào và bán ra theo BRD/FS v0.1; nếu chọn B, duyệt ma trận tiêu chí theo từng chiều. | Thay đổi phạm vi, dữ liệu đối chiếu, test cases và effort. |
-| SCOPE-02 | RISK hỗ trợ hóa đơn MTT không? | (A) Có, theo ma trận tiêu chí có dữ liệu; (B) không thuộc phạm vi; (C) chỉ hỗ trợ một số tiêu chí. | Ảnh hưởng parsing, dữ liệu đầu vào, ngoại lệ và kết quả kiểm tra. |
-| SCOPE-03 | Blacklist 1.500 DN có được chặn khấu trừ/gán kê khai/tự động phân bổ không? | (A) chỉ cảnh báo, không chặn như BRD-RISK v0.1; (B) chặn như DOC-v2.0; hoặc quy tắc khác được mô tả rõ thao tác nào bị chặn. | Rủi ro nghiệp vụ/pháp lý và ảnh hưởng module kê khai. |
-| SCOPE-04 | Tra cứu MST/CCCD thủ công có thuộc RISK không? | (A) RISK sở hữu; (B) tiện ích dùng chung/INVOIC; xác nhận tra cứu một/nhiều mã, import/export. | Ảnh hưởng ownership, phân quyền, điều hướng và API. |
-| SCOPE-05 | RISK có sở hữu thao tác ẩn/hiện cảnh báo không? | (A) RISK quản lý hide_status; (B) INVOIC sở hữu thao tác nhưng dùng kết quả RISK; chốt module lưu và audit. | Ảnh hưởng mô hình dữ liệu, API và đồng bộ hiển thị. |
-| SCOPE-06 | RISK cung cấp dữ liệu đến báo cáo/tờ khai ở mức nào? | Chốt trường dữ liệu, module hiển thị và liệu có bất kỳ thao tác nào bị chặn hay chỉ hiển thị cảnh báo. | Ảnh hưởng tích hợp và quy tắc gán kê khai/lập tờ khai. |
-| SCOPE-07 | RISK có xử lý chuỗi hóa đơn điều chỉnh/thay thế và TBSS không? | Phân biệt phát hiện/đánh dấu/liên kết tham chiếu với việc tạo, phát hành hoặc gửi thông báo nghiệp vụ. | Nguy cơ mở rộng scope và trùng trách nhiệm với INVOIC/TBSS. |
-| SCOPE-08 | Ai quản lý và cập nhật danh mục 1.500 DN, dữ liệu MST và nguồn CQT? | Xác định module/chủ thể vận hành, tần suất, version, nguồn lỗi và quy trình cập nhật. | Không xác định được trách nhiệm dữ liệu và SLA cập nhật. |
+- [x] Chốt chiều hóa đơn: chỉ mua vào.
+- [ ] Chốt loại hóa đơn được kiểm tra.
+- [ ] Chốt nguyên tắc cảnh báo và quyền chặn thao tác nghiệp vụ.
+- [ ] Chốt phạm vi chức năng tra cứu và ẩn/hiện cảnh báo.
+- [ ] Chốt ranh giới module và trách nhiệm dữ liệu/tích hợp.
 
-### 2.5. Kết luận Bước 2
-
-1. Có thể dùng **phạm vi đề xuất** tại mục 2.2 làm baseline để tiếp tục phân rã nghiệp vụ, nhưng chưa được ghi là phạm vi đã phê duyệt.
-2. Ranh giới tạm thời hợp lý là: **RISK đánh giá và quản lý kết quả rủi ro; INVOIC quản lý vòng đời/dữ liệu hóa đơn; module báo cáo/kê khai thực hiện nghiệp vụ kê khai và tiêu thụ kết quả RISK**. Đây là đề xuất phân định trách nhiệm, cần PO/kiến trúc xác nhận.
-3. Chưa kết luận RISK chỉ mua vào hay cả mua vào/bán ra; chưa kết luận MTT có trong scope; chưa kết luận blacklist có quyền chặn nghiệp vụ; chưa kết luận tra cứu MST/CCCD và ẩn/hiện cảnh báo thuộc module nào.
-4. Không sửa BRD-RISK.md hoặc FS-RISK.md ở bước này. Chỉ cập nhật tài liệu thống nhất để ghi nhận baseline và các quyết định mở.
-
-### 2.6. Điều kiện đóng Bước 2
-
-- [ ] PO/đầu mối nghiệp vụ xác nhận chiều hóa đơn và loại hóa đơn.
-- [ ] PO xác nhận quyền chặn/không chặn đối với blacklist 1.500 DN, nêu chính xác thao tác bị ảnh hưởng.
-- [ ] PO/BA/Dev xác nhận ownership của tra cứu MST/CCCD và ẩn/hiện cảnh báo.
-- [ ] PO/kiến trúc xác nhận ranh giới RISK – INVOIC – Báo cáo/Kê khai.
-- [ ] Xác định chủ sở hữu cập nhật dữ liệu CQT và danh mục 1.500 DN.
-
+**Nguyên tắc cập nhật:** Chỉ bổ sung một dòng vào mục 2.1 sau khi người dùng xác nhận rõ quyết định tương ứng. Không ghi phương án đề xuất hoặc câu hỏi chưa trả lời vào mục quyết định đã chốt.
