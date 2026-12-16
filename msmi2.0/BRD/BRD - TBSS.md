@@ -18,7 +18,8 @@
 |Ngày|M/S/X|Nội dung sửa đổi|Người sửa đổi|Phiên bản|
 |---|---|---|---|---|
 |28/11/2026|M|Tạo mới tài liệu BRD phân hệ TBSS||v0.1 – Draft|
-|16/12/2026|S|Cập nhật phạm vi điều hướng từ số hóa đơn trên thông báo 04/SS sang INVOIC; thống nhất các quy tắc nghiệp vụ và tài liệu tham chiếu||v0.2 – Draft|
+|16/12/2026|S|Cập nhật điều hướng từ số hóa đơn sang INVOIC; làm rõ dữ liệu liên kết 04/SS do TBSS quản lý để INVOIC truy xuất||v0.2 – Draft|
+|16/12/2026|S|Làm rõ dữ liệu liên kết 04/SS phục vụ INVOIC truy xuất; bỏ thuật ngữ `tbssRefId` khỏi bảng thuật ngữ||v0.3 – Draft|
 
 ---
 
@@ -84,7 +85,6 @@
 |dshdon|Danh sách hóa đơn được kê khai trong thông báo 04/SS.|
 |Bộ khóa liên kết hóa đơn|MST người bán trên hóa đơn, ký hiệu mẫu hóa đơn, ký hiệu hóa đơn và số hóa đơn.|
 |type|Trường phân loại hóa đơn trong dữ liệu INVOIC; purchase và purchase_sco được dùng để nhận diện hóa đơn mua vào theo quy tắc phân loại đã chốt.|
-|tbssRefId|Tên trường tham chiếu thông báo 04/SS trong dữ liệu liên kết.|
 
 # 4. Luồng nghiệp vụ
 
@@ -157,7 +157,7 @@ flowchart TD
 |TBSS-BR-004|Danh sách Mua vào và Bán ra chỉ hiển thị thông báo đã được phân loại theo chiều tương ứng. Thông báo chưa xác định được chiều được bảo toàn trong dữ liệu tiếp nhận nhưng không tự gán vào một trong hai danh sách. Thông báo đã phân loại nhưng chưa liên kết được hóa đơn vẫn hiển thị theo chiều đã phân loại.|
 |TBSS-BR-005|Hệ thống hỗ trợ hai cơ chế đồng bộ 04/SS: (a) đồng bộ tự động sau khi hóa đơn được đồng bộ về hệ thống, trong đó TBSS tiếp nhận dữ liệu 04/SS được chuyển sang, không gửi yêu cầu đồng bộ 04/SS; (b) đồng bộ thủ công do người dùng khởi tạo tại màn hình TBSS, trong đó TBSS gửi yêu cầu và khoảng thời gian cần đồng bộ sang SYNC. Với cơ chế thủ công, SYNC chịu trách nhiệm kết nối CQT, gửi yêu cầu, nhận dữ liệu/phản hồi, lưu XML gốc và xử lý thông báo trùng. Trong cả hai cơ chế, TBSS thực hiện phân loại chiều và liên kết hóa đơn; TBSS không trực tiếp gọi API CQT.|
 |TBSS-BR-006|Khi thông báo 04/SS mới được tiếp nhận, TBSS tìm kiếm hóa đơn đã tồn tại theo từng dòng thông báo, sử dụng bộ khóa (MST người bán trên hóa đơn, ký hiệu mẫu hóa đơn, ký hiệu hóa đơn, số hóa đơn).|
-|TBSS-BR-007|Khi tìm thấy hóa đơn phù hợp, hệ thống ghi nhận quan hệ liên kết giữa dòng hóa đơn trong thông báo 04/SS và hóa đơn tương ứng để INVOIC có thể truy xuất. Dòng không tìm thấy hóa đơn thì để trống liên kết; việc không liên kết được một dòng không làm mất thông báo hoặc các liên kết của dòng khác.|
+|TBSS-BR-007|Khi tìm thấy hóa đơn phù hợp, TBSS ghi nhận và quản lý quan hệ liên kết giữa từng dòng hóa đơn trong thông báo 04/SS và hóa đơn gốc tương ứng. INVOIC truy xuất thông tin 04/SS liên quan đến hóa đơn gốc từ dữ liệu liên kết do TBSS quản lý để phục vụ hiển thị tại màn hình chi tiết hóa đơn. Dữ liệu truy xuất gồm cờ `hasTbss` (true khi hóa đơn có ít nhất một thông báo 04/SS liên kết) và danh sách `tbssInfo` (mỗi phần tử gồm thông tin định danh thông báo, `tchat`, `lydo`, `ngaytb`; `tchat` chỉ có giá trị theo dữ liệu nguồn của phiên bản 2.0.0). Dòng không tìm thấy hóa đơn thì để trống liên kết; việc không liên kết được một dòng không làm mất thông báo hoặc các liên kết của dòng khác.|
 |TBSS-BR-008|Hệ thống hỗ trợ ba phiên bản thông điệp 04/SS: 2.0.0, 2.1.0 và 2.1.1. Phân nhóm giao diện theo PBan, không theo ngày lập thông báo hoặc ngày đồng bộ. Danh sách TBSS có hai tab: “04/SS – Định dạng mới (2.1.0, 2.1.1)” và “04/SS – Định dạng cũ (2.0.0)”; tab định dạng mới là tab mặc định. Hai tab dùng chung module và dữ liệu nghiệp vụ nền, không tạo hai quy trình đồng bộ hoặc hai kho dữ liệu riêng.|
 |TBSS-BR-009|Đối với thông báo có PBan = 2.0.0, tính chất thông báo được đọc từ TCTBao/TChat: 1 – Hủy; 2 – Điều chỉnh; 3 – Thay thế; 4 – Giải trình. Loai là trường riêng, không thay thế cho TCTBao/TChat.|
 |TBSS-BR-010|Đối với PBan = 2.1.0 hoặc 2.1.1, không có TCTBao/TChat theo cấu trúc 2.0.0. Không suy diễn tính chất Hủy/Điều chỉnh/Thay thế/Giải trình từ trường Loai; ý nghĩa Loai phải được đọc theo đặc tả đúng phiên bản. Mapping chi tiết Loai của 2.1.0 và 2.1.1 chỉ được chốt khi có đặc tả XML/XSD chính thức.|
