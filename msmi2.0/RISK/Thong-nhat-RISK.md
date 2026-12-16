@@ -423,7 +423,7 @@ Chỉ coi là sẵn sàng khi có đủ các đầu ra tối thiểu sau:
 | SCOPE-04 | Hành động sau khi kế toán trưởng xác nhận | **Sau khi kế toán trưởng xác nhận, hóa đơn đủ điều kiện được đưa vào tờ khai; kế toán viên phải tải lại trang và thực hiện lại thao tác lập tờ khai vì lần lập trước chưa được lưu.** | Người dùng mô tả và xác nhận quy trình tại phiên làm việc ngày 16/12/2026. | Đã chốt |
 | SCOPE-05 | Thông tin lưu vết xác nhận của kế toán trưởng | **Lưu người xác nhận và thời điểm xác nhận.** | Người dùng chọn phương án A tại phiên làm việc ngày 16/12/2026. | Đã chốt |
 | SCOPE-06 | Gán hóa đơn vào kỳ kê khai | **Hóa đơn thuộc danh sách 1.500 doanh nghiệp vẫn được phép gán vào kỳ kê khai; chỉ không được đưa vào tờ khai 01/GTGT khi chưa được kế toán trưởng xác nhận.** | Người dùng điều chỉnh và xác nhận lại tại phiên làm việc ngày 16/12/2026. | Đã chốt |
-| SCOPE-07 | Lập và lưu tờ khai 01/GTGT | **Khi người dùng chọn thông tin lập tờ khai, hệ thống lấy các hóa đơn và tính toán, đồng thời thông báo nếu còn hóa đơn thuộc danh sách 1.500 doanh nghiệp chưa được kế toán trưởng xác nhận. Kế toán viên vẫn được lập/kiểm tra tờ khai nhưng khi nhấn Lưu, hệ thống phải kiểm tra lại; chỉ cho lưu khi không còn hóa đơn thuộc danh sách này chưa được xác nhận.** | Người dùng mô tả và xác nhận quy trình tại phiên làm việc ngày 16/12/2026. | Đã chốt |
+| SCOPE-07 | Lập và lưu tờ khai 01/GTGT | **Khi người dùng chọn thông tin lập tờ khai, hệ thống lấy các hóa đơn và tính toán; nếu còn hóa đơn thuộc danh sách 1.500 doanh nghiệp chưa được kế toán trưởng xác nhận thì thông báo và hiển thị danh sách cụ thể các hóa đơn đó. Kế toán viên vẫn được lập/kiểm tra tờ khai nhưng khi nhấn Lưu, hệ thống phải kiểm tra lại; chỉ cho lưu khi không còn hóa đơn thuộc danh sách này chưa được xác nhận.** | Người dùng mô tả và xác nhận quy trình tại phiên làm việc ngày 16/12/2026. | Đã chốt |
 
 ### 2.2. Phạm vi áp dụng của quyết định
 
@@ -433,7 +433,7 @@ Chỉ coi là sẵn sàng khi có đủ các đầu ra tối thiểu sau:
 - Với hóa đơn thuộc **danh sách 1.500 doanh nghiệp**, nếu chưa được **kế toán trưởng xác nhận** thì không được đưa vào tờ khai 01/GTGT.
 - Sau khi kế toán trưởng xác nhận, hóa đơn được phép đưa vào tờ khai 01/GTGT.
 - Hóa đơn thuộc **danh sách 1.500 doanh nghiệp vẫn được phép gán vào kỳ kê khai**; việc gán kỳ không đồng nghĩa với được đưa hóa đơn vào tờ khai 01/GTGT.
-- Khi người dùng chọn thông tin lập tờ khai, hệ thống lấy các hóa đơn và tính toán; nếu còn hóa đơn thuộc danh sách 1.500 doanh nghiệp chưa được kế toán trưởng xác nhận thì thông báo cho người dùng.
+- Khi người dùng chọn thông tin lập tờ khai, hệ thống lấy các hóa đơn và tính toán; nếu còn hóa đơn thuộc danh sách 1.500 doanh nghiệp chưa được kế toán trưởng xác nhận thì thông báo và **hiển thị danh sách cụ thể các hóa đơn đó**.
 - Kế toán viên vẫn được lập/kiểm tra tờ khai. Khi nhấn **Lưu**, hệ thống kiểm tra lại và chỉ cho lưu nếu không còn hóa đơn thuộc danh sách 1.500 doanh nghiệp chưa được xác nhận.
 - Sau khi kế toán trưởng xác nhận các hóa đơn còn thiếu, kế toán viên phải tải lại trang và thực hiện lại thao tác lập tờ khai; lần lập trước chưa được lưu.
 
