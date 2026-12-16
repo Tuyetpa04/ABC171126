@@ -429,6 +429,7 @@ Chỉ coi là sẵn sàng khi có đủ các đầu ra tối thiểu sau:
 | SCOPE-10 | Thao tác tra cứu MST/CMND/CCCD | **Giữ đầy đủ các thao tác hiện tại: nhập một mã, tra cứu, import Excel để tra cứu nhiều mã và xuất Excel. Tra cứu nhiều mã bắt buộc thực hiện bằng import Excel, không hỗ trợ nhập tay nhiều mã.** | Người dùng xác nhận và làm rõ tại phiên làm việc ngày 16/12/2026. | Đã chốt |
 | SCOPE-11 | Xử lý mã trùng khi import Excel tra cứu nhiều MST/CMND/CCCD | **Hệ thống tự động loại bỏ mã trùng trong file Excel trước khi thực hiện tra cứu.** | Người dùng xác nhận tại phiên làm việc ngày 16/12/2026. | Đã chốt |
 | SCOPE-12 | Nội dung file Excel kết quả tra cứu | **File Excel xuất ra là danh sách tất cả thông tin tra cứu thành công.** | Người dùng xác nhận tại phiên làm việc ngày 16/12/2026. | Đã chốt |
+| SCOPE-13 | Mã tra cứu không thành công trong file Excel kết quả | **Không đưa các mã tra cứu không thành công (không tìm thấy hoặc lỗi tra cứu) vào file Excel kết quả.** | Người dùng xác nhận tại phiên làm việc ngày 16/12/2026. | Đã chốt |
 
 ### 2.2. Phạm vi áp dụng của quyết định
 
@@ -442,6 +443,7 @@ Chỉ coi là sẵn sàng khi có đủ các đầu ra tối thiểu sau:
 - Danh sách hóa đơn chưa được xác nhận chỉ cần hiển thị thông tin nhận diện hóa đơn; không cần hiển thị trạng thái xác nhận riêng hoặc người đã xác nhận. Thông tin người xác nhận và thời điểm xác nhận vẫn được lưu theo SCOPE-05.
 - Khi import Excel để tra cứu nhiều MST/CMND/CCCD, hệ thống tự động loại bỏ các mã trùng trước khi thực hiện tra cứu.
 - File Excel kết quả xuất ra là danh sách tất cả thông tin tra cứu thành công.
+- Các mã tra cứu không thành công (không tìm thấy hoặc lỗi tra cứu) không được đưa vào file Excel kết quả.
 - Kế toán viên vẫn được lập/kiểm tra tờ khai. Khi nhấn **Lưu**, hệ thống kiểm tra lại và chỉ cho lưu nếu không còn hóa đơn thuộc danh sách 1.500 doanh nghiệp chưa được xác nhận.
 - Sau khi kế toán trưởng xác nhận các hóa đơn còn thiếu, kế toán viên phải tải lại trang và thực hiện lại thao tác lập tờ khai; lần lập trước chưa được lưu.
 
