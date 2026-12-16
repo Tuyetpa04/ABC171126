@@ -429,7 +429,7 @@ Chỉ coi là sẵn sàng khi có đủ các đầu ra tối thiểu sau:
 | SCOPE-10 | Thao tác tra cứu MST/CMND/CCCD | **Giữ đầy đủ các thao tác hiện tại: nhập một mã, tra cứu, import Excel để tra cứu nhiều mã và xuất Excel. Tra cứu nhiều mã bắt buộc thực hiện bằng import Excel, không hỗ trợ nhập tay nhiều mã.** | Người dùng xác nhận và làm rõ tại phiên làm việc ngày 16/12/2026. | Đã chốt |
 | SCOPE-11 | Xử lý mã trùng khi import Excel tra cứu nhiều MST/CMND/CCCD | **Hệ thống tự động loại bỏ mã trùng trong file Excel trước khi thực hiện tra cứu.** | Người dùng xác nhận tại phiên làm việc ngày 16/12/2026. | Đã chốt |
 | SCOPE-12 | Nội dung file Excel kết quả tra cứu | **File Excel xuất ra là danh sách tất cả thông tin tra cứu thành công.** | Người dùng xác nhận tại phiên làm việc ngày 16/12/2026. | Đã chốt |
-| SCOPE-13 | Mã tra cứu không thành công trong file Excel kết quả | **Không đưa các mã tra cứu không thành công (không tìm thấy hoặc lỗi tra cứu) vào file Excel kết quả.** | Người dùng xác nhận tại phiên làm việc ngày 16/12/2026. | Đã chốt |
+| SCOPE-13 | Nội dung xuất Excel kết quả tra cứu | **Khi xuất Excel, xuất đầy đủ các trường thông tin và tất cả các dòng có trong danh sách kết quả tra cứu trên màn hình; không lọc bỏ dòng theo tình trạng tra cứu.** | Người dùng điều chỉnh và xác nhận tại phiên làm việc ngày 16/12/2026. | Đã chốt |
 | SCOPE-14 | Thông báo khi tra cứu một mã không tìm thấy dữ liệu | **Màn hình hiển thị thông báo “Không tìm thấy dữ liệu” khi tra cứu một mã MST hoặc CMND/CCCD mà không tìm thấy thông tin.** | Người dùng xác nhận tại phiên làm việc ngày 16/12/2026. | Đã chốt |
 | SCOPE-15 | Thông báo khi tra cứu một mã gặp lỗi kỹ thuật | **Màn hình hiển thị thông báo riêng “Tra cứu thất bại, vui lòng thử lại” khi dịch vụ tra cứu gặp lỗi kỹ thuật hoặc không phản hồi.** | Người dùng xác nhận tại phiên làm việc ngày 16/12/2026. | Đã chốt |
 | SCOPE-16 | Tiếp tục tra cứu Excel khi một số mã gặp lỗi kỹ thuật | **Khi tra cứu nhiều mã bằng Excel, nếu một số mã gặp lỗi kỹ thuật thì hệ thống vẫn tiếp tục tra cứu các mã còn lại.** | Người dùng xác nhận tại phiên làm việc ngày 16/12/2026. | Đã chốt |
@@ -440,6 +440,7 @@ Chỉ coi là sẵn sàng khi có đủ các đầu ra tối thiểu sau:
 | SCOPE-21 | Xử lý mã số thuế không đúng định dạng trong Excel | **Không bỏ qua mã số thuế không hợp lệ. Ghi trạng thái “Mã số thuế không hợp lệ” vào cột “Tình trạng” và hiển thị màu vàng.** | Người dùng xác nhận tại phiên làm việc ngày 16/12/2026. | Đã chốt |
 | SCOPE-22 | Xử lý CMND/CCCD không đúng định dạng trong Excel | **Không bỏ qua mã CMND/CCCD không hợp lệ. Ghi trạng thái “Số CMND/CCCD không hợp lệ” vào cột “Tình trạng” và hiển thị màu vàng.** | Người dùng xác nhận tại phiên làm việc ngày 16/12/2026. | Đã chốt |
 | SCOPE-23 | Xuất Excel các mã không hợp lệ | **Khi xuất Excel kết quả tra cứu, giữ lại các dòng có mã số thuế hoặc CMND/CCCD không hợp lệ và giữ nguyên trạng thái tương ứng trong cột “Tình trạng”.** | Người dùng xác nhận tại phiên làm việc ngày 16/12/2026. | Đã chốt |
+| SCOPE-24 | Trạng thái mã hợp lệ nhưng tra cứu không có dữ liệu | **Ghi “Chưa có thông tin” vào cột “Tình trạng” và hiển thị màu vàng; dòng này vẫn nằm trong danh sách kết quả tra cứu.** | Người dùng xác nhận tại phiên làm việc ngày 16/12/2026. | Đã chốt |
 
 ### 2.2. Phạm vi áp dụng của quyết định
 
@@ -457,9 +458,9 @@ Chỉ coi là sẵn sàng khi có đủ các đầu ra tối thiểu sau:
 - Không bỏ qua mã số thuế không hợp lệ; ghi “Mã số thuế không hợp lệ” vào cột “Tình trạng” và hiển thị màu vàng.
 - Không bỏ qua mã CMND/CCCD không hợp lệ; ghi “Số CMND/CCCD không hợp lệ” vào cột “Tình trạng” và hiển thị màu vàng.
 - Khi xuất Excel kết quả tra cứu, giữ lại các dòng có mã số thuế hoặc CMND/CCCD không hợp lệ và giữ nguyên trạng thái tương ứng trong cột “Tình trạng”.
-- File Excel kết quả xuất ra là danh sách tất cả thông tin tra cứu thành công.
+- Khi xuất Excel, xuất đầy đủ các trường thông tin và tất cả các dòng có trong danh sách kết quả tra cứu trên màn hình; không lọc bỏ dòng theo tình trạng tra cứu.
 - File Excel kết quả được xuất theo đúng thứ tự của danh sách kết quả tra cứu trên màn hình.
-- Các mã tra cứu không thành công (không tìm thấy hoặc lỗi tra cứu) không được đưa vào file Excel kết quả.
+- Với mã hợp lệ nhưng tra cứu không có dữ liệu, ghi “Chưa có thông tin” vào cột “Tình trạng”, hiển thị màu vàng và giữ dòng trong danh sách kết quả.
 - Khi tra cứu một mã MST hoặc CMND/CCCD mà không tìm thấy thông tin, màn hình hiển thị thông báo “Không tìm thấy dữ liệu”.
 - Khi tra cứu một mã gặp lỗi kỹ thuật hoặc dịch vụ tra cứu không phản hồi, màn hình hiển thị thông báo riêng “Tra cứu thất bại, vui lòng thử lại”.
 - Khi tra cứu nhiều mã bằng Excel, lỗi kỹ thuật ở một số mã không làm dừng toàn bộ lượt tra cứu; hệ thống tiếp tục tra cứu các mã còn lại.
