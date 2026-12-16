@@ -422,6 +422,7 @@ Chỉ coi là sẵn sàng khi có đủ các đầu ra tối thiểu sau:
 | SCOPE-03 | Xử lý hóa đơn thuộc danh sách 1.500 doanh nghiệp | **Không tự động phân bổ hóa đơn vào chỉ tiêu khấu trừ của tờ khai 01/GTGT cho đến khi kế toán trưởng xác nhận.** | Người dùng xác nhận tại phiên làm việc ngày 16/12/2026. | Đã chốt |
 | SCOPE-04 | Hành động sau khi kế toán trưởng xác nhận | **Chỉ gỡ trạng thái chặn; kế toán vẫn phải tự thực hiện phân bổ hóa đơn vào chỉ tiêu khấu trừ của tờ khai 01/GTGT.** | Người dùng xác nhận tại phiên làm việc ngày 16/12/2026. | Đã chốt |
 | SCOPE-05 | Thông tin lưu vết xác nhận của kế toán trưởng | **Lưu người xác nhận và thời điểm xác nhận.** | Người dùng chọn phương án A tại phiên làm việc ngày 16/12/2026. | Đã chốt |
+| SCOPE-06 | Chặn thao tác gán hóa đơn vào kỳ kê khai | **Đối với hóa đơn thuộc danh sách 1.500 doanh nghiệp, chặn thao tác gán hóa đơn vào kỳ kê khai cho đến khi kế toán trưởng xác nhận.** | Người dùng xác nhận tại phiên làm việc ngày 16/12/2026. | Đã chốt |
 
 ### 2.2. Phạm vi áp dụng của quyết định
 
@@ -430,7 +431,8 @@ Chỉ coi là sẵn sàng khi có đủ các đầu ra tối thiểu sau:
 - Việc MTT thiếu trường dữ liệu nào, tiêu chí nào được áp dụng/bỏ qua và cách tổng hợp kết quả sẽ được chốt riêng ở các bước nghiệp vụ tiếp theo; quyết định này chưa xác nhận chi tiết xử lý đó.
 - Với hóa đơn thuộc **danh sách 1.500 doanh nghiệp**, hệ thống **không tự động phân bổ** hóa đơn vào chỉ tiêu khấu trừ của tờ khai 01/GTGT cho đến khi **kế toán trưởng xác nhận**.
 - Sau khi kế toán trưởng xác nhận, hệ thống **chỉ gỡ trạng thái chặn**; kế toán vẫn phải **tự thực hiện thao tác phân bổ** hóa đơn vào chỉ tiêu khấu trừ của tờ khai 01/GTGT.
-- Quyết định hiện tại chốt điểm kiểm soát đối với tự động phân bổ; chưa suy rộng thành quy tắc khóa các thao tác khác như gán kê khai hoặc lập tờ khai.
+- Với hóa đơn thuộc **danh sách 1.500 doanh nghiệp**, hệ thống **chặn thao tác gán hóa đơn vào kỳ kê khai** cho đến khi **kế toán trưởng xác nhận**.
+- Việc chặn thao tác lập tờ khai hoặc các thao tác khác chưa được xác nhận trong các quyết định hiện tại.
 
 ### 2.3. Nội dung chưa chốt
 
@@ -446,7 +448,8 @@ Các nội dung dưới đây chưa được người dùng xác nhận trong b�
 - [x] Chốt loại hóa đơn: hóa đơn điện tử thông thường và hóa đơn MTT.
 - [x] Chốt nguyên tắc không tự động phân bổ vào chỉ tiêu khấu trừ 01/GTGT đối với hóa đơn thuộc danh sách 1.500 cho đến khi kế toán trưởng xác nhận.
 - [x] Chốt lưu người xác nhận và thời điểm kế toán trưởng xác nhận.
-- [ ] Làm rõ các thao tác khác có bị chặn hay không (ví dụ: gán kê khai, lập tờ khai).
+- [x] Chốt chặn thao tác gán hóa đơn vào kỳ kê khai đối với hóa đơn thuộc danh sách 1.500 cho đến khi kế toán trưởng xác nhận.
+- [ ] Làm rõ thao tác lập tờ khai có bị chặn hay không.
 - [ ] Chốt phạm vi chức năng tra cứu và ẩn/hiện cảnh báo.
 - [ ] Chốt ranh giới module và trách nhiệm dữ liệu/tích hợp.
 
