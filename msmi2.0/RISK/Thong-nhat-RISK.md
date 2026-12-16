@@ -17,7 +17,7 @@
 | Bước | Nội dung | Trạng thái | Người phụ trách | Ngày chốt / Biên bản |
 |---|---|---|---|---|
 | 1 | Rà soát nguồn và căn cứ | ◐ Đã rà soát nguồn hiện có; còn thiếu nguồn gốc/backend | BA | 16/12/2026 |
-| 2 | Chốt phạm vi RISK | ☐ Chưa làm | | |
+| 2 | Chốt phạm vi RISK | ◐ Đã lập phạm vi đề xuất; chờ PO/đầu mối xác nhận 8 quyết định | BA | 16/12/2026 |
 | 3 | Chốt danh mục tiêu chí kiểm tra | ☐ Chưa làm | | |
 | 4 | Chốt kết quả kiểm tra và cách tổng hợp | ☐ Chưa làm | | |
 | 5 | Chốt dữ liệu đầu vào và quy tắc đối chiếu | ☐ Chưa làm | | |
