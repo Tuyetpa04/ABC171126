@@ -20,6 +20,7 @@
 |28/11/2026|M|Tạo mới tài liệu BRD phân hệ TBSS||v0.1 – Draft|
 |16/12/2026|S|Cập nhật điều hướng từ số hóa đơn sang INVOIC; làm rõ dữ liệu liên kết 04/SS do TBSS quản lý để INVOIC truy xuất||v0.2 – Draft|
 |16/12/2026|S|Làm rõ dữ liệu liên kết 04/SS phục vụ INVOIC truy xuất; bỏ thuật ngữ `tbssRefId` khỏi bảng thuật ngữ||v0.3 – Draft|
+|16/12/2026|S|Làm rõ BR-010: Loại thông báo trên màn hình định dạng mới được ánh xạ từ trường XML Loai thành Thông báo/Giải trình||v0.4 – Draft|
 
 ---
 
@@ -160,7 +161,7 @@ flowchart TD
 |TBSS-BR-007|Khi tìm thấy hóa đơn phù hợp, TBSS ghi nhận và quản lý quan hệ liên kết giữa từng dòng hóa đơn trong thông báo 04/SS và hóa đơn gốc tương ứng. INVOIC truy xuất thông tin 04/SS liên quan đến hóa đơn gốc từ dữ liệu liên kết do TBSS quản lý để phục vụ hiển thị tại màn hình chi tiết hóa đơn. Dữ liệu truy xuất gồm cờ `hasTbss` (true khi hóa đơn có ít nhất một thông báo 04/SS liên kết) và danh sách `tbssInfo` (mỗi phần tử gồm thông tin định danh thông báo, `tchat`, `lydo`, `ngaytb`; `tchat` chỉ có giá trị theo dữ liệu nguồn của phiên bản 2.0.0). Dòng không tìm thấy hóa đơn thì để trống liên kết; việc không liên kết được một dòng không làm mất thông báo hoặc các liên kết của dòng khác.|
 |TBSS-BR-008|Hệ thống hỗ trợ ba phiên bản thông điệp 04/SS: 2.0.0, 2.1.0 và 2.1.1. Phân nhóm giao diện theo PBan, không theo ngày lập thông báo hoặc ngày đồng bộ. Danh sách TBSS có hai tab: “04/SS – Định dạng mới (2.1.0, 2.1.1)” và “04/SS – Định dạng cũ (2.0.0)”; tab định dạng mới là tab mặc định. Hai tab dùng chung module và dữ liệu nghiệp vụ nền, không tạo hai quy trình đồng bộ hoặc hai kho dữ liệu riêng.|
 |TBSS-BR-009|Đối với thông báo có PBan = 2.0.0, tính chất thông báo được đọc từ TCTBao/TChat: 1 – Hủy; 2 – Điều chỉnh; 3 – Thay thế; 4 – Giải trình. Loai là trường riêng, không thay thế cho TCTBao/TChat.|
-|TBSS-BR-010|Đối với PBan = 2.1.0 hoặc 2.1.1, không có TCTBao/TChat theo cấu trúc 2.0.0. Không suy diễn tính chất Hủy/Điều chỉnh/Thay thế/Giải trình từ trường Loai; ý nghĩa Loai phải được đọc theo đặc tả đúng phiên bản. Mapping chi tiết Loai của 2.1.0 và 2.1.1 chỉ được chốt khi có đặc tả XML/XSD chính thức.|
+|TBSS-BR-010|Đối với PBan = 2.1.0 hoặc 2.1.1, không có TCTBao/TChat theo cấu trúc 2.0.0. Trường XML `Loai` được ánh xạ để xác định **Loại thông báo** trên màn hình định dạng mới với hai giá trị hiển thị: **Thông báo** và **Giải trình**. Không sử dụng trường `Loai` để suy diễn tính chất Hủy/Điều chỉnh/Thay thế/Giải trình của định dạng cũ. Quy tắc ánh xạ giá trị XML `Loai` sang hai giá trị hiển thị được áp dụng theo đặc tả XML/XSD tương ứng của từng phiên bản 2.1.0 và 2.1.1.|
 |TBSS-BR-011|XML gốc của thông báo phải được bảo toàn cùng thông tin phiên bản PBan. Hệ thống nhận diện phiên bản từ PBan và lựa chọn cách kết xuất bản in phù hợp: 2.0.0 theo cấu trúc/mẫu tương ứng 2.0.0; 2.1.0 và 2.1.1 theo cấu trúc/mẫu tương ứng nhóm 2.1.x. Việc chuẩn hóa dữ liệu không được làm mất hoặc thay đổi ý nghĩa XML nguồn.|
 |TBSS-BR-012|Trạng thái phản hồi CQT được tiếp nhận theo dữ liệu trạng thái SYNC cung cấp. Mapping giữa các trường ttxly, kqtnhan và nhãn hiển thị gồm Tiếp nhận, Không tiếp nhận, Thông tin chung lỗi theo mapping trạng thái đã được xác nhận của hệ thống.|
 |TBSS-BR-013|Một hóa đơn có thể liên kết với nhiều thông báo 04/SS.|
