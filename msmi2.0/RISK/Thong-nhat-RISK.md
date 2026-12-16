@@ -434,6 +434,7 @@ Chỉ coi là sẵn sàng khi có đủ các đầu ra tối thiểu sau:
 | SCOPE-15 | Thông báo khi tra cứu một mã gặp lỗi kỹ thuật | **Màn hình hiển thị thông báo riêng “Tra cứu thất bại, vui lòng thử lại” khi dịch vụ tra cứu gặp lỗi kỹ thuật hoặc không phản hồi.** | Người dùng xác nhận tại phiên làm việc ngày 16/12/2026. | Đã chốt |
 | SCOPE-16 | Tiếp tục tra cứu Excel khi một số mã gặp lỗi kỹ thuật | **Khi tra cứu nhiều mã bằng Excel, nếu một số mã gặp lỗi kỹ thuật thì hệ thống vẫn tiếp tục tra cứu các mã còn lại.** | Người dùng xác nhận tại phiên làm việc ngày 16/12/2026. | Đã chốt |
 | SCOPE-17 | Thông tin tổng kết sau tra cứu Excel | **Sau khi tra cứu nhiều mã bằng Excel, màn hình chỉ hiển thị tổng số MST trong danh sách kết quả; không hiển thị các số liệu tổng kết phân loại khác.** | Người dùng xác nhận tại phiên làm việc ngày 16/12/2026. | Đã chốt |
+| SCOPE-18 | Thứ tự dữ liệu trong file Excel kết quả tra cứu | **File Excel kết quả được xuất theo đúng thứ tự của danh sách kết quả tra cứu trên màn hình.** | Người dùng xác nhận tại phiên làm việc ngày 16/12/2026. | Đã chốt |
 
 ### 2.2. Phạm vi áp dụng của quyết định
 
@@ -447,6 +448,7 @@ Chỉ coi là sẵn sàng khi có đủ các đầu ra tối thiểu sau:
 - Danh sách hóa đơn chưa được xác nhận chỉ cần hiển thị thông tin nhận diện hóa đơn; không cần hiển thị trạng thái xác nhận riêng hoặc người đã xác nhận. Thông tin người xác nhận và thời điểm xác nhận vẫn được lưu theo SCOPE-05.
 - Khi import Excel để tra cứu nhiều MST/CMND/CCCD, hệ thống tự động loại bỏ các mã trùng trước khi thực hiện tra cứu.
 - File Excel kết quả xuất ra là danh sách tất cả thông tin tra cứu thành công.
+- File Excel kết quả được xuất theo đúng thứ tự của danh sách kết quả tra cứu trên màn hình.
 - Các mã tra cứu không thành công (không tìm thấy hoặc lỗi tra cứu) không được đưa vào file Excel kết quả.
 - Khi tra cứu một mã MST hoặc CMND/CCCD mà không tìm thấy thông tin, màn hình hiển thị thông báo “Không tìm thấy dữ liệu”.
 - Khi tra cứu một mã gặp lỗi kỹ thuật hoặc dịch vụ tra cứu không phản hồi, màn hình hiển thị thông báo riêng “Tra cứu thất bại, vui lòng thử lại”.
