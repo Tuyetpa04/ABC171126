@@ -21,6 +21,7 @@
 |v0.2|16/12/2026|Cập nhật theo BRD: điều hướng từ số hóa đơn trên thông báo 04/SS sang màn hình chi tiết hóa đơn gốc tại INVOIC; thống nhất phạm vi và tiêu chí nghiệm thu|BA|Draft|
 |v0.3|16/12/2026|Làm rõ dữ liệu liên kết 04/SS do TBSS quản lý để INVOIC truy xuất; bỏ khai báo thuật ngữ `tbssRefId`|BA|Draft|
 |v0.4|16/12/2026|Tách đặc tả bộ lọc và cột danh sách FR-001 theo định dạng cũ/mới; làm rõ Tính chất và Loại thông báo|BA|Draft|
+|v0.5|16/12/2026|Làm rõ FR-001 là Danh sách 04/SS theo từng hóa đơn; mỗi dòng tương ứng một hóa đơn trong dshdon|BA|Draft|
 
 ---
 
@@ -80,23 +81,23 @@
 
 ## 2.1. TBSS-UC-001
 
-### TBSS-FR-001 – Tra cứu danh sách thông báo 04/SS
+### TBSS-FR-001 – Tra cứu Danh sách 04/SS theo từng hóa đơn
 
 |Thuộc tính|Mô tả chi tiết|
 |---|---|
 |**Mã chức năng**|TBSS-FR-001|
-|**Tên chức năng**|Tra cứu danh sách thông báo 04/SS|
-|**Mô tả ngắn**|Tra cứu thông báo 04/SS đã tiếp nhận theo tài khoản thuế, loại hóa đơn (Mua vào/Bán ra), ngày thông báo và nhóm phiên bản.|
+|**Tên chức năng**|Tra cứu Danh sách 04/SS theo từng hóa đơn|
+|**Mô tả ngắn**|Tra cứu danh sách 04/SS theo từng hóa đơn đã được kê khai trong thông báo 04/SS, theo tài khoản thuế, loại hóa đơn (Mua vào/Bán ra), ngày thông báo và nhóm phiên bản. Mỗi dòng kết quả tương ứng một hóa đơn trong `dshdon`; một thông báo có nhiều hóa đơn thì hiển thị thành nhiều dòng.|
 |**Trigger**|EU mở menu Quản lý hóa đơn → Thông báo hóa đơn sai sót (04/SS).|
 |**Vai trò / Quyền hạn**|EU đã đăng nhập và có quyền truy cập dữ liệu tài khoản thuế.|
 |**Pre-conditions**|EU có tài khoản thuế; thông báo đã được SYNC cung cấp và TBSS tiếp nhận.|
-|**Luồng chính**|**Bước 1:** EU truy cập màn hình.  <br>**Bước 2:** Hệ thống nạp tài khoản thuế.  <br>**Bước 3:** Hiển thị hai màn hình/tab tra cứu theo phiên bản: “04/SS – Định dạng mới (2.1.0, 2.1.1)” và “04/SS – Định dạng cũ (2.0.0)”; định dạng mới mặc định.  <br>**Bước 4:** Mặc định hiển thị chiều Bán ra; EU có thể chuyển sang Mua vào.  <br>**Bước 5:** Hệ thống hiển thị bộ lọc và cột danh sách theo màn hình phiên bản đang chọn. Các điều kiện và cột chung giữ cùng logic; trường đặc thù được thay đổi theo phiên bản XML.  <br>**Bước 6:** EU nhập điều kiện lọc và chọn [Tìm kiếm].  <br>**Bước 7:** Hệ thống truy vấn theo điều kiện lọc, chiều và phiên bản của màn hình đang chọn.|
+|**Luồng chính**|**Bước 1:** EU truy cập màn hình.  <br>**Bước 2:** Hệ thống nạp tài khoản thuế.  <br>**Bước 3:** Hiển thị hai màn hình/tab tra cứu theo phiên bản: “04/SS – Định dạng mới (2.1.0, 2.1.1)” và “04/SS – Định dạng cũ (2.0.0)”; định dạng mới mặc định.  <br>**Bước 4:** Mặc định hiển thị chiều Bán ra; EU có thể chuyển sang Mua vào.  <br>**Bước 5:** Hệ thống hiển thị bộ lọc và cột danh sách theo màn hình phiên bản đang chọn. Các điều kiện và cột chung giữ cùng logic; trường đặc thù được thay đổi theo phiên bản XML.  <br>**Bước 6:** EU nhập điều kiện lọc và chọn [Tìm kiếm].  <br>**Bước 7:** Hệ thống truy vấn các hóa đơn được kê khai trong `dshdon` theo điều kiện lọc, chiều và phiên bản của màn hình đang chọn; mỗi hóa đơn phù hợp được trả về thành một dòng kết quả.|
 |**Luồng ngoại lệ**|**EX-01:** Chưa có tài khoản thuế → hướng dẫn khai báo tại TAXACC. <br>**EX-02:** Từ ngày lớn hơn Đến ngày → báo lỗi, không truy vấn. <br>**EX-03:** Không có kết quả → hiển thị “Không có dữ liệu”. <br>**EX-04:** Truy vấn lỗi → thông báo lỗi, giữ điều kiện lọc.|
 |**Luồng thay thế**|EU đổi tài khoản, tab, chiều hoặc trang → truy vấn lại theo điều kiện mới.|
 |**Post-conditions**|Danh sách hiển thị đúng điều kiện; không thay đổi dữ liệu.|
 |**Phản hồi hệ thống**|Hiển thị bảng kết quả và tổng số bản ghi hoặc thông báo lỗi.|
 |**Quy tắc nghiệp vụ**|**BR-004**: chỉ thông báo đã xác định chiều xuất hiện trong danh sách Mua vào/Bán ra; thông báo chưa xác định chiều vẫn được bảo toàn. <br>**BR-008**: phân nhóm theo PBan, hai tab dùng chung dữ liệu nền. <br>**BR-009**: tính chất 2.0.0 đọc từ TCTBao/TChat. <br>**BR-010**: không suy diễn tính chất 2.1.x từ Loai. <br>**BR-012**: trạng thái theo dữ liệu SYNC và mapping đã xác nhận.|
-|**Tiêu chí chấp nhận (AC)**|**AC-01:** Màn hình định dạng mới mặc định và chỉ chứa PBan 2.1.0/2.1.1; màn hình định dạng cũ chỉ chứa PBan 2.0.0. <br>**AC-02:** Phân nhóm theo PBan, không theo ngày lập/ngày đồng bộ. <br>**AC-03:** Hai màn hình dùng chung logic cho các bộ lọc/cột chung; chỉ trường đặc thù thay đổi theo phiên bản. <br>**AC-04:** Màn hình định dạng cũ có bộ lọc và cột Tính chất, lấy từ TCTBao/TChat. <br>**AC-05:** Màn hình định dạng mới có bộ lọc và cột Loại thông báo với hai giá trị Thông báo/Giải trình; không hiển thị Tính chất. <br>**AC-06:** Mặc định Bán ra; Mua vào chỉ hiển thị thông báo đã phân loại Mua vào. <br>**AC-07:** Thông báo chưa xác định chiều không xuất hiện trong hai danh sách nhưng không bị xóa. <br>**AC-08:** Từ ngày lớn hơn Đến ngày → báo lỗi. <br>**AC-09:** Không có dữ liệu → hiển thị “Không có dữ liệu”.|
+|**Tiêu chí chấp nhận (AC)**|**AC-01:** Màn hình định dạng mới mặc định và chỉ chứa PBan 2.1.0/2.1.1; màn hình định dạng cũ chỉ chứa PBan 2.0.0. <br>**AC-02:** Phân nhóm theo PBan, không theo ngày lập/ngày đồng bộ. <br>**AC-03:** Hai màn hình dùng chung logic cho các bộ lọc/cột chung; chỉ trường đặc thù thay đổi theo phiên bản. <br>**AC-04:** Màn hình định dạng cũ có bộ lọc và cột Tính chất, lấy từ TCTBao/TChat. <br>**AC-05:** Màn hình định dạng mới có bộ lọc và cột Loại thông báo với hai giá trị Thông báo/Giải trình; không hiển thị Tính chất. <br>**AC-06:** Mặc định Bán ra; Mua vào chỉ hiển thị thông báo đã phân loại Mua vào. <br>**AC-07:** Thông báo chưa xác định chiều không xuất hiện trong hai danh sách nhưng không bị xóa. <br>**AC-08:** Từ ngày lớn hơn Đến ngày → báo lỗi. <br>**AC-09:** Không có dữ liệu → hiển thị “Không có dữ liệu”. <br>**AC-10:** Mỗi dòng kết quả tương ứng đúng một hóa đơn trong `dshdon`; thông báo có nhiều hóa đơn tạo nhiều dòng và thông tin cấp thông báo được lặp lại trên từng dòng tương ứng.|
 
 **Mô tả giao diện:**
 
@@ -105,9 +106,16 @@
 ![Image](https://internal-api-drive-stream-sg.larksuite.com/space/api/box/stream/download/authcode/?code=MGUzNTczNjM5YmI4MzgwNjJlMjM1ZWE5MzY2Mzg5N2JfNjdlYWIxZmIyOWIzNjY3MjkyN2I4ZTQzYWViZDFlYTFfSUQ6NzcxMzc4MTM3OTA0MDgyNTEwNV8xNzk2MzU3Mzk2OjE3OTY0NDM3OTZfVjM)
 ![Image](https://internal-api-drive-stream-sg.larksuite.com/space/api/box/stream/download/authcode/?code=MDM5ZjUzNDRjOTY2NjJhOWYwYzU1OTkzMTRlN2FkYTNfNDUyOWY1OTc5MWE2Njg3YzE3NWE1MTcxNTY4Yjg0NzdfSUQ6NzcxMzc4MTYwMDQxNjIwNjYwMV8xNzk2MzU3Mzk2OjE3OTY0NDM3OTZfVjM)
 
+**Danh sách 04/SS theo từng hóa đơn – nguyên tắc hiển thị**
+
+- Mỗi dòng kết quả tương ứng với một hóa đơn được kê khai trong `dshdon` của thông báo 04/SS; không phải mỗi dòng tương ứng một thông báo.
+- Nếu một thông báo 04/SS có nhiều hóa đơn trong `dshdon`, hệ thống hiển thị nhiều dòng, mỗi dòng cho một hóa đơn.
+- Các thông tin cấp thông báo (ví dụ: Ngày thông báo, Kết quả, Loại thông báo/Tính chất theo phiên bản) được hiển thị lặp lại trên từng dòng hóa đơn thuộc thông báo đó.
+- Các thông tin như Ký hiệu, Số hóa đơn, Ngày hóa đơn, Lý do, MST người bán và Tên người bán được lấy theo từng hóa đơn tương ứng trong `dshdon`.
+
 **Bộ lọc và cột danh sách dùng chung cho hai màn hình**
 
-Các trường dưới đây có cùng ý nghĩa, cách nhập/lọc và cách hiển thị trên cả màn hình định dạng cũ và định dạng mới.
+Các trường dưới đây có cùng ý nghĩa, cách nhập/lọc và cách hiển thị trên cả màn hình định dạng cũ và định dạng mới. Với các trường thuộc hóa đơn, điều kiện lọc được áp dụng trên từng dòng hóa đơn.
 
 |BỘ LỌC CHUNG|Kiểu|Chi tiết|
 |---|---|---|
