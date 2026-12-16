@@ -21,6 +21,7 @@
 |16/12/2026|S|Cập nhật điều hướng từ số hóa đơn sang INVOIC; làm rõ dữ liệu liên kết 04/SS do TBSS quản lý để INVOIC truy xuất||v0.2 – Draft|
 |16/12/2026|S|Làm rõ dữ liệu liên kết 04/SS phục vụ INVOIC truy xuất; bỏ thuật ngữ `tbssRefId` khỏi bảng thuật ngữ||v0.3 – Draft|
 |16/12/2026|S|Làm rõ BR-010: Loại thông báo trên màn hình định dạng mới được ánh xạ từ trường XML Loai thành Thông báo/Giải trình||v0.4 – Draft|
+|16/12/2026|S|Làm rõ màn hình tra cứu là Danh sách 04/SS theo từng hóa đơn; mỗi dòng tương ứng một hóa đơn trong dshdon||v0.5 – Draft|
 
 ---
 
@@ -50,7 +51,7 @@
 
 |STT|Phân hệ (mSMI 2.0)|Tên chức năng triển khai|Mục đích triển khai|
 |---|---|---|---|
-|1|TBSS – Quản lý thông báo|Tra cứu danh sách thông báo 04/SS|Tra cứu thông báo theo tài khoản thuế, chiều Mua vào/Bán ra, nhóm phiên bản và các điều kiện lọc được hỗ trợ. Danh sách mặc định hiển thị chiều Bán ra; người dùng có thể chuyển sang Mua vào.|
+|1|TBSS – Quản lý thông báo|Tra cứu Danh sách 04/SS theo từng hóa đơn|Tra cứu các hóa đơn được kê khai trong thông báo 04/SS theo tài khoản thuế, chiều Mua vào/Bán ra, nhóm phiên bản và các điều kiện lọc được hỗ trợ. Mỗi dòng danh sách tương ứng một hóa đơn trong dshdon; một thông báo có nhiều hóa đơn thì hiển thị thành nhiều dòng. Danh sách mặc định hiển thị chiều Bán ra; người dùng có thể chuyển sang Mua vào.|
 |2|TBSS – Quản lý thông báo|Xem thông báo 04/SS|Cho phép người dùng xem bản thể hiện theo đúng phiên bản XML; tại bảng chi tiết, nhấn vào số hóa đơn để mở màn hình chi tiết hóa đơn gốc tương ứng tại INVOIC.|
 |3|TBSS – Quản lý thông báo|Tải bản in/XML thông báo 04/SS|Cho phép người dùng tải bản in và/hoặc tệp XML gốc của thông báo 04/SS.|
 |4|TBSS – Nghiệp vụ tiếp nhận dữ liệu|Đồng bộ thủ công thông báo 04/SS|Cho phép người dùng khởi tạo đồng bộ thủ công tại màn hình TBSS, chọn khoảng thời gian và gửi yêu cầu sang SYNC. SYNC thực hiện kết nối CQT, tiếp nhận và cung cấp dữ liệu cho TBSS.|
@@ -142,7 +143,7 @@ flowchart TD
 
 |UC|FR|Tên chức năng|Mô tả ngắn gọn FR|
 |---|---|---|---|
-|TBSS-UC-001|TBSS-FR-001|Tra cứu danh sách thông báo 04/SS|Tra cứu thông báo đã tiếp nhận từ SYNC theo tài khoản thuế, chiều Mua vào/Bán ra, nhóm phiên bản và các điều kiện lọc trên giao diện.|
+|TBSS-UC-001|TBSS-FR-001|Tra cứu Danh sách 04/SS theo từng hóa đơn|Tra cứu từng hóa đơn được kê khai trong thông báo 04/SS đã tiếp nhận từ SYNC theo tài khoản thuế, chiều Mua vào/Bán ra, nhóm phiên bản và các điều kiện lọc trên giao diện; mỗi dòng tương ứng một hóa đơn.|
 |TBSS-UC-002|TBSS-FR-002|Xem bản in thông báo 04/SS|Cho phép người dùng xem bản in 04/SS được kết xuất phù hợp với phiên bản XML; không có màn hình chi tiết thông báo riêng.|
 |TBSS-UC-003|TBSS-FR-003|Tải bản in/XML thông báo 04/SS|Cho phép người dùng tải bản in và/hoặc tệp XML gốc của thông báo 04/SS theo dữ liệu, phiên bản được lưu trong hệ thống.|
 |TBSS-UC-004|TBSS-FR-004|Đồng bộ thủ công thông báo 04/SS|Cho phép người dùng khởi tạo đồng bộ thủ công tại màn hình TBSS, chọn khoảng thời gian và gửi yêu cầu sang SYNC. SYNC thực hiện kết nối CQT, tiếp nhận, lưu trữ và xử lý trùng thông báo; TBSS tiếp nhận dữ liệu SYNC cung cấp. Việc phân loại và liên kết được thực hiện theo TBSS-UC-005.|
@@ -168,6 +169,7 @@ flowchart TD
 |TBSS-BR-014|Tại cửa sổ xem thông báo 04/SS, số hóa đơn trong bảng chi tiết là liên kết có thể nhấn; khi người dùng nhấn vào số hóa đơn, hệ thống mở màn hình chi tiết của hóa đơn gốc tương ứng tại phân hệ INVOIC. Hành vi này chỉ điều hướng đến hóa đơn gốc, không tạo màn hình chi tiết thông báo riêng. Cửa sổ xem không có thao tác in trực tiếp hoặc tải tệp; việc tải bản in/XML thực hiện theo FR-003.|
 |TBSS-BR-015|Đối với 2.0.0, bản in sử dụng cách kết xuất tương ứng phiên bản 2.0.0. Đối với 2.1.0 và 2.1.1, bản in sử dụng cách kết xuất của phiên bản tương ứng; nếu có khác biệt riêng giữa hai phiên bản thì căn cứ đặc tả và mẫu biểu tương ứng. Thông báo đã lưu phải tiếp tục xem/in được sau mốc chuyển đổi phiên bản.|
 |TBSS-BR-016|Khi hóa đơn mới được đồng bộ về hệ thống, TBSS sử dụng bộ khóa duy nhất của hóa đơn mới để tìm các thông báo 04/SS đã tồn tại, bao gồm thông báo có hoặc chưa có dòng hóa đơn liên kết. Với thông báo chưa được phân loại, TBSS thực hiện phân loại theo quy tắc nghiệp vụ tương ứng; nếu đủ điều kiện và bộ khóa khớp thì ghi nhận hoặc bổ sung liên kết. Không tạo quan hệ liên kết trùng.|
+|TBSS-BR-017|Màn hình tra cứu có tên **Danh sách 04/SS theo từng hóa đơn**. Mỗi dòng danh sách tương ứng với một hóa đơn được kê khai trong `dshdon` của thông báo 04/SS. Một thông báo có nhiều hóa đơn thì hiển thị thành nhiều dòng; các thông tin cấp thông báo được hiển thị lặp lại trên các dòng hóa đơn tương ứng để phục vụ tra cứu. |
 # 7\. Tài liệu liên quan
 
 |Tài liệu|Nội dung tham chiếu|
