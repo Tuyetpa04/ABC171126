@@ -22,6 +22,7 @@
 |v0.3|16/12/2026|Làm rõ dữ liệu liên kết 04/SS do TBSS quản lý để INVOIC truy xuất; bỏ khai báo thuật ngữ `tbssRefId`|BA|Draft|
 |v0.4|16/12/2026|Tách đặc tả bộ lọc và cột danh sách FR-001 theo định dạng cũ/mới; làm rõ Tính chất và Loại thông báo|BA|Draft|
 |v0.5|16/12/2026|Làm rõ FR-001 là Danh sách 04/SS theo từng hóa đơn; mỗi dòng tương ứng một hóa đơn trong dshdon|BA|Draft|
+|v0.6|16/12/2026|Thống nhất cách viện dẫn BR-010 tại FR-001/FR-002 theo mapping Loại thông báo từ XML Loai|BA|Draft|
 
 ---
 
@@ -96,7 +97,7 @@
 |**Luồng thay thế**|EU đổi tài khoản, tab, chiều hoặc trang → truy vấn lại theo điều kiện mới.|
 |**Post-conditions**|Danh sách hiển thị đúng điều kiện; không thay đổi dữ liệu.|
 |**Phản hồi hệ thống**|Hiển thị bảng kết quả và tổng số bản ghi hoặc thông báo lỗi.|
-|**Quy tắc nghiệp vụ**|**BR-004**: chỉ thông báo đã xác định chiều xuất hiện trong danh sách Mua vào/Bán ra; thông báo chưa xác định chiều vẫn được bảo toàn. <br>**BR-008**: phân nhóm theo PBan, hai tab dùng chung dữ liệu nền. <br>**BR-009**: tính chất 2.0.0 đọc từ TCTBao/TChat. <br>**BR-010**: không suy diễn tính chất 2.1.x từ Loai. <br>**BR-012**: trạng thái theo dữ liệu SYNC và mapping đã xác nhận.|
+|**Quy tắc nghiệp vụ**|**BR-004**: chỉ thông báo đã xác định chiều xuất hiện trong danh sách Mua vào/Bán ra; thông báo chưa xác định chiều vẫn được bảo toàn. <br>**BR-008**: phân nhóm theo PBan, hai tab dùng chung dữ liệu nền. <br>**BR-009**: tính chất 2.0.0 đọc từ TCTBao/TChat. <br>**BR-010**: với PBan 2.1.0/2.1.1, ánh xạ XML `Loai` thành **Loại thông báo** gồm **Thông báo/Giải trình**; không dùng `Loai` để suy diễn Tính chất của định dạng 2.0.0. <br>**BR-012**: trạng thái theo dữ liệu SYNC và mapping đã xác nhận.|
 |**Tiêu chí chấp nhận (AC)**|**AC-01:** Màn hình định dạng mới mặc định và chỉ chứa PBan 2.1.0/2.1.1; màn hình định dạng cũ chỉ chứa PBan 2.0.0. <br>**AC-02:** Phân nhóm theo PBan, không theo ngày lập/ngày đồng bộ. <br>**AC-03:** Hai màn hình dùng chung logic cho các bộ lọc/cột chung; chỉ trường đặc thù thay đổi theo phiên bản. <br>**AC-04:** Màn hình định dạng cũ có bộ lọc và cột Tính chất, lấy từ TCTBao/TChat. <br>**AC-05:** Màn hình định dạng mới có bộ lọc và cột Loại thông báo với hai giá trị Thông báo/Giải trình; không hiển thị Tính chất. <br>**AC-06:** Mặc định Bán ra; Mua vào chỉ hiển thị thông báo đã phân loại Mua vào. <br>**AC-07:** Thông báo chưa xác định chiều không xuất hiện trong hai danh sách nhưng không bị xóa. <br>**AC-08:** Từ ngày lớn hơn Đến ngày → báo lỗi. <br>**AC-09:** Không có dữ liệu → hiển thị “Không có dữ liệu”. <br>**AC-10:** Mỗi dòng kết quả tương ứng đúng một hóa đơn trong `dshdon`; thông báo có nhiều hóa đơn tạo nhiều dòng và thông tin cấp thông báo được lặp lại trên từng dòng tương ứng.|
 
 **Mô tả giao diện:**
@@ -159,7 +160,7 @@ Các trường dưới đây có cùng ý nghĩa, cách nhập/lọc và cách h
 
 |CỘT HIỂN THỊ ĐẶC THÙ|Kiểu|Chi tiết|
 |---|---|---|
-|Loại thông báo|Column|Hiển thị loại thông báo: Thông báo/Giải trình; có bộ lọc tại dòng đầu tiên của danh sách. Đây là trường phân loại hiển thị của màn hình định dạng mới, không dùng trường XML Loai để suy diễn Tính chất của định dạng cũ.|
+|Loại thông báo|Column|Hiển thị loại thông báo: Thông báo/Giải trình; có bộ lọc tại dòng đầu tiên của danh sách. Đây là trường phân loại hiển thị của màn hình định dạng mới, được ánh xạ từ trường XML `Loai` theo TBSS-BR-010; không dùng trường này để suy diễn Tính chất của định dạng cũ.|
 ---
 
 ## 2\.2\. TBSS\-UC\-002
@@ -179,8 +180,8 @@ Các trường dưới đây có cùng ý nghĩa, cách nhập/lọc và cách h
 |**Luồng thay thế**|Không có.|
 |**Post\-conditions**|Không thay đổi dữ liệu\.|
 |**Phản hồi hệ thống**|Hiển thị bản in trên cửa sổ xem hoặc thông báo lỗi.|
-|**Quy tắc nghiệp vụ**|**BR-009**: PBan 2.0.0 đọc tính chất từ TCTBao/TChat. <br>**BR-010**: PBan 2.1.x không suy diễn tính chất từ Loai. <br>**BR-011**, <br>**BR-015**: bảo toàn XML và kết xuất theo đúng phiên bản. <br>**BR-014**: số hóa đơn trong bảng chi tiết của cửa sổ xem là liên kết điều hướng đến hóa đơn gốc tương ứng tại INVOIC.|
-|**Tiêu chí chấp nhận (AC)**|**AC-01:** Mở đúng bản in thông báo. <br>**AC-02:** Hiển thị theo PBan XML gốc. <br>**AC-03:** 2.0.0 thể hiện TCTBao/TChat; 2.1.x không dùng Loai thay thế Tính chất. <br>**AC-04:** Cửa sổ xem không có thao tác in trực tiếp hoặc tải tệp; khi nhấn vào số hóa đơn trong bảng chi tiết, hệ thống mở đúng màn hình chi tiết hóa đơn gốc tương ứng tại INVOIC. <br>**AC-05:** Lỗi tải/hiển thị bản in được thông báo.|
+|**Quy tắc nghiệp vụ**|**BR-009**: PBan 2.0.0 đọc tính chất từ TCTBao/TChat. <br>**BR-010**: PBan 2.1.0/2.1.1 ánh xạ XML `Loai` thành Loại thông báo **Thông báo/Giải trình**; không dùng `Loai` để suy diễn Tính chất theo cấu trúc 2.0.0. <br>**BR-011**, <br>**BR-015**: bảo toàn XML và kết xuất theo đúng phiên bản. <br>**BR-014**: số hóa đơn trong bảng chi tiết của cửa sổ xem là liên kết điều hướng đến hóa đơn gốc tương ứng tại INVOIC.|
+|**Tiêu chí chấp nhận (AC)**|**AC-01:** Mở đúng bản in thông báo. <br>**AC-02:** Hiển thị theo PBan XML gốc. <br>**AC-03:** 2.0.0 thể hiện TCTBao/TChat theo quy tắc phiên bản cũ; 2.1.0/2.1.1 ánh xạ XML `Loai` thành Loại thông báo **Thông báo/Giải trình**, không dùng `Loai` thay thế TCTBao/TChat hoặc suy diễn Tính chất của 2.0.0. <br>**AC-04:** Cửa sổ xem không có thao tác in trực tiếp hoặc tải tệp; khi nhấn vào số hóa đơn trong bảng chi tiết, hệ thống mở đúng màn hình chi tiết hóa đơn gốc tương ứng tại INVOIC. <br>**AC-05:** Lỗi tải/hiển thị bản in được thông báo.|
 
 ---
 
