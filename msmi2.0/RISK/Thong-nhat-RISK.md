@@ -435,6 +435,7 @@ Chỉ coi là sẵn sàng khi có đủ các đầu ra tối thiểu sau:
 | SCOPE-16 | Tiếp tục tra cứu Excel khi một số mã gặp lỗi kỹ thuật | **Khi tra cứu nhiều mã bằng Excel, nếu một số mã gặp lỗi kỹ thuật thì hệ thống vẫn tiếp tục tra cứu các mã còn lại.** | Người dùng xác nhận tại phiên làm việc ngày 16/12/2026. | Đã chốt |
 | SCOPE-17 | Thông tin tổng kết sau tra cứu Excel | **Sau khi tra cứu nhiều mã bằng Excel, màn hình chỉ hiển thị tổng số MST trong danh sách kết quả; không hiển thị các số liệu tổng kết phân loại khác.** | Người dùng xác nhận tại phiên làm việc ngày 16/12/2026. | Đã chốt |
 | SCOPE-18 | Thứ tự dữ liệu trong file Excel kết quả tra cứu | **File Excel kết quả được xuất theo đúng thứ tự của danh sách kết quả tra cứu trên màn hình.** | Người dùng xác nhận tại phiên làm việc ngày 16/12/2026. | Đã chốt |
+| SCOPE-19 | Kiểm tra cấu trúc file Excel đầu vào | **Nếu file Excel không có cột chứa mã MST/CMND/CCCD hoặc hệ thống không đọc được dữ liệu trong file thì hiển thị thông báo lỗi và dừng lượt tra cứu.** | Người dùng xác nhận tại phiên làm việc ngày 16/12/2026. | Đã chốt |
 
 ### 2.2. Phạm vi áp dụng của quyết định
 
@@ -447,6 +448,7 @@ Chỉ coi là sẵn sàng khi có đủ các đầu ra tối thiểu sau:
 - Khi người dùng chọn thông tin lập tờ khai, hệ thống lấy các hóa đơn và tính toán; nếu còn hóa đơn thuộc danh sách 1.500 doanh nghiệp chưa được kế toán trưởng xác nhận thì thông báo và **hiển thị danh sách cụ thể các hóa đơn đó**.
 - Danh sách hóa đơn chưa được xác nhận chỉ cần hiển thị thông tin nhận diện hóa đơn; không cần hiển thị trạng thái xác nhận riêng hoặc người đã xác nhận. Thông tin người xác nhận và thời điểm xác nhận vẫn được lưu theo SCOPE-05.
 - Khi import Excel để tra cứu nhiều MST/CMND/CCCD, hệ thống tự động loại bỏ các mã trùng trước khi thực hiện tra cứu.
+- Nếu file Excel không có cột chứa mã MST/CMND/CCCD hoặc hệ thống không đọc được dữ liệu trong file thì hiển thị thông báo lỗi và dừng lượt tra cứu.
 - File Excel kết quả xuất ra là danh sách tất cả thông tin tra cứu thành công.
 - File Excel kết quả được xuất theo đúng thứ tự của danh sách kết quả tra cứu trên màn hình.
 - Các mã tra cứu không thành công (không tìm thấy hoặc lỗi tra cứu) không được đưa vào file Excel kết quả.
