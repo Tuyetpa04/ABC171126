@@ -437,6 +437,7 @@ Chỉ coi là sẵn sàng khi có đủ các đầu ra tối thiểu sau:
 | SCOPE-18 | Thứ tự dữ liệu trong file Excel kết quả tra cứu | **File Excel kết quả được xuất theo đúng thứ tự của danh sách kết quả tra cứu trên màn hình.** | Người dùng xác nhận tại phiên làm việc ngày 16/12/2026. | Đã chốt |
 | SCOPE-19 | Kiểm tra cấu trúc file Excel đầu vào | **Nếu file Excel không có cột chứa mã MST/CMND/CCCD hoặc hệ thống không đọc được dữ liệu trong file thì hiển thị thông báo lỗi và dừng lượt tra cứu.** | Người dùng xác nhận tại phiên làm việc ngày 16/12/2026. | Đã chốt |
 | SCOPE-20 | Xử lý dòng trống hoặc không có mã trong Excel đầu vào | **Hệ thống bỏ qua các dòng trống hoặc dòng không có mã MST/CMND/CCCD và tiếp tục tra cứu các dòng hợp lệ còn lại.** | Người dùng xác nhận tại phiên làm việc ngày 16/12/2026. | Đã chốt |
+| SCOPE-21 | Xử lý mã số thuế không đúng định dạng trong Excel | **Không bỏ qua mã số thuế không hợp lệ. Ghi trạng thái “Mã số thuế không hợp lệ” vào cột “Tình trạng” và hiển thị màu vàng.** | Người dùng xác nhận tại phiên làm việc ngày 16/12/2026. | Đã chốt |
 
 ### 2.2. Phạm vi áp dụng của quyết định
 
@@ -451,6 +452,7 @@ Chỉ coi là sẵn sàng khi có đủ các đầu ra tối thiểu sau:
 - Khi import Excel để tra cứu nhiều MST/CMND/CCCD, hệ thống tự động loại bỏ các mã trùng trước khi thực hiện tra cứu.
 - Nếu file Excel không có cột chứa mã MST/CMND/CCCD hoặc hệ thống không đọc được dữ liệu trong file thì hiển thị thông báo lỗi và dừng lượt tra cứu.
 - Hệ thống bỏ qua các dòng trống hoặc dòng không có mã MST/CMND/CCCD và tiếp tục tra cứu các dòng hợp lệ còn lại.
+- Không bỏ qua mã số thuế không hợp lệ; ghi “Mã số thuế không hợp lệ” vào cột “Tình trạng” và hiển thị màu vàng.
 - File Excel kết quả xuất ra là danh sách tất cả thông tin tra cứu thành công.
 - File Excel kết quả được xuất theo đúng thứ tự của danh sách kết quả tra cứu trên màn hình.
 - Các mã tra cứu không thành công (không tìm thấy hoặc lỗi tra cứu) không được đưa vào file Excel kết quả.
