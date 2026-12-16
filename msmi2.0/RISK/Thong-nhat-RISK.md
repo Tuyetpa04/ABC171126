@@ -430,6 +430,7 @@ Chỉ coi là sẵn sàng khi có đủ các đầu ra tối thiểu sau:
 | SCOPE-11 | Xử lý mã trùng khi import Excel tra cứu nhiều MST/CMND/CCCD | **Hệ thống tự động loại bỏ mã trùng trong file Excel trước khi thực hiện tra cứu.** | Người dùng xác nhận tại phiên làm việc ngày 16/12/2026. | Đã chốt |
 | SCOPE-12 | Nội dung file Excel kết quả tra cứu | **File Excel xuất ra là danh sách tất cả thông tin tra cứu thành công.** | Người dùng xác nhận tại phiên làm việc ngày 16/12/2026. | Đã chốt |
 | SCOPE-13 | Mã tra cứu không thành công trong file Excel kết quả | **Không đưa các mã tra cứu không thành công (không tìm thấy hoặc lỗi tra cứu) vào file Excel kết quả.** | Người dùng xác nhận tại phiên làm việc ngày 16/12/2026. | Đã chốt |
+| SCOPE-14 | Thông báo khi tra cứu một mã không tìm thấy dữ liệu | **Màn hình hiển thị thông báo “Không tìm thấy dữ liệu” khi tra cứu một mã MST hoặc CMND/CCCD mà không tìm thấy thông tin.** | Người dùng xác nhận tại phiên làm việc ngày 16/12/2026. | Đã chốt |
 
 ### 2.2. Phạm vi áp dụng của quyết định
 
@@ -444,6 +445,7 @@ Chỉ coi là sẵn sàng khi có đủ các đầu ra tối thiểu sau:
 - Khi import Excel để tra cứu nhiều MST/CMND/CCCD, hệ thống tự động loại bỏ các mã trùng trước khi thực hiện tra cứu.
 - File Excel kết quả xuất ra là danh sách tất cả thông tin tra cứu thành công.
 - Các mã tra cứu không thành công (không tìm thấy hoặc lỗi tra cứu) không được đưa vào file Excel kết quả.
+- Khi tra cứu một mã MST hoặc CMND/CCCD mà không tìm thấy thông tin, màn hình hiển thị thông báo “Không tìm thấy dữ liệu”.
 - Kế toán viên vẫn được lập/kiểm tra tờ khai. Khi nhấn **Lưu**, hệ thống kiểm tra lại và chỉ cho lưu nếu không còn hóa đơn thuộc danh sách 1.500 doanh nghiệp chưa được xác nhận.
 - Sau khi kế toán trưởng xác nhận các hóa đơn còn thiếu, kế toán viên phải tải lại trang và thực hiện lại thao tác lập tờ khai; lần lập trước chưa được lưu.
 
