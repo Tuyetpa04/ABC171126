@@ -17,7 +17,7 @@
 | Bước | Nội dung | Trạng thái | Người phụ trách | Ngày chốt / Biên bản |
 |---|---|---|---|---|
 | 1 | Rà soát nguồn và căn cứ | ◐ Đã rà soát nguồn hiện có; còn thiếu nguồn gốc/backend | BA | 16/12/2026 |
-| 2 | Chốt phạm vi RISK | ◐ Đã chốt chiều hóa đơn: chỉ mua vào; các nội dung phạm vi khác đang chờ xác nhận | BA | 16/12/2026 |
+| 2 | Chốt phạm vi RISK | ◐ Đã chốt: chỉ mua vào; gồm hóa đơn điện tử thông thường và hóa đơn MTT; các nội dung khác đang chờ xác nhận | BA | 16/12/2026 |
 | 3 | Chốt danh mục tiêu chí kiểm tra | ☐ Chưa làm | | |
 | 4 | Chốt kết quả kiểm tra và cách tổng hợp | ☐ Chưa làm | | |
 | 5 | Chốt dữ liệu đầu vào và quy tắc đối chiếu | ☐ Chưa làm | | |
@@ -420,12 +420,13 @@ Chỉ coi là sẵn sàng khi có đủ các đầu ra tối thiểu sau:
 | ID | Nội dung | Quyết định | Căn cứ xác nhận | Trạng thái |
 |---|---|---|---|---|
 | SCOPE-01 | Chiều hóa đơn RISK kiểm tra | **Chỉ kiểm tra hóa đơn mua vào. Không kiểm tra hóa đơn bán ra.** | Người dùng chốt phương án A tại phiên làm việc ngày 16/12/2026. | Đã chốt |
+| SCOPE-02 | Loại hóa đơn thuộc phạm vi kiểm tra | **Bao gồm cả hóa đơn điện tử thông thường và hóa đơn MTT.** | Người dùng xác nhận tại phiên làm việc ngày 16/12/2026. | Đã chốt |
 
 ### 2.2. Phạm vi áp dụng của quyết định
 
-- RISK chỉ thực hiện kiểm tra rủi ro trên **hóa đơn mua vào**.
-- Chiều hóa đơn bán ra nằm ngoài phạm vi kiểm tra RISK theo quyết định này.
-- Với hóa đơn mua vào, quy tắc xác định đối tượng MST đối chiếu và phạm vi từng tiêu chí sẽ được chốt riêng ở các bước tiếp theo; không suy rộng từ quyết định về chiều hóa đơn.
+- RISK chỉ thực hiện kiểm tra rủi ro trên **hóa đơn mua vào**; chiều hóa đơn bán ra nằm ngoài phạm vi.
+- Phạm vi loại hóa đơn bao gồm **hóa đơn điện tử thông thường và hóa đơn MTT**.
+- Việc MTT thiếu trường dữ liệu nào, tiêu chí nào được áp dụng/bỏ qua và cách tổng hợp kết quả sẽ được chốt riêng ở các bước nghiệp vụ tiếp theo; quyết định này chưa xác nhận chi tiết xử lý đó.
 
 ### 2.3. Nội dung chưa chốt
 
@@ -439,7 +440,7 @@ Các nội dung dưới đây chưa được người dùng xác nhận trong b�
 ### 2.4. Điều kiện tiếp tục Bước 2
 
 - [x] Chốt chiều hóa đơn: chỉ mua vào.
-- [ ] Chốt loại hóa đơn được kiểm tra.
+- [x] Chốt loại hóa đơn: hóa đơn điện tử thông thường và hóa đơn MTT.
 - [ ] Chốt nguyên tắc cảnh báo và quyền chặn thao tác nghiệp vụ.
 - [ ] Chốt phạm vi chức năng tra cứu và ẩn/hiện cảnh báo.
 - [ ] Chốt ranh giới module và trách nhiệm dữ liệu/tích hợp.
