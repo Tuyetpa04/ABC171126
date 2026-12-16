@@ -433,6 +433,7 @@ Chỉ coi là sẵn sàng khi có đủ các đầu ra tối thiểu sau:
 | SCOPE-14 | Thông báo khi tra cứu một mã không tìm thấy dữ liệu | **Màn hình hiển thị thông báo “Không tìm thấy dữ liệu” khi tra cứu một mã MST hoặc CMND/CCCD mà không tìm thấy thông tin.** | Người dùng xác nhận tại phiên làm việc ngày 16/12/2026. | Đã chốt |
 | SCOPE-15 | Thông báo khi tra cứu một mã gặp lỗi kỹ thuật | **Màn hình hiển thị thông báo riêng “Tra cứu thất bại, vui lòng thử lại” khi dịch vụ tra cứu gặp lỗi kỹ thuật hoặc không phản hồi.** | Người dùng xác nhận tại phiên làm việc ngày 16/12/2026. | Đã chốt |
 | SCOPE-16 | Tiếp tục tra cứu Excel khi một số mã gặp lỗi kỹ thuật | **Khi tra cứu nhiều mã bằng Excel, nếu một số mã gặp lỗi kỹ thuật thì hệ thống vẫn tiếp tục tra cứu các mã còn lại.** | Người dùng xác nhận tại phiên làm việc ngày 16/12/2026. | Đã chốt |
+| SCOPE-17 | Thông tin tổng kết sau tra cứu Excel | **Sau khi tra cứu nhiều mã bằng Excel, màn hình chỉ hiển thị tổng số MST trong danh sách kết quả; không hiển thị các số liệu tổng kết phân loại khác.** | Người dùng xác nhận tại phiên làm việc ngày 16/12/2026. | Đã chốt |
 
 ### 2.2. Phạm vi áp dụng của quyết định
 
