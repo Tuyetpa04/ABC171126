@@ -427,6 +427,7 @@ Chỉ coi là sẵn sàng khi có đủ các đầu ra tối thiểu sau:
 | SCOPE-08 | Thông tin hiển thị trong danh sách hóa đơn chưa được xác nhận | **Danh sách chỉ cần hiển thị thông tin nhận diện hóa đơn; không cần hiển thị trạng thái xác nhận riêng hoặc người đã xác nhận.** | Người dùng xác nhận tại phiên làm việc ngày 16/12/2026. | Đã chốt |
 | SCOPE-09 | Phạm vi chức năng tra cứu MST/CMND/CCCD | **Chức năng tra cứu MST và CMND/CCCD tiếp tục thuộc phạm vi module RISK trong mSMI 2.0.** | Người dùng xác nhận tại phiên làm việc ngày 16/12/2026. | Đã chốt |
 | SCOPE-10 | Thao tác tra cứu MST/CMND/CCCD | **Giữ đầy đủ các thao tác hiện tại: nhập một mã, tra cứu, import Excel để tra cứu nhiều mã và xuất Excel. Tra cứu nhiều mã bắt buộc thực hiện bằng import Excel, không hỗ trợ nhập tay nhiều mã.** | Người dùng xác nhận và làm rõ tại phiên làm việc ngày 16/12/2026. | Đã chốt |
+| SCOPE-11 | Xử lý mã trùng khi import Excel tra cứu nhiều MST/CMND/CCCD | **Hệ thống tự động loại bỏ mã trùng trong file Excel trước khi thực hiện tra cứu.** | Người dùng xác nhận tại phiên làm việc ngày 16/12/2026. | Đã chốt |
 
 ### 2.2. Phạm vi áp dụng của quyết định
 
@@ -438,6 +439,7 @@ Chỉ coi là sẵn sàng khi có đủ các đầu ra tối thiểu sau:
 - Hóa đơn thuộc **danh sách 1.500 doanh nghiệp vẫn được phép gán vào kỳ kê khai**; việc gán kỳ không đồng nghĩa với được đưa hóa đơn vào tờ khai 01/GTGT.
 - Khi người dùng chọn thông tin lập tờ khai, hệ thống lấy các hóa đơn và tính toán; nếu còn hóa đơn thuộc danh sách 1.500 doanh nghiệp chưa được kế toán trưởng xác nhận thì thông báo và **hiển thị danh sách cụ thể các hóa đơn đó**.
 - Danh sách hóa đơn chưa được xác nhận chỉ cần hiển thị thông tin nhận diện hóa đơn; không cần hiển thị trạng thái xác nhận riêng hoặc người đã xác nhận. Thông tin người xác nhận và thời điểm xác nhận vẫn được lưu theo SCOPE-05.
+- Khi import Excel để tra cứu nhiều MST/CMND/CCCD, hệ thống tự động loại bỏ các mã trùng trước khi thực hiện tra cứu.
 - Kế toán viên vẫn được lập/kiểm tra tờ khai. Khi nhấn **Lưu**, hệ thống kiểm tra lại và chỉ cho lưu nếu không còn hóa đơn thuộc danh sách 1.500 doanh nghiệp chưa được xác nhận.
 - Sau khi kế toán trưởng xác nhận các hóa đơn còn thiếu, kế toán viên phải tải lại trang và thực hiện lại thao tác lập tờ khai; lần lập trước chưa được lưu.
 
