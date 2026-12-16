@@ -94,7 +94,7 @@
 3. Rà soát từng dòng với PO/đầu mối nghiệp vụ; không tự gán mức độ nếu chưa có quyết định.
 
 ### Các điểm cần xác nhận cụ thể
-- [ ] “Sáu loại vi phạm” trong tài liệu nguồn là sáu nhóm hay sáu điều kiện kiểm tra độc lập?
+- [x] “Sáu loại vi phạm” trong tài liệu nguồn là **sáu điều kiện kiểm tra độc lập** (đã xác nhận; xem SCOPE-25).
 - [ ] Quy tắc đối chiếu MST đối tác: mua vào dùng MST người bán, bán ra dùng MST người mua có áp dụng đồng nhất cho từng tiêu chí hay có ngoại lệ?
 - [ ] Quy tắc tên người bán/người mua: nguồn so sánh và vai trò của từng bên có đúng như mô tả hiện tại ở BR-008/FS không?
 - [ ] Danh sách 1.500 doanh nghiệp: ai cung cấp, định dạng, phiên bản, tần suất cập nhật và xử lý khi không tải được?
@@ -428,7 +428,7 @@ Chỉ coi là sẵn sàng khi có đủ các đầu ra tối thiểu sau:
 | SCOPE-09 | Phạm vi chức năng tra cứu MST/CMND/CCCD | **Chức năng tra cứu MST và CMND/CCCD tiếp tục thuộc phạm vi module RISK trong mSMI 2.0.** | Người dùng xác nhận tại phiên làm việc ngày 16/12/2026. | Đã chốt |
 | SCOPE-10 | Thao tác tra cứu MST/CMND/CCCD | **Giữ đầy đủ các thao tác hiện tại: nhập một mã, tra cứu, import Excel để tra cứu nhiều mã và xuất Excel. Tra cứu nhiều mã bắt buộc thực hiện bằng import Excel, không hỗ trợ nhập tay nhiều mã.** | Người dùng xác nhận và làm rõ tại phiên làm việc ngày 16/12/2026. | Đã chốt |
 | SCOPE-11 | Xử lý mã trùng khi import Excel tra cứu nhiều MST/CMND/CCCD | **Hệ thống tự động loại bỏ mã trùng trong file Excel trước khi thực hiện tra cứu.** | Người dùng xác nhận tại phiên làm việc ngày 16/12/2026. | Đã chốt |
-| SCOPE-12 | Nội dung file Excel kết quả tra cứu | **File Excel xuất ra là danh sách tất cả thông tin tra cứu thành công.** | Người dùng xác nhận tại phiên làm việc ngày 16/12/2026. | Đã chốt |
+| SCOPE-12 | Nội dung file Excel kết quả tra cứu | **Quyết định cũ về việc chỉ xuất thông tin tra cứu thành công đã được thay thế bởi SCOPE-13; áp dụng SCOPE-13: xuất đầy đủ tất cả các dòng và trường thông tin trong danh sách kết quả trên màn hình, không lọc theo tình trạng tra cứu.** | Người dùng điều chỉnh và xác nhận tại phiên làm việc ngày 16/12/2026; được thay thế bởi SCOPE-13. | Đã thay thế |
 | SCOPE-13 | Nội dung xuất Excel kết quả tra cứu | **Khi xuất Excel, xuất đầy đủ các trường thông tin và tất cả các dòng có trong danh sách kết quả tra cứu trên màn hình; không lọc bỏ dòng theo tình trạng tra cứu.** | Người dùng điều chỉnh và xác nhận tại phiên làm việc ngày 16/12/2026. | Đã chốt |
 | SCOPE-14 | Thông báo khi tra cứu một mã không tìm thấy dữ liệu | **Màn hình hiển thị thông báo “Không tìm thấy dữ liệu” khi tra cứu một mã MST hoặc CMND/CCCD mà không tìm thấy thông tin.** | Người dùng xác nhận tại phiên làm việc ngày 16/12/2026. | Đã chốt |
 | SCOPE-15 | Thông báo khi tra cứu một mã gặp lỗi kỹ thuật | **Màn hình hiển thị thông báo riêng “Tra cứu thất bại, vui lòng thử lại” khi dịch vụ tra cứu gặp lỗi kỹ thuật hoặc không phản hồi.** | Người dùng xác nhận tại phiên làm việc ngày 16/12/2026. | Đã chốt |
@@ -441,6 +441,7 @@ Chỉ coi là sẵn sàng khi có đủ các đầu ra tối thiểu sau:
 | SCOPE-22 | Xử lý CMND/CCCD không đúng định dạng trong Excel | **Không bỏ qua mã CMND/CCCD không hợp lệ. Ghi trạng thái “Số CMND/CCCD không hợp lệ” vào cột “Tình trạng” và hiển thị màu vàng.** | Người dùng xác nhận tại phiên làm việc ngày 16/12/2026. | Đã chốt |
 | SCOPE-23 | Xuất Excel các mã không hợp lệ | **Khi xuất Excel kết quả tra cứu, giữ lại các dòng có mã số thuế hoặc CMND/CCCD không hợp lệ và giữ nguyên trạng thái tương ứng trong cột “Tình trạng”.** | Người dùng xác nhận tại phiên làm việc ngày 16/12/2026. | Đã chốt |
 | SCOPE-24 | Trạng thái mã không có kết quả tra cứu trong Excel | **Với tất cả mã không có kết quả tra cứu, bất kể nguyên nhân không có kết quả, ghi “Chưa có thông tin” vào cột “Tình trạng” và hiển thị màu vàng; giữ dòng trong danh sách kết quả tra cứu. Mã không hợp lệ vẫn áp dụng trạng thái riêng theo SCOPE-21 và SCOPE-22.** | Người dùng điều chỉnh và xác nhận tại phiên làm việc ngày 16/12/2026. | Đã chốt |
+| SCOPE-25 | Cách hiểu sáu loại vi phạm trong tài liệu nguồn | **Sáu loại vi phạm là sáu điều kiện kiểm tra độc lập, không phải sáu nhóm tiêu chí có nhiều điều kiện con.** | Người dùng xác nhận tại phiên làm việc ngày 16/12/2026. | Đã chốt |
 
 ### 2.2. Phạm vi áp dụng của quyết định
 
@@ -461,6 +462,7 @@ Chỉ coi là sẵn sàng khi có đủ các đầu ra tối thiểu sau:
 - Khi xuất Excel, xuất đầy đủ các trường thông tin và tất cả các dòng có trong danh sách kết quả tra cứu trên màn hình; không lọc bỏ dòng theo tình trạng tra cứu.
 - File Excel kết quả được xuất theo đúng thứ tự của danh sách kết quả tra cứu trên màn hình.
 - Với tất cả mã không có kết quả tra cứu trong lượt tra cứu Excel, bất kể nguyên nhân không có kết quả, ghi “Chưa có thông tin” vào cột “Tình trạng”, hiển thị màu vàng và giữ dòng trong danh sách kết quả; mã không hợp lệ vẫn áp dụng trạng thái riêng theo SCOPE-21 và SCOPE-22.
+- Sáu loại vi phạm trong tài liệu nguồn được hiểu là **sáu điều kiện kiểm tra độc lập**, không phải sáu nhóm tiêu chí.
 - Khi tra cứu một mã MST hoặc CMND/CCCD mà không tìm thấy thông tin, màn hình hiển thị thông báo “Không tìm thấy dữ liệu”.
 - Khi tra cứu một mã gặp lỗi kỹ thuật hoặc dịch vụ tra cứu không phản hồi, màn hình hiển thị thông báo riêng “Tra cứu thất bại, vui lòng thử lại”.
 - Khi tra cứu nhiều mã bằng Excel, lỗi kỹ thuật ở một số mã không làm dừng toàn bộ lượt tra cứu; hệ thống tiếp tục tra cứu các mã còn lại.
