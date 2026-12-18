@@ -79,14 +79,7 @@ Tài liệu mô tả hành vi hệ thống, luồng xử lý và tiêu chí ch�
 
 **Tiền điều kiện:** Hóa đơn mua vào đã đồng bộ về hệ thống.
 
-**Luồng xử lý tổng quát:**
-1. Hệ thống tiếp nhận sự kiện hóa đơn mua vào đồng bộ thành công hoặc lịch kiểm tra định kỳ đến hạn.
-2. Hệ thống thực hiện lần lượt sáu nhóm tiêu chí tại RISK-FR-001 đến RISK-FR-006.
-3. Nếu thiếu dữ liệu đầu vào của một tiêu chí, hệ thống ghi nhận lý do tương ứng, bỏ qua phần kiểm tra phụ thuộc dữ liệu đó và tiếp tục các tiêu chí khác có đủ dữ liệu.
-4. Nếu cần truy vấn nguồn dữ liệu đối chiếu nhưng truy vấn thất bại, hệ thống ghi nhận lỗi truy vấn, đưa tiêu chí vào cơ chế retry và tiếp tục các tiêu chí khác.
-5. Sau khi xử lý các tiêu chí, hệ thống tổng hợp kết quả theo RISK-FR-007.
-6. Hệ thống lưu kết quả tổng thể cùng kết quả từng tiêu chí, nội dung vi phạm và lý do thiếu dữ liệu vào CSDL.
-7. INVOIC sử dụng dữ liệu đã lưu để hiển thị; các module Báo cáo/Tờ khai sử dụng kết quả theo quy trình nghiệp vụ tương ứng.
+**Luồng xử lý:** UC-001 điều phối việc kiểm tra hóa đơn mua vào theo sáu tiêu chí RISK-FR-001 đến RISK-FR-006; việc kiểm tra chi tiết từng tiêu chí được mô tả tại FR tương ứng. Kết quả của sáu tiêu chí được chuyển sang RISK-FR-007 để tổng hợp và lưu trữ.
 
 **Xử lý khi retry thành công:** Hệ thống cập nhật kết quả của tiêu chí được truy vấn lại và đánh giá lại kết quả tổng thể dựa trên kết quả hiện tại của cả sáu nhóm tiêu chí. Số lần và khoảng thời gian retry không được quy định trong BRD.
 
@@ -101,7 +94,7 @@ Tài liệu mô tả hành vi hệ thống, luồng xử lý và tiêu chí ch�
 |Mã chức năng|RISK-FR-001|
 |Mô tả|Tra cứu tình trạng MST người bán trên hóa đơn mua vào và xác định các mã tình trạng NNT bất thường.|
 |Đầu vào|MST người bán trên hóa đơn mua vào.|
-|Xử lý|Đối chiếu tình trạng pháp lý MST người bán với bảng mã tình trạng NNT tại Phụ lục 4.2. Các mã 01, 02, 03, 05, 06, 07 và 09 là điều kiện cảnh báo.|
+|Xử lý|1. Hệ thống lấy MST người bán từ hóa đơn mua vào.<br>2. Hệ thống tra cứu tình trạng pháp lý của MST người bán từ nguồn dữ liệu tương ứng.<br>3. Khi tra cứu thành công, hệ thống đối chiếu mã tình trạng NNT với Phụ lục 4.2.<br>4. Nếu mã tình trạng là 01, 02, 03, 05, 06, 07 hoặc 09, hệ thống ghi nhận vi phạm và nhãn tình trạng tương ứng; các mã còn lại không phát sinh vi phạm theo tiêu chí này.<br>5. Nếu không đủ dữ liệu để kết luận, hệ thống ghi nhận lý do cụ thể và bỏ qua phần kiểm tra phụ thuộc dữ liệu đó.<br>6. Nếu truy vấn nguồn dữ liệu thất bại, hệ thống ghi nhận lỗi và đưa tiêu chí vào cơ chế retry; khi retry thành công, cập nhật kết quả tiêu chí và chuyển kết quả hiện tại sang FR-007 để đánh giá lại.|
 |Đầu ra|Kết quả tiêu chí; nội dung vi phạm hoặc lý do truy vấn chưa thành công (nếu có).|
 |Quy tắc nghiệp vụ|RISK-BR-001, RISK-BR-003, RISK-BR-004, RISK-BR-010|
 |Tiêu chí chấp nhận – AC-01|Hệ thống chỉ kiểm tra MST người bán của hóa đơn mua vào.|
@@ -115,7 +108,7 @@ Tài liệu mô tả hành vi hệ thống, luồng xử lý và tiêu chí ch�
 |Mã chức năng|RISK-FR-002|
 |Mô tả|Đối chiếu ngày lập hóa đơn với thời gian hoạt động của MST người bán.|
 |Đầu vào|Ngày lập hóa đơn và thông tin thời gian hoạt động của MST người bán.|
-|Xử lý|Phát sinh cảnh báo nếu ngày lập trước ngày bắt đầu được hoạt động, nằm trong khoảng thời gian tạm ngừng hoặc sau ngày chấm dứt/đóng MST. Không sử dụng ngày ký thay cho ngày lập.|
+|Xử lý|1. Hệ thống lấy ngày lập hóa đơn và thông tin thời gian hoạt động của MST người bán.<br>2. Hệ thống đối chiếu ngày lập với ngày bắt đầu hoạt động, khoảng thời gian tạm ngừng và ngày chấm dứt/đóng MST.<br>3. Nếu ngày lập trước ngày bắt đầu hoạt động, nằm trong khoảng thời gian tạm ngừng hoặc sau ngày chấm dứt/đóng MST, hệ thống ghi nhận vi phạm tương ứng theo Phụ lục 4.3.<br>4. Nếu ngày lập không thuộc các trường hợp trên, tiêu chí không phát sinh vi phạm.<br>5. Nếu thiếu dữ liệu để đối chiếu, hệ thống ghi nhận lý do cụ thể và tiếp tục các tiêu chí khác có đủ dữ liệu.<br>6. Nếu truy vấn dữ liệu thời gian hoạt động thất bại, hệ thống ghi nhận lỗi và đưa tiêu chí vào cơ chế retry; khi retry thành công, cập nhật kết quả tiêu chí và chuyển kết quả hiện tại sang FR-007 để đánh giá lại. Ngày ký không được sử dụng thay cho ngày lập.|
 |Đầu ra|Kết quả tiêu chí; nội dung vi phạm hoặc lý do thiếu dữ liệu (nếu có).|
 |Quy tắc nghiệp vụ|RISK-BR-001, RISK-BR-003, RISK-BR-005, RISK-BR-010|
 |Tiêu chí chấp nhận – AC-01|Hệ thống sử dụng ngày lập hóa đơn để đối chiếu với thời gian hoạt động của MST người bán.|
@@ -129,7 +122,7 @@ Tài liệu mô tả hành vi hệ thống, luồng xử lý và tiêu chí ch�
 |Mã chức năng|RISK-FR-003|
 |Mô tả|Đối chiếu MST người bán với danh sách 1.500 doanh nghiệp rủi ro do CQT công bố.|
 |Đầu vào|MST người bán và danh sách 1.500 doanh nghiệp rủi ro được hệ thống cập nhật.|
-|Xử lý|Nếu MST người bán thuộc danh sách, hóa đơn phát sinh cảnh báo.|
+|Xử lý|1. Hệ thống lấy MST người bán từ hóa đơn mua vào.<br>2. Hệ thống đối chiếu MST với danh sách 1.500 doanh nghiệp rủi ro do CQT công bố đã được cập nhật trong hệ thống.<br>3. Nếu MST khớp với danh sách, hệ thống ghi nhận vi phạm và nội dung cảnh báo tương ứng theo Phụ lục 4.3; nếu không khớp, tiêu chí không phát sinh vi phạm.<br>4. Nếu không đủ dữ liệu danh sách để đối chiếu hoặc truy vấn danh sách thất bại, hệ thống ghi nhận lý do/lỗi tương ứng và áp dụng cơ chế retry đối với trường hợp truy vấn thất bại.<br>5. Kết quả tiêu chí được chuyển sang FR-007 để tổng hợp. Cảnh báo không chặn thao tác gán hóa đơn vào kỳ kê khai; hóa đơn chỉ được đưa vào tờ khai và tính thuế sau khi Kế toán trưởng xác nhận.|
 |Đầu ra|Kết quả đối chiếu và thông tin vi phạm (nếu có).|
 |Quy tắc nghiệp vụ|RISK-BR-001, RISK-BR-003, RISK-BR-006, RISK-BR-010|
 |Tiêu chí chấp nhận – AC-01|MST người bán khớp với danh sách 1.500 doanh nghiệp thì ghi nhận vi phạm và nội dung cảnh báo tương ứng.|
@@ -143,7 +136,7 @@ Tài liệu mô tả hành vi hệ thống, luồng xử lý và tiêu chí ch�
 |Mã chức năng|RISK-FR-004|
 |Mô tả|Theo dõi thay đổi trạng thái nghiệp vụ hóa đơn theo trường tthai.|
 |Đầu vào|Trạng thái nghiệp vụ hiện tại và trạng thái thay đổi của hóa đơn.|
-|Xử lý|Chỉ xử lý tiêu chí khi trạng thái hóa đơn thay đổi; không phát sinh vi phạm trạng thái ở lần lưu/đồng bộ đầu tiên. Mã 1, 2, 3 không phát sinh vi phạm. Khi chuyển sang mã 4 hoặc 5, chỉ ghi nội dung tương ứng vào ô cảnh báo, không ghi nhận vi phạm và không đánh giá lại kết quả tổng thể. Khi chuyển sang mã 6, ghi nội dung cảnh báo và ghi nhận 01 vi phạm để tham gia đánh giá kết quả tổng thể.|
+|Xử lý|1. Hệ thống tiếp nhận trạng thái nghiệp vụ hiện tại của hóa đơn theo trường `tthai` và xác định trạng thái trước đó để biết có phát sinh thay đổi hay không.<br>2. Nếu là lần lưu/đồng bộ đầu tiên hoặc trạng thái không thay đổi, không phát sinh vi phạm theo tiêu chí này.<br>3. Nếu trạng thái thay đổi sang mã 1, 2 hoặc 3, không phát sinh vi phạm.<br>4. Nếu trạng thái thay đổi sang mã 4 hoặc 5, hệ thống ghi nội dung cảnh báo tương ứng theo Phụ lục 4.1; không ghi nhận vi phạm và không đánh giá lại kết quả tổng thể.<br>5. Nếu trạng thái thay đổi sang mã 6, hệ thống ghi nội dung cảnh báo tương ứng và ghi nhận 01 vi phạm để FR-007 đánh giá kết quả tổng thể.|
 |Đầu ra|Nội dung cảnh báo và kết quả vi phạm theo trạng thái hóa đơn.|
 |Quy tắc nghiệp vụ|RISK-BR-001, RISK-BR-002, RISK-BR-007|
 |Tiêu chí chấp nhận – AC-01|Lần lưu/đồng bộ đầu tiên không phát sinh vi phạm theo tiêu chí trạng thái.|
@@ -158,7 +151,7 @@ Tài liệu mô tả hành vi hệ thống, luồng xử lý và tiêu chí ch�
 |Mã chức năng|RISK-FR-005|
 |Mô tả|Kiểm tra cấu trúc XML, tính toàn vẹn dữ liệu sau ký, hiệu lực chứng thư số và mức độ tương đồng thông tin người bán/người mua trên hóa đơn.|
 |Đầu vào|File XML hóa đơn, dữ liệu chữ ký số, thông tin người bán/người mua trên hóa đơn và dữ liệu đối chiếu tương ứng.|
-|Xử lý|Thực hiện các kiểm tra theo RISK-BR-008: (a) cây thẻ XML thiếu hoặc XML sai định dạng cú pháp; (b) tính toàn vẹn dữ liệu XML sau khi ký; (c) thời điểm ký signingTime nằm ngoài khoảng hiệu lực validFrom đến validTo; (d) đối chiếu tên và địa chỉ người bán với thông tin doanh nghiệp tra cứu theo MST người bán, đối chiếu tên và địa chỉ người mua với thông tin đăng ký của tài khoản doanh nghiệp lưu trong CSDL.|
+|Xử lý|1. Hệ thống kiểm tra sự hiện diện và cấu trúc cú pháp của file XML. Nếu cây thẻ XML thiếu hoặc XML sai định dạng, ghi nhận một vi phạm độc lập với nội dung “Lỗi XML”.<br>2. Hệ thống kiểm tra tính toàn vẹn dữ liệu XML sau khi ký bằng cách đối chiếu dữ liệu XML với thông tin chữ ký số; nếu không khớp, ghi nhận vi phạm.<br>3. Hệ thống kiểm tra thời điểm ký `signingTime` có nằm trong khoảng hiệu lực từ `validFrom` đến `validTo` hay không; nếu nằm ngoài khoảng hiệu lực, ghi nhận vi phạm.<br>4. Hệ thống đối chiếu tên và địa chỉ người bán trên hóa đơn với thông tin doanh nghiệp tra cứu theo MST người bán.<br>5. Hệ thống đối chiếu tên và địa chỉ người mua trên hóa đơn với thông tin đăng ký của tài khoản doanh nghiệp lưu trong CSDL.<br>6. Với từng nội dung đối chiếu tên/địa chỉ, áp dụng ngưỡng tương đồng: từ 95% trở lên là hợp lệ; từ 70% đến dưới 95% là vi phạm mức Cam; dưới 70% là vi phạm mức Đỏ.<br>7. Với hóa đơn MTT thiếu chữ ký số, ngày ký hoặc thông tin người mua, bỏ qua bước kiểm tra phụ thuộc trực tiếp vào dữ liệu thiếu và tiếp tục các bước độc lập/còn đủ dữ liệu.<br>8. Với hóa đơn thông thường không đủ dữ liệu kiểm chứng, ghi nhận lý do cụ thể theo tiêu chí và kết luận Cảnh báo. Nếu vừa có vi phạm vừa thiếu dữ liệu, lưu toàn bộ vi phạm và lý do thiếu dữ liệu.<br>9. Trường hợp hóa đơn gửi bảng tổng hợp không có XML, ghi nhận thông tin cảnh báo để hiển thị nhưng không tự động làm kết quả tổng thể thành Cảnh báo chỉ vì thiếu XML. Các trường hợp phải có XML nhưng không có file XML được ghi nhận “Thiếu file XML” và kết luận Cảnh báo.|
 |Ngưỡng tương đồng|Từ 95% trở lên: hợp lệ; từ 70% đến dưới 95%: vi phạm mức Cam; dưới 70%: vi phạm mức Đỏ.|
 |Đầu ra|Kết quả từng nội dung kiểm tra, vi phạm và lý do thiếu dữ liệu (nếu có).|
 |Quy tắc nghiệp vụ|RISK-BR-001, RISK-BR-002, RISK-BR-003, RISK-BR-008, RISK-BR-010|
@@ -179,7 +172,7 @@ Tài liệu mô tả hành vi hệ thống, luồng xử lý và tiêu chí ch�
 |Mã chức năng|RISK-FR-006|
 |Mô tả|Đối chiếu ngày ký và ngày lập hóa đơn.|
 |Đầu vào|Ngày ký và ngày lập hóa đơn.|
-|Xử lý|Nếu ngày ký trùng ngày lập thì hợp lệ, không phát sinh cảnh báo. Nếu ngày ký khác ngày lập thì phát sinh cảnh báo.|
+|Xử lý|1. Hệ thống lấy ngày ký và ngày lập hóa đơn.<br>2. Nếu ngày ký trùng ngày lập, tiêu chí hợp lệ và không phát sinh cảnh báo.<br>3. Nếu ngày ký khác ngày lập, hệ thống ghi nhận cảnh báo với nội dung chính xác “Ngày ký hóa đơn không trùng ngày lập”.<br>4. Nếu thiếu một trong hai thông tin ngày để đối chiếu, hệ thống ghi nhận lý do thiếu dữ liệu và tiếp tục các tiêu chí khác có đủ dữ liệu.|
 |Nội dung cảnh báo|“Ngày ký hóa đơn không trùng ngày lập”.|
 |Quy tắc nghiệp vụ|RISK-BR-001, RISK-BR-002, RISK-BR-003, RISK-BR-009, RISK-BR-010|
 |Tiêu chí chấp nhận – AC-01|Ngày ký trùng ngày lập thì không phát sinh cảnh báo theo tiêu chí này.|
@@ -192,7 +185,7 @@ Tài liệu mô tả hành vi hệ thống, luồng xử lý và tiêu chí ch�
 |Mã chức năng|RISK-FR-007|
 |Mô tả|Tổng hợp kết quả sáu nhóm tiêu chí để xác định kết quả kiểm tra tổng thể của hóa đơn mua vào.|
 |Đầu vào|Kết quả sáu nhóm tiêu chí, danh sách vi phạm và lý do thiếu dữ liệu.|
-|Xử lý|Có ít nhất một vi phạm thì kết quả tổng thể là Cảnh báo. Không có vi phạm và đủ điều kiện kết luận thì kết quả là Hợp lệ. Các trường hợp thiếu dữ liệu xử lý theo RISK-BR-003.|
+|Xử lý|1. Hệ thống tiếp nhận kết quả hiện tại của sáu nhóm tiêu chí RISK-FR-001 đến RISK-FR-006, gồm kết quả hợp lệ, danh sách vi phạm và lý do thiếu dữ liệu.<br>2. Hệ thống tổng hợp toàn bộ vi phạm và lý do thiếu dữ liệu của từng tiêu chí; không loại bỏ nội dung chi tiết khi một hóa đơn có đồng thời nhiều vi phạm hoặc vừa có vi phạm vừa thiếu dữ liệu.<br>3. Nếu có ít nhất một vi phạm, kết quả kiểm tra tổng thể là Cảnh báo.<br>4. Nếu không có vi phạm và đủ điều kiện kết luận theo RISK-BR-003, kết quả kiểm tra tổng thể là Hợp lệ.<br>5. Nếu hóa đơn thông thường thiếu dữ liệu kiểm chứng hoặc có tiêu chí truy vấn nguồn dữ liệu thất bại chưa retry thành công, xử lý kết quả theo nguyên tắc thiếu dữ liệu tại RISK-BR-003; ngoại lệ hóa đơn MTT và hóa đơn gửi bảng tổng hợp không có XML được áp dụng đúng quy tắc tương ứng.<br>6. Hệ thống lưu kết quả tổng thể, kết quả từng tiêu chí, toàn bộ nội dung vi phạm và lý do thiếu dữ liệu vào CSDL.<br>7. Khi retry của một tiêu chí thành công, hệ thống cập nhật kết quả tiêu chí đó và thực hiện lại việc tổng hợp từ kết quả hiện tại của cả sáu nhóm tiêu chí; cập nhật kết quả tổng thể và chi tiết lưu trữ tương ứng.|
 |Lưu trữ|Lưu kết quả tổng thể, kết quả từng tiêu chí, chi tiết vi phạm và lý do thiếu dữ liệu vào CSDL.|
 |Quy tắc nghiệp vụ|RISK-BR-002, RISK-BR-003, RISK-BR-007, RISK-BR-010|
 |Tiêu chí chấp nhận – AC-01|Có ít nhất một vi phạm thì kết quả tổng thể là Cảnh báo.|
