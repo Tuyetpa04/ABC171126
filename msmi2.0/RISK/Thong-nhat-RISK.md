@@ -488,6 +488,7 @@ Chỉ coi là sẵn sàng khi có đủ các đầu ra tối thiểu sau:
 | SCOPE-68 | Phạm vi kiểm tra lại khi dữ liệu danh sách thay đổi | **Khi dữ liệu liên quan đến tiêu chí doanh nghiệp rủi ro thay đổi, chỉ cập nhật/kiểm tra lại tiêu chí doanh nghiệp rủi ro cho các hóa đơn thuộc phạm vi bị ảnh hưởng; không chạy lại toàn bộ sáu nhóm tiêu chí. Trạng thái ẩn cảnh báo tiếp tục được giữ nguyên theo SCOPE-44.** | Người dùng xác nhận trong phiên làm việc ngày 18/12/2026. | Đã chốt |
 | SCOPE-69 | Cập nhật kết quả tổng thể sau khi một tiêu chí thay đổi | **Sau khi cập nhật kết quả của một tiêu chí, hệ thống tính lại kết quả tổng thể của hóa đơn dựa trên kết quả hiện tại của cả sáu nhóm tiêu chí. Việc tính lại kết quả tổng thể không đồng nghĩa với chạy lại các tiêu chí còn lại.** | Người dùng xác nhận trong phiên làm việc ngày 18/12/2026. | Đã chốt |
 | SCOPE-70 | Trách nhiệm cung cấp, cập nhật và tiếp nhận danh sách doanh nghiệp rủi ro | **Tổng cục Thuế (TCT) chịu trách nhiệm cung cấp và cập nhật danh sách 1.500 doanh nghiệp rủi ro; hệ thống mSMI tiếp nhận, lưu trữ danh sách trong CSDL và sử dụng dữ liệu đó để phục vụ kiểm tra.** | Người dùng xác nhận trong phiên làm việc ngày 18/12/2026. | Đã chốt |
+| SCOPE-71 | Phạm vi trách nhiệm của module RISK đối với danh sách 1.500 doanh nghiệp | **Việc tiếp nhận và lưu trữ danh sách 1.500 doanh nghiệp không thuộc phạm vi trách nhiệm của module RISK. Module cụ thể chịu trách nhiệm tiếp nhận và lưu trữ danh sách chưa được xác định trong quyết định này.** | Người dùng xác nhận trong phiên làm việc ngày 18/12/2026. | Đã chốt |
 - Hóa đơn thuộc **danh sách 1.500 doanh nghiệp vẫn được phép gán vào kỳ kê khai**; việc gán kỳ không đồng nghĩa với được đưa hóa đơn vào tờ khai 01/GTGT.
 - Khi người dùng chọn thông tin lập tờ khai, hệ thống lấy các hóa đơn và tính toán; nếu còn hóa đơn thuộc danh sách 1.500 doanh nghiệp chưa được kế toán trưởng xác nhận thì thông báo và **hiển thị danh sách cụ thể các hóa đơn đó**.
 - Danh sách hóa đơn chưa được xác nhận chỉ cần hiển thị thông tin nhận diện hóa đơn; không cần hiển thị trạng thái xác nhận riêng hoặc người đã xác nhận. Thông tin người xác nhận và thời điểm xác nhận vẫn được lưu theo SCOPE-05.
@@ -525,7 +526,7 @@ Các nội dung dưới đây chưa được người dùng xác nhận trong b�
 - Quy tắc chi tiết của một số trường hợp tra cứu MST/CMND/CCCD ngoài các tình huống đã chốt tại SCOPE-09, SCOPE-10 và các quyết định bổ sung liên quan.
 - Các tình huống ẩn/hiện cảnh báo ngoài phạm vi đã chốt tại SCOPE-40 đến SCOPE-54.
 - Ranh giới trách nhiệm chi tiết giữa RISK, INVOIC và module báo cáo/kê khai.
-- Chủ thể quản lý/cập nhật dữ liệu CQT; module mSMI chịu trách nhiệm tiếp nhận, lưu trữ và quản lý kỹ thuật danh sách 1.500 doanh nghiệp (nếu cần phân công đến module cụ thể) vẫn chưa được xác định.
+- Chủ thể quản lý/cập nhật dữ liệu CQT; module cụ thể (ngoài RISK) chịu trách nhiệm tiếp nhận và lưu trữ danh sách 1.500 doanh nghiệp vẫn chưa được xác định.
 
 ### 2.4. Điều kiện tiếp tục Bước 2
 
