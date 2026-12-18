@@ -62,16 +62,17 @@ M \- Mới, S \- Sửa, X \- Xóa
 
 |**STT**|**Nhóm chức năng**|**Tên chức năng triển khai**|**Mục đích**|
 |---|---|---|---|
-|1|**Gắn kết quả kiểm tra**|- Kiểm tra hóa đơn mua vào thông thường và hóa đơn MTT ngay sau khi đồng bộ thành công.<br>- Kết luận **Cảnh báo** khi có ít nhất một vi phạm hoặc có tiêu chí không đủ dữ liệu theo nguyên tắc chung.<br>- Kết luận **Hợp lệ** khi không có vi phạm và đủ điều kiện kết luận theo quy tắc nghiệp vụ.|Người dùng xem kết quả kiểm tra và nội dung cảnh báo trên hóa đơn.|
-|2|**Sáu nhóm tiêu chí rủi ro**|- Tình trạng pháp lý MST người bán.<br>- Ngày lập hóa đơn so với thời gian hoạt động của MST người bán.<br>- MST người bán thuộc danh sách 1.500 doanh nghiệp rủi ro.<br>- Trạng thái nghiệp vụ hóa đơn (tthai).<br>- Cấu trúc/cú pháp XML, tính toàn vẹn và hiệu lực chữ ký số, đối chiếu tên và địa chỉ người bán/người mua.<br>- Ngày ký hóa đơn so với ngày lập hóa đơn.|Phát hiện và hiển thị đầy đủ các vi phạm/lý do thiếu dữ liệu theo từng tiêu chí.|
-|3|**Tra cứu và cập nhật kết quả**|- Tra cứu tình trạng MST người bán từ Cơ sở dữ liệu quốc gia về người nộp thuế.<br>- Tra cứu lần đầu ngay sau khi hóa đơn đồng bộ thành công; khi tra cứu thành công, tiếp tục tra cứu định kỳ 2 ngày/lần.<br>- Có cơ chế retry khi kiểm tra/tra cứu thất bại; không quy định số lần và khoảng thời gian retry cụ thể.|Cập nhật kết quả theo dữ liệu mới; không để lỗi của một tiêu chí làm dừng các tiêu chí khác còn đủ dữ liệu.|
-|4|**Quản lý hiển thị cảnh báo**|- Ẩn cảnh báo của một hóa đơn hoặc nhiều hóa đơn có xác nhận; ẩn trên chi tiết không cần xác nhận.<br>- Hiện lại cảnh báo theo từng hóa đơn từ màn hình chi tiết.<br>- Ẩn/hiện chỉ thay đổi nội dung cảnh báo được hiển thị, không thay đổi kết quả kiểm tra thực tế.|Người dùng chủ động quản lý nội dung cảnh báo trên giao diện.|
-|5|**Tra cứu định danh**|- Tra cứu một MST hoặc nhiều MST.<br>- Tra cứu CMND/CCCD.<br>- Nhập dữ liệu từ Excel và xuất kết quả Excel.|Tra cứu thông tin tình trạng người nộp thuế khi cần.|
+|1|**Gắn kết quả kiểm tra**|- Kiểm tra hóa đơn mua vào thông thường và hóa đơn MTT ngay sau khi đồng bộ thành công.<br>- Kết luận **Cảnh báo** khi có ít nhất một vi phạm hoặc có tiêu chí không đủ dữ liệu theo nguyên tắc chung.<br>- Kết luận **Hợp lệ** khi không có vi phạm và đủ điều kiện kết luận theo quy tắc nghiệp vụ.<br>- Lưu kết quả kiểm tra và chi tiết vi phạm/lý do thiếu dữ liệu vào CSDL để module liên quan sử dụng.|Cung cấp kết quả kiểm tra rủi ro hóa đơn mua vào cho các module sử dụng.|
+|2|**Sáu nhóm tiêu chí rủi ro**|- **Tình trạng pháp lý MST người bán:** tra cứu tình trạng MST người bán từ Cơ sở dữ liệu quốc gia về người nộp thuế; thực hiện tra cứu lần đầu ngay sau khi hóa đơn đồng bộ thành công và tra cứu định kỳ 2 ngày/lần sau khi tra cứu thành công. Có cơ chế retry khi tra cứu thất bại, không quy định số lần và khoảng thời gian retry cụ thể.<br>- Ngày lập hóa đơn so với thời gian hoạt động của MST người bán.<br>- MST người bán thuộc danh sách 1.500 doanh nghiệp rủi ro.<br>- Trạng thái nghiệp vụ hóa đơn (tthai).<br>- Cấu trúc/cú pháp XML, tính toàn vẹn và hiệu lực chữ ký số, đối chiếu tên và địa chỉ người bán/người mua.<br>- Ngày ký hóa đơn so với ngày lập hóa đơn.<br>- Khi một tiêu chí không lấy được dữ liệu, ghi nhận lỗi/lý do thiếu dữ liệu và tiếp tục kiểm tra các tiêu chí còn đủ dữ liệu; áp dụng cơ chế retry theo quy định nghiệp vụ.|Phát hiện và lưu đầy đủ kết quả từng tiêu chí, vi phạm và lý do thiếu dữ liệu.|
+|3|**Tra cứu định danh**|- Tra cứu một MST hoặc nhiều MST.<br>- Tra cứu CMND/CCCD.<br>- Nhập dữ liệu từ Excel và xuất kết quả Excel.|Tra cứu thông tin tình trạng người nộp thuế khi cần.|
 
 
-### 2\.2 Ngoài phạm vi triển khai \(Out of Scope\)
+
+Ngoài phạm vi triển khai \(Out of Scope\)
 
 - **Màn danh sách hóa đơn, bộ lọc, và màn xem hóa đơn** → module `INVOIC`\. 
+
+- **Hiển thị kết quả/cảnh báo trên giao diện hóa đơn và thao tác ẩn/hiện cảnh báo** → module `INVOIC`. RISK chỉ thực hiện kiểm tra, lưu kết quả và dữ liệu vi phạm/lý do thiếu dữ liệu; thao tác ẩn/hiện không phát sinh lượt kiểm tra trong RISK.
 
 - **Gán kê khai, hủy kê khai, lập tờ khai 01/GTGT** → module hóa đơn và báo cáo\. RISK không chặn các việc này, kể cả khi hóa đơn thuộc 1\.500 doanh nghiệp hoặc đang **Cảnh báo**\.
 
