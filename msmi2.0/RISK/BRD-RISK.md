@@ -26,13 +26,17 @@ M \- Mới, S \- Sửa, X \- Xóa
 
 ### 1\.1 Căn cứ pháp lý
 
-- **Luật Quản lý thuế số 38/2019/QH14** \(đặc biệt các quy định về quản lý rủi ro trong quản lý thuế, đăng ký thuế, sử dụng hóa đơn/chứng từ và trách nhiệm/hành vi bị nghiêm cấm liên quan đến hóa đơn\)\.
+- **Luật Quản lý thuế số 108/2025/QH15** (ban hành ngày 10/12/2025, có hiệu lực từ 01/7/2026): căn cứ hiện hành về quản lý thuế, quản lý rủi ro trong quản lý thuế và quản lý, sử dụng hóa đơn điện tử/chứng từ điện tử.
 
-- **Nghị định số 123/2020/NĐ\-CP** \(ngày 19/10/2020\) quy định về hóa đơn, chứng từ — áp dụng cho hóa đơn điện tử thông thường và hóa đơn khởi tạo từ máy tính tiền \(MTT\)\.
+- **Luật Giao dịch điện tử số 20/2023/QH15** (ban hành ngày 22/6/2023, có hiệu lực từ 01/7/2024): căn cứ chung đối với thông điệp dữ liệu và giao dịch điện tử; liên quan đến việc tiếp nhận, lưu trữ và xử lý dữ liệu hóa đơn điện tử.
 
-- **Nghị định số 70/2025/NĐ\-CP** \(ngày 20/3/2025, hiệu lực từ 01/6/2025\) sửa đổi, bổ sung một số điều của Nghị định số 123/2020/NĐ\-CP \(cập nhật các quy định về hóa đơn điện tử, thời điểm lập hóa đơn, thông tin MST/số định danh cá nhân và chế tài/nguyên tắc sử dụng hóa đơn\)\.
+- **Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15** (ban hành ngày 26/6/2025, có hiệu lực từ 01/01/2026): áp dụng đối với hoạt động xử lý dữ liệu cá nhân trong phạm vi chức năng sử dụng thông tin định danh cá nhân và thông tin cá nhân trên hóa đơn.
 
-- **Thông tư số 78/2021/TT\-BTC** \(ngày 17/9/2021\) hướng dẫn thực hiện một số điều của Luật Quản lý thuế và Nghị định số 123/2020/NĐ\-CP \(bao gồm hóa đơn điện tử khởi tạo từ máy tính tiền\)\.
+- **Nghị định số 254/2026/NĐ-CP** (ban hành ngày 30/6/2026, có hiệu lực từ 01/7/2026): quy định chi tiết Luật Quản lý thuế số 108/2025/QH15 về hóa đơn điện tử, chứng từ điện tử; là căn cứ trực tiếp về loại hóa đơn, nội dung, thời điểm lập, quản lý, tra cứu và sử dụng thông tin hóa đơn điện tử.
+
+- **Thông tư số 91/2026/TT-BTC** (ban hành ngày 30/6/2026, có hiệu lực từ 01/7/2026): quy định một số nội dung của Luật Quản lý thuế số 108/2025/QH15 và Nghị định số 254/2026/NĐ-CP về hóa đơn điện tử, chứng từ điện tử.
+
+**Lưu ý về văn bản giai đoạn trước:** Nghị định số 123/2020/NĐ-CP, Nghị định số 70/2025/NĐ-CP và Thông tư số 32/2025/TT-BTC thuộc khung quy định trước ngày 01/7/2026, không tiếp tục được liệt kê như căn cứ hiện hành của BRD tại thời điểm cập nhật. Điều khoản chuyển tiếp đối với hóa đơn đã lập trước thời điểm hiệu lực được thực hiện theo quy định tương ứng của văn bản hiện hành. Thông tư số 91/2026/TT-BTC thay thế Thông tư số 32/2025/TT-BTC kể từ ngày 01/7/2026.
 
 ### 1\.2 Bối cảnh \& Giá trị mang lại
 
