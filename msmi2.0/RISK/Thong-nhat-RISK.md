@@ -17,7 +17,7 @@
 | Bước | Nội dung | Trạng thái | Người phụ trách | Ngày chốt / Biên bản |
 |---|---|---|---|---|
 | 1 | Rà soát nguồn và căn cứ | ◐ Đã rà soát nguồn hiện có; còn thiếu nguồn gốc/backend | BA | 16/12/2026 |
-| 2 | Chốt phạm vi RISK | ◐ Đã chốt: chỉ mua vào; gồm hóa đơn điện tử thông thường và hóa đơn MTT; các nội dung khác đang chờ xác nhận | BA | 16/12/2026 |
+| 2 | Chốt phạm vi RISK | ☑ Hoàn thành: đã chốt phạm vi hóa đơn, chức năng tra cứu, nguyên tắc cảnh báo/không chặn nghiệp vụ, ranh giới trách nhiệm module và chia sẻ kết quả qua CSDL | BA | 18/12/2026 |
 | 3 | Chốt danh mục tiêu chí kiểm tra | ☐ Chưa làm | | |
 | 4 | Chốt kết quả kiểm tra và cách tổng hợp | ☐ Chưa làm | | |
 | 5 | Chốt dữ liệu đầu vào và quy tắc đối chiếu | ☐ Chưa làm | | |
@@ -535,12 +535,9 @@ Chỉ coi là sẵn sàng khi có đủ các đầu ra tối thiểu sau:
 
 ### 2.3. Nội dung chưa chốt
 
-Các nội dung dưới đây chưa được người dùng xác nhận trong bước này, vì vậy **chưa ghi thành quyết định nghiệp vụ**:
-- Quy tắc chi tiết của một số trường hợp tra cứu MST/CMND/CCCD ngoài các tình huống đã chốt tại SCOPE-09, SCOPE-10 và các quyết định bổ sung liên quan.
-- Các tình huống ẩn/hiện cảnh báo ngoài phạm vi đã chốt tại SCOPE-40 đến SCOPE-54.
-- Quy trình tiếp nhận/lưu trữ danh sách 1.500 doanh nghiệp không thuộc nội dung cần thống nhất trong RISK. Trách nhiệm tra cứu MST người bán và lịch tra cứu trên Cơ sở dữ liệu quốc gia về người nộp thuế đã chốt tại SCOPE-73 và SCOPE-74.
+Không còn nội dung nghiệp vụ thuộc phạm vi Bước 2 đang chờ người dùng xác nhận. Quy trình tiếp nhận/lưu trữ danh sách 1.500 doanh nghiệp không thuộc phạm vi thống nhất nghiệp vụ của RISK. Trách nhiệm tra cứu MST người bán và lịch tra cứu trên Cơ sở dữ liệu quốc gia về người nộp thuế đã chốt tại SCOPE-73 và SCOPE-74.
 
-### 2.4. Điều kiện tiếp tục Bước 2
+### 2.4. Điều kiện hoàn thành Bước 2
 
 - [x] Chốt chiều hóa đơn: chỉ mua vào.
 - [x] Chốt loại hóa đơn: hóa đơn điện tử thông thường và hóa đơn MTT.
@@ -550,5 +547,8 @@ Các nội dung dưới đây chưa được người dùng xác nhận trong b�
 - [x] Chốt luồng lập/lưu tờ khai: hệ thống lấy hóa đơn và tính toán khi chọn thông tin lập; cảnh báo nếu còn hóa đơn 1.500 chưa xác nhận; kiểm tra lại tại thời điểm nhấn Lưu và chỉ cho lưu khi không còn hóa đơn chưa xác nhận. Sau khi xác nhận, kế toán viên tải lại trang và lập lại tờ khai.
 - [x] Chốt phạm vi chức năng tra cứu và ẩn/hiện cảnh báo theo các quyết định đã ghi tại SCOPE-09, SCOPE-10 và SCOPE-40 đến SCOPE-54.
 - [x] Chốt ranh giới trách nhiệm nghiệp vụ: RISK kiểm tra và lưu kết quả; INVOIC hiển thị kết quả trên danh sách/chi tiết hóa đơn; module Báo cáo/Tờ khai sử dụng kết quả trong nghiệp vụ kê khai theo SCOPE-84.
+- [x] Chốt cách chia sẻ kết quả: RISK lưu kết quả kiểm tra và danh sách vi phạm vào CSDL; các module khác đọc dữ liệu đã lưu để sử dụng theo nghiệp vụ của mình theo SCOPE-85.
+
+**Kết luận:** Bước 2 – Chốt phạm vi module RISK: **Hoàn thành** (18/12/2026).
 
 **Nguyên tắc cập nhật:** Chỉ bổ sung một dòng vào mục 2.1 sau khi người dùng xác nhận rõ quyết định tương ứng. Không ghi phương án đề xuất hoặc câu hỏi chưa trả lời vào mục quyết định đã chốt.
