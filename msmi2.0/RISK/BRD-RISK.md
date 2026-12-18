@@ -63,7 +63,7 @@ M \- Mới, S \- Sửa, X \- Xóa
 |**STT**|**Nhóm chức năng**|**Tên chức năng triển khai**|**Mục đích**|
 |---|---|---|---|
 |1|**Gắn kết quả kiểm tra**|- Kiểm tra hóa đơn mua vào thông thường và hóa đơn MTT ngay sau khi đồng bộ thành công.<br>- Kết luận **Cảnh báo** khi có ít nhất một vi phạm hoặc có tiêu chí không đủ dữ liệu theo nguyên tắc chung.<br>- Kết luận **Hợp lệ** khi không có vi phạm và đủ điều kiện kết luận theo quy tắc nghiệp vụ.<br>- Lưu kết quả kiểm tra và chi tiết vi phạm/lý do thiếu dữ liệu vào CSDL để module liên quan sử dụng.|Cung cấp kết quả kiểm tra rủi ro hóa đơn mua vào cho các module sử dụng.|
-|2|**Sáu nhóm tiêu chí rủi ro**|- **Tình trạng pháp lý MST người bán:** tra cứu tình trạng MST người bán từ Cơ sở dữ liệu quốc gia về người nộp thuế; thực hiện tra cứu lần đầu ngay sau khi hóa đơn đồng bộ thành công và tra cứu định kỳ 2 ngày/lần sau khi tra cứu thành công. Có cơ chế retry khi tra cứu thất bại, không quy định số lần và khoảng thời gian retry cụ thể.<br>- Ngày lập hóa đơn so với thời gian hoạt động của MST người bán.<br>- MST người bán thuộc danh sách 1.500 doanh nghiệp rủi ro.<br>- Trạng thái nghiệp vụ hóa đơn (tthai).<br>- Cấu trúc/cú pháp XML, tính toàn vẹn và hiệu lực chữ ký số, đối chiếu tên và địa chỉ người bán/người mua.<br>- Ngày ký hóa đơn so với ngày lập hóa đơn.<br>- Khi một tiêu chí không lấy được dữ liệu, ghi nhận lỗi/lý do thiếu dữ liệu và tiếp tục kiểm tra các tiêu chí còn đủ dữ liệu; áp dụng cơ chế retry theo quy định nghiệp vụ.|Phát hiện và lưu đầy đủ kết quả từng tiêu chí, vi phạm và lý do thiếu dữ liệu.|
+|2|**Sáu nhóm tiêu chí rủi ro**|- **Tình trạng pháp lý MST người bán:** tra cứu tình trạng MST người bán từ Cơ sở dữ liệu quốc gia về người nộp thuế; thực hiện tra cứu lần đầu ngay sau khi hóa đơn đồng bộ thành công và tra cứu định kỳ 2 ngày/lần sau khi tra cứu thành công. Có cơ chế retry khi tra cứu thất bại, không quy định số lần và khoảng thời gian retry cụ thể.<br>- Ngày lập hóa đơn so với thời gian hoạt động của MST người bán.<br>- MST người bán thuộc danh sách 1.500 doanh nghiệp rủi ro.<br>- Trạng thái nghiệp vụ hóa đơn (tthai).<br>- Cấu trúc/cú pháp XML, tính toàn vẹn và hiệu lực chữ ký số, đối chiếu tên và địa chỉ người bán/người mua.<br>- Ngày ký hóa đơn so với ngày lập hóa đơn.<br>- Phân biệt hai trường hợp: (a) hóa đơn thiếu dữ liệu đầu vào cần cho tiêu chí kiểm tra: ghi nhận lý do, bỏ qua phần kiểm tra phụ thuộc dữ liệu đó và tiếp tục các tiêu chí khác; không retry vì dữ liệu không có trên hóa đơn; (b) hóa đơn có dữ liệu đầu vào nhưng truy vấn nguồn dữ liệu đối chiếu thất bại: ghi nhận lỗi/thiếu dữ liệu, đưa vào cơ chế retry và vẫn tiếp tục các tiêu chí khác có đủ dữ liệu. Trường hợp MTT được miễn kiểm tra theo BR-003 không bị tính là thiếu dữ liệu gây Cảnh báo.|Phát hiện và lưu đầy đủ kết quả từng tiêu chí, vi phạm và lý do thiếu dữ liệu.|
 |3|**Tra cứu định danh**|- Tra cứu một MST hoặc nhiều MST.<br>- Tra cứu CMND/CCCD.<br>- Nhập dữ liệu từ Excel và xuất kết quả Excel.|Tra cứu thông tin tình trạng người nộp thuế khi cần.|
 
 
@@ -105,32 +105,42 @@ Ngoài phạm vi triển khai \(Out of Scope\)
 ```mermaid
 flowchart TD
     A([Hóa đơn mua vào đồng bộ thành công]) --> B[Thực hiện kiểm tra ngay]
-    B --> C[Kiểm tra các tiêu chí có đủ dữ liệu]
-    C --> D{Có vi phạm hoặc thiếu dữ liệu cần cảnh báo?}
-    D -->|Có| E[Lưu kết quả Cảnh báo và nội dung chi tiết]
-    D -->|Không| F[Lưu kết quả Hợp lệ]
-    C --> G[Ghi nhận lỗi/thiếu dữ liệu của tiêu chí không thực hiện được]
-    G --> H[Tiếp tục các tiêu chí còn đủ dữ liệu]
-    G --> I[Cơ chế retry khi kiểm tra/tra cứu thất bại]
-    I --> J[Cập nhật tiêu chí khi lấy được dữ liệu]
-    J --> K[Đánh giá lại kết quả tổng thể từ kết quả hiện tại của sáu nhóm]
-    E --> L[Lưu kết quả và danh sách vi phạm vào CSDL]
-    F --> L
-    K --> L
-    L --> M[INVOIC hiển thị; Báo cáo/Tờ khai sử dụng kết quả]
-    M --> N{Người dùng ẩn/hiện cảnh báo?}
-    N -->|Ẩn| O[Ẩn nội dung cảnh báo; giữ nguyên kết quả thực tế]
-    N -->|Hiện| P[Bỏ trạng thái ẩn; hiển thị lại nội dung theo kết quả đã lưu]
+    B --> C[Kiểm tra lần lượt sáu nhóm tiêu chí]
+    C --> D{Hóa đơn có đủ dữ liệu đầu vào cho tiêu chí?}
+    D -->|Không| E[Ghi nhận lý do thiếu dữ liệu đầu vào; bỏ qua phần kiểm tra phụ thuộc]
+    D -->|Có| F{Có cần truy vấn dữ liệu đối chiếu?}
+    F -->|Không| H[Thực hiện kiểm tra tiêu chí]
+    F -->|Có| G[Truy vấn nguồn dữ liệu đối chiếu]
+    G --> I{Truy vấn thành công?}
+    I -->|Có| H
+    I -->|Không| J[Ghi nhận lỗi truy vấn; đưa vào cơ chế retry]
+    H --> K{Phát hiện vi phạm?}
+    K -->|Có| L[Ghi nhận vi phạm]
+    K -->|Không| M[Không ghi nhận vi phạm]
+    E --> N{Đã xử lý hết sáu nhóm tiêu chí?}
+    J --> N
+    L --> N
+    M --> N
+    N -->|Chưa| C
+    N -->|Rồi| O{Có vi phạm hoặc thiếu dữ liệu chưa lấy được?}
+    O -->|Có| P[Tổng hợp kết quả Cảnh báo]
+    O -->|Không| Q[Tổng hợp kết quả Hợp lệ]
+    P --> R[Lưu kết quả và chi tiết vi phạm/lý do thiếu dữ liệu vào CSDL]
+    Q --> R
+    R --> S[INVOIC hiển thị; Báo cáo/Tờ khai sử dụng kết quả]
+    J -. Retry thành công sau đó .-> T[Cập nhật kết quả tiêu chí]
+    T --> U[Đánh giá lại kết quả tổng thể từ kết quả hiện tại của sáu nhóm]
+    U --> R
 ```
 
-**Nguyên tắc trạng thái:** Hệ thống chỉ sử dụng trạng thái thực hiện kiểm tra **Đã kiểm tra**. Không bổ sung trạng thái riêng như Đang kiểm tra, Chưa kiểm tra hoặc Kiểm tra lỗi. Nếu một tiêu chí kiểm tra/tra cứu thất bại, hệ thống ghi nhận lỗi và nội dung cảnh báo tương ứng; vẫn tiếp tục các tiêu chí còn đủ dữ liệu và thực hiện retry theo cơ chế hệ thống.
+**Nguyên tắc xử lý dữ liệu và retry:** (1) Nếu hóa đơn thiếu dữ liệu đầu vào, RISK ghi nhận lý do, bỏ qua phần kiểm tra phụ thuộc dữ liệu đó và tiếp tục các tiêu chí khác; không retry. Trường hợp MTT được miễn kiểm tra theo BR-003 không bị tính là thiếu dữ liệu gây Cảnh báo. (2) Nếu hóa đơn có dữ liệu đầu vào nhưng truy vấn nguồn dữ liệu đối chiếu thất bại, RISK ghi nhận lỗi/thiếu dữ liệu, đưa vào cơ chế retry và tiếp tục các tiêu chí khác có đủ dữ liệu. Trong thời gian chưa lấy được dữ liệu, tiêu chí đó được xử lý theo nguyên tắc thiếu dữ liệu và có thể làm kết quả tổng thể là **Cảnh báo**. Khi retry thành công, cập nhật kết quả tiêu chí và đánh giá lại kết quả tổng thể từ kết quả hiện tại của sáu nhóm. Số lần và khoảng thời gian retry chưa được quy định trong BRD. **Nguyên tắc trạng thái:** Hệ thống chỉ sử dụng trạng thái thực hiện kiểm tra **Đã kiểm tra**; không bổ sung trạng thái riêng như Đang kiểm tra, Chưa kiểm tra hoặc Kiểm tra lỗi.
 
 ## 5. Danh sách Use Case & Yêu cầu chức năng
 
 |**Mã UC**|**Use Case**|**Mã FR**|**Yêu cầu chức năng (FR)**|**Mô tả**|**Ưu tiên**|**Ảnh hưởng đến hệ thống**|
 |---|---|---|---|---|---|---|
 |RISK-UC-001|Gắn và xem cảnh báo trên hóa đơn|RISK-FR-001|Gắn kết quả kiểm tra theo vi phạm|Áp dụng cho hóa đơn mua vào thông thường và hóa đơn MTT. Hệ thống kiểm tra ngay sau khi hóa đơn đồng bộ thành công. Có ít nhất một vi phạm hoặc thiếu dữ liệu thuộc trường hợp phải cảnh báo thì kết quả là **Cảnh báo**; nếu không có vi phạm và đủ điều kiện kết luận thì **Hợp lệ**.|Must|RISK kiểm tra và lưu kết quả cùng danh sách vi phạm/lý do thiếu dữ liệu vào CSDL; INVOIC hiển thị kết quả.|
-|RISK-UC-001|Gắn và xem cảnh báo trên hóa đơn|RISK-FR-002|Kiểm tra rủi ro hóa đơn|Kiểm tra sáu nhóm: (1) tình trạng pháp lý MST người bán; (2) ngày lập so với thời gian hoạt động MST người bán; (3) MST người bán thuộc danh sách 1.500 doanh nghiệp; (4) trạng thái nghiệp vụ hóa đơn; (5) cấu trúc/cú pháp XML, tính toàn vẹn và hiệu lực chữ ký số, đối chiếu tên và địa chỉ người bán/người mua; (6) ngày ký so với ngày lập. Hệ thống tiếp tục kiểm tra các tiêu chí còn đủ dữ liệu khi một tiêu chí không lấy được dữ liệu.|Must|Thêm logic kiểm tra sáu nhóm tiêu chí; lưu kết quả từng tiêu chí và kết quả tổng thể.|
+|RISK-UC-001|Gắn và xem cảnh báo trên hóa đơn|RISK-FR-002|Kiểm tra rủi ro hóa đơn|Kiểm tra sáu nhóm: (1) tình trạng pháp lý MST người bán; (2) ngày lập so với thời gian hoạt động MST người bán; (3) MST người bán thuộc danh sách 1.500 doanh nghiệp; (4) trạng thái nghiệp vụ hóa đơn; (5) cấu trúc/cú pháp XML, tính toàn vẹn và hiệu lực chữ ký số, đối chiếu tên và địa chỉ người bán/người mua; (6) ngày ký so với ngày lập. Nếu hóa đơn thiếu dữ liệu đầu vào thì ghi nhận lý do, bỏ qua phần kiểm tra phụ thuộc và không retry. Nếu có dữ liệu đầu vào nhưng truy vấn nguồn đối chiếu thất bại thì ghi nhận lỗi, đưa vào cơ chế retry; trong cả hai trường hợp vẫn tiếp tục kiểm tra các tiêu chí khác có đủ dữ liệu.|Must|Thêm logic kiểm tra sáu nhóm tiêu chí; lưu kết quả từng tiêu chí và kết quả tổng thể.|
 |RISK-UC-002|Tra cứu MST hoặc CCCD|RISK-FR-003|Tra cứu một mã hoặc nhiều mã|Tra cứu MST, CMND hoặc CCCD; hỗ trợ nhập tay hoặc từ file Excel và xuất Excel.|Must|Màn Kiểm tra tình trạng MST: tra một mã, nhiều mã, xuất Excel.|
 |RISK-UC-003|Quản lý trạng thái cảnh báo|RISK-FR-004|Ẩn cảnh báo|Cho phép ẩn nội dung cảnh báo của một hóa đơn trên màn hình chi tiết hoặc nhiều hóa đơn trên danh sách sau hộp thoại xác nhận. Không yêu cầu nhập lý do. Chỉ ẩn nội dung cảnh báo; giữ nguyên kết quả kiểm tra thực tế, dữ liệu vi phạm và trạng thái nghiệp vụ hóa đơn.|Must|Nút Ẩn cảnh báo trên màn hình chi tiết và danh sách; xác nhận khi ẩn nhiều hóa đơn; chỉ áp dụng ẩn hàng loạt với hóa đơn đang Cảnh báo.|
 |RISK-UC-003|Quản lý trạng thái cảnh báo|RISK-FR-005|Hiện cảnh báo đã ẩn|Cho phép hiện lại cảnh báo của từng hóa đơn từ màn hình chi tiết. Hệ thống chỉ bỏ trạng thái ẩn và hiển thị lại nội dung theo kết quả kiểm tra đã lưu hiện tại; không thực hiện kiểm tra/đánh giá lại do thao tác hiện cảnh báo.|Must|Thao tác Hiện cảnh báo trên màn hình chi tiết; cập nhật trạng thái hiển thị, không thay đổi kết quả kiểm tra thực tế.|
@@ -148,7 +158,7 @@ flowchart TD
 |RISK-BR-007|Tiêu chí trạng thái nghiệp vụ hóa đơn chỉ được xử lý khi trạng thái hóa đơn thay đổi; không phát sinh vi phạm trạng thái ở lần lưu/đồng bộ đầu tiên. Sử dụng sáu mã và nhãn tại mục 8.1:<br>- Mã 1, 2, 3: không phát sinh vi phạm theo tiêu chí trạng thái.<br>- Khi chuyển sang mã 4 (Hóa đơn đã bị thay thế) hoặc mã 5 (Hóa đơn đã bị điều chỉnh): chỉ ghi nội dung tương ứng vào ô cảnh báo; không ghi nhận vi phạm và không đánh giá lại kết quả kiểm tra tổng thể.<br>- Khi chuyển sang mã 6 (Hóa đơn đã bị hủy): ghi nội dung cảnh báo và ghi nhận 01 vi phạm để tham gia đánh giá kết quả kiểm tra tổng thể.<br>- Hóa đơn đã bị hủy không chuyển sang trạng thái khác.|
 |RISK-BR-008|Kiểm tra XML, chữ ký số và thông tin chủ thể:<br>(a) Cây thẻ XML thiếu hoặc XML sai định dạng cú pháp là một vi phạm độc lập; hiển thị nội dung “Lỗi XML”.<br>(b) Kiểm tra tính toàn vẹn dữ liệu XML sau khi ký theo thông tin chữ ký số; nếu dữ liệu không khớp thì ghi nhận vi phạm.<br>(c) Chứng thư số vi phạm khi thời điểm ký signingTime nằm ngoài khoảng hiệu lực từ validFrom đến validTo.<br>(d) Đối chiếu tên và địa chỉ người bán/người mua trên hóa đơn với nguồn thông tin tương ứng. Tên và địa chỉ người bán đối chiếu với thông tin doanh nghiệp tra cứu theo MST người bán. Tên và địa chỉ người mua đối chiếu với tên và địa chỉ đăng ký của tài khoản doanh nghiệp lưu trong CSDL; riêng tên người mua sử dụng account.company_name.<br>(e) Ngưỡng tương đồng: từ 95% trở lên (bao gồm 95%) là hợp lệ, không phát sinh vi phạm; từ 70% đến dưới 95% (bao gồm 70%) là vi phạm mức Cam; dưới 70% là vi phạm mức Đỏ. Không quy định chi tiết thuật toán chuẩn hóa/tính tương đồng trong BRD.|
 |RISK-BR-009|Đối chiếu ngày lập và ngày ký hóa đơn: nếu ngày ký trùng ngày lập thì hợp lệ, không phát sinh cảnh báo; nếu ngày ký khác ngày lập thì phát sinh cảnh báo với nội dung chính xác “Ngày ký hóa đơn không trùng ngày lập”. Không phân biệt trường hợp ngày lập lớn hơn hay nhỏ hơn ngày ký.|
-|RISK-BR-010|Hệ thống thực hiện kiểm tra ngay sau khi hóa đơn mua vào đồng bộ thành công. Các tiêu chí dữ liệu hóa đơn được kiểm tra khi đồng bộ thành công hoặc khi thông tin hóa đơn thay đổi; không thực hiện kiểm tra định kỳ khi dữ liệu không thay đổi. RISK thực hiện tra cứu MST người bán lần đầu ngay sau khi đồng bộ thành công; khi tra cứu thành công, tiếp tục tra cứu định kỳ 2 ngày/lần. Hệ thống có cơ chế retry khi kiểm tra/tra cứu thất bại nhưng không quy định số lần và khoảng thời gian retry cụ thể trong BRD. Khi một tiêu chí thất bại do không lấy được dữ liệu, vẫn thực hiện các tiêu chí khác có đủ dữ liệu. Khi retry lấy được dữ liệu và kết quả tiêu chí thay đổi, cập nhật tiêu chí đó và đánh giá lại kết quả tổng thể dựa trên kết quả hiện tại của cả sáu nhóm tiêu chí.|
+|RISK-BR-010|Hệ thống thực hiện kiểm tra ngay sau khi hóa đơn mua vào đồng bộ thành công. Các tiêu chí dữ liệu hóa đơn được kiểm tra khi đồng bộ thành công hoặc khi thông tin hóa đơn thay đổi; không thực hiện kiểm tra định kỳ khi dữ liệu không thay đổi. RISK thực hiện tra cứu MST người bán lần đầu ngay sau khi đồng bộ thành công; khi tra cứu thành công, tiếp tục tra cứu định kỳ 2 ngày/lần. Hệ thống có cơ chế retry khi kiểm tra/tra cứu thất bại nhưng không quy định số lần và khoảng thời gian retry cụ thể trong BRD. Phân biệt hai trường hợp: (a) hóa đơn thiếu dữ liệu đầu vào cần cho tiêu chí: ghi nhận lý do thiếu dữ liệu, bỏ qua phần kiểm tra phụ thuộc và không retry; (b) hóa đơn có dữ liệu đầu vào nhưng truy vấn nguồn dữ liệu đối chiếu thất bại: ghi nhận lỗi/thiếu dữ liệu, đưa vào cơ chế retry. Cả hai trường hợp đều không làm dừng việc kiểm tra các tiêu chí khác có đủ dữ liệu. Trong thời gian truy vấn chưa thành công, tiêu chí đó được xử lý theo nguyên tắc thiếu dữ liệu; nếu retry thành công, cập nhật kết quả tiêu chí và đánh giá lại kết quả tổng thể dựa trên kết quả hiện tại của cả sáu nhóm. Khi retry lấy được dữ liệu và kết quả tiêu chí thay đổi, cập nhật tiêu chí đó và đánh giá lại kết quả tổng thể dựa trên kết quả hiện tại của cả sáu nhóm tiêu chí.|
 |RISK-BR-011|Người dùng có thể ẩn cảnh báo của một hóa đơn hoặc nhiều hóa đơn. Thao tác ẩn không yêu cầu nhập lý do; trường hợp ẩn nhiều hóa đơn phải có hộp thoại xác nhận và chỉ áp dụng với hóa đơn đang có kết quả Cảnh báo. Khi ẩn, hệ thống chỉ ẩn nội dung cảnh báo trên giao diện; không chuyển kết quả kiểm tra thực tế từ Cảnh báo thành Hợp lệ, không xóa dữ liệu vi phạm, không thay đổi tình trạng pháp lý hoặc trạng thái nghiệp vụ tthai. Việc kiểm tra tự động vẫn tiếp tục trong thời gian cảnh báo bị ẩn; trạng thái ẩn được giữ cho đến khi người dùng chủ động hiện lại.|
 |RISK-BR-012|Khi người dùng yêu cầu hiện lại cảnh báo của một hóa đơn đã ẩn, hệ thống chỉ bỏ trạng thái ẩn và hiển thị nội dung cảnh báo theo kết quả kiểm tra đã lưu hiện tại. Thao tác này không kích hoạt kiểm tra hoặc đánh giá lại hóa đơn. Chức năng hiện lại thực hiện theo từng hóa đơn tại màn hình chi tiết; không hỗ trợ hiện lại hàng loạt.|
 ## 7\. Tài liệu liên quan
