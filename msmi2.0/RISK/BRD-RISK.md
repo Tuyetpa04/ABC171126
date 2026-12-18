@@ -159,9 +159,9 @@ Mục này liệt kê các Use Case và yêu cầu chức năng thuộc RISK. RI
 |**Mã BR**|**Quy tắc nghiệp vụ**|
 |---|---|
 |RISK-BR-001|Chỉ kiểm tra hóa đơn mua vào, bao gồm hóa đơn điện tử thông thường và hóa đơn MTT. Đối với các tiêu chí sử dụng MST của doanh nghiệp phát hành hóa đơn, sử dụng MST người bán. Không áp dụng kiểm tra RISK cho hóa đơn bán ra.|
-|RISK-BR-002|Có ít nhất một vi phạm thì kết quả kiểm tra tổng thể là **Cảnh báo**; không có vi phạm và đủ điều kiện kết luận thì **Hợp lệ**. Kết quả tổng thể **Cảnh báo** luôn hiển thị màu cam. Màu của từng vi phạm hiển thị theo quy định riêng tại mục 8.3; không xác định màu đại diện theo thứ tự ưu tiên giữa các vi phạm.|
+|RISK-BR-002|Có ít nhất một vi phạm thì kết quả kiểm tra tổng thể là **Cảnh báo**; không có vi phạm và đủ điều kiện kết luận thì **Hợp lệ**. Kết quả tổng thể **Cảnh báo** và toàn bộ nội dung chi tiết cảnh báo/vi phạm đều hiển thị màu cam. Màu phân loại của từng vi phạm trong các bảng mã hoặc nguồn dữ liệu không làm thay đổi quy tắc hiển thị màu cam tại phần chi tiết hóa đơn.|
 |RISK-BR-003|Áp dụng cho hóa đơn thông thường và hóa đơn MTT:<br>1. **Không có file XML:** Đối với hóa đơn thuộc trường hợp phải có XML, ghi nhận lỗi/thiếu dữ liệu với nội dung “Thiếu file XML” và kết luận **Cảnh báo**. **Ngoại lệ:** Hóa đơn gửi bảng tổng hợp không có XML được ghi nhận thông tin cảnh báo để hiển thị nhưng không xem là thiếu dữ liệu làm ảnh hưởng đến kết quả kiểm tra rủi ro tổng thể; không tự động chuyển kết quả tổng thể sang **Cảnh báo** chỉ vì trường hợp này.<br>2. **Không đủ dữ liệu kiểm chứng đối với hóa đơn thông thường:** Ghi nhận lý do cụ thể tương ứng với tiêu chí không đủ dữ liệu và kết luận **Cảnh báo**. Hệ thống vẫn tiếp tục kiểm tra các tiêu chí khác có đủ dữ liệu.<br>3. **Hóa đơn MTT:** Nếu thiếu chữ ký số, ngày ký hoặc thông tin người mua thì bỏ qua các bước kiểm tra phụ thuộc trực tiếp vào thông tin bị thiếu; tiếp tục các bước kiểm tra độc lập và các bước còn đủ dữ liệu. Nếu các bước còn thực hiện được không phát hiện vi phạm thì kết luận **Hợp lệ**. Nếu có vi phạm ở các bước còn thực hiện được thì kết luận **Cảnh báo**.<br>4. Khi vừa phát hiện vi phạm vừa có tiêu chí không đủ dữ liệu, hiển thị tất cả vi phạm và lý do cụ thể của từng tiêu chí không đủ dữ liệu. Lý do thiếu dữ liệu hiển thị cùng danh sách vi phạm, màu cam.|
-|RISK-BR-004|Đối chiếu tình trạng pháp lý MST người bán với bảng mã tình trạng NNT tại mục 8.2. Các mã được đánh dấu bất thường là điều kiện cảnh báo theo bảng đã chốt. Màn Tra cứu MST/CCCD hiển thị màu theo mã tình trạng NNT tại mục 8.2. Màu của từng vi phạm tình trạng NNT theo bảng 8.2; kết quả tổng thể của hóa đơn khi Cảnh báo vẫn hiển thị màu cam.|
+|RISK-BR-004|Đối chiếu tình trạng pháp lý MST người bán với bảng mã tình trạng NNT tại mục 8.2. Các mã được đánh dấu bất thường là điều kiện cảnh báo theo bảng đã chốt. Màn Tra cứu MST/CCCD hiển thị màu theo mã tình trạng NNT tại mục 8.2. Trong chi tiết hóa đơn, nội dung vi phạm tình trạng NNT hiển thị màu cam; màn Tra cứu MST/CCCD vẫn hiển thị màu theo mã tình trạng NNT tại mục 8.2.|
 |RISK-BR-005|Đối chiếu ngày lập hóa đơn với thời gian hoạt động của MST người bán. Cảnh báo khi ngày lập trước ngày bắt đầu được hoạt động, nằm trong khoảng thời gian tạm ngừng, hoặc sau ngày chấm dứt/đóng MST. Không dùng ngày ký thay cho ngày lập ở quy tắc này.|
 |RISK-BR-006|Nếu MST người bán thuộc danh sách 1.500 doanh nghiệp rủi ro do CQT công bố thì hóa đơn phát sinh cảnh báo. Việc cảnh báo không tự động chặn thao tác gán hóa đơn vào kỳ kê khai; quy tắc đưa hóa đơn vào tờ khai thực hiện theo nghiệp vụ kê khai đã thống nhất.|
 |RISK-BR-007|Tiêu chí trạng thái nghiệp vụ hóa đơn chỉ được xử lý khi trạng thái hóa đơn thay đổi; không phát sinh vi phạm trạng thái ở lần lưu/đồng bộ đầu tiên. Sử dụng sáu mã và nhãn tại mục 8.1:<br>- Mã 1, 2, 3: không phát sinh vi phạm theo tiêu chí trạng thái.<br>- Khi chuyển sang mã 4 (Hóa đơn đã bị thay thế) hoặc mã 5 (Hóa đơn đã bị điều chỉnh): chỉ ghi nội dung tương ứng vào ô cảnh báo; không ghi nhận vi phạm và không đánh giá lại kết quả kiểm tra tổng thể.<br>- Khi chuyển sang mã 6 (Hóa đơn đã bị hủy): ghi nội dung cảnh báo và ghi nhận 01 vi phạm để tham gia đánh giá kết quả kiểm tra tổng thể.<br>- Hóa đơn đã bị hủy không chuyển sang trạng thái khác.|
@@ -208,24 +208,24 @@ Mục này liệt kê các Use Case và yêu cầu chức năng thuộc RISK. RI
 |07|NNT chờ làm thủ tục phá sản|Có|Đỏ|
 |09|NNT chờ xác minh tình trạng hoạt động tại địa chỉ đã đăng ký|Có |Vàng|
 
-### 8.3 Bảng quy định màu sắc và nội dung chi tiết theo loại vi phạm
+### 8.3 Bảng nội dung chi tiết cảnh báo và màu hiển thị
 
-|**Nhóm / Mã BR**|**Loại vi phạm**|**Nội dung cảnh báo**|**Màu cảnh báo**|
+|**Nhóm / Mã BR**|**Loại vi phạm**|**Nội dung cảnh báo**|**Màu hiển thị chi tiết**|
 |---|---|---|---|
 |RISK\-BR\-003|Thiếu file XML|"Thiếu file XML"|Cam|
 |RISK-BR-003|Thiếu dữ liệu kiểm chứng|Lý do cụ thể tương ứng với tiêu chí không đủ dữ liệu|Cam|
-|RISK\-BR\-004|Tình trạng pháp lý MST bất thường|Nhãn theo bảng 8\.2 mã 01, 02, 03, 05, 06, 07, 09|Màu tương ứng theo bảng 8\.2|
-|RISK\-BR\-005|Ngày lập \< ngày cấp mã số thuế lần đầu|"Hóa đơn lập trước ngày doanh nghiệp người bán được cấp phép thành lập"|Đỏ|
-|RISK\-BR\-005|Ngày bắt đầu tạm ngừng kinh doanh \<= Ngày lập \<= Ngày kết thúc tạm ngừng kinh doanh|"Hóa đơn lập trong thời gian doanh nghiệp người bán đang đăng ký tạm ngừng kinh doanh"|Đỏ|
-|RISK\-BR\-005|Có ngày đóng MST và ngày lập \> Ngày đóng MST\.|"Hóa đơn lập sau ngày người bán đã hoàn tất thủ tục đóng mã số thuế"|Đỏ|
-|RISK\-BR\-006|MST thuộc danh sách 1\.500 doanh nghiệp rủi ro|"Doanh nghiệp thuộc danh mục rủi ro cao 1\.500 DN của Tổng cục Thuế"|Đỏ|
-|RISK-BR-007|Hóa đơn đã bị thay thế, điều chỉnh hoặc hủy|Mã 4, 5, 6 theo bảng 8.1; mã 4/5 chỉ ghi nội dung cảnh báo, mã 6 ghi nhận 01 vi phạm|Màu theo bảng 8.1|
+|RISK\-BR\-004|Tình trạng pháp lý MST bất thường|Nhãn theo bảng 8\.2 mã 01, 02, 03, 05, 06, 07, 09|Cam|
+|RISK\-BR\-005|Ngày lập \< ngày cấp mã số thuế lần đầu|"Hóa đơn lập trước ngày doanh nghiệp người bán được cấp phép thành lập"|Cam|
+|RISK\-BR\-005|Ngày bắt đầu tạm ngừng kinh doanh \<= Ngày lập \<= Ngày kết thúc tạm ngừng kinh doanh|"Hóa đơn lập trong thời gian doanh nghiệp người bán đang đăng ký tạm ngừng kinh doanh"|Cam|
+|RISK\-BR\-005|Có ngày đóng MST và ngày lập \> Ngày đóng MST\.|"Hóa đơn lập sau ngày người bán đã hoàn tất thủ tục đóng mã số thuế"|Cam|
+|RISK\-BR\-006|MST thuộc danh sách 1\.500 doanh nghiệp rủi ro|"Doanh nghiệp thuộc danh mục rủi ro cao 1\.500 DN của Tổng cục Thuế"|Cam|
+|RISK-BR-007|Hóa đơn đã bị thay thế, điều chỉnh hoặc hủy|Mã 4, 5, 6 theo bảng 8.1; mã 4/5 chỉ ghi nội dung cảnh báo, mã 6 ghi nhận 01 vi phạm|Cam|
 |RISK\-BR\-008|Cây thẻ XML bị thiếu hoặc sai định dạng cú pháp<br>|"Lỗi XML"|Cam|
-|RISK\-BR\-008|Tính toán mã băm SHA\-256 trên khối dữ liệu nội dung hóa đơn \(\<DLHDon\>\) và giá trị trong thẻ `<DigestValue>` không khớp|"Dữ liệu hóa đơn đã bị can thiệp, chỉnh sửa trái phép sau khi ký số"|Đỏ|
-|RISK\-BR\-008<br>|Trích xuất thời hạn hiệu lực của chứng thư số: `validFrom` và `validTo`: `signingTime > validTo` hoặc `signingTime < validFrom`|"Chữ ký số đã hết hiệu lực tại thời điểm ký"|Đỏ|
+|RISK\-BR\-008|Tính toán mã băm SHA\-256 trên khối dữ liệu nội dung hóa đơn \(\<DLHDon\>\) và giá trị trong thẻ `<DigestValue>` không khớp|"Dữ liệu hóa đơn đã bị can thiệp, chỉnh sửa trái phép sau khi ký số"|Cam|
+|RISK\-BR\-008<br>|Trích xuất thời hạn hiệu lực của chứng thư số: `validFrom` và `validTo`: `signingTime > validTo` hoặc `signingTime < validFrom`|"Chữ ký số đã hết hiệu lực tại thời điểm ký"|Cam|
 |RISK\-BR\-008|Độ tương đồng tên doanh nghiệp, địa chỉ của NNT với CQT từ 70% đến \<95%|"Tên doanh nghiệp trên hóa đơn có sự khác biệt nhỏ so với tên đăng ký thuế, cần kiểm tra lại"|Cam|
-|RISK\-BR\-008|Độ tương đồng tên doanh nghiệp, địa chỉ của NNT với CQT từ \<70% |"Sai lệch nghiêm trọng tên pháp nhân, nghi vấn hóa đơn ghi sai tên đơn vị thụ hưởng"|Đỏ|
-|RISK-BR-009|Ngày ký khác ngày lập|"Ngày ký hóa đơn không trùng ngày lập"|Màu theo quy định hiển thị của tiêu chí|
+|RISK\-BR\-008|Độ tương đồng tên doanh nghiệp, địa chỉ của NNT với CQT từ \<70% |"Sai lệch nghiêm trọng tên pháp nhân, nghi vấn hóa đơn ghi sai tên đơn vị thụ hưởng"|Cam|
+|RISK-BR-009|Ngày ký khác ngày lập|"Ngày ký hóa đơn không trùng ngày lập"|Cam|
 
 
 
