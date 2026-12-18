@@ -490,6 +490,7 @@ Chỉ coi là sẵn sàng khi có đủ các đầu ra tối thiểu sau:
 | SCOPE-70 | Trách nhiệm cung cấp, cập nhật và tiếp nhận danh sách doanh nghiệp rủi ro | **Tổng cục Thuế (TCT) chịu trách nhiệm cung cấp và cập nhật danh sách 1.500 doanh nghiệp rủi ro; hệ thống mSMI tiếp nhận, lưu trữ danh sách trong CSDL và sử dụng dữ liệu đó để phục vụ kiểm tra.** | Người dùng xác nhận trong phiên làm việc ngày 18/12/2026. | Đã chốt |
 | SCOPE-71 | Phạm vi trách nhiệm của module RISK đối với danh sách 1.500 doanh nghiệp | **Việc tiếp nhận và lưu trữ danh sách 1.500 doanh nghiệp không thuộc phạm vi trách nhiệm của module RISK. Module cụ thể chịu trách nhiệm tiếp nhận và lưu trữ danh sách chưa được xác định trong quyết định này.** | Người dùng xác nhận trong phiên làm việc ngày 18/12/2026. | Đã chốt |
 | SCOPE-72 | Cách RISK sử dụng danh sách 1.500 doanh nghiệp | **Module RISK chỉ đọc và sử dụng danh sách 1.500 doanh nghiệp từ module quản lý dữ liệu chung để thực hiện kiểm tra tiêu chí doanh nghiệp rủi ro; RISK không tiếp nhận hoặc lưu trữ danh sách này.** | Người dùng xác nhận trong phiên làm việc ngày 18/12/2026. | Đã chốt |
+| SCOPE-73 | Trách nhiệm tra cứu tình trạng người nộp thuế | **Module RISK tự thực hiện tra cứu MST người bán trên Cơ sở dữ liệu quốc gia về người nộp thuế để kiểm tra tình trạng người nộp thuế; không thông qua dịch vụ tra cứu do module dùng chung thực hiện.** | Người dùng xác nhận trong phiên làm việc ngày 18/12/2026. | Đã chốt |
 - Hóa đơn thuộc **danh sách 1.500 doanh nghiệp vẫn được phép gán vào kỳ kê khai**; việc gán kỳ không đồng nghĩa với được đưa hóa đơn vào tờ khai 01/GTGT.
 - Khi người dùng chọn thông tin lập tờ khai, hệ thống lấy các hóa đơn và tính toán; nếu còn hóa đơn thuộc danh sách 1.500 doanh nghiệp chưa được kế toán trưởng xác nhận thì thông báo và **hiển thị danh sách cụ thể các hóa đơn đó**.
 - Danh sách hóa đơn chưa được xác nhận chỉ cần hiển thị thông tin nhận diện hóa đơn; không cần hiển thị trạng thái xác nhận riêng hoặc người đã xác nhận. Thông tin người xác nhận và thời điểm xác nhận vẫn được lưu theo SCOPE-05.
@@ -527,7 +528,7 @@ Các nội dung dưới đây chưa được người dùng xác nhận trong b�
 - Quy tắc chi tiết của một số trường hợp tra cứu MST/CMND/CCCD ngoài các tình huống đã chốt tại SCOPE-09, SCOPE-10 và các quyết định bổ sung liên quan.
 - Các tình huống ẩn/hiện cảnh báo ngoài phạm vi đã chốt tại SCOPE-40 đến SCOPE-54.
 - Ranh giới trách nhiệm chi tiết giữa RISK, INVOIC và module báo cáo/kê khai.
-- Chủ thể quản lý/cập nhật dữ liệu CQT; module cụ thể (ngoài RISK) chịu trách nhiệm tiếp nhận và lưu trữ danh sách 1.500 doanh nghiệp vẫn chưa được xác định.
+- Ranh giới trách nhiệm chi tiết giữa RISK, INVOIC và module báo cáo/kê khai; module cụ thể (ngoài RISK) chịu trách nhiệm tiếp nhận và lưu trữ danh sách 1.500 doanh nghiệp vẫn chưa được xác định. RISK tự thực hiện tra cứu MST người bán trên Cơ sở dữ liệu quốc gia về người nộp thuế theo SCOPE-73.
 
 ### 2.4. Điều kiện tiếp tục Bước 2
 
