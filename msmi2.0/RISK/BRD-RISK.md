@@ -93,7 +93,6 @@ Ngoài phạm vi triển khai \(Out of Scope\)
 |Kết quả kiểm tra|**Cảnh báo** hoặc **Hợp lệ** trên một hóa đơn|
 |Nội dung cảnh báo|Dòng chữ nói vi phạm nào làm hóa đơn thành **Cảnh báo**|
 |1\.500 doanh nghiệp|Danh sách doanh nghiệp rủi ro cao về hóa đơn, lấy từ cơ quan thuế|
-|Ẩn cảnh báo|Ẩn nội dung cảnh báo trên giao diện; không thay đổi kết quả kiểm tra thực tế và không yêu cầu nhập lý do|
 
 ---
 
@@ -168,8 +167,6 @@ Mục này liệt kê các Use Case và yêu cầu chức năng thuộc RISK. RI
 |RISK-BR-008|Kiểm tra XML, chữ ký số và thông tin chủ thể:<br>(a) Cây thẻ XML thiếu hoặc XML sai định dạng cú pháp là một vi phạm độc lập; hiển thị nội dung “Lỗi XML”.<br>(b) Kiểm tra tính toàn vẹn dữ liệu XML sau khi ký theo thông tin chữ ký số; nếu dữ liệu không khớp thì ghi nhận vi phạm.<br>(c) Chứng thư số vi phạm khi thời điểm ký signingTime nằm ngoài khoảng hiệu lực từ validFrom đến validTo.<br>(d) Đối chiếu tên và địa chỉ người bán/người mua trên hóa đơn với nguồn thông tin tương ứng. Tên và địa chỉ người bán đối chiếu với thông tin doanh nghiệp tra cứu theo MST người bán; tên và địa chỉ người mua đối chiếu với tên và địa chỉ đăng ký của tài khoản doanh nghiệp lưu trong CSDL, trong đó tên người mua sử dụng account.company_name. Áp dụng ngưỡng tương đồng cho thông tin được đối chiếu: từ 95% trở lên (bao gồm 95%) là hợp lệ, không phát sinh vi phạm; từ 70% đến dưới 95% (bao gồm 70%) là vi phạm mức Cam; dưới 70% là vi phạm mức Đỏ. Không quy định chi tiết thuật toán chuẩn hóa/tính tương đồng trong BRD.|
 |RISK-BR-009|Đối chiếu ngày lập và ngày ký hóa đơn: nếu ngày ký trùng ngày lập thì hợp lệ, không phát sinh cảnh báo; nếu ngày ký khác ngày lập thì phát sinh cảnh báo với nội dung chính xác “Ngày ký hóa đơn không trùng ngày lập”.|
 |RISK-BR-010|Các tiêu chí rủi ro được hệ thống kiểm tra định kỳ theo lịch xử lý của hệ thống; BRD không quy định thời điểm hoặc tần suất cụ thể. Khi một tiêu chí không đủ dữ liệu để kết luận, RISK ghi nhận lý do tương ứng và tiếp tục kiểm tra các tiêu chí khác có đủ dữ liệu. Trường hợp việc kiểm tra hoặc truy vấn nguồn dữ liệu thất bại, hệ thống áp dụng cơ chế retry; số lần và khoảng thời gian retry không được quy định trong BRD. Khi retry thành công, RISK cập nhật kết quả của tiêu chí đó và đánh giá lại kết quả tổng thể dựa trên kết quả hiện tại của cả sáu nhóm.|
-|RISK-BR-011|Người dùng có thể ẩn cảnh báo của một hóa đơn hoặc nhiều hóa đơn. Thao tác ẩn không yêu cầu nhập lý do; trường hợp ẩn nhiều hóa đơn phải có hộp thoại xác nhận và chỉ áp dụng với hóa đơn đang có kết quả Cảnh báo. Khi ẩn, hệ thống chỉ ẩn nội dung cảnh báo trên giao diện; không chuyển kết quả kiểm tra thực tế từ Cảnh báo thành Hợp lệ, không xóa dữ liệu vi phạm, không thay đổi tình trạng pháp lý hoặc trạng thái nghiệp vụ tthai. Việc kiểm tra tự động vẫn tiếp tục trong thời gian cảnh báo bị ẩn; trạng thái ẩn được giữ cho đến khi người dùng chủ động hiện lại.|
-|RISK-BR-012|Khi người dùng yêu cầu hiện lại cảnh báo của một hóa đơn đã ẩn, hệ thống chỉ bỏ trạng thái ẩn và hiển thị nội dung cảnh báo theo kết quả kiểm tra đã lưu hiện tại. Thao tác này không kích hoạt kiểm tra hoặc đánh giá lại hóa đơn. Chức năng hiện lại thực hiện theo từng hóa đơn tại màn hình chi tiết; không hỗ trợ hiện lại hàng loạt.|
 ## 7\. Tài liệu liên quan
 
 |**Tài liệu**|**Ghi chú**|
