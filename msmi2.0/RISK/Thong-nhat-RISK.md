@@ -487,6 +487,7 @@ Chỉ coi là sẵn sàng khi có đủ các đầu ra tối thiểu sau:
 | SCOPE-67 | Lưu lịch sử kiểm tra tiêu chí doanh nghiệp rủi ro | **Không lưu lịch sử các lần kiểm tra tiêu chí doanh nghiệp rủi ro. Khi có kết quả mới, cập nhật trực tiếp kết quả hiện tại của tiêu chí tương ứng.** | Người dùng xác nhận trong phiên làm việc ngày 18/12/2026; thay thế quyết định lưu lịch sử từng lần kiểm tra đã trao đổi trước đó. | Đã chốt |
 | SCOPE-68 | Phạm vi kiểm tra lại khi dữ liệu danh sách thay đổi | **Khi dữ liệu liên quan đến tiêu chí doanh nghiệp rủi ro thay đổi, chỉ cập nhật/kiểm tra lại tiêu chí doanh nghiệp rủi ro cho các hóa đơn thuộc phạm vi bị ảnh hưởng; không chạy lại toàn bộ sáu nhóm tiêu chí. Trạng thái ẩn cảnh báo tiếp tục được giữ nguyên theo SCOPE-44.** | Người dùng xác nhận trong phiên làm việc ngày 18/12/2026. | Đã chốt |
 | SCOPE-69 | Cập nhật kết quả tổng thể sau khi một tiêu chí thay đổi | **Sau khi cập nhật kết quả của một tiêu chí, hệ thống tính lại kết quả tổng thể của hóa đơn dựa trên kết quả hiện tại của cả sáu nhóm tiêu chí. Việc tính lại kết quả tổng thể không đồng nghĩa với chạy lại các tiêu chí còn lại.** | Người dùng xác nhận trong phiên làm việc ngày 18/12/2026. | Đã chốt |
+| SCOPE-70 | Trách nhiệm cung cấp, cập nhật và tiếp nhận danh sách doanh nghiệp rủi ro | **Tổng cục Thuế (TCT) chịu trách nhiệm cung cấp và cập nhật danh sách 1.500 doanh nghiệp rủi ro; hệ thống mSMI tiếp nhận, lưu trữ danh sách trong CSDL và sử dụng dữ liệu đó để phục vụ kiểm tra.** | Người dùng xác nhận trong phiên làm việc ngày 18/12/2026. | Đã chốt |
 - Hóa đơn thuộc **danh sách 1.500 doanh nghiệp vẫn được phép gán vào kỳ kê khai**; việc gán kỳ không đồng nghĩa với được đưa hóa đơn vào tờ khai 01/GTGT.
 - Khi người dùng chọn thông tin lập tờ khai, hệ thống lấy các hóa đơn và tính toán; nếu còn hóa đơn thuộc danh sách 1.500 doanh nghiệp chưa được kế toán trưởng xác nhận thì thông báo và **hiển thị danh sách cụ thể các hóa đơn đó**.
 - Danh sách hóa đơn chưa được xác nhận chỉ cần hiển thị thông tin nhận diện hóa đơn; không cần hiển thị trạng thái xác nhận riêng hoặc người đã xác nhận. Thông tin người xác nhận và thời điểm xác nhận vẫn được lưu theo SCOPE-05.
@@ -524,7 +525,7 @@ Các nội dung dưới đây chưa được người dùng xác nhận trong b�
 - Quy tắc chi tiết của một số trường hợp tra cứu MST/CMND/CCCD ngoài các tình huống đã chốt tại SCOPE-09, SCOPE-10 và các quyết định bổ sung liên quan.
 - Các tình huống ẩn/hiện cảnh báo ngoài phạm vi đã chốt tại SCOPE-40 đến SCOPE-54.
 - Ranh giới trách nhiệm chi tiết giữa RISK, INVOIC và module báo cáo/kê khai.
-- Chủ thể quản lý, cập nhật dữ liệu CQT và danh sách 1.500 doanh nghiệp.
+- Chủ thể quản lý/cập nhật dữ liệu CQT; module mSMI chịu trách nhiệm tiếp nhận, lưu trữ và quản lý kỹ thuật danh sách 1.500 doanh nghiệp (nếu cần phân công đến module cụ thể) vẫn chưa được xác định.
 
 ### 2.4. Điều kiện tiếp tục Bước 2
 
@@ -534,7 +535,7 @@ Các nội dung dưới đây chưa được người dùng xác nhận trong b�
 - [x] Chốt lưu người xác nhận và thời điểm kế toán trưởng xác nhận.
 - [x] Chốt hóa đơn thuộc danh sách 1.500 vẫn được phép gán vào kỳ kê khai; chỉ chặn đưa vào tờ khai 01/GTGT khi chưa được kế toán trưởng xác nhận.
 - [x] Chốt luồng lập/lưu tờ khai: hệ thống lấy hóa đơn và tính toán khi chọn thông tin lập; cảnh báo nếu còn hóa đơn 1.500 chưa xác nhận; kiểm tra lại tại thời điểm nhấn Lưu và chỉ cho lưu khi không còn hóa đơn chưa xác nhận. Sau khi xác nhận, kế toán viên tải lại trang và lập lại tờ khai.
-- [ ] Chốt phạm vi chức năng tra cứu và ẩn/hiện cảnh báo.
-- [ ] Chốt ranh giới module và trách nhiệm dữ liệu/tích hợp.
+- [x] Chốt phạm vi chức năng tra cứu và ẩn/hiện cảnh báo theo các quyết định đã ghi tại SCOPE-09, SCOPE-10 và SCOPE-40 đến SCOPE-54.
+- [ ] Chốt ranh giới module và trách nhiệm dữ liệu/tích hợp; riêng trách nhiệm TCT cung cấp/cập nhật danh sách 1.500 và mSMI tiếp nhận/lưu trữ/sử dụng đã chốt tại SCOPE-55 và SCOPE-70.
 
 **Nguyên tắc cập nhật:** Chỉ bổ sung một dòng vào mục 2.1 sau khi người dùng xác nhận rõ quyết định tương ứng. Không ghi phương án đề xuất hoặc câu hỏi chưa trả lời vào mục quyết định đã chốt.
