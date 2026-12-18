@@ -62,9 +62,9 @@ M \- Mới, S \- Sửa, X \- Xóa
 
 |**STT**|**Nhóm chức năng**|**Tên chức năng triển khai**|**Mục đích**|
 |---|---|---|---|
-|1|**Gắn kết quả kiểm tra**|Kiểm tra và lưu kết quả rủi ro hóa đơn mua vào.|Cung cấp kết quả kiểm tra rủi ro cho các module sử dụng.|
-|2|**Sáu nhóm tiêu chí rủi ro**|Kiểm tra sáu nhóm tiêu chí rủi ro theo RISK-BR-004 đến RISK-BR-009.|Phát hiện và lưu kết quả, vi phạm và lý do thiếu dữ liệu theo từng tiêu chí.|
-|3|**Tra cứu định danh**|Tra cứu MST, CMND/CCCD; hỗ trợ nhập và xuất Excel.|Tra cứu thông tin người nộp thuế khi cần.|
+|1|**Gắn kết quả kiểm tra**|Kiểm tra, tổng hợp và lưu kết quả rủi ro của hóa đơn mua vào.|Cung cấp kết quả kiểm tra rủi ro cho các module sử dụng.|
+|2|**Sáu nhóm tiêu chí rủi ro**|Kiểm tra thông tin người bán, trạng thái hóa đơn, XML, chữ ký số và thông tin các bên trên hóa đơn.|Phát hiện và lưu kết quả, vi phạm và lý do thiếu dữ liệu theo từng tiêu chí.|
+|3|**Tra cứu định danh**|Tra cứu thông tin người nộp thuế theo MST, CMND/CCCD; hỗ trợ nhập và xuất dữ liệu Excel.|Tra cứu thông tin người nộp thuế khi cần.|
 
 
 Ngoài phạm vi triển khai \(Out of Scope\)
@@ -143,14 +143,14 @@ Mục này liệt kê các Use Case và yêu cầu chức năng thuộc RISK. RI
 
 |**Mã UC**|**Use Case**|**Mã FR**|**Yêu cầu chức năng (FR)**|**Mô tả**|**Ưu tiên**|**Ảnh hưởng đến hệ thống**|
 |---|---|---|---|---|---|---|
-|RISK-UC-001|Kiểm tra và ghi nhận kết quả rủi ro hóa đơn|RISK-FR-001|Kiểm tra tình trạng pháp lý MST người bán|Tra cứu và đối chiếu tình trạng MST người bán theo RISK-BR-004, RISK-BR-010.|Must|Lưu kết quả tiêu chí, vi phạm hoặc lý do truy vấn chưa thành công.|
-|RISK-UC-001|Kiểm tra và ghi nhận kết quả rủi ro hóa đơn|RISK-FR-002|Kiểm tra ngày lập hóa đơn với thời gian hoạt động của MST người bán|Đối chiếu ngày lập hóa đơn với thời gian hoạt động của MST người bán theo RISK-BR-005, RISK-BR-010.|Must|Lưu kết quả tiêu chí, vi phạm hoặc lý do thiếu dữ liệu.|
-|RISK-UC-001|Kiểm tra và ghi nhận kết quả rủi ro hóa đơn|RISK-FR-003|Kiểm tra MST người bán thuộc danh sách doanh nghiệp rủi ro|Đối chiếu MST người bán với danh sách 1.500 doanh nghiệp rủi ro theo RISK-BR-006.|Must|Lưu kết quả đối chiếu và thông tin vi phạm.|
-|RISK-UC-001|Kiểm tra và ghi nhận kết quả rủi ro hóa đơn|RISK-FR-004|Kiểm tra trạng thái nghiệp vụ hóa đơn|Xử lý thay đổi trạng thái hóa đơn theo RISK-BR-007.|Must|Lưu kết quả tiêu chí và thông tin cảnh báo/vi phạm tương ứng.|
-|RISK-UC-001|Kiểm tra và ghi nhận kết quả rủi ro hóa đơn|RISK-FR-005|Kiểm tra XML, chữ ký số và thông tin người bán/người mua|Kiểm tra XML, chữ ký số và thông tin chủ thể theo RISK-BR-003, RISK-BR-008, RISK-BR-010.|Must|Lưu kết quả kiểm tra, vi phạm và thông tin cảnh báo ngoại lệ.|
-|RISK-UC-001|Kiểm tra và ghi nhận kết quả rủi ro hóa đơn|RISK-FR-006|Kiểm tra ngày ký so với ngày lập hóa đơn|Đối chiếu ngày ký với ngày lập hóa đơn theo RISK-BR-003, RISK-BR-009.|Must|Lưu kết quả tiêu chí và cảnh báo nếu có.|
-|RISK-UC-001|Kiểm tra và ghi nhận kết quả rủi ro hóa đơn|RISK-FR-007|Tổng hợp và lưu kết quả kiểm tra rủi ro|Tổng hợp kết quả sáu nhóm tiêu chí theo RISK-BR-002, RISK-BR-003, RISK-BR-010.|Must|Lưu kết quả tổng thể và chi tiết kết quả kiểm tra vào CSDL.|
-|RISK-UC-002|Tra cứu MST hoặc CCCD|RISK-FR-008|Tra cứu một mã hoặc nhiều mã|Tra cứu MST/CMND/CCCD; hỗ trợ nhập và xuất dữ liệu Excel.|Must|Cung cấp kết quả tra cứu cho người dùng.|
+|RISK-UC-001|Kiểm tra và ghi nhận kết quả rủi ro hóa đơn|RISK-FR-001|Kiểm tra tình trạng pháp lý MST người bán|Tra cứu tình trạng MST người bán và xác định các trạng thái bất thường.|Must|Lưu kết quả tiêu chí, vi phạm hoặc lý do truy vấn chưa thành công.|
+|RISK-UC-001|Kiểm tra và ghi nhận kết quả rủi ro hóa đơn|RISK-FR-002|Kiểm tra ngày lập hóa đơn với thời gian hoạt động của MST người bán|Đối chiếu ngày lập hóa đơn với thời gian hoạt động của người bán để xác định dấu hiệu bất thường.|Must|Lưu kết quả tiêu chí, vi phạm hoặc lý do thiếu dữ liệu.|
+|RISK-UC-001|Kiểm tra và ghi nhận kết quả rủi ro hóa đơn|RISK-FR-003|Kiểm tra MST người bán thuộc danh sách doanh nghiệp rủi ro|Đối chiếu MST người bán với danh sách doanh nghiệp rủi ro được hệ thống cập nhật.|Must|Lưu kết quả đối chiếu và thông tin vi phạm.|
+|RISK-UC-001|Kiểm tra và ghi nhận kết quả rủi ro hóa đơn|RISK-FR-004|Kiểm tra trạng thái nghiệp vụ hóa đơn|Ghi nhận và xử lý thay đổi trạng thái nghiệp vụ của hóa đơn.|Must|Lưu kết quả tiêu chí và thông tin cảnh báo/vi phạm tương ứng.|
+|RISK-UC-001|Kiểm tra và ghi nhận kết quả rủi ro hóa đơn|RISK-FR-005|Kiểm tra XML, chữ ký số và thông tin người bán/người mua|Kiểm tra cấu trúc XML, chữ ký số và mức độ phù hợp của thông tin người bán, người mua trên hóa đơn.|Must|Lưu kết quả kiểm tra, vi phạm và thông tin cảnh báo ngoại lệ.|
+|RISK-UC-001|Kiểm tra và ghi nhận kết quả rủi ro hóa đơn|RISK-FR-006|Kiểm tra ngày ký so với ngày lập hóa đơn|Đối chiếu ngày ký với ngày lập hóa đơn và ghi nhận trường hợp không trùng khớp.|Must|Lưu kết quả tiêu chí và cảnh báo nếu có.|
+|RISK-UC-001|Kiểm tra và ghi nhận kết quả rủi ro hóa đơn|RISK-FR-007|Tổng hợp và lưu kết quả kiểm tra rủi ro|Tổng hợp kết quả sáu nhóm tiêu chí để xác định trạng thái rủi ro tổng thể của hóa đơn.|Must|Lưu kết quả tổng thể và chi tiết kết quả kiểm tra vào CSDL.|
+|RISK-UC-002|Tra cứu MST hoặc CCCD|RISK-FR-008|Tra cứu một mã hoặc nhiều mã|Tra cứu thông tin theo một hoặc nhiều MST/CMND/CCCD; hỗ trợ nhập danh sách và xuất kết quả bằng Excel.|Must|Cung cấp kết quả tra cứu cho người dùng.|
 
 **Ngoài phạm vi chức năng RISK:** Hiển thị danh sách hóa đơn, danh sách cảnh báo/vi phạm, chi tiết cảnh báo và thao tác ẩn/hiện cảnh báo thuộc INVOIC. Các thao tác này không kích hoạt kiểm tra hoặc đánh giá lại tại RISK.
 
