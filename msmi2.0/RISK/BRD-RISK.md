@@ -135,7 +135,7 @@ flowchart TD
 |RISK-BR-007|Tiêu chí trạng thái nghiệp vụ hóa đơn chỉ được xử lý khi trạng thái hóa đơn thay đổi; không phát sinh vi phạm trạng thái ở lần lưu/đồng bộ đầu tiên. Sử dụng sáu mã và nhãn tại mục 8.1:<br>- Mã 1, 2, 3: không phát sinh vi phạm theo tiêu chí trạng thái.<br>- Khi chuyển sang mã 4 (Hóa đơn đã bị thay thế) hoặc mã 5 (Hóa đơn đã bị điều chỉnh): chỉ ghi nội dung tương ứng vào ô cảnh báo; không ghi nhận vi phạm và không đánh giá lại kết quả kiểm tra tổng thể.<br>- Khi chuyển sang mã 6 (Hóa đơn đã bị hủy): ghi nội dung cảnh báo và ghi nhận 01 vi phạm để tham gia đánh giá kết quả kiểm tra tổng thể.<br>- Hóa đơn đã bị hủy không chuyển sang trạng thái khác.|
 |RISK-BR-008|Kiểm tra XML, chữ ký số và thông tin chủ thể:<br>(a) Cây thẻ XML thiếu hoặc XML sai định dạng cú pháp là một vi phạm độc lập; hiển thị nội dung “Lỗi XML”.<br>(b) Kiểm tra tính toàn vẹn dữ liệu XML sau khi ký theo thông tin chữ ký số; nếu dữ liệu không khớp thì ghi nhận vi phạm.<br>(c) Chứng thư số vi phạm khi thời điểm ký signingTime nằm ngoài khoảng hiệu lực từ validFrom đến validTo.<br>(d) Đối chiếu tên và địa chỉ người bán/người mua trên hóa đơn với nguồn thông tin tương ứng. Tên và địa chỉ người bán đối chiếu với thông tin doanh nghiệp tra cứu theo MST người bán. Tên và địa chỉ người mua đối chiếu với tên và địa chỉ đăng ký của tài khoản doanh nghiệp lưu trong CSDL; riêng tên người mua sử dụng account.company_name.<br>(e) Ngưỡng tương đồng: từ 95% trở lên (bao gồm 95%) là hợp lệ, không phát sinh vi phạm; từ 70% đến dưới 95% (bao gồm 70%) là vi phạm mức Cam; dưới 70% là vi phạm mức Đỏ. Không quy định chi tiết thuật toán chuẩn hóa/tính tương đồng trong BRD.|
 |RISK-BR-009|Đối chiếu ngày lập và ngày ký hóa đơn: nếu ngày ký trùng ngày lập thì hợp lệ, không phát sinh cảnh báo; nếu ngày ký khác ngày lập thì phát sinh cảnh báo với nội dung chính xác “Ngày ký hóa đơn không trùng ngày lập”. Không phân biệt trường hợp ngày lập lớn hơn hay nhỏ hơn ngày ký.|
-|RISK-BR-010|Hệ thống thực hiện kiểm tra ngay sau khi hóa đơn mua vào đồng bộ thành công. Các tiêu chí dữ liệu hóa đơn được kiểm tra khi đồng bộ thành công hoặc khi thông tin hóa đơn thay đổi; không chạy định kỳ 8 giờ/lần nếu dữ liệu không thay đổi. RISK thực hiện tra cứu MST người bán lần đầu ngay sau khi đồng bộ thành công; khi tra cứu thành công, tiếp tục tra cứu định kỳ 2 ngày/lần. Hệ thống có cơ chế retry khi kiểm tra/tra cứu thất bại nhưng không quy định số lần và khoảng thời gian retry cụ thể trong BRD. Khi một tiêu chí thất bại do không lấy được dữ liệu, vẫn thực hiện các tiêu chí khác có đủ dữ liệu. Khi retry lấy được dữ liệu và kết quả tiêu chí thay đổi, cập nhật tiêu chí đó và đánh giá lại kết quả tổng thể dựa trên kết quả hiện tại của cả sáu nhóm tiêu chí.|
+|RISK-BR-010|Hệ thống thực hiện kiểm tra ngay sau khi hóa đơn mua vào đồng bộ thành công. Các tiêu chí dữ liệu hóa đơn được kiểm tra khi đồng bộ thành công hoặc khi thông tin hóa đơn thay đổi; không thực hiện kiểm tra định kỳ khi dữ liệu không thay đổi. RISK thực hiện tra cứu MST người bán lần đầu ngay sau khi đồng bộ thành công; khi tra cứu thành công, tiếp tục tra cứu định kỳ 2 ngày/lần. Hệ thống có cơ chế retry khi kiểm tra/tra cứu thất bại nhưng không quy định số lần và khoảng thời gian retry cụ thể trong BRD. Khi một tiêu chí thất bại do không lấy được dữ liệu, vẫn thực hiện các tiêu chí khác có đủ dữ liệu. Khi retry lấy được dữ liệu và kết quả tiêu chí thay đổi, cập nhật tiêu chí đó và đánh giá lại kết quả tổng thể dựa trên kết quả hiện tại của cả sáu nhóm tiêu chí.|
 |RISK-BR-011|Người dùng có thể ẩn cảnh báo của một hóa đơn hoặc nhiều hóa đơn. Thao tác ẩn không yêu cầu nhập lý do; trường hợp ẩn nhiều hóa đơn phải có hộp thoại xác nhận và chỉ áp dụng với hóa đơn đang có kết quả Cảnh báo. Khi ẩn, hệ thống chỉ ẩn nội dung cảnh báo trên giao diện; không chuyển kết quả kiểm tra thực tế từ Cảnh báo thành Hợp lệ, không xóa dữ liệu vi phạm, không thay đổi tình trạng pháp lý hoặc trạng thái nghiệp vụ tthai. Việc kiểm tra tự động vẫn tiếp tục trong thời gian cảnh báo bị ẩn; trạng thái ẩn được giữ cho đến khi người dùng chủ động hiện lại.|
 |RISK-BR-012|Khi người dùng yêu cầu hiện lại cảnh báo của một hóa đơn đã ẩn, hệ thống chỉ bỏ trạng thái ẩn và hiển thị nội dung cảnh báo theo kết quả kiểm tra đã lưu hiện tại. Thao tác này không kích hoạt kiểm tra hoặc đánh giá lại hóa đơn. Chức năng hiện lại thực hiện theo từng hóa đơn tại màn hình chi tiết; không hỗ trợ hiện lại hàng loạt.|
 ## 7\. Tài liệu liên quan
@@ -153,7 +153,7 @@ flowchart TD
 
 ### 8.1 Bảng mã **`tthai`** của hóa đơn
 
-|Mã|Nhãn|Bất thường \(BR\-006\)|Màu|
+|Mã|Nhãn|Bất thường (BR-007)|Màu|
 |---|---|---|---|
 |1|Hóa đơn mới|Không|Xanh lá|
 |2|Hóa đơn thay thế|Không|Xanh lam|
@@ -164,7 +164,7 @@ flowchart TD
 
 ### 8\.2 Bảng mã **tình trạng người nộp thuế**
 
-|Mã|Nhãn|Bất thường \(BR\-003\)|Màu|
+|Mã|Nhãn|Bất thường (BR-004)|Màu|
 |---|---|---|---|
 |00|NNT đang hoạt động \(đã được cấp GCN ĐKT\)|Không|Xanh lá|
 |01|NNT ngừng hoạt động và đã đóng MST|Có <br>|Đỏ<br>|
@@ -181,20 +181,20 @@ flowchart TD
 |**Nhóm / Mã BR**|**Loại vi phạm**|**Nội dung cảnh báo**|**Màu cảnh báo**|
 |---|---|---|---|
 |RISK\-BR\-003|Thiếu file XML|"Thiếu file XML"|Cam|
-|RISK\-BR\-003|Thiếu thông tin kiểm chứng|"Thiếu thông tin kiểm chứng"|Cam|
+|RISK-BR-003|Thiếu dữ liệu kiểm chứng|Lý do cụ thể tương ứng với tiêu chí không đủ dữ liệu|Cam|
 |RISK\-BR\-004|Tình trạng pháp lý MST bất thường|Nhãn theo bảng 8\.2 mã 01, 02, 03, 05, 06, 07, 09|Màu tương ứng theo bảng 8\.2|
 |RISK\-BR\-005|Ngày lập \< ngày cấp mã số thuế lần đầu|"Hóa đơn lập trước ngày doanh nghiệp người bán được cấp phép thành lập"|Đỏ|
 |RISK\-BR\-005|Ngày bắt đầu tạm ngừng kinh doanh \<= Ngày lập \<= Ngày kết thúc tạm ngừng kinh doanh|"Hóa đơn lập trong thời gian doanh nghiệp người bán đang đăng ký tạm ngừng kinh doanh"|Đỏ|
 |RISK\-BR\-005|Có ngày đóng MST và ngày lập \> Ngày đóng MST\.|"Hóa đơn lập sau ngày người bán đã hoàn tất thủ tục đóng mã số thuế"|Đỏ|
 |RISK\-BR\-006|MST thuộc danh sách 1\.500 doanh nghiệp rủi ro|"Doanh nghiệp thuộc danh mục rủi ro cao 1\.500 DN của Tổng cục Thuế"|Đỏ|
-|RISK\-BR\-007|Hóa đơn đã bị thay thế, điều chỉnh hoặc hủy|Nhãn tthai theo bảng 8\.1 \(mã 04, 05, 06\)|Màu tương ứng theo bảng 8\.1|
+|RISK-BR-007|Hóa đơn đã bị thay thế, điều chỉnh hoặc hủy|Mã 4, 5, 6 theo bảng 8.1; mã 4/5 chỉ ghi nội dung cảnh báo, mã 6 ghi nhận 01 vi phạm|Màu theo bảng 8.1|
 |RISK\-BR\-008|Cây thẻ XML bị thiếu hoặc sai định dạng cú pháp<br>|"Lỗi XML"|Cam|
 |RISK\-BR\-008|Tính toán mã băm SHA\-256 trên khối dữ liệu nội dung hóa đơn \(\<DLHDon\>\) và giá trị trong thẻ `<DigestValue>` không khớp|"Dữ liệu hóa đơn đã bị can thiệp, chỉnh sửa trái phép sau khi ký số"|Đỏ|
 |RISK\-BR\-008<br>|Trích xuất thời hạn hiệu lực của chứng thư số: `validFrom` và `validTo`: `signingTime > validTo` hoặc `signingTime < validFrom`|"Chữ ký số đã hết hiệu lực tại thời điểm ký"|Đỏ|
 |RISK\-BR\-008|Độ tương đồng tên doanh nghiệp, địa chỉ của NNT với CQT từ 70% đến \<95%|"Tên doanh nghiệp trên hóa đơn có sự khác biệt nhỏ so với tên đăng ký thuế, cần kiểm tra lại"|Cam|
 |RISK\-BR\-008|Độ tương đồng tên doanh nghiệp, địa chỉ của NNT với CQT từ \<70% |"Sai lệch nghiêm trọng tên pháp nhân, nghi vấn hóa đơn ghi sai tên đơn vị thụ hưởng"|Đỏ|
-|RISK\-BR\-009|Ngày lập \> Ngày ký<br>|"Ngày ký hóa đơn bất thường"|Đỏ|
-|RISK\-BR\-009|Ngày lập \< Ngày ký<br>|"Ngày ký hóa đơn cần xác nhận"|Cam<br>|
+|RISK-BR-009|Ngày ký khác ngày lập|"Ngày ký hóa đơn không trùng ngày lập"|Màu theo quy định hiển thị của tiêu chí|
+
 
 
 
