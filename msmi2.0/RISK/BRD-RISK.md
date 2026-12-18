@@ -182,47 +182,47 @@ Mục này liệt kê các Use Case và yêu cầu chức năng thuộc RISK. RI
 
 ### 8.1 Bảng mã **`tthai`** của hóa đơn
 
-|Mã|Nhãn|Bất thường (BR-007)|Màu|
-|---|---|---|---|
-|1|Hóa đơn mới|Không|Xanh lá|
-|2|Hóa đơn thay thế|Không|Xanh lam|
-|3|Hóa đơn điều chỉnh|Không|Xanh lam|
-|4|Hóa đơn đã bị thay thế|Có|Cam|
-|5|Hóa đơn đã bị điều chỉnh|Có|Cam|
-|6|Hóa đơn đã bị hủy|Có|Đỏ|
+|Mã|Nhãn|Bất thường (BR-007)|
+|---|---|---|
+|1|Hóa đơn mới|Không|
+|2|Hóa đơn thay thế|Không|
+|3|Hóa đơn điều chỉnh|Không|
+|4|Hóa đơn đã bị thay thế|Có|
+|5|Hóa đơn đã bị điều chỉnh|Có|
+|6|Hóa đơn đã bị hủy|Có|
 
 ### 8\.2 Bảng mã **tình trạng người nộp thuế**
 
-|Mã|Nhãn|Bất thường (BR-004)|Màu|
-|---|---|---|---|
-|00|NNT đang hoạt động \(đã được cấp GCN ĐKT\)|Không|Xanh lá|
-|01|NNT ngừng hoạt động và đã đóng MST|Có <br>|Đỏ<br>|
-|02|NNT đã chuyển cơ quan thuế quản lý|Có|Vàng|
-|03|NNT ngừng hoạt động nhưng chưa hoàn thành thủ tục đóng MST|Có |Đỏ<br>|
-|04|NNT đang hoạt động \(được cấp thông báo MST\)|Không|Xanh lá|
-|05|NNT tạm nghỉ kinh doanh có thời hạn|Có |Cam|
-|06|NNT không hoạt động tại địa chỉ đã đăng ký|Có |Cam|
-|07|NNT chờ làm thủ tục phá sản|Có|Đỏ|
-|09|NNT chờ xác minh tình trạng hoạt động tại địa chỉ đã đăng ký|Có |Vàng|
+|Mã|Nhãn|Bất thường (BR-004)|
+|---|---|---|
+|00|NNT đang hoạt động \(đã được cấp GCN ĐKT\)|Không|
+|01|NNT ngừng hoạt động và đã đóng MST|Có <br>|
+|02|NNT đã chuyển cơ quan thuế quản lý|Có|
+|03|NNT ngừng hoạt động nhưng chưa hoàn thành thủ tục đóng MST|Có |
+|04|NNT đang hoạt động \(được cấp thông báo MST\)|Không|
+|05|NNT tạm nghỉ kinh doanh có thời hạn|Có |
+|06|NNT không hoạt động tại địa chỉ đã đăng ký|Có |
+|07|NNT chờ làm thủ tục phá sản|Có|
+|09|NNT chờ xác minh tình trạng hoạt động tại địa chỉ đã đăng ký|Có |
 
-### 8.3 Bảng nội dung chi tiết cảnh báo và màu hiển thị
+### 8.3 Bảng nội dung chi tiết cảnh báo và vi phạm
 
-|**Nhóm / Mã BR**|**Loại vi phạm**|**Nội dung cảnh báo**|**Màu hiển thị chi tiết**|
-|---|---|---|---|
-|RISK\-BR\-003|Thiếu file XML|"Thiếu file XML"|Cam|
-|RISK-BR-003|Thiếu dữ liệu kiểm chứng|Lý do cụ thể tương ứng với tiêu chí không đủ dữ liệu|Cam|
-|RISK\-BR\-004|Tình trạng pháp lý MST bất thường|Nhãn theo bảng 8\.2 mã 01, 02, 03, 05, 06, 07, 09|Cam|
-|RISK\-BR\-005|Ngày lập \< ngày cấp mã số thuế lần đầu|"Hóa đơn lập trước ngày doanh nghiệp người bán được cấp phép thành lập"|Cam|
-|RISK\-BR\-005|Ngày bắt đầu tạm ngừng kinh doanh \<= Ngày lập \<= Ngày kết thúc tạm ngừng kinh doanh|"Hóa đơn lập trong thời gian doanh nghiệp người bán đang đăng ký tạm ngừng kinh doanh"|Cam|
-|RISK\-BR\-005|Có ngày đóng MST và ngày lập \> Ngày đóng MST\.|"Hóa đơn lập sau ngày người bán đã hoàn tất thủ tục đóng mã số thuế"|Cam|
-|RISK\-BR\-006|MST thuộc danh sách 1\.500 doanh nghiệp rủi ro|"Doanh nghiệp thuộc danh mục rủi ro cao 1\.500 DN của Tổng cục Thuế"|Cam|
-|RISK-BR-007|Hóa đơn đã bị thay thế, điều chỉnh hoặc hủy|Mã 4, 5, 6 theo bảng 8.1; mã 4/5 chỉ ghi nội dung cảnh báo, mã 6 ghi nhận 01 vi phạm|Cam|
-|RISK\-BR\-008|Cây thẻ XML bị thiếu hoặc sai định dạng cú pháp<br>|"Lỗi XML"|Cam|
-|RISK\-BR\-008|Tính toán mã băm SHA\-256 trên khối dữ liệu nội dung hóa đơn \(\<DLHDon\>\) và giá trị trong thẻ `<DigestValue>` không khớp|"Dữ liệu hóa đơn đã bị can thiệp, chỉnh sửa trái phép sau khi ký số"|Cam|
-|RISK\-BR\-008<br>|Trích xuất thời hạn hiệu lực của chứng thư số: `validFrom` và `validTo`: `signingTime > validTo` hoặc `signingTime < validFrom`|"Chữ ký số đã hết hiệu lực tại thời điểm ký"|Cam|
-|RISK\-BR\-008|Độ tương đồng tên doanh nghiệp, địa chỉ của NNT với CQT từ 70% đến \<95%|"Tên doanh nghiệp trên hóa đơn có sự khác biệt nhỏ so với tên đăng ký thuế, cần kiểm tra lại"|Cam|
-|RISK\-BR\-008|Độ tương đồng tên doanh nghiệp, địa chỉ của NNT với CQT từ \<70% |"Sai lệch nghiêm trọng tên pháp nhân, nghi vấn hóa đơn ghi sai tên đơn vị thụ hưởng"|Cam|
-|RISK-BR-009|Ngày ký khác ngày lập|"Ngày ký hóa đơn không trùng ngày lập"|Cam|
+|**Nhóm / Mã BR**|**Loại vi phạm**|**Nội dung cảnh báo**|
+|---|---|---|
+|RISK\-BR\-003|Thiếu file XML|"Thiếu file XML"|
+|RISK-BR-003|Thiếu dữ liệu kiểm chứng|Lý do cụ thể tương ứng với tiêu chí không đủ dữ liệu|
+|RISK\-BR\-004|Tình trạng pháp lý MST bất thường|Nhãn theo bảng 8\.2 mã 01, 02, 03, 05, 06, 07, 09|
+|RISK\-BR\-005|Ngày lập \< ngày cấp mã số thuế lần đầu|"Hóa đơn lập trước ngày doanh nghiệp người bán được cấp phép thành lập"|
+|RISK\-BR\-005|Ngày bắt đầu tạm ngừng kinh doanh \<= Ngày lập \<= Ngày kết thúc tạm ngừng kinh doanh|"Hóa đơn lập trong thời gian doanh nghiệp người bán đang đăng ký tạm ngừng kinh doanh"|
+|RISK\-BR\-005|Có ngày đóng MST và ngày lập \> Ngày đóng MST\.|"Hóa đơn lập sau ngày người bán đã hoàn tất thủ tục đóng mã số thuế"|
+|RISK\-BR\-006|MST thuộc danh sách 1\.500 doanh nghiệp rủi ro|"Doanh nghiệp thuộc danh mục rủi ro cao 1\.500 DN của Tổng cục Thuế"|
+|RISK-BR-007|Hóa đơn đã bị thay thế, điều chỉnh hoặc hủy|Mã 4, 5, 6 theo bảng 8.1; mã 4/5 chỉ ghi nội dung cảnh báo, mã 6 ghi nhận 01 vi phạm|
+|RISK\-BR\-008|Cây thẻ XML bị thiếu hoặc sai định dạng cú pháp<br>|"Lỗi XML"|
+|RISK\-BR\-008|Tính toán mã băm SHA\-256 trên khối dữ liệu nội dung hóa đơn \(\<DLHDon\>\) và giá trị trong thẻ `<DigestValue>` không khớp|"Dữ liệu hóa đơn đã bị can thiệp, chỉnh sửa trái phép sau khi ký số"|
+|RISK\-BR\-008<br>|Trích xuất thời hạn hiệu lực của chứng thư số: `validFrom` và `validTo`: `signingTime > validTo` hoặc `signingTime < validFrom`|"Chữ ký số đã hết hiệu lực tại thời điểm ký"|
+|RISK\-BR\-008|Độ tương đồng tên doanh nghiệp, địa chỉ của NNT với CQT từ 70% đến \<95%|"Tên doanh nghiệp trên hóa đơn có sự khác biệt nhỏ so với tên đăng ký thuế, cần kiểm tra lại"|
+|RISK\-BR\-008|Độ tương đồng tên doanh nghiệp, địa chỉ của NNT với CQT từ \<70% |"Sai lệch nghiêm trọng tên pháp nhân, nghi vấn hóa đơn ghi sai tên đơn vị thụ hưởng"|
+|RISK-BR-009|Ngày ký khác ngày lập|"Ngày ký hóa đơn không trùng ngày lập"|
 
 
 
