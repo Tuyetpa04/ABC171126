@@ -100,7 +100,8 @@
 - [ ] Quy tắc đối chiếu MST đối tác: mua vào dùng MST người bán, bán ra dùng MST người mua có áp dụng đồng nhất cho từng tiêu chí hay có ngoại lệ?
 - [ ] Quy tắc tên người bán/người mua: nguồn so sánh và vai trò của từng bên có đúng như mô tả hiện tại ở BR-008/FS không?
 - [ ] Danh sách 1.500 doanh nghiệp: ai cung cấp, định dạng, phiên bản, tần suất cập nhật và xử lý khi không tải được?
-- [ ] Bảng mã `tthai`: xác nhận các mã 04, 05, 06 là trạng thái cảnh báo; các mã 01, 02, 03 ở bảng tình trạng NNT được xử lý đúng theo bảng đã duyệt.
+- [x] Quy tắc kiểm tra trạng thái hóa đơn (`tthai`): chỉ kiểm tra khi trạng thái hóa đơn thay đổi, không kiểm tra ở lần lưu/đồng bộ đầu tiên. Khi thay đổi thành **Đã bị hủy**, ghi cảnh báo và ghi nhận 01 vi phạm để đánh giá kết quả kiểm tra. Khi thay đổi thành **Đã bị thay thế** hoặc **Đã bị điều chỉnh**, chỉ ghi nội dung vào ô cảnh báo, không ghi nhận vi phạm và không đánh giá lại kết quả kiểm tra. Hóa đơn đã bị hủy không chuyển sang trạng thái khác (đã xác nhận; xem SCOPE-86).
+- [ ] Bảng mã `tthai`: xác minh mapping mã thực tế từ nguồn CQT/backend và chuẩn hóa cách biểu diễn mã; không suy diễn mã số chỉ từ nhãn trạng thái.
 
 ### Đầu ra cần có
 - Danh mục tiêu chí kiểm tra đã được xác nhận.
@@ -503,6 +504,7 @@ Chỉ coi là sẵn sàng khi có đủ các đầu ra tối thiểu sau:
 | SCOPE-83 | Các thao tác khác trên kết quả kiểm tra hóa đơn | **Không bổ sung thao tác nào khác để người dùng thực hiện trực tiếp trên kết quả kiểm tra hóa đơn ngoài các thao tác đã thống nhất.** | Người dùng xác nhận trong phiên làm việc ngày 18/12/2026. | Đã chốt |
 | SCOPE-84 | Ranh giới trách nhiệm giữa RISK, INVOIC và module Báo cáo/Tờ khai | **RISK chịu trách nhiệm thực hiện kiểm tra rủi ro, lưu kết quả kiểm tra và danh sách vi phạm. INVOIC chịu trách nhiệm hiển thị kết quả kiểm tra trên danh sách và chi tiết hóa đơn. Module Báo cáo/Tờ khai sử dụng kết quả RISK trong nghiệp vụ kê khai.** | Người dùng xác nhận trong phiên làm việc ngày 18/12/2026. | Đã chốt |
 | SCOPE-85 | Cách các module sử dụng kết quả kiểm tra RISK | **RISK lưu kết quả kiểm tra và danh sách vi phạm vào CSDL; các module khác đọc dữ liệu đã lưu trong CSDL để hiển thị hoặc sử dụng cho nghiệp vụ của module mình.** | Người dùng xác nhận trong phiên làm việc ngày 18/12/2026. | Đã chốt |
+| SCOPE-86 | Quy tắc kiểm tra và xử lý trạng thái nghiệp vụ hóa đơn (`tthai`) | **Chỉ kiểm tra tiêu chí trạng thái hóa đơn khi trạng thái của hóa đơn thay đổi; không kiểm tra ở lần lưu/đồng bộ đầu tiên. Nếu trạng thái thay đổi thành “Đã bị hủy”, hệ thống ghi nội dung cảnh báo và ghi nhận 01 vi phạm để tham gia đánh giá kết quả kiểm tra. Nếu trạng thái thay đổi thành “Đã bị thay thế” hoặc “Đã bị điều chỉnh”, hệ thống chỉ ghi nội dung tương ứng vào ô cảnh báo, không ghi nhận vi phạm và không đánh giá lại kết quả kiểm tra. Hóa đơn đã bị hủy không chuyển sang trạng thái khác.** | Người dùng xác nhận trong phiên làm việc ngày 18/12/2026. | Đã chốt |
 - Hóa đơn thuộc **danh sách 1.500 doanh nghiệp vẫn được phép gán vào kỳ kê khai**; việc gán kỳ không đồng nghĩa với được đưa hóa đơn vào tờ khai 01/GTGT.
 - Khi người dùng chọn thông tin lập tờ khai, hệ thống lấy các hóa đơn và tính toán; nếu còn hóa đơn thuộc danh sách 1.500 doanh nghiệp chưa được kế toán trưởng xác nhận thì thông báo và **hiển thị danh sách cụ thể các hóa đơn đó**.
 - Danh sách hóa đơn chưa được xác nhận chỉ cần hiển thị thông tin nhận diện hóa đơn; không cần hiển thị trạng thái xác nhận riêng hoặc người đã xác nhận. Thông tin người xác nhận và thời điểm xác nhận vẫn được lưu theo SCOPE-05.
