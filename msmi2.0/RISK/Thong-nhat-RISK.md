@@ -501,6 +501,7 @@ Chỉ coi là sẵn sàng khi có đủ các đầu ra tối thiểu sau:
 | SCOPE-81 | Màu hiển thị riêng cho từng vi phạm | **Trong phần chi tiết, mỗi vi phạm vẫn được hiển thị màu riêng theo màu đã quy định tại BRD mục 8.3. Màu riêng của từng vi phạm không làm thay đổi kết quả tổng thể của hóa đơn.** | Người dùng xác nhận trong phiên làm việc ngày 18/12/2026. | Đã chốt |
 | SCOPE-82 | Màu kết quả hóa đơn trên danh sách | **Trên danh sách hóa đơn, nếu kết quả tổng thể là Cảnh báo thì luôn hiển thị màu cam; không xác định màu nhãn kết quả theo mức độ nghiêm trọng của vi phạm. Màu riêng của từng vi phạm chỉ được thể hiện trong phần chi tiết theo SCOPE-81.** | Người dùng xác nhận trong phiên làm việc ngày 18/12/2026. | Đã chốt |
 | SCOPE-83 | Các thao tác khác trên kết quả kiểm tra hóa đơn | **Không bổ sung thao tác nào khác để người dùng thực hiện trực tiếp trên kết quả kiểm tra hóa đơn ngoài các thao tác đã thống nhất.** | Người dùng xác nhận trong phiên làm việc ngày 18/12/2026. | Đã chốt |
+| SCOPE-84 | Ranh giới trách nhiệm giữa RISK, INVOIC và module Báo cáo/Tờ khai | **RISK chịu trách nhiệm thực hiện kiểm tra rủi ro, lưu kết quả kiểm tra và danh sách vi phạm. INVOIC chịu trách nhiệm hiển thị kết quả kiểm tra trên danh sách và chi tiết hóa đơn. Module Báo cáo/Tờ khai sử dụng kết quả RISK trong nghiệp vụ kê khai.** | Người dùng xác nhận trong phiên làm việc ngày 18/12/2026. | Đã chốt |
 - Hóa đơn thuộc **danh sách 1.500 doanh nghiệp vẫn được phép gán vào kỳ kê khai**; việc gán kỳ không đồng nghĩa với được đưa hóa đơn vào tờ khai 01/GTGT.
 - Khi người dùng chọn thông tin lập tờ khai, hệ thống lấy các hóa đơn và tính toán; nếu còn hóa đơn thuộc danh sách 1.500 doanh nghiệp chưa được kế toán trưởng xác nhận thì thông báo và **hiển thị danh sách cụ thể các hóa đơn đó**.
 - Danh sách hóa đơn chưa được xác nhận chỉ cần hiển thị thông tin nhận diện hóa đơn; không cần hiển thị trạng thái xác nhận riêng hoặc người đã xác nhận. Thông tin người xác nhận và thời điểm xác nhận vẫn được lưu theo SCOPE-05.
@@ -536,7 +537,7 @@ Chỉ coi là sẵn sàng khi có đủ các đầu ra tối thiểu sau:
 Các nội dung dưới đây chưa được người dùng xác nhận trong bước này, vì vậy **chưa ghi thành quyết định nghiệp vụ**:
 - Quy tắc chi tiết của một số trường hợp tra cứu MST/CMND/CCCD ngoài các tình huống đã chốt tại SCOPE-09, SCOPE-10 và các quyết định bổ sung liên quan.
 - Các tình huống ẩn/hiện cảnh báo ngoài phạm vi đã chốt tại SCOPE-40 đến SCOPE-54.
-- Ranh giới trách nhiệm chi tiết giữa RISK, INVOIC và module báo cáo/kê khai. Quy trình tiếp nhận/lưu trữ danh sách 1.500 doanh nghiệp không thuộc nội dung cần thống nhất trong RISK. Trách nhiệm tra cứu MST người bán và lịch tra cứu trên Cơ sở dữ liệu quốc gia về người nộp thuế đã chốt tại SCOPE-73 và SCOPE-74.
+- Quy trình tiếp nhận/lưu trữ danh sách 1.500 doanh nghiệp không thuộc nội dung cần thống nhất trong RISK. Trách nhiệm tra cứu MST người bán và lịch tra cứu trên Cơ sở dữ liệu quốc gia về người nộp thuế đã chốt tại SCOPE-73 và SCOPE-74.
 
 ### 2.4. Điều kiện tiếp tục Bước 2
 
@@ -547,6 +548,6 @@ Các nội dung dưới đây chưa được người dùng xác nhận trong b�
 - [x] Chốt hóa đơn thuộc danh sách 1.500 vẫn được phép gán vào kỳ kê khai; chỉ chặn đưa vào tờ khai 01/GTGT khi chưa được kế toán trưởng xác nhận.
 - [x] Chốt luồng lập/lưu tờ khai: hệ thống lấy hóa đơn và tính toán khi chọn thông tin lập; cảnh báo nếu còn hóa đơn 1.500 chưa xác nhận; kiểm tra lại tại thời điểm nhấn Lưu và chỉ cho lưu khi không còn hóa đơn chưa xác nhận. Sau khi xác nhận, kế toán viên tải lại trang và lập lại tờ khai.
 - [x] Chốt phạm vi chức năng tra cứu và ẩn/hiện cảnh báo theo các quyết định đã ghi tại SCOPE-09, SCOPE-10 và SCOPE-40 đến SCOPE-54.
-- [ ] Chốt ranh giới module và trách nhiệm dữ liệu/tích hợp; riêng trách nhiệm TCT cung cấp/cập nhật danh sách 1.500 và mSMI tiếp nhận/lưu trữ/sử dụng đã chốt tại SCOPE-55 và SCOPE-70.
+- [x] Chốt ranh giới trách nhiệm nghiệp vụ: RISK kiểm tra và lưu kết quả; INVOIC hiển thị kết quả trên danh sách/chi tiết hóa đơn; module Báo cáo/Tờ khai sử dụng kết quả trong nghiệp vụ kê khai theo SCOPE-84.
 
 **Nguyên tắc cập nhật:** Chỉ bổ sung một dòng vào mục 2.1 sau khi người dùng xác nhận rõ quyết định tương ứng. Không ghi phương án đề xuất hoặc câu hỏi chưa trả lời vào mục quyết định đã chốt.
