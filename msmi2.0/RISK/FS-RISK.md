@@ -18,7 +18,7 @@
 |v0.2|18/12/2026|Cập nhật phạm vi, luồng kiểm tra, quy tắc nghiệp vụ và tiêu chí chấp nhận theo BRD-RISK|BA|Draft|
 |v0.3|19/12/2026|Chuẩn hóa bố cục tài liệu theo mẫu FS-INVOIC|BA|Draft|
 |v0.4|19/12/2026|Chuẩn hóa lại đặc tả 8 FR theo mẫu FS-INVOIC; giữ nguyên nội dung nghiệp vụ và AC|BA|Draft|
-|v0.5|19/12/2026|Cập nhật quy tắc xuất Excel kết quả tra cứu tại RISK-FR-008|BA|Draft|
+|v0.5|19/12/2026|Cập nhật quy tắc xuất Excel kết quả tra cứu tại RISK-FR-008|BA|Draft|\n|v0.6|19/12/2026|Loại AC về màu hiển thị khỏi RISK-FR-007 vì thuộc phạm vi giao diện INVOIC|BA|Draft|
 
 # 1. Tổng quan
 
@@ -198,7 +198,7 @@ Bao gồm 8 chức năng thuộc hai use case:
 |**Post-conditions**|Kết quả tổng thể, kết quả từng tiêu chí, nội dung vi phạm và lý do thiếu dữ liệu được lưu trong CSDL.|
 |**Phản hồi hệ thống**|Kết quả kiểm tra tổng thể, kết quả từng tiêu chí, nội dung vi phạm và lý do thiếu dữ liệu (nếu có).|
 |**Quy tắc nghiệp vụ**|RISK-BR-002, RISK-BR-003, RISK-BR-007, RISK-BR-010|
-|**Tiêu chí chấp nhận (AC)**|**AC-01:** Có ít nhất một vi phạm thì kết quả tổng thể là Cảnh báo.<br>**AC-02:** Không có vi phạm và đủ điều kiện kết luận thì kết quả tổng thể là Hợp lệ.<br>**AC-03:** Trường hợp hóa đơn gửi bảng tổng hợp không có XML không tự động làm kết quả tổng thể thành Cảnh báo chỉ vì thiếu XML.<br>**AC-04:** Với hóa đơn MTT, thiếu chữ ký số, ngày ký hoặc thông tin người mua thì bỏ qua các bước kiểm tra phụ thuộc trực tiếp vào thông tin thiếu; với hóa đơn gửi BTH, thiếu ngày ký thì bỏ qua đối chiếu ngày ký với ngày lập. Việc thiếu các thông tin này không tự động làm kết quả tổng thể chuyển thành Cảnh báo; kết quả tổng thể căn cứ vào các bước còn thực hiện được và vi phạm thực tế.<br>**AC-05:** Khi retry thành công, hệ thống cập nhật kết quả tiêu chí và đánh giá lại kết quả tổng thể từ kết quả hiện tại của cả sáu nhóm.<br>**AC-06:** Kết quả tổng thể và toàn bộ nội dung chi tiết cảnh báo/vi phạm hiển thị màu cam tại phần chi tiết hóa đơn.|
+|**Tiêu chí chấp nhận (AC)**|**AC-01:** Có ít nhất một vi phạm thì kết quả tổng thể là Cảnh báo.<br>**AC-02:** Không có vi phạm và đủ điều kiện kết luận thì kết quả tổng thể là Hợp lệ.<br>**AC-03:** Trường hợp hóa đơn gửi bảng tổng hợp không có XML không tự động làm kết quả tổng thể thành Cảnh báo chỉ vì thiếu XML.<br>**AC-04:** Với hóa đơn MTT, thiếu chữ ký số, ngày ký hoặc thông tin người mua thì bỏ qua các bước kiểm tra phụ thuộc trực tiếp vào thông tin thiếu; với hóa đơn gửi BTH, thiếu ngày ký thì bỏ qua đối chiếu ngày ký với ngày lập. Việc thiếu các thông tin này không tự động làm kết quả tổng thể chuyển thành Cảnh báo; kết quả tổng thể căn cứ vào các bước còn thực hiện được và vi phạm thực tế.<br>**AC-05:** Khi retry thành công, hệ thống cập nhật kết quả tiêu chí và đánh giá lại kết quả tổng thể từ kết quả hiện tại của cả sáu nhóm.|
 
 **Vai trò – RISK-UC-002:** Người dùng đã đăng nhập mSMI.
 
