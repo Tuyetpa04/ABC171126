@@ -91,8 +91,6 @@ Bao gồm 8 chức năng thuộc hai use case:
 
 **Hậu điều kiện:** Kết quả kiểm tra và chi tiết từng tiêu chí được lưu trong CSDL để module liên quan sử dụng.
 
-**Vai trò – RISK-UC-002:** Người dùng đã đăng nhập mSMI.
-
 ## RISK-FR-001: Kiểm tra tình trạng pháp lý MST người bán
 
 #### *Đặc tả chức năng*
@@ -225,6 +223,8 @@ Bao gồm 8 chức năng thuộc hai use case:
 |**Phản hồi hệ thống**|Kết quả kiểm tra tổng thể, kết quả từng tiêu chí, nội dung vi phạm và lý do thiếu dữ liệu (nếu có).|
 |**Quy tắc nghiệp vụ**|RISK-BR-002, RISK-BR-003, RISK-BR-007, RISK-BR-010|
 |**Tiêu chí chấp nhận (AC)**|**AC-01:** Có ít nhất một vi phạm thì kết quả tổng thể là Cảnh báo.<br>**AC-02:** Không có vi phạm và đủ điều kiện kết luận thì kết quả tổng thể là Hợp lệ.<br>**AC-03:** Trường hợp hóa đơn gửi bảng tổng hợp không có XML không tự động làm kết quả tổng thể thành Cảnh báo chỉ vì thiếu XML.<br>**AC-04:** Trường hợp hóa đơn MTT thiếu chữ ký số, ngày ký hoặc thông tin người mua, các bước kiểm tra phụ thuộc trực tiếp vào thông tin thiếu được bỏ qua; kết quả tổng thể căn cứ vào các bước còn thực hiện được.<br>**AC-05:** Khi retry thành công, hệ thống cập nhật kết quả tiêu chí và đánh giá lại kết quả tổng thể từ kết quả hiện tại của cả sáu nhóm.<br>**AC-06:** Kết quả tổng thể và toàn bộ nội dung chi tiết cảnh báo/vi phạm hiển thị màu cam tại phần chi tiết hóa đơn.|
+
+**Vai trò – RISK-UC-002:** Người dùng đã đăng nhập mSMI.
 
 ## RISK-FR-008: Tra cứu một mã hoặc nhiều mã
 
