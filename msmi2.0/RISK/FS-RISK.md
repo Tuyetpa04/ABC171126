@@ -79,8 +79,8 @@ Bao gồm 8 chức năng thuộc hai use case:
 |**Trigger**|Hóa đơn mua vào đồng bộ thành công hoặc đến lịch kiểm tra định kỳ của hệ thống.|
 |**Pre-conditions**|Hóa đơn mua vào đã đồng bộ về hệ thống.|
 |**Luồng chính**|**Bước 1:** Hệ thống lấy MST người bán từ hóa đơn mua vào.<br>**Bước 2:** Hệ thống tra cứu tình trạng pháp lý của MST người bán từ nguồn dữ liệu tương ứng.<br>**Bước 3:** Khi tra cứu thành công, hệ thống đối chiếu mã tình trạng NNT với Phụ lục 4.2.<br>**Bước 4:** Nếu mã tình trạng là 01, 02, 03, 05, 06, 07 hoặc 09, hệ thống ghi nhận vi phạm và nhãn tình trạng tương ứng; các mã còn lại không phát sinh vi phạm theo tiêu chí này.<br>**Bước 5:** Nếu không đủ dữ liệu để kết luận, hệ thống ghi nhận lý do cụ thể và bỏ qua phần kiểm tra phụ thuộc dữ liệu đó.<br>|
-|**Luồng thay thế**||
-|**Luồng ngoại lệ**||
+|**Luồng thay thế**|Không có luồng thay thế được xác định trong BRD-RISK.|
+|**Luồng ngoại lệ**|**EX-01:** Truy vấn nguồn dữ liệu tình trạng MST thất bại: hệ thống ghi nhận lỗi/thiếu dữ liệu và đưa tiêu chí vào cơ chế retry. Khi retry thành công, hệ thống cập nhật kết quả tiêu chí và đánh giá lại kết quả tổng thể theo RISK-FR-007. Số lần và khoảng thời gian retry không được quy định.|
 |**Post-conditions**|Kết quả tiêu chí được ghi nhận để RISK-FR-007 tổng hợp.|
 |**Phản hồi hệ thống**|Kết quả tiêu chí; nội dung vi phạm hoặc lý do truy vấn chưa thành công (nếu có).|
 |**Quy tắc nghiệp vụ**|RISK-BR-001, RISK-BR-003, RISK-BR-004, RISK-BR-010|
@@ -98,8 +98,8 @@ Bao gồm 8 chức năng thuộc hai use case:
 |**Trigger**|Hóa đơn mua vào đồng bộ thành công hoặc đến lịch kiểm tra định kỳ của hệ thống.|
 |**Pre-conditions**|Hóa đơn mua vào đã đồng bộ về hệ thống.|
 |**Luồng chính**|**Bước 1:** Hệ thống lấy ngày lập hóa đơn và thông tin thời gian hoạt động của MST người bán.<br>**Bước 2:** Hệ thống đối chiếu ngày lập với ngày bắt đầu hoạt động, khoảng thời gian tạm ngừng và ngày chấm dứt/đóng MST.<br>**Bước 3:** Nếu ngày lập trước ngày bắt đầu hoạt động, nằm trong khoảng thời gian tạm ngừng hoặc sau ngày chấm dứt/đóng MST, hệ thống ghi nhận vi phạm tương ứng theo Phụ lục 4.3.<br>**Bước 4:** Nếu ngày lập không thuộc các trường hợp trên, tiêu chí không phát sinh vi phạm.<br>**Bước 5:** Nếu thiếu dữ liệu để đối chiếu, hệ thống ghi nhận lý do cụ thể và tiếp tục các tiêu chí khác có đủ dữ liệu.<br>**Bước 6:** Ngày ký không được sử dụng thay cho ngày lập.|
-|**Luồng thay thế**||
-|**Luồng ngoại lệ**||
+|**Luồng thay thế**|Không có luồng thay thế được xác định trong BRD-RISK.|
+|**Luồng ngoại lệ**|**EX-01:** Truy vấn dữ liệu thời gian hoạt động của MST người bán thất bại: hệ thống ghi nhận lỗi/thiếu dữ liệu và đưa tiêu chí vào cơ chế retry. Khi retry thành công, hệ thống cập nhật kết quả tiêu chí và đánh giá lại kết quả tổng thể theo RISK-FR-007. Số lần và khoảng thời gian retry không được quy định.|
 |**Post-conditions**|Kết quả tiêu chí được ghi nhận để RISK-FR-007 tổng hợp.|
 |**Phản hồi hệ thống**|Kết quả tiêu chí; nội dung vi phạm hoặc lý do thiếu dữ liệu (nếu có).|
 |**Quy tắc nghiệp vụ**|RISK-BR-001, RISK-BR-003, RISK-BR-005, RISK-BR-010|
@@ -117,8 +117,8 @@ Bao gồm 8 chức năng thuộc hai use case:
 |**Trigger**|Hóa đơn mua vào đồng bộ thành công hoặc đến lịch kiểm tra định kỳ của hệ thống.|
 |**Pre-conditions**|Hóa đơn mua vào đã đồng bộ về hệ thống.|
 |**Luồng chính**|**Bước 1:** Hệ thống lấy MST người bán từ hóa đơn mua vào.<br>**Bước 2:** Hệ thống đối chiếu MST với danh sách 1.500 doanh nghiệp rủi ro do CQT công bố đã được cập nhật trong hệ thống.<br>**Bước 3:** Nếu MST khớp với danh sách, hệ thống ghi nhận vi phạm và nội dung cảnh báo tương ứng theo Phụ lục 4.3; nếu không khớp, tiêu chí không phát sinh vi phạm.<br>**Bước 4:** Nếu không đủ dữ liệu danh sách để đối chiếu, hệ thống ghi nhận lý do thiếu dữ liệu tương ứng.<br>**Bước 5:** Kết quả tiêu chí được chuyển sang FR-007 để tổng hợp. Cảnh báo không chặn thao tác gán hóa đơn vào kỳ kê khai; hóa đơn chỉ được đưa vào tờ khai và tính thuế sau khi Kế toán trưởng xác nhận.|
-|**Luồng thay thế**||
-|**Luồng ngoại lệ**||
+|**Luồng thay thế**|Không có luồng thay thế được xác định trong BRD-RISK.|
+|**Luồng ngoại lệ**|**EX-01:** Truy vấn danh sách doanh nghiệp rủi ro thất bại: hệ thống ghi nhận lỗi/thiếu dữ liệu và đưa tiêu chí vào cơ chế retry. Khi retry thành công, hệ thống cập nhật kết quả tiêu chí và đánh giá lại kết quả tổng thể theo RISK-FR-007. Số lần và khoảng thời gian retry không được quy định.|
 |**Post-conditions**|Kết quả tiêu chí được ghi nhận để RISK-FR-007 tổng hợp.|
 |**Phản hồi hệ thống**|Kết quả đối chiếu và thông tin vi phạm (nếu có).|
 |**Quy tắc nghiệp vụ**|RISK-BR-001, RISK-BR-003, RISK-BR-006, RISK-BR-010|
