@@ -16,7 +16,8 @@
 |---|---|---|---|---|
 |v0.1|25/11/2026|Tạo FS module RISK từ BRD-RISK|BA|Draft|
 |v0.2|18/12/2026|Cập nhật phạm vi, luồng kiểm tra, quy tắc nghiệp vụ và tiêu chí chấp nhận theo BRD-RISK|BA|Draft|
-|v0.3|19/12/2026|Chuẩn hóa cấu trúc trình bày theo mẫu FS-INVOIC; không thay đổi nội dung nghiệp vụ|BA|Draft|
+|v0.3|19/12/2026|Chuẩn hóa bố cục tài liệu theo mẫu FS-INVOIC|BA|Draft|
+|v0.4|19/12/2026|Chuẩn hóa lại đặc tả 8 FR theo mẫu FS-INVOIC; giữ nguyên nội dung nghiệp vụ và AC|BA|Draft|
 
 # 1. Tổng quan
 
