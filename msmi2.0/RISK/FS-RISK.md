@@ -67,31 +67,6 @@ Bao gồm 8 chức năng thuộc hai use case:
 
 # 2. Yêu cầu chức năng
 
-**Luồng điều phối chung – RISK-UC-001: Kiểm tra và ghi nhận kết quả rủi ro hóa đơn**
-
-#### *Phạm vi và điều kiện xử lý chung*
-
-**Mục tiêu:** Kiểm tra hóa đơn mua vào theo sáu nhóm tiêu chí rủi ro, lưu kết quả từng tiêu chí và kết quả tổng thể để các module liên quan sử dụng.
-
-**Vai trò:** Hệ thống.
-
-**Phạm vi dữ liệu:** Chỉ áp dụng cho hóa đơn mua vào, bao gồm hóa đơn điện tử thông thường và hóa đơn MTT. Không kiểm tra hóa đơn bán ra.
-
-**Điều kiện kích hoạt:**
-- Hóa đơn mua vào đồng bộ thành công: thực hiện kiểm tra ngay sau khi đồng bộ.
-- Đến lịch kiểm tra định kỳ của hệ thống: thực hiện kiểm tra các hóa đơn thuộc phạm vi.
-- Khi kiểm tra hoặc truy vấn nguồn dữ liệu thất bại: đưa tiêu chí tương ứng vào cơ chế retry.
-
-**Tiền điều kiện:** Hóa đơn mua vào đã đồng bộ về hệ thống.
-
-**Luồng xử lý:** UC-001 điều phối việc kiểm tra hóa đơn mua vào theo sáu tiêu chí RISK-FR-001 đến RISK-FR-006; việc kiểm tra chi tiết từng tiêu chí được mô tả tại FR tương ứng. Kết quả của sáu tiêu chí được chuyển sang RISK-FR-007 để tổng hợp và lưu trữ.
-
-**Xử lý khi retry thành công:** Hệ thống cập nhật kết quả của tiêu chí được truy vấn lại và đánh giá lại kết quả tổng thể dựa trên kết quả hiện tại của cả sáu nhóm tiêu chí. Số lần và khoảng thời gian retry không được quy định trong BRD.
-
-**Trạng thái kiểm tra:** Sử dụng trạng thái thực hiện kiểm tra **Đã kiểm tra**. Không bổ sung trạng thái riêng như Đang kiểm tra, Chưa kiểm tra hoặc Kiểm tra lỗi.
-
-**Hậu điều kiện:** Kết quả kiểm tra và chi tiết từng tiêu chí được lưu trong CSDL để module liên quan sử dụng.
-
 ## RISK-FR-001: Kiểm tra tình trạng pháp lý MST người bán
 
 #### *Đặc tả chức năng*
