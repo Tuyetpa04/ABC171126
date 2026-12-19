@@ -18,8 +18,8 @@ M \- Mới, S \- Sửa, X \- Xóa
 
 |Ngày|M, S, X|Nội dung sửa đổi|Người sửa đổi|Phiên bản|
 |---|---|---|---|---|
-|25/11/2026|M|Tạo BRD module RISK|BA|v0\.1|
-|19/12/2026|S|Bổ sung quy tắc xuất toàn bộ kết quả tra cứu Excel tại RISK-BR-011|BA|v0.2|\n|19/12/2026|S|Làm rõ nội dung cảnh báo không phải vi phạm đối với mã tthai 4/5 và hóa đơn BTH không có XML; bổ sung phụ lục 8.3|BA|v0.3|\n|19/12/2026|S|Thống nhất quy tắc màu sắc: loại bỏ phân loại Cam/Đỏ chưa được đặc tả và làm rõ màu giao diện ngoài phạm vi RISK|BA|v0.4|\n|19/12/2026|S|Làm rõ FR-008 áp dụng RISK-BR-011 bao gồm quy tắc nhập và xuất Excel|BA|v0.5|\n|19/12/2026|S|Chuẩn hóa ba mốc thời gian kiểm tra ngày lập hóa đơn tại RISK-BR-005 và phụ lục 8.3; thống nhất dùng `establishedDate`|BA|v0.6|
+|25/11/2026|M|Tạo BRD module RISK|BA|v0.1|
+|19/12/2026|S|Hợp nhất và cập nhật BRD RISK: phạm vi, quy tắc nghiệp vụ, cảnh báo/vi phạm, tra cứu và xuất Excel, kiểm tra ngày lập hóa đơn, phụ lục 8.3 và NFR-02|BA|v0.2|
 
 ---
 
@@ -169,6 +169,14 @@ Mục này liệt kê các Use Case và yêu cầu chức năng thuộc RISK. RI
 |RISK-BR-009|Đối chiếu ngày lập và ngày ký hóa đơn: nếu ngày ký trùng ngày lập thì hợp lệ, không phát sinh cảnh báo; nếu ngày ký khác ngày lập thì phát sinh cảnh báo với nội dung chính xác “Ngày ký hóa đơn không trùng ngày lập”. Đối với hóa đơn gửi BTH không có ngày ký, bỏ qua đối chiếu ngày ký với ngày lập; việc thiếu ngày ký không được tính là thiếu dữ liệu ảnh hưởng đến kết quả rủi ro tổng thể và không tự động làm kết quả tổng thể chuyển thành **Cảnh báo**.|
 |RISK-BR-010|Các tiêu chí rủi ro được hệ thống kiểm tra khi hóa đơn mua vào đồng bộ thành công hoặc theo lịch kiểm tra định kỳ của hệ thống; BRD không quy định thời điểm hoặc tần suất cụ thể. Khi một tiêu chí không đủ dữ liệu để kết luận, RISK ghi nhận lý do tương ứng và tiếp tục kiểm tra các tiêu chí khác có đủ dữ liệu. Trường hợp việc kiểm tra hoặc truy vấn nguồn dữ liệu thất bại, hệ thống áp dụng cơ chế retry; số lần và khoảng thời gian retry không được quy định trong BRD. Khi retry thành công, RISK cập nhật kết quả của tiêu chí đó và đánh giá lại kết quả tổng thể dựa trên kết quả hiện tại của cả sáu nhóm.|
 |RISK-BR-011|Khi tra cứu nhiều MST/CMND/CCCD bằng file Excel, hệ thống bỏ qua dòng trống và loại bỏ giá trị trùng trước khi tra cứu. Nếu file hoặc phạm vi dữ liệu được chọn không có giá trị để tra cứu, hệ thống thông báo “Không tìm thấy dữ liệu” và không thực hiện tra cứu. Giá trị có dữ liệu nhưng sai định dạng vẫn được gửi tra cứu; nếu không tìm thấy thông tin thì hiển thị “Không tìm thấy thông tin” cho giá trị đó. Khi xuất kết quả tra cứu ra Excel, hệ thống xuất toàn bộ các dòng kết quả đang hiển thị trên màn hình, bao gồm cả các dòng không tìm thấy thông tin hoặc mã không hợp lệ (nếu có); giữ nguyên nội dung và thứ tự hiển thị.|
+
+
+### Yêu cầu phi chức năng
+
+|Mã|Yêu cầu/ràng buộc|Phạm vi áp dụng|
+|---|---|---|
+|NFR-02|Xuất Excel tối đa 1.000 dòng/file; file Excel tải lên để tra cứu tối đa 5 MB, hỗ trợ định dạng .xlsx và .xls.|RISK-FR-008|
+
 ## 7\. Tài liệu liên quan
 
 |**Tài liệu**|**Ghi chú**|
