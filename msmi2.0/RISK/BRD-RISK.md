@@ -20,6 +20,7 @@ M \- Mới, S \- Sửa, X \- Xóa
 |---|---|---|---|---|
 |25/11/2026|M|Tạo BRD module RISK|BA|v0.1|
 |19/12/2026|S|Hợp nhất và cập nhật BRD RISK: phạm vi, quy tắc nghiệp vụ, cảnh báo/vi phạm, tra cứu và xuất Excel, kiểm tra ngày lập hóa đơn, phụ lục 8.3 và NFR-02|BA|v0.2|
+|19/12/2026|S|Chi tiết hóa thông báo sai lệch tên/địa chỉ người bán và người mua tại phụ lục 8.3; thuật toán so khớp để mở|BA|v0.3|
 
 ---
 
@@ -230,8 +231,10 @@ Mục này liệt kê các Use Case và yêu cầu chức năng thuộc RISK. RI
 |RISK\-BR\-008|Cây thẻ XML bị thiếu hoặc sai định dạng cú pháp<br>|"Lỗi XML"|
 |RISK\-BR\-008|Tính toán mã băm SHA\-256 trên khối dữ liệu nội dung hóa đơn \(\<DLHDon\>\) và giá trị trong thẻ `<DigestValue>` không khớp|"Dữ liệu hóa đơn đã bị can thiệp, chỉnh sửa trái phép sau khi ký số"|
 |RISK\-BR\-008<br>|Trích xuất thời hạn hiệu lực của chứng thư số: `validFrom` và `validTo`: `signingTime > validTo` hoặc `signingTime < validFrom`|"Chữ ký số đã hết hiệu lực tại thời điểm ký"|
-|RISK\-BR\-008|Độ tương đồng tên doanh nghiệp, địa chỉ của NNT với CQT từ 70% đến \<95%|"Tên doanh nghiệp trên hóa đơn có sự khác biệt nhỏ so với tên đăng ký thuế, cần kiểm tra lại"|
-|RISK\-BR\-008|Độ tương đồng tên doanh nghiệp, địa chỉ của NNT với CQT từ \<70% |"Sai lệch nghiêm trọng tên pháp nhân, nghi vấn hóa đơn ghi sai tên đơn vị thụ hưởng"|
+|RISK-BR-008|Độ tương đồng tên người bán trên hóa đơn với tên doanh nghiệp tra cứu theo MST người bán dưới 95% (thuật toán so khớp: /)|“Tên người bán trên hóa đơn không khớp với tên doanh nghiệp đăng ký theo mã số thuế”|
+|RISK-BR-008|Độ tương đồng địa chỉ người bán trên hóa đơn với địa chỉ doanh nghiệp tra cứu theo MST người bán dưới 95% (thuật toán so khớp: /)|“Địa chỉ người bán trên hóa đơn không khớp với địa chỉ doanh nghiệp đăng ký theo mã số thuế”|
+|RISK-BR-008|Độ tương đồng tên người mua trên hóa đơn với tên đăng ký của tài khoản doanh nghiệp trong CSDL dưới 95% (thuật toán so khớp: /)|“Tên người mua trên hóa đơn không khớp với tên đăng ký của doanh nghiệp trên hệ thống”|
+|RISK-BR-008|Độ tương đồng địa chỉ người mua trên hóa đơn với địa chỉ đăng ký của tài khoản doanh nghiệp trong CSDL dưới 95% (thuật toán so khớp: /)|“Địa chỉ người mua trên hóa đơn không khớp với địa chỉ đăng ký của doanh nghiệp trên hệ thống”|
 |RISK-BR-009|Ngày ký khác ngày lập|"Ngày ký hóa đơn không trùng ngày lập"|
 
 
