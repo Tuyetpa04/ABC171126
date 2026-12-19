@@ -18,7 +18,7 @@
 |v0.2|18/12/2026|Cập nhật phạm vi, luồng kiểm tra, quy tắc nghiệp vụ và tiêu chí chấp nhận theo BRD-RISK|BA|Draft|
 |v0.3|19/12/2026|Chuẩn hóa bố cục tài liệu theo mẫu FS-INVOIC|BA|Draft|
 |v0.4|19/12/2026|Chuẩn hóa lại đặc tả 8 FR theo mẫu FS-INVOIC; giữ nguyên nội dung nghiệp vụ và AC|BA|Draft|
-|v0.5|19/12/2026|Cập nhật quy tắc xuất Excel kết quả tra cứu tại RISK-FR-008|BA|Draft|\n|v0.6|19/12/2026|Loại AC về màu hiển thị khỏi RISK-FR-007 vì thuộc phạm vi giao diện INVOIC|BA|Draft|\n|v0.7|19/12/2026|Chuẩn hóa tham chiếu phụ lục và mapping RISK-FR-008 với RISK-BR-011|BA|Draft|
+|v0.5|19/12/2026|Cập nhật quy tắc xuất Excel kết quả tra cứu tại RISK-FR-008|BA|Draft|\n|v0.6|19/12/2026|Loại AC về màu hiển thị khỏi RISK-FR-007 vì thuộc phạm vi giao diện INVOIC|BA|Draft|\n|v0.7|19/12/2026|Chuẩn hóa tham chiếu phụ lục và mapping RISK-FR-008 với RISK-BR-011|BA|Draft|\n|v0.8|19/12/2026|Làm rõ điều kiện và mốc dữ liệu của ba trường hợp kiểm tra ngày lập hóa đơn theo RISK-BR-005|BA|Draft|
 
 # 1. Tổng quan
 
@@ -98,13 +98,13 @@ Bao gồm 8 chức năng thuộc hai use case:
 |**Mô tả ngắn**|Đối chiếu ngày lập hóa đơn với thời gian hoạt động của MST người bán.|
 |**Trigger**|Hóa đơn mua vào đồng bộ thành công hoặc đến lịch kiểm tra định kỳ của hệ thống.|
 |**Pre-conditions**|Hóa đơn mua vào đã đồng bộ về hệ thống.|
-|**Luồng chính**|**Bước 1:** Hệ thống lấy ngày lập hóa đơn và thông tin thời gian hoạt động của MST người bán.<br>**Bước 2:** Hệ thống đối chiếu ngày lập với ngày bắt đầu hoạt động, khoảng thời gian tạm ngừng và ngày chấm dứt/đóng MST.<br>**Bước 3:** Nếu ngày lập trước ngày bắt đầu hoạt động, nằm trong khoảng thời gian tạm ngừng hoặc sau ngày chấm dứt/đóng MST, hệ thống ghi nhận vi phạm tương ứng theo Phụ lục 4.3.<br>**Bước 4:** Nếu ngày lập không thuộc các trường hợp trên, tiêu chí không phát sinh vi phạm.<br>**Bước 5:** Nếu thiếu dữ liệu để đối chiếu, hệ thống ghi nhận lý do cụ thể và tiếp tục các tiêu chí khác có đủ dữ liệu.<br>**Bước 6:** Ngày ký không được sử dụng thay cho ngày lập.|
+|**Luồng chính**|**Bước 1:** Hệ thống lấy ngày lập hóa đơn (`invoiceDate`) và thông tin thời gian hoạt động của doanh nghiệp người bán theo dữ liệu MST, gồm ngày thành lập (`establishedDate`), thời gian tạm ngừng (`suspendFrom`, `suspendTo`) và ngày đóng MST (`closedDate`).<br>**Bước 2:** Hệ thống kiểm tra độc lập ba điều kiện: (a) `invoiceDate < establishedDate`; (b) `suspendFrom <= invoiceDate <= suspendTo`; (c) `closedDate` có giá trị và `invoiceDate > closedDate`.<br>**Bước 3:** Với mỗi điều kiện đúng, hệ thống ghi nhận vi phạm tương ứng theo Phụ lục 4.3. Điều kiện (b) bao gồm cả ngày bắt đầu và ngày kết thúc tạm ngừng; điều kiện (c) không bao gồm trường hợp ngày lập hóa đơn đúng bằng ngày đóng MST.<br>**Bước 4:** Nếu không có điều kiện nào đúng, tiêu chí không phát sinh vi phạm.<br>**Bước 5:** Nếu thiếu dữ liệu cần thiết để đối chiếu một điều kiện, hệ thống ghi nhận lý do cụ thể cho điều kiện đó và tiếp tục kiểm tra các điều kiện/tiêu chí khác có đủ dữ liệu.<br>**Bước 6:** Ngày ký không được sử dụng thay cho ngày lập.|
 |**Luồng thay thế**|Không có luồng thay thế được xác định trong BRD-RISK.|
 |**Luồng ngoại lệ**|**EX-01:** Truy vấn dữ liệu thời gian hoạt động của MST người bán thất bại: hệ thống ghi nhận lỗi/thiếu dữ liệu và đưa tiêu chí vào cơ chế retry. Khi retry thành công, hệ thống cập nhật kết quả tiêu chí và đánh giá lại kết quả tổng thể theo RISK-FR-007. Số lần và khoảng thời gian retry không được quy định.|
 |**Post-conditions**|Kết quả tiêu chí được ghi nhận để RISK-FR-007 tổng hợp.|
 |**Phản hồi hệ thống**|Kết quả tiêu chí; nội dung vi phạm hoặc lý do thiếu dữ liệu (nếu có).|
 |**Quy tắc nghiệp vụ**|RISK-BR-001, RISK-BR-003, RISK-BR-005, RISK-BR-010|
-|**Tiêu chí chấp nhận (AC)**|**AC-01:** Hệ thống sử dụng ngày lập hóa đơn để đối chiếu với thời gian hoạt động của MST người bán.<br>**AC-02:** Ngày lập trước ngày bắt đầu hoạt động, nằm trong thời gian tạm ngừng hoặc sau ngày chấm dứt/đóng MST thì ghi nhận vi phạm tương ứng.<br>**AC-03:** Không sử dụng ngày ký hóa đơn để thay thế ngày lập trong tiêu chí này.<br>**AC-04:** Khi thiếu dữ liệu hoặc truy vấn thất bại, xử lý theo nguyên tắc ghi nhận thiếu dữ liệu và retry tại RISK-BR-010.|
+|**Tiêu chí chấp nhận (AC)**|**AC-01:** Hệ thống sử dụng `invoiceDate` để đối chiếu với các mốc thời gian của doanh nghiệp người bán theo dữ liệu MST.<br>**AC-02:** Nếu `invoiceDate < establishedDate`, hệ thống ghi nhận vi phạm “Hóa đơn lập trước ngày thành lập doanh nghiệp của người bán”.<br>**AC-03:** Nếu `suspendFrom <= invoiceDate <= suspendTo`, hệ thống ghi nhận vi phạm “Hóa đơn lập trong thời gian doanh nghiệp người bán đang đăng ký tạm ngừng kinh doanh”; hai đầu mút của khoảng thời gian đều được tính.<br>**AC-04:** Nếu `closedDate` có giá trị và `invoiceDate > closedDate`, hệ thống ghi nhận vi phạm “Hóa đơn lập sau ngày người bán đã hoàn tất thủ tục đóng mã số thuế”; ngày lập bằng ngày đóng MST không phát sinh vi phạm theo điều kiện này.<br>**AC-05:** Hệ thống không sử dụng ngày ký hóa đơn để thay thế ngày lập trong tiêu chí này.<br>**AC-06:** Khi thiếu dữ liệu hoặc truy vấn thất bại, xử lý theo nguyên tắc ghi nhận thiếu dữ liệu và retry tại RISK-BR-010.|
 
 ## RISK-FR-003: Kiểm tra MST người bán thuộc danh sách doanh nghiệp rủi ro
 
@@ -265,7 +265,7 @@ Bao gồm 8 chức năng thuộc hai use case:
 |RISK-BR-003|Thiếu file XML|“Thiếu file XML”|
 |RISK-BR-003|Thiếu dữ liệu kiểm chứng|Lý do cụ thể tương ứng với tiêu chí không đủ dữ liệu|
 |RISK-BR-004|Tình trạng pháp lý MST bất thường|Nhãn theo bảng 4.2 mã 01, 02, 03, 05, 06, 07, 09|
-|RISK-BR-005|Ngày lập trước ngày bắt đầu hoạt động|“Hóa đơn lập trước ngày doanh nghiệp người bán được cấp phép thành lập”|
+|RISK-BR-005|`invoiceDate < establishedDate` (Ngày lập hóa đơn trước ngày thành lập doanh nghiệp)|“Hóa đơn lập trước ngày thành lập doanh nghiệp của người bán”|
 |RISK-BR-005|Ngày lập trong thời gian tạm ngừng kinh doanh|“Hóa đơn lập trong thời gian doanh nghiệp người bán đang đăng ký tạm ngừng kinh doanh”|
 |RISK-BR-005|Ngày lập sau ngày đóng MST|“Hóa đơn lập sau ngày người bán đã hoàn tất thủ tục đóng mã số thuế”|
 |RISK-BR-006|MST thuộc danh sách 1.500 doanh nghiệp rủi ro|“Doanh nghiệp thuộc danh mục rủi ro cao 1.500 DN của Tổng cục Thuế”|
