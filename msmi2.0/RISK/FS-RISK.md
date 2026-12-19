@@ -116,13 +116,13 @@ Bao gồm 8 chức năng thuộc hai use case:
 |**Mô tả ngắn**|Đối chiếu MST người bán với danh sách 1.500 doanh nghiệp rủi ro do CQT công bố.|
 |**Trigger**|Hóa đơn mua vào đồng bộ thành công hoặc đến lịch kiểm tra định kỳ của hệ thống.|
 |**Pre-conditions**|Hóa đơn mua vào đã đồng bộ về hệ thống.|
-|**Luồng chính**|**Bước 1:** Hệ thống lấy MST người bán từ hóa đơn mua vào.<br>**Bước 2:** Hệ thống đối chiếu MST với danh sách 1.500 doanh nghiệp rủi ro do CQT công bố đã được cập nhật trong hệ thống.<br>**Bước 3:** Nếu MST khớp với danh sách, hệ thống ghi nhận vi phạm và nội dung cảnh báo tương ứng theo Phụ lục 4.3; nếu không khớp, tiêu chí không phát sinh vi phạm.<br>**Bước 4:** Nếu không đủ dữ liệu danh sách để đối chiếu, hệ thống ghi nhận lý do thiếu dữ liệu tương ứng.<br>**Bước 5:** Kết quả tiêu chí được chuyển sang FR-007 để tổng hợp. Cảnh báo không chặn thao tác gán hóa đơn vào kỳ kê khai; hóa đơn chỉ được đưa vào tờ khai và tính thuế sau khi Kế toán trưởng xác nhận.|
+|**Luồng chính**|**Bước 1:** Hệ thống lấy MST người bán từ hóa đơn mua vào.<br>**Bước 2:** Hệ thống đối chiếu MST với danh sách 1.500 doanh nghiệp rủi ro do CQT công bố đã được cập nhật trong hệ thống.<br>**Bước 3:** Nếu MST khớp với danh sách, hệ thống ghi nhận vi phạm và nội dung cảnh báo tương ứng theo Phụ lục 4.3; nếu không khớp, tiêu chí không phát sinh vi phạm.<br>**Bước 4:** Kết quả tiêu chí được chuyển sang FR-007 để tổng hợp. Cảnh báo không chặn thao tác gán hóa đơn vào kỳ kê khai; hóa đơn chỉ được đưa vào tờ khai và tính thuế sau khi Kế toán trưởng xác nhận.|
 |**Luồng thay thế**|Không có luồng thay thế được xác định trong BRD-RISK.|
-|**Luồng ngoại lệ**|**EX-01:** Truy vấn danh sách doanh nghiệp rủi ro thất bại: hệ thống ghi nhận lỗi/thiếu dữ liệu và đưa tiêu chí vào cơ chế retry. Khi retry thành công, hệ thống cập nhật kết quả tiêu chí và đánh giá lại kết quả tổng thể theo RISK-FR-007. Số lần và khoảng thời gian retry không được quy định.|
+|**Luồng ngoại lệ**|Không có luồng ngoại lệ được xác định.|
 |**Post-conditions**|Kết quả tiêu chí được ghi nhận để RISK-FR-007 tổng hợp.|
 |**Phản hồi hệ thống**|Kết quả đối chiếu và thông tin vi phạm (nếu có).|
-|**Quy tắc nghiệp vụ**|RISK-BR-001, RISK-BR-003, RISK-BR-006, RISK-BR-010|
-|**Tiêu chí chấp nhận (AC)**|**AC-01:** MST người bán khớp với danh sách 1.500 doanh nghiệp thì ghi nhận vi phạm và nội dung cảnh báo tương ứng.<br>**AC-02:** Cảnh báo không chặn thao tác gán hóa đơn vào kỳ kê khai.<br>**AC-03:** Hóa đơn chỉ được đưa vào tờ khai và tính thuế sau khi Kế toán trưởng xác nhận; quy định này áp dụng cả với hóa đơn đã được gán vào kỳ kê khai trước thời điểm xác nhận.<br>**AC-04:** Khi truy vấn danh sách thất bại, hệ thống ghi nhận lỗi và áp dụng cơ chế retry theo RISK-BR-010.|
+|**Quy tắc nghiệp vụ**|RISK-BR-001, RISK-BR-003, RISK-BR-006|
+|**Tiêu chí chấp nhận (AC)**|**AC-01:** MST người bán khớp với danh sách 1.500 doanh nghiệp thì ghi nhận vi phạm và nội dung cảnh báo tương ứng.<br>**AC-02:** Cảnh báo không chặn thao tác gán hóa đơn vào kỳ kê khai.<br>**AC-03:** Hóa đơn chỉ được đưa vào tờ khai và tính thuế sau khi Kế toán trưởng xác nhận; quy định này áp dụng cả với hóa đơn đã được gán vào kỳ kê khai trước thời điểm xác nhận.<br>|
 
 ## RISK-FR-004: Kiểm tra trạng thái nghiệp vụ hóa đơn
 
