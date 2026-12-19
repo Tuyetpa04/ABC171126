@@ -172,14 +172,14 @@ Bao gồm 8 chức năng thuộc hai use case:
 |**Mô tả ngắn**|Đối chiếu ngày ký và ngày lập hóa đơn.|
 |**Trigger**|Hóa đơn mua vào đồng bộ thành công hoặc đến lịch kiểm tra định kỳ của hệ thống.|
 |**Pre-conditions**|Hóa đơn mua vào đã đồng bộ về hệ thống.|
-|**Luồng chính**|**Bước 1:** Hệ thống lấy ngày ký và ngày lập hóa đơn.<br>**Bước 2:** Nếu ngày ký trùng ngày lập, tiêu chí hợp lệ và không phát sinh cảnh báo.<br>**Bước 3:** Nếu ngày ký khác ngày lập, hệ thống ghi nhận cảnh báo với nội dung chính xác “Ngày ký hóa đơn không trùng ngày lập”.<br>**Bước 4:** Nếu thiếu một trong hai thông tin ngày để đối chiếu, hệ thống ghi nhận lý do thiếu dữ liệu và tiếp tục các tiêu chí khác có đủ dữ liệu.<br>**Nội dung cảnh báo:** “Ngày ký hóa đơn không trùng ngày lập”.|
-|**Luồng thay thế**|Không có luồng thay thế được xác định trong BRD-RISK.|
-|**Luồng ngoại lệ**|Không có luồng ngoại lệ riêng được xác định trong BRD-RISK. Trường hợp thiếu ngày ký hoặc ngày lập là tình huống thiếu dữ liệu nghiệp vụ và được xử lý trong Luồng chính theo RISK-BR-003 và RISK-BR-009.|
+|**Luồng chính**|**Bước 1:** Hệ thống lấy ngày ký và ngày lập hóa đơn.<br>**Bước 2:** Nếu ngày ký trùng ngày lập, tiêu chí hợp lệ và không phát sinh cảnh báo.<br>**Bước 3:** Nếu ngày ký khác ngày lập, hệ thống ghi nhận cảnh báo với nội dung chính xác “Ngày ký hóa đơn không trùng ngày lập”.<br>**Bước 4:** Đối với hóa đơn thông thường (không phải hóa đơn MTT và không gửi BTH), nếu thiếu ngày ký hoặc ngày lập để đối chiếu, hệ thống ghi nhận lý do thiếu dữ liệu tương ứng và tiếp tục các tiêu chí khác có đủ dữ liệu.<br>**Nội dung cảnh báo:** “Ngày ký hóa đơn không trùng ngày lập”.|
+|**Luồng thay thế**|**AF-01:** Hóa đơn MTT hoặc hóa đơn gửi BTH thiếu ngày ký. Nếu hóa đơn được xác định là hóa đơn MTT hoặc được gửi BTH và không có ngày ký, hệ thống bỏ qua việc đối chiếu ngày ký với ngày lập. Việc thiếu ngày ký trong các trường hợp này không được ghi nhận là thiếu dữ liệu ảnh hưởng đến kết quả rủi ro tổng thể và không tự động làm kết quả tổng thể chuyển thành Cảnh báo. Hệ thống tiếp tục thực hiện các tiêu chí khác có đủ dữ liệu.|
+|**Luồng ngoại lệ**|Không có luồng ngoại lệ riêng được xác định trong BRD-RISK. Trường hợp thiếu ngày ký hoặc ngày lập là tình huống thiếu dữ liệu nghiệp vụ và được xử lý trong Luồng chính hoặc Luồng thay thế theo RISK-BR-003 và RISK-BR-009.|
 |**Post-conditions**|Kết quả đối chiếu ngày ký và ngày lập được ghi nhận.|
 |**Phản hồi hệ thống**|Nội dung cảnh báo “Ngày ký hóa đơn không trùng ngày lập” khi ngày ký khác ngày lập.|
 |**Quy tắc nghiệp vụ**|RISK-BR-001, RISK-BR-002, RISK-BR-003, RISK-BR-009, RISK-BR-010|
-|**Tiêu chí chấp nhận (AC)**|**AC-01:** Ngày ký trùng ngày lập thì không phát sinh cảnh báo theo tiêu chí này.<br>**AC-02:** Ngày ký khác ngày lập thì phát sinh cảnh báo với nội dung chính xác “Ngày ký hóa đơn không trùng ngày lập”.<br>**AC-03:** Khi thiếu dữ liệu để đối chiếu, ghi nhận lý do tương ứng và tiếp tục các tiêu chí khác có đủ dữ liệu.|
-
+|**Tiêu chí chấp nhận (AC)**|**AC-01:** Ngày ký trùng ngày lập thì không phát sinh cảnh báo theo tiêu chí này.<br>**AC-02:** Ngày ký khác ngày lập thì phát sinh cảnh báo với nội dung chính xác “Ngày ký hóa đơn không trùng ngày lập”.<br>**AC-03:** Đối với hóa đơn thông thường (không phải hóa đơn MTT và không gửi BTH), khi thiếu ngày ký hoặc ngày lập để đối chiếu, hệ thống ghi nhận lý do thiếu dữ liệu tương ứng và tiếp tục các tiêu chí khác có đủ dữ liệu.<br>**AC-04:** Đối với hóa đơn MTT hoặc hóa đơn gửi BTH thiếu ngày ký, hệ thống bỏ qua đối chiếu ngày ký với ngày lập; việc thiếu ngày ký không tự động làm kết quả tổng thể chuyển thành Cảnh báo.|
+ 
 ## RISK-FR-007: Tổng hợp và lưu kết quả kiểm tra rủi ro
 
 #### *Đặc tả chức năng*
