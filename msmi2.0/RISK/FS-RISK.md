@@ -1,8 +1,4 @@
-# FS-RISK
-
-**FUNCTIONAL SPEC (FS)**
-
-**Phân hệ Kiểm soát và cảnh báo rủi ro hóa đơn (RISK) – mSMI v2.0**
+Màn hình hiển thị kết quả của lần tra cứu vừa thực hiện. Xuất Excel không làm thay đổi dữ liệu đã lưu. Tra cứu không làm thay đổi kết quả kiểm tra rủi ro trên hóa đơn.Kết quả tra cứu trên màn hình hoặc thông báo tương ứng với trường hợp không có dữ liệu/không tìm thấy mã.|ng thể, kết quả từng tiêu chí, nội dung vi phạm và lý do thiếu dữ liệu được lưu trong CSDL.Kết quả kiểm tra tổng thể, kết quả từng tiêu chí, nội dung vi phạm và lý do thiếu dữ liệu (nếu có).|ngày ký và ngày lập được ghi nhận.Nội dung cảnh báo “Ngày ký hóa đơn không trùng ngày lập” khi ngày ký khác ngày lập.|ng nội dung kiểm tra, vi phạm và lý do thiếu dữ liệu (nếu có) được ghi nhận để RISK-FR-007 tổng hợp.Kết quả từng nội dung kiểm tra, vi phạm và lý do thiếu dữ liệu (nếu có).|ng cảnh báo và kết quả vi phạm theo trạng thái hóa đơn được ghi nhận.Nội dung cảnh báo và kết quả vi phạm theo trạng thái hóa đơn.|nhận để RISK-FR-007 tổng hợp.Kết quả đối chiếu và thông tin vi phạm (nếu có).|nhận để RISK-FR-007 tổng hợp.Kết quả tiêu chí; nội dung vi phạm hoặc lý do thiếu dữ liệu (nếu có).|nhận để RISK-FR-007 tổng hợp.Kết quả tiêu chí; nội dung vi phạm hoặc lý do truy vấn chưa thành công (nếu có).|n hệ Kiểm soát và cảnh báo rủi ro hóa đơn (RISK) – mSMI v2.0**
 
 |**XEM XÉT VÀ PHÊ DUYỆT**||
 |---|---|
@@ -16,8 +12,8 @@
 |---|---|---|---|---|
 |v0.1|25/11/2026|Tạo FS module RISK từ BRD-RISK|BA|Draft|
 |v0.2|18/12/2026|Cập nhật phạm vi, luồng kiểm tra, quy tắc nghiệp vụ và tiêu chí chấp nhận theo BRD-RISK|BA|Draft|
-
 |v0.3|19/12/2026|Chuẩn hóa cấu trúc trình bày theo mẫu FS-INVOIC; không thay đổi nội dung nghiệp vụ|BA|Draft|
+
 # 1. Tổng quan
 
 ## 1.1. Mục đích
