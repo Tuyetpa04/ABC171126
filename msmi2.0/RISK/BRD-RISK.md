@@ -19,7 +19,7 @@ M \- Mới, S \- Sửa, X \- Xóa
 |Ngày|M, S, X|Nội dung sửa đổi|Người sửa đổi|Phiên bản|
 |---|---|---|---|---|
 |25/11/2026|M|Tạo BRD module RISK|BA|v0\.1|
-|19/12/2026|S|Bổ sung quy tắc xuất toàn bộ kết quả tra cứu Excel tại RISK-BR-011|BA|v0.2|\n|19/12/2026|S|Làm rõ nội dung cảnh báo không phải vi phạm đối với mã tthai 4/5 và hóa đơn BTH không có XML; bổ sung phụ lục 8.3|BA|v0.3|\n|19/12/2026|S|Thống nhất quy tắc màu sắc: loại bỏ phân loại Cam/Đỏ chưa được đặc tả và làm rõ màu giao diện ngoài phạm vi RISK|BA|v0.4|
+|19/12/2026|S|Bổ sung quy tắc xuất toàn bộ kết quả tra cứu Excel tại RISK-BR-011|BA|v0.2|\n|19/12/2026|S|Làm rõ nội dung cảnh báo không phải vi phạm đối với mã tthai 4/5 và hóa đơn BTH không có XML; bổ sung phụ lục 8.3|BA|v0.3|\n|19/12/2026|S|Thống nhất quy tắc màu sắc: loại bỏ phân loại Cam/Đỏ chưa được đặc tả và làm rõ màu giao diện ngoài phạm vi RISK|BA|v0.4|\n|19/12/2026|S|Làm rõ FR-008 áp dụng RISK-BR-011 bao gồm quy tắc nhập và xuất Excel|BA|v0.5|
 
 ---
 
@@ -150,7 +150,7 @@ Mục này liệt kê các Use Case và yêu cầu chức năng thuộc RISK. RI
 |RISK-UC-001|Kiểm tra và ghi nhận kết quả rủi ro hóa đơn|RISK-FR-005|Kiểm tra XML, chữ ký số và thông tin người bán/người mua|Kiểm tra cấu trúc XML, chữ ký số và mức độ phù hợp của thông tin người bán, người mua trên hóa đơn.|Must|Lưu kết quả kiểm tra, vi phạm và thông tin cảnh báo ngoại lệ.|
 |RISK-UC-001|Kiểm tra và ghi nhận kết quả rủi ro hóa đơn|RISK-FR-006|Kiểm tra ngày ký so với ngày lập hóa đơn|Đối chiếu ngày ký với ngày lập hóa đơn và ghi nhận trường hợp không trùng khớp.|Must|Lưu kết quả tiêu chí và cảnh báo nếu có.|
 |RISK-UC-001|Kiểm tra và ghi nhận kết quả rủi ro hóa đơn|RISK-FR-007|Tổng hợp và lưu kết quả kiểm tra rủi ro|Tổng hợp kết quả sáu nhóm tiêu chí để xác định trạng thái rủi ro tổng thể của hóa đơn.|Must|Lưu kết quả tổng thể và chi tiết kết quả kiểm tra vào CSDL.|
-|RISK-UC-002|Tra cứu MST hoặc CCCD|RISK-FR-008|Tra cứu một mã hoặc nhiều mã|Tra cứu thông tin theo một hoặc nhiều MST/CMND/CCCD; hỗ trợ nhập danh sách và xuất kết quả bằng Excel theo RISK-BR-011.|Must|Cung cấp kết quả tra cứu cho người dùng.|
+|RISK-UC-002|Tra cứu MST hoặc CCCD|RISK-FR-008|Tra cứu một mã hoặc nhiều mã|Tra cứu thông tin theo một hoặc nhiều MST/CMND/CCCD; hỗ trợ nhập danh sách bằng Excel và xuất toàn bộ kết quả tra cứu đang hiển thị theo RISK-BR-011.|Must|Cung cấp kết quả tra cứu cho người dùng.|
 
 **Ngoài phạm vi chức năng RISK:** Hiển thị danh sách hóa đơn, danh sách cảnh báo/vi phạm và chi tiết cảnh báo thuộc INVOIC.
 
