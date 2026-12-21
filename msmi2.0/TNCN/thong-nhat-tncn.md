@@ -6,14 +6,31 @@
 
 **Mục tiêu:** Làm rõ trách nhiệm của TNCN, TAXACC và SYNC để các tài liệu không còn mô tả chồng chéo hoặc mâu thuẫn.
 
-Các nội dung cần sửa:
-- Rà soát toàn bộ BRD/FS TNCN, thay các mô tả TAXACC trực tiếp điều phối đồng bộ bằng mô hình tích hợp với SYNC tại những vị trí phù hợp.
-- Xác định rõ TAXACC quản lý tài khoản, thông tin xác thực, phiên đăng nhập và cấu hình luồng đồng bộ.
-- Xác định rõ SYNC quản lý pipeline, job, chunk, lịch chạy, hàng đợi, retry, checkpoint và lịch sử đồng bộ.
-- Xác định rõ TNCN chịu trách nhiệm nghiệp vụ quản lý chứng từ TNCN, dữ liệu hiển thị và các thao tác nghiệp vụ thuộc module.
-- Xác định phạm vi pipeline TNCN trong SYNC; không mặc định tái sử dụng pipeline hóa đơn.
-- Phân định quyền sở hữu dữ liệu nguồn từ CQT và dữ liệu do người dùng tạo/tải lên.
-- Rà soát lại các sơ đồ, thuật ngữ, tác nhân và quan hệ phụ thuộc giữa ba module.
+### Checklist vấn đề và nội dung thống nhất
+
+- ~~1. Phân định vai trò TAXACC, SYNC và TNCN trong yêu cầu đồng bộ TNCN.~~
+  - **Đã thống nhất:** TNCN chịu trách nhiệm nghiệp vụ và khởi tạo yêu cầu đồng bộ; TAXACC cung cấp phiên đăng nhập và cấu hình luồng; SYNC tiếp nhận, thực thi và quản lý tiến trình đồng bộ.
+
+- **2. TNCN có sử dụng SYNC làm module thực thi đồng bộ không?**
+  - Trạng thái: Chưa thống nhất.
+
+- **3. TNCN có pipeline riêng trong SYNC không?**
+  - Trạng thái: Chưa thống nhất. Không mặc định tái sử dụng pipeline hóa đơn của INVOIC.
+
+- **4. Ai chịu trách nhiệm khởi tạo yêu cầu đồng bộ TNCN?**
+  - Trạng thái: Đã được xác định trong nguyên tắc phân vai ở mục 1; cần cụ thể hóa theo từng luồng nghiệp vụ ở bước rà soát tiếp theo.
+
+- **5. Ai quản lý lịch sử, trạng thái và tiến độ đồng bộ TNCN?**
+  - Trạng thái: Chưa thống nhất chi tiết.
+
+- **6. Ai sở hữu và ghi dữ liệu vào Kho chứng từ?**
+  - Trạng thái: Chưa thống nhất ranh giới giữa dữ liệu nguồn từ CQT và dữ liệu do người dùng tạo/tải lên.
+
+- **7. Ai xử lý yêu cầu bổ sung XML/tài liệu còn thiếu?**
+  - Trạng thái: Chưa thống nhất.
+
+- **8. TAXACC cung cấp phiên đăng nhập và cấu hình luồng cho SYNC như thế nào khi áp dụng TNCN?**
+  - Trạng thái: Nguyên tắc trách nhiệm đã thống nhất ở mục 1; hợp đồng dữ liệu, sự kiện và xử lý lỗi chưa thống nhất.
 
 **Kết quả cần có:** Thống nhất ranh giới trách nhiệm TAXACC – SYNC – TNCN trước khi sửa chi tiết các luồng.
 
