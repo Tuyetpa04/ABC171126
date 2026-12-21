@@ -21,6 +21,7 @@ M \- Mới, S \- Sửa, X \- Xóa
 |25/11/2026|M|Tạo BRD module RISK|BA|v0.1|
 |19/12/2026|S|Hợp nhất và cập nhật BRD RISK: phạm vi, quy tắc nghiệp vụ, cảnh báo/vi phạm, tra cứu và xuất Excel, kiểm tra ngày lập hóa đơn, phụ lục 8.3 và NFR-02|BA|v0.2|
 |19/12/2026|S|Chi tiết hóa thông báo sai lệch tên/địa chỉ người bán và người mua tại phụ lục 8.3; thuật toán so khớp để mở|BA|v0.3|
+|21/12/2026|S|Bổ sung RISK-UC-003 và RISK-FR-009 về tiếp nhận sự kiện từ SYNC và kích hoạt kiểm tra rủi ro|BA|v0.4|
 
 ---
 
@@ -67,6 +68,7 @@ M \- Mới, S \- Sửa, X \- Xóa
 |1|**Gắn kết quả kiểm tra**|Kiểm tra, tổng hợp và lưu kết quả rủi ro của hóa đơn mua vào.|Cung cấp kết quả kiểm tra rủi ro cho các module sử dụng.|
 |2|**Sáu nhóm tiêu chí rủi ro**|Kiểm tra thông tin người bán, trạng thái hóa đơn, XML, chữ ký số và thông tin các bên trên hóa đơn.|Phát hiện và lưu kết quả, vi phạm và lý do thiếu dữ liệu theo từng tiêu chí.|
 |3|**Tra cứu định danh**|Tra cứu thông tin người nộp thuế theo MST, CMND/CCCD; hỗ trợ nhập và xuất dữ liệu Excel.|Tra cứu thông tin người nộp thuế khi cần.|
+|4|**Tiếp nhận sự kiện và kích hoạt kiểm tra**|Tiếp nhận sự kiện từ SYNC khi hóa đơn được đồng bộ hoặc dữ liệu hóa đơn được cập nhật thành công.|Kích hoạt kiểm tra rủi ro ban đầu hoặc kiểm tra lại các tiêu chí chịu ảnh hưởng bởi nội dung cập nhật.|
 
 
 Ngoài phạm vi triển khai \(Out of Scope\)
@@ -105,6 +107,7 @@ Ngoài phạm vi triển khai \(Out of Scope\)
 ```mermaid
 flowchart TD
     A([Hóa đơn mua vào đồng bộ thành công hoặc đến lịch kiểm tra định kỳ]) --> B[Thực hiện kiểm tra]
+    E0([SYNC phát sự kiện hóa đơn mới hoặc dữ liệu hóa đơn cập nhật thành công]) --> B
     B --> C[Kiểm tra lần lượt sáu nhóm tiêu chí]
     C --> D{Hóa đơn có đủ dữ liệu đầu vào cho tiêu chí?}
     D -->|Không| E{Có thuộc trường hợp được miễn xử lý thiếu dữ liệu theo BR-003?}
@@ -152,6 +155,7 @@ Mục này liệt kê các Use Case và yêu cầu chức năng thuộc RISK. RI
 |RISK-UC-001|Kiểm tra và ghi nhận kết quả rủi ro hóa đơn|RISK-FR-006|Kiểm tra ngày ký so với ngày lập hóa đơn|Đối chiếu ngày ký với ngày lập hóa đơn và ghi nhận trường hợp không trùng khớp.|Must|Lưu kết quả tiêu chí và cảnh báo nếu có.|
 |RISK-UC-001|Kiểm tra và ghi nhận kết quả rủi ro hóa đơn|RISK-FR-007|Tổng hợp và lưu kết quả kiểm tra rủi ro|Tổng hợp kết quả sáu nhóm tiêu chí để xác định trạng thái rủi ro tổng thể của hóa đơn.|Must|Lưu kết quả tổng thể và chi tiết kết quả kiểm tra vào CSDL.|
 |RISK-UC-002|Tra cứu MST hoặc CCCD|RISK-FR-008|Tra cứu một mã hoặc nhiều mã|Tra cứu thông tin theo một hoặc nhiều MST/CMND/CCCD; hỗ trợ nhập danh sách bằng Excel và xuất toàn bộ kết quả tra cứu đang hiển thị theo RISK-BR-011.|Must|Cung cấp kết quả tra cứu cho người dùng.|
+|RISK-UC-003|Tiếp nhận sự kiện và kích hoạt kiểm tra rủi ro|RISK-FR-009|Tiếp nhận sự kiện và kích hoạt kiểm tra rủi ro|Tiếp nhận sự kiện từ SYNC khi hóa đơn được đồng bộ hoặc dữ liệu hóa đơn được cập nhật thành công; kích hoạt các tiêu chí kiểm tra tương ứng.|Must|Điều phối kích hoạt kiểm tra ban đầu hoặc kiểm tra lại các tiêu chí bị ảnh hưởng; chuyển kết quả sang RISK-FR-007 để tổng hợp.|
 
 **Ngoài phạm vi chức năng RISK:** Hiển thị danh sách hóa đơn, danh sách cảnh báo/vi phạm và chi tiết cảnh báo thuộc INVOIC.
 
