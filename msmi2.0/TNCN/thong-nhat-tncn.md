@@ -14,8 +14,8 @@
 - ~~2. TNCN có sử dụng SYNC làm module thực thi đồng bộ không?~~
   - **Đã thống nhất:** TNCN gửi yêu cầu đồng bộ sang SYNC; SYNC là module thực thi và quản lý việc đồng bộ dữ liệu TNCN. TAXACC không trực tiếp điều phối hoặc thực hiện đồng bộ TNCN.
 
-- **3. TNCN có pipeline riêng trong SYNC không?**
-  - Trạng thái: Chưa thống nhất. Không mặc định tái sử dụng pipeline hóa đơn của INVOIC.
+- ~~3. TNCN có pipeline riêng trong SYNC không?~~
+  - **Đã thống nhất:** TNCN có pipeline riêng trong SYNC, tách biệt với pipeline đồng bộ hóa đơn của INVOIC. Có thể tái sử dụng các cơ chế nền dùng chung của SYNC như quản lý job, retry, trạng thái và checkpoint; các quy tắc nghiệp vụ, dữ liệu và xử lý đặc thù phải được định nghĩa riêng cho TNCN.
 
 - **4. Ai chịu trách nhiệm khởi tạo yêu cầu đồng bộ TNCN?**
   - Trạng thái: Đã được xác định trong nguyên tắc phân vai ở mục 1; cần cụ thể hóa theo từng luồng nghiệp vụ ở bước rà soát tiếp theo.
