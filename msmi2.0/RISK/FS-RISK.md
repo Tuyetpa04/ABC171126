@@ -124,7 +124,7 @@ Bao gồm 9 chức năng thuộc ba use case:
 |**Post-conditions**|Kết quả tiêu chí được ghi nhận để RISK-FR-007 tổng hợp.|
 |**Phản hồi hệ thống**|Kết quả đối chiếu và thông tin vi phạm (nếu có).|
 |**Quy tắc nghiệp vụ**|RISK-BR-001, RISK-BR-003, RISK-BR-006|
-|**Tiêu chí chấp nhận (AC)**|**AC-01:** MST người bán khớp với danh sách 1.500 doanh nghiệp thì ghi nhận vi phạm và nội dung cảnh báo tương ứng.<br>**AC-02:** Cảnh báo không chặn thao tác gán hóa đơn vào kỳ kê khai.<br>**AC-03:** Hóa đơn chỉ được đưa vào tờ khai và tính thuế sau khi Kế toán trưởng xác nhận; quy định này áp dụng cả với hóa đơn đã được gán vào kỳ kê khai trước thời điểm xác nhận.<br>|
+|**Tiêu chí chấp nhận (AC)**|**AC-01:** MST người bán khớp với danh sách 1.500 doanh nghiệp rủi ro có hiệu lực tại ngày lập hóa đơn thì RISK ghi nhận vi phạm và nội dung cảnh báo tương ứng.<br>**AC-02:** Hóa đơn có ngày lập trước thời điểm hiệu lực của danh sách không bị đánh giá theo danh sách mới, kể cả khi hóa đơn được đồng bộ về hệ thống sau thời điểm danh sách có hiệu lực.<br>|
 
 ## RISK-FR-004: Kiểm tra trạng thái nghiệp vụ hóa đơn
 
