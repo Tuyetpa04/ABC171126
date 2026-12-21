@@ -56,7 +56,7 @@ Bao gồm 9 chức năng thuộc ba use case:
 |---|---|
 |RISK|Module kiểm soát và cảnh báo rủi ro hóa đơn của mSMI|
 |Kết quả kiểm tra|Cảnh báo hoặc Hợp lệ trên một hóa đơn|
-|Nội dung cảnh báo|Nội dung thể hiện vi phạm hoặc lý do thiếu dữ liệu của hóa đơn|
+|Nội dung cảnh báo|Nội dung thể hiện vi phạm, lý do thiếu dữ liệu hoặc điều kiện cảnh báo ảnh hưởng đến kết quả kiểm tra tổng thể của hóa đơn|
 |1.500 doanh nghiệp|Danh sách doanh nghiệp rủi ro cao về hóa đơn do CQT công bố|
 |Hóa đơn MTT|Hóa đơn khởi tạo từ máy tính tiền|
 |MST|Mã số thuế|
@@ -171,16 +171,16 @@ Bao gồm 9 chức năng thuộc ba use case:
 |---|---|
 |**Mã chức năng**|RISK-FR-006 (RISK-UC-001)|
 |**Tên chức năng**|Kiểm tra ngày ký so với ngày lập hóa đơn|
-|**Mô tả ngắn**|Đối chiếu ngày ký và ngày lập hóa đơn.|
+|**Mô tả ngắn**|Đối chiếu ngày ký và ngày lập hóa đơn; nếu không trùng khớp thì ghi nhận cảnh báo có ảnh hưởng đến kết quả kiểm tra tổng thể nhưng không ghi nhận vi phạm.|
 |**Trigger**|Hóa đơn mua vào đồng bộ thành công hoặc đến lịch kiểm tra định kỳ của hệ thống.|
 |**Pre-conditions**|Hóa đơn mua vào đã đồng bộ về hệ thống.|
-|**Luồng chính**|**Bước 1:** Hệ thống lấy ngày ký và ngày lập hóa đơn.<br>**Bước 2:** Nếu ngày ký trùng ngày lập, tiêu chí hợp lệ và không phát sinh cảnh báo.<br>**Bước 3:** Nếu ngày ký khác ngày lập, hệ thống ghi nhận cảnh báo với nội dung chính xác “Ngày ký hóa đơn không trùng ngày lập”.<br>**Bước 4:** Đối với hóa đơn thông thường (không phải hóa đơn MTT và không gửi BTH), nếu thiếu ngày ký hoặc ngày lập để đối chiếu, hệ thống ghi nhận lý do thiếu dữ liệu tương ứng và tiếp tục các tiêu chí khác có đủ dữ liệu.<br>**Nội dung cảnh báo:** “Ngày ký hóa đơn không trùng ngày lập”.|
+|**Luồng chính**|**Bước 1:** Hệ thống lấy ngày ký và ngày lập hóa đơn.<br>**Bước 2:** Nếu ngày ký trùng ngày lập, tiêu chí hợp lệ và không phát sinh cảnh báo.<br>**Bước 3:** Nếu ngày ký khác ngày lập, hệ thống ghi nhận **cảnh báo có ảnh hưởng đến kết quả kiểm tra tổng thể** với nội dung chính xác “Ngày ký hóa đơn không trùng ngày lập”; không ghi nhận trường hợp này là vi phạm.<br>**Bước 4:** Đối với hóa đơn thông thường (không phải hóa đơn MTT và không gửi BTH), nếu thiếu ngày ký hoặc ngày lập để đối chiếu, hệ thống ghi nhận lý do thiếu dữ liệu tương ứng và tiếp tục các tiêu chí khác có đủ dữ liệu.<br>**Nội dung cảnh báo:** “Ngày ký hóa đơn không trùng ngày lập”.|
 |**Luồng thay thế**|**AF-01:** Hóa đơn MTT hoặc hóa đơn gửi BTH thiếu ngày ký. Nếu hóa đơn được xác định là hóa đơn MTT hoặc được gửi BTH và không có ngày ký, hệ thống bỏ qua việc đối chiếu ngày ký với ngày lập. Việc thiếu ngày ký trong các trường hợp này không được ghi nhận là thiếu dữ liệu ảnh hưởng đến kết quả rủi ro tổng thể và không tự động làm kết quả tổng thể chuyển thành Cảnh báo. Hệ thống tiếp tục thực hiện các tiêu chí khác có đủ dữ liệu.|
 |**Luồng ngoại lệ**|Không có luồng ngoại lệ riêng được xác định trong BRD-RISK. Trường hợp thiếu ngày ký hoặc ngày lập là tình huống thiếu dữ liệu nghiệp vụ và được xử lý trong Luồng chính hoặc Luồng thay thế theo RISK-BR-003 và RISK-BR-009.|
 |**Post-conditions**|Kết quả đối chiếu ngày ký và ngày lập được ghi nhận.|
 |**Phản hồi hệ thống**|Nội dung cảnh báo “Ngày ký hóa đơn không trùng ngày lập” khi ngày ký khác ngày lập.|
 |**Quy tắc nghiệp vụ**|RISK-BR-001, RISK-BR-002, RISK-BR-003, RISK-BR-009, RISK-BR-010|
-|**Tiêu chí chấp nhận (AC)**|**AC-01:** Ngày ký trùng ngày lập thì không phát sinh cảnh báo theo tiêu chí này.<br>**AC-02:** Ngày ký khác ngày lập thì phát sinh cảnh báo với nội dung chính xác “Ngày ký hóa đơn không trùng ngày lập”.<br>**AC-03:** Đối với hóa đơn thông thường (không phải hóa đơn MTT và không gửi BTH), khi thiếu ngày ký hoặc ngày lập để đối chiếu, hệ thống ghi nhận lý do thiếu dữ liệu tương ứng và tiếp tục các tiêu chí khác có đủ dữ liệu.<br>**AC-04:** Đối với hóa đơn MTT hoặc hóa đơn gửi BTH thiếu ngày ký, hệ thống bỏ qua đối chiếu ngày ký với ngày lập; việc thiếu ngày ký không tự động làm kết quả tổng thể chuyển thành Cảnh báo.|
+|**Tiêu chí chấp nhận (AC)**|**AC-01:** Ngày ký trùng ngày lập thì không phát sinh cảnh báo theo tiêu chí này.<br>**AC-02:** Ngày ký khác ngày lập thì phát sinh cảnh báo có ảnh hưởng đến kết quả kiểm tra tổng thể, với nội dung chính xác “Ngày ký hóa đơn không trùng ngày lập”; không ghi nhận là vi phạm.<br>**AC-03:** Đối với hóa đơn thông thường (không phải hóa đơn MTT và không gửi BTH), khi thiếu ngày ký hoặc ngày lập để đối chiếu, hệ thống ghi nhận lý do thiếu dữ liệu tương ứng và tiếp tục các tiêu chí khác có đủ dữ liệu.<br>**AC-04:** Đối với hóa đơn MTT hoặc hóa đơn gửi BTH thiếu ngày ký, hệ thống bỏ qua đối chiếu ngày ký với ngày lập; việc thiếu ngày ký không tự động làm kết quả tổng thể chuyển thành Cảnh báo.|
  
 ## RISK-FR-007: Tổng hợp và lưu kết quả kiểm tra rủi ro
 
@@ -190,16 +190,16 @@ Bao gồm 9 chức năng thuộc ba use case:
 |---|---|
 |**Mã chức năng**|RISK-FR-007 (RISK-UC-001)|
 |**Tên chức năng**|Tổng hợp và lưu kết quả kiểm tra rủi ro|
-|**Mô tả ngắn**|Tổng hợp kết quả sáu nhóm tiêu chí để xác định kết quả kiểm tra tổng thể của hóa đơn mua vào.|
+|**Mô tả ngắn**|Tổng hợp vi phạm, thiếu dữ liệu và các cảnh báo có ảnh hưởng đến kết quả để xác định kết quả kiểm tra tổng thể của hóa đơn mua vào.|
 |**Trigger**|Hóa đơn mua vào đồng bộ thành công hoặc đến lịch kiểm tra định kỳ của hệ thống.|
 |**Pre-conditions**|Hóa đơn mua vào đã đồng bộ về hệ thống.|
-|**Luồng chính**|**Bước 1:** Hệ thống tiếp nhận kết quả hiện tại của sáu nhóm tiêu chí RISK-FR-001 đến RISK-FR-006, gồm kết quả hợp lệ, danh sách vi phạm và lý do thiếu dữ liệu.<br>**Bước 2:** Hệ thống tổng hợp toàn bộ vi phạm và lý do thiếu dữ liệu của từng tiêu chí; không loại bỏ nội dung chi tiết khi một hóa đơn có đồng thời nhiều vi phạm hoặc vừa có vi phạm vừa thiếu dữ liệu.<br>**Bước 3:** Nếu có ít nhất một vi phạm, kết quả kiểm tra tổng thể là Cảnh báo.<br>**Bước 4:** Nếu không có vi phạm và đủ điều kiện kết luận theo RISK-BR-003, kết quả kiểm tra tổng thể là Hợp lệ.<br>**Bước 5:** Nếu hóa đơn thông thường thiếu dữ liệu kiểm chứng hoặc có tiêu chí truy vấn nguồn dữ liệu thất bại chưa retry thành công, xử lý kết quả theo nguyên tắc thiếu dữ liệu tại RISK-BR-003. Không tính các trường hợp được miễn xử lý thiếu dữ liệu theo FR-005 và FR-006 vào tình trạng thiếu dữ liệu ảnh hưởng đến kết quả tổng thể; áp dụng tương ứng với hóa đơn MTT thiếu chữ ký số, ngày ký hoặc thông tin người mua; hóa đơn gửi bảng tổng hợp không có XML; và hóa đơn MTT hoặc gửi BTH thiếu ngày ký.<br>**Bước 6:** Hệ thống lưu kết quả tổng thể, kết quả từng tiêu chí, toàn bộ nội dung vi phạm và lý do thiếu dữ liệu vào CSDL.<br>**Lưu trữ:** Lưu kết quả tổng thể, kết quả từng tiêu chí, chi tiết vi phạm và lý do thiếu dữ liệu vào CSDL.|
+|**Luồng chính**|**Bước 1:** Hệ thống tiếp nhận kết quả hiện tại của sáu nhóm tiêu chí RISK-FR-001 đến RISK-FR-006, gồm kết quả tiêu chí, danh sách vi phạm, lý do thiếu dữ liệu và nội dung cảnh báo.<br>**Bước 2:** Hệ thống tổng hợp toàn bộ vi phạm, lý do thiếu dữ liệu và cảnh báo của từng tiêu chí; không loại bỏ nội dung chi tiết khi một hóa đơn có đồng thời nhiều loại kết quả.<br>**Bước 3:** Nếu có ít nhất một vi phạm, kết quả kiểm tra tổng thể là **Cảnh báo**.<br>**Bước 4:** Nếu có thiếu dữ liệu bắt buộc ảnh hưởng đến khả năng kết luận theo RISK-BR-003, kết quả kiểm tra tổng thể là **Cảnh báo**.<br>**Bước 5:** Nếu có cảnh báo được quy định ảnh hưởng đến kết quả tổng thể, bao gồm cảnh báo ngày ký khác ngày lập tại RISK-BR-009, kết quả kiểm tra tổng thể là **Cảnh báo**; riêng cảnh báo ngày ký khác ngày lập không được ghi nhận là vi phạm.<br>**Bước 6:** Chỉ khi không có vi phạm, không có thiếu dữ liệu ảnh hưởng đến kết luận và không có cảnh báo ảnh hưởng đến kết quả tổng thể, kết quả kiểm tra tổng thể là **Hợp lệ**. Các cảnh báo thông tin không ảnh hưởng kết quả tổng thể không làm thay đổi kết quả này.<br>**Bước 7:** Hệ thống lưu kết quả tổng thể, kết quả từng tiêu chí, danh sách vi phạm, lý do thiếu dữ liệu và nội dung cảnh báo (kèm thông tin cảnh báo có/không ảnh hưởng kết quả tổng thể) vào CSDL.<br>**Lưu trữ:** Lưu kết quả tổng thể, kết quả từng tiêu chí, chi tiết vi phạm, lý do thiếu dữ liệu và nội dung cảnh báo vào CSDL.|
 |**Luồng thay thế**|**AF-01:** Tổng hợp kết quả đối với các trường hợp được miễn xử lý thiếu dữ liệu. Với hóa đơn MTT thiếu chữ ký số, ngày ký hoặc thông tin người mua, hóa đơn gửi bảng tổng hợp không có XML, hoặc hóa đơn MTT/gửi BTH thiếu ngày ký, hệ thống không xem riêng việc thiếu thông tin tương ứng là lý do làm kết quả tổng thể chuyển thành Cảnh báo. Hệ thống căn cứ vào các tiêu chí còn thực hiện được và các vi phạm thực tế đã ghi nhận để xác định kết quả tổng thể. Nếu có ít nhất một vi phạm thì kết quả tổng thể là Cảnh báo; nếu không có vi phạm và đủ điều kiện kết luận theo RISK-BR-003 thì kết quả tổng thể là Hợp lệ.|
 |**Luồng ngoại lệ**|**EX-01:** Khi retry của một tiêu chí thất bại trước đó lấy được dữ liệu thành công, hệ thống cập nhật kết quả tiêu chí đó và thực hiện lại việc tổng hợp từ kết quả hiện tại của cả sáu nhóm; cập nhật kết quả tổng thể cùng chi tiết lưu trữ tương ứng. Không quy định số lần và khoảng thời gian retry.|
 |**Post-conditions**|Kết quả tổng thể, kết quả từng tiêu chí, nội dung vi phạm và lý do thiếu dữ liệu được lưu trong CSDL.|
 |**Phản hồi hệ thống**|Kết quả kiểm tra tổng thể, kết quả từng tiêu chí, nội dung vi phạm và lý do thiếu dữ liệu (nếu có).|
-|**Quy tắc nghiệp vụ**|RISK-BR-002, RISK-BR-003, RISK-BR-007, RISK-BR-010|
-|**Tiêu chí chấp nhận (AC)**|**AC-01:** Có ít nhất một vi phạm thì kết quả tổng thể là Cảnh báo.<br>**AC-02:** Không có vi phạm và đủ điều kiện kết luận thì kết quả tổng thể là Hợp lệ.<br>**AC-03:** Trường hợp hóa đơn gửi bảng tổng hợp không có XML không tự động làm kết quả tổng thể thành Cảnh báo chỉ vì thiếu XML.<br>**AC-04:** Với hóa đơn MTT, thiếu chữ ký số, ngày ký hoặc thông tin người mua thì bỏ qua các bước kiểm tra phụ thuộc trực tiếp vào thông tin thiếu; với hóa đơn gửi BTH, thiếu ngày ký thì bỏ qua đối chiếu ngày ký với ngày lập. Việc thiếu các thông tin này không tự động làm kết quả tổng thể chuyển thành Cảnh báo; kết quả tổng thể căn cứ vào các bước còn thực hiện được và vi phạm thực tế.<br>**AC-05:** Khi retry thành công, hệ thống cập nhật kết quả tiêu chí và đánh giá lại kết quả tổng thể từ kết quả hiện tại của cả sáu nhóm.|
+|**Quy tắc nghiệp vụ**|RISK-BR-002, RISK-BR-003, RISK-BR-007, RISK-BR-009, RISK-BR-010|
+|**Tiêu chí chấp nhận (AC)**|**AC-01:** Có ít nhất một vi phạm thì kết quả tổng thể là Cảnh báo.<br>**AC-02:** Có thiếu dữ liệu bắt buộc ảnh hưởng đến khả năng kết luận theo RISK-BR-003 thì kết quả tổng thể là Cảnh báo.<br>**AC-03:** Có cảnh báo được quy định ảnh hưởng đến kết quả tổng thể, bao gồm ngày ký khác ngày lập hóa đơn theo RISK-BR-009, thì kết quả tổng thể là Cảnh báo; riêng cảnh báo ngày ký khác ngày lập không được ghi nhận là vi phạm.<br>**AC-04:** Không có vi phạm, không có thiếu dữ liệu ảnh hưởng đến kết luận và không có cảnh báo ảnh hưởng đến kết quả tổng thể thì kết quả tổng thể là Hợp lệ.<br>**AC-05:** Trường hợp hóa đơn gửi bảng tổng hợp không có XML không tự động làm kết quả tổng thể thành Cảnh báo chỉ vì thiếu XML.<br>**AC-06:** Với hóa đơn MTT, thiếu chữ ký số, ngày ký hoặc thông tin người mua thì bỏ qua các bước kiểm tra phụ thuộc trực tiếp vào thông tin thiếu; với hóa đơn gửi BTH, thiếu ngày ký thì bỏ qua đối chiếu ngày ký với ngày lập. Việc thiếu các thông tin này không tự động làm kết quả tổng thể chuyển thành Cảnh báo; kết quả tổng thể căn cứ vào các bước còn thực hiện được và các điều kiện cảnh báo/vi phạm khác thực tế phát sinh.<br>**AC-07:** Cảnh báo ngày ký khác ngày lập làm kết quả tổng thể chuyển thành Cảnh báo nhưng không được tính là vi phạm.<br>**AC-08:** Khi retry thành công, hệ thống cập nhật kết quả tiêu chí và đánh giá lại kết quả tổng thể từ kết quả hiện tại của cả sáu nhóm.|
 
 **Vai trò – RISK-UC-002:** Người dùng đã đăng nhập mSMI.
 
@@ -281,7 +281,7 @@ Bao gồm 9 chức năng thuộc ba use case:
 
 ## 4.3. Bảng nội dung chi tiết cảnh báo và vi phạm
 
-|Nhóm / Mã BR|Loại vi phạm|Nội dung cảnh báo|
+|Nhóm / Mã BR|Phân loại kết quả|Nội dung cảnh báo|
 |---|---|---|
 |RISK-BR-003|Thiếu file XML|“Thiếu file XML”|
 |RISK-BR-003|Thiếu dữ liệu kiểm chứng|Lý do cụ thể tương ứng với tiêu chí không đủ dữ liệu|
@@ -296,4 +296,4 @@ Bao gồm 9 chức năng thuộc ba use case:
 |RISK-BR-008|signingTime nằm ngoài khoảng hiệu lực validFrom và validTo|“Chữ ký số đã hết hiệu lực tại thời điểm ký”|
 |RISK-BR-008|Độ tương đồng tên doanh nghiệp, địa chỉ từ 70% đến dưới 95%|“Tên doanh nghiệp trên hóa đơn có sự khác biệt nhỏ so với tên đăng ký thuế, cần kiểm tra lại”|
 |RISK-BR-008|Độ tương đồng tên doanh nghiệp, địa chỉ dưới 70%|“Sai lệch nghiêm trọng tên pháp nhân, nghi vấn hóa đơn ghi sai tên đơn vị thụ hưởng”|
-|RISK-BR-009|Ngày ký khác ngày lập|“Ngày ký hóa đơn không trùng ngày lập”|
+|RISK-BR-009|Cảnh báo có ảnh hưởng đến kết quả tổng thể (không ghi nhận vi phạm)|“Ngày ký hóa đơn không trùng ngày lập”|
