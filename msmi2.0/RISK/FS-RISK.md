@@ -203,6 +203,25 @@ Bao gồm 9 chức năng thuộc ba use case:
 
 **Vai trò – RISK-UC-002:** Người dùng đã đăng nhập mSMI.
 
+## RISK-FR-008: Tra cứu một mã hoặc nhiều mã
+
+#### *Đặc tả chức năng*
+
+|Thuộc tính|Mô tả chi tiết|
+|---|---|
+|**Mã chức năng**|RISK-FR-008 (RISK-UC-002)|
+|**Tên chức năng**|Tra cứu một mã hoặc nhiều mã|
+|**Mô tả ngắn**|Người dùng tra cứu một hoặc nhiều MST hoặc CMND/CCCD và xuất Excel kết quả tra cứu.|
+|**Trigger**|Người dùng mở Quản lý hóa đơn, chọn Kiểm tra tình trạng MST.|
+|**Pre-conditions**|Người dùng đã đăng nhập mSMI.|
+|**Luồng chính**|**Bước 1:** Chọn Tra cứu theo Mã số thuế hoặc Tra cứu theo CMND/CCCD.<br>**Bước 2:** Nhập một mã và chọn Tìm kiếm.<br>**Bước 3:** Hệ thống hiển thị kết quả tra cứu của mã đó.<br>**Bước 4:** Chọn Xuất kết quả tra cứu ra Excel.<br>**Bước 5:** Hệ thống tải file Excel chứa toàn bộ các dòng kết quả đang hiển thị trên màn hình, giữ nguyên nội dung và thứ tự.|
+|**Luồng thay thế**|**AF-01:** Tra cứu nhiều mã bằng file Excel; người dùng chọn file, khai báo số thứ tự cột và dòng bắt đầu, sau đó chọn Lưu. Hệ thống đọc dữ liệu trong phạm vi đã khai báo, bỏ qua dòng trống và loại bỏ mã trùng trước khi thực hiện tra cứu; sau đó hiển thị kết quả cho từng giá trị duy nhất còn lại.<br>**AF-02:** Từ danh sách hóa đơn, người dùng chọn Kiểm tra tình trạng DN để mở màn tình trạng của các MST người mua/người bán có trong danh sách đang hiển thị.|
+|**Luồng ngoại lệ**|**EX-01:** File Excel không có dữ liệu hoặc phạm vi được chọn theo cột và dòng bắt đầu không có dữ liệu để tra cứu: hệ thống thông báo “Không tìm thấy dữ liệu”, không thực hiện tra cứu, không đóng form tải Excel lên và không xóa file đã chọn hoặc thông tin người dùng đã nhập. Trường hợp file không có cột chứa mã MST/CMND/CCCD hoặc hệ thống không đọc được file, hiển thị thông báo lỗi tương ứng.<br>**EX-02:** Không có dòng kết quả để xuất: hệ thống thông báo “Không tìm thấy dữ liệu” và không tải file.<br>**EX-03:** Khi tra cứu một mã mà không tìm thấy thông tin trên nguồn tra cứu, hệ thống vẫn hiển thị dòng kết quả tương ứng và hiển thị “Không tìm thấy thông tin” tại cột “Tình trạng”. Khi tra cứu một mã gặp lỗi kỹ thuật hoặc dịch vụ tra cứu không phản hồi, hệ thống hiển thị “Tra cứu thất bại, vui lòng thử lại”.<br>**EX-04:** Khi tra cứu nhiều mã bằng Excel, lỗi kỹ thuật ở một số mã không làm dừng toàn bộ lượt tra cứu; hệ thống tiếp tục tra cứu các mã còn lại. Với giá trị có dữ liệu nhưng không tìm thấy thông tin, kể cả giá trị không đúng định dạng MST/CCCD/CMND, hệ thống vẫn giữ dòng kết quả tương ứng và hiển thị “Không tìm thấy thông tin” tại cột “Tình trạng”.|
+|**Post-conditions**|Màn hình hiển thị kết quả của lần tra cứu vừa thực hiện. Xuất Excel không làm thay đổi dữ liệu đã lưu. Tra cứu không làm thay đổi kết quả kiểm tra rủi ro trên hóa đơn.|
+|**Phản hồi hệ thống**|Kết quả tra cứu được hiển thị trên màn hình. Trường hợp mã không tìm thấy thông tin, hệ thống hiển thị “Không tìm thấy thông tin” tại cột “Tình trạng”. Trường hợp lỗi kỹ thuật hoặc dịch vụ tra cứu không phản hồi, hệ thống hiển thị thông báo “Tra cứu thất bại, vui lòng thử lại”.|
+|**Quy tắc nghiệp vụ**|RISK-BR-011|
+|**Tiêu chí chấp nhận (AC)**|**AC-01:** Người dùng chọn tra cứu theo MST hoặc CMND/CCCD, nhập một mã hợp lệ và chọn Tìm kiếm thì hệ thống hiển thị kết quả tương ứng.<br>**AC-02:** Người dùng tra cứu nhiều mã bằng file Excel và khai báo đúng cột/dòng chứa dữ liệu thì hệ thống bỏ qua dòng trống, loại bỏ mã trùng trước khi tra cứu và trả kết quả cho từng giá trị duy nhất còn lại.<br>**AC-03:** File Excel không có dữ liệu hoặc phạm vi được chọn không có dữ liệu thì hệ thống thông báo “Không tìm thấy dữ liệu”, không thực hiện tra cứu, không đóng form tải Excel lên và không xóa file/thông tin người dùng đã nhập.<br>**AC-04:** Có ít nhất một dòng kết quả thì hệ thống xuất toàn bộ các dòng đang hiển thị, bao gồm cả dòng không tìm thấy thông tin hoặc mã không hợp lệ (nếu có), và giữ nguyên thứ tự.<br>**AC-05:** Khi tra cứu một hoặc nhiều mã, giá trị có dữ liệu nhưng không tìm thấy thông tin trên nguồn tra cứu, kể cả giá trị không đúng định dạng MST/CCCD/CMND, vẫn được giữ lại thành dòng kết quả và hiển thị “Không tìm thấy thông tin” tại cột “Tình trạng”.<br>**AC-06:** Tra cứu và xuất Excel không làm thay đổi kết quả kiểm tra rủi ro của hóa đơn.<br>**AC-07:** Trên màn hình Tra cứu MST/CCCD, hệ thống hiển thị màu tình trạng người nộp thuế theo bảng mã tình trạng người nộp thuế tại Phụ lục 4.2 của FS-RISK (đối chiếu nội dung tương ứng với Phụ lục 8.2 của BRD-RISK) và quy tắc RISK-BR-004.|
+
 ## RISK-FR-009: Tiếp nhận sự kiện và kích hoạt kiểm tra rủi ro
 
 #### *Đặc tả chức năng*
@@ -222,24 +241,6 @@ Bao gồm 9 chức năng thuộc ba use case:
 |**Quy tắc nghiệp vụ**|RISK-BR-001, RISK-BR-003, RISK-BR-010.|
 |**Tiêu chí chấp nhận (AC)**|**AC-01:** Khi SYNC thông báo hóa đơn được đồng bộ thành công, RISK tiếp nhận sự kiện và kích hoạt kiểm tra rủi ro cho hóa đơn tương ứng.<br>**AC-02:** Khi SYNC thông báo dữ liệu hóa đơn được cập nhật thành công, RISK xác định các tiêu chí chịu ảnh hưởng và chỉ kích hoạt lại các tiêu chí tương ứng.<br>**AC-03:** Kết quả kiểm tra hoặc kiểm tra lại được chuyển sang RISK-FR-007 để tổng hợp và lưu kết quả hiện tại.<br>**AC-04:** Sự kiện gửi lặp không tạo lượt kiểm tra hoặc kết quả trùng.<br>**AC-05:** Khi dữ liệu hóa đơn cập nhật chưa đầy đủ, RISK ghi nhận lý do thiếu dữ liệu và vẫn thực hiện các tiêu chí độc lập có đủ dữ liệu.|
 
-## RISK-FR-008: Tra cứu một mã hoặc nhiều mã
-
-#### *Đặc tả chức năng*
-
-|Thuộc tính|Mô tả chi tiết|
-|---|---|
-|**Mã chức năng**|RISK-FR-008 (RISK-UC-002)|
-|**Tên chức năng**|Tra cứu một mã hoặc nhiều mã|
-|**Mô tả ngắn**|Người dùng tra cứu một hoặc nhiều MST hoặc CMND/CCCD và xuất Excel kết quả tra cứu.|
-|**Trigger**|Người dùng mở Quản lý hóa đơn, chọn Kiểm tra tình trạng MST.|
-|**Pre-conditions**|Người dùng đã đăng nhập mSMI.|
-|**Luồng chính**|**Bước 1:** Chọn Tra cứu theo Mã số thuế hoặc Tra cứu theo CMND/CCCD.<br>**Bước 2:** Nhập một mã và chọn Tìm kiếm.<br>**Bước 3:** Hệ thống hiển thị kết quả tra cứu của mã đó.<br>**Bước 4:** Chọn Xuất kết quả tra cứu ra Excel.<br>**Bước 5:** Hệ thống tải file Excel chứa toàn bộ các dòng kết quả đang hiển thị trên màn hình, giữ nguyên nội dung và thứ tự.|
-|**Luồng thay thế**|**AF-01:** Tra cứu nhiều mã bằng file Excel; người dùng chọn file, khai báo số thứ tự cột và dòng bắt đầu, sau đó chọn Lưu. Hệ thống đọc dữ liệu trong phạm vi đã khai báo, bỏ qua dòng trống và loại bỏ mã trùng trước khi thực hiện tra cứu; sau đó hiển thị kết quả cho từng giá trị duy nhất còn lại.<br>**AF-02:** Từ danh sách hóa đơn, người dùng chọn Kiểm tra tình trạng DN để mở màn tình trạng của các MST người mua/người bán có trong danh sách đang hiển thị.|
-|**Luồng ngoại lệ**|**EX-01:** File Excel không có dữ liệu hoặc phạm vi được chọn theo cột và dòng bắt đầu không có dữ liệu để tra cứu: hệ thống thông báo “Không tìm thấy dữ liệu”, không thực hiện tra cứu, không đóng form tải Excel lên và không xóa file đã chọn hoặc thông tin người dùng đã nhập. Trường hợp file không có cột chứa mã MST/CMND/CCCD hoặc hệ thống không đọc được file, hiển thị thông báo lỗi tương ứng.<br>**EX-02:** Không có dòng kết quả để xuất: hệ thống thông báo “Không tìm thấy dữ liệu” và không tải file.<br>**EX-03:** Khi tra cứu một mã mà không tìm thấy thông tin trên nguồn tra cứu, hệ thống vẫn hiển thị dòng kết quả tương ứng và hiển thị “Không tìm thấy thông tin” tại cột “Tình trạng”. Khi tra cứu một mã gặp lỗi kỹ thuật hoặc dịch vụ tra cứu không phản hồi, hệ thống hiển thị “Tra cứu thất bại, vui lòng thử lại”.<br>**EX-04:** Khi tra cứu nhiều mã bằng Excel, lỗi kỹ thuật ở một số mã không làm dừng toàn bộ lượt tra cứu; hệ thống tiếp tục tra cứu các mã còn lại. Với giá trị có dữ liệu nhưng không tìm thấy thông tin, kể cả giá trị không đúng định dạng MST/CCCD/CMND, hệ thống vẫn giữ dòng kết quả tương ứng và hiển thị “Không tìm thấy thông tin” tại cột “Tình trạng”.|
-|**Post-conditions**|Màn hình hiển thị kết quả của lần tra cứu vừa thực hiện. Xuất Excel không làm thay đổi dữ liệu đã lưu. Tra cứu không làm thay đổi kết quả kiểm tra rủi ro trên hóa đơn.|
-|**Phản hồi hệ thống**|Kết quả tra cứu được hiển thị trên màn hình. Trường hợp mã không tìm thấy thông tin, hệ thống hiển thị “Không tìm thấy thông tin” tại cột “Tình trạng”. Trường hợp lỗi kỹ thuật hoặc dịch vụ tra cứu không phản hồi, hệ thống hiển thị thông báo “Tra cứu thất bại, vui lòng thử lại”.|
-|**Quy tắc nghiệp vụ**|RISK-BR-011|
-|**Tiêu chí chấp nhận (AC)**|**AC-01:** Người dùng chọn tra cứu theo MST hoặc CMND/CCCD, nhập một mã hợp lệ và chọn Tìm kiếm thì hệ thống hiển thị kết quả tương ứng.<br>**AC-02:** Người dùng tra cứu nhiều mã bằng file Excel và khai báo đúng cột/dòng chứa dữ liệu thì hệ thống bỏ qua dòng trống, loại bỏ mã trùng trước khi tra cứu và trả kết quả cho từng giá trị duy nhất còn lại.<br>**AC-03:** File Excel không có dữ liệu hoặc phạm vi được chọn không có dữ liệu thì hệ thống thông báo “Không tìm thấy dữ liệu”, không thực hiện tra cứu, không đóng form tải Excel lên và không xóa file/thông tin người dùng đã nhập.<br>**AC-04:** Có ít nhất một dòng kết quả thì hệ thống xuất toàn bộ các dòng đang hiển thị, bao gồm cả dòng không tìm thấy thông tin hoặc mã không hợp lệ (nếu có), và giữ nguyên thứ tự.<br>**AC-05:** Khi tra cứu một hoặc nhiều mã, giá trị có dữ liệu nhưng không tìm thấy thông tin trên nguồn tra cứu, kể cả giá trị không đúng định dạng MST/CCCD/CMND, vẫn được giữ lại thành dòng kết quả và hiển thị “Không tìm thấy thông tin” tại cột “Tình trạng”.<br>**AC-06:** Tra cứu và xuất Excel không làm thay đổi kết quả kiểm tra rủi ro của hóa đơn.<br>**AC-07:** Trên màn hình Tra cứu MST/CCCD, hệ thống hiển thị màu tình trạng người nộp thuế theo bảng mã tình trạng người nộp thuế tại Phụ lục 4.2 của FS-RISK (đối chiếu nội dung tương ứng với Phụ lục 8.2 của BRD-RISK) và quy tắc RISK-BR-004.|
 # 3. Yêu cầu phi chức năng
 
 |Mã|Yêu cầu/ràng buộc|Phạm vi áp dụng|
