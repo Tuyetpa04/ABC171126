@@ -11,8 +11,8 @@
 - ~~1. Phân định vai trò TAXACC, SYNC và TNCN trong yêu cầu đồng bộ TNCN.~~
   - **Đã thống nhất:** TNCN chịu trách nhiệm nghiệp vụ và khởi tạo yêu cầu đồng bộ; TAXACC cung cấp phiên đăng nhập và cấu hình luồng; SYNC tiếp nhận, thực thi và quản lý tiến trình đồng bộ.
 
-- **2. TNCN có sử dụng SYNC làm module thực thi đồng bộ không?**
-  - Trạng thái: Chưa thống nhất.
+- ~~2. TNCN có sử dụng SYNC làm module thực thi đồng bộ không?~~
+  - **Đã thống nhất:** TNCN gửi yêu cầu đồng bộ sang SYNC; SYNC là module thực thi và quản lý việc đồng bộ dữ liệu TNCN. TAXACC không trực tiếp điều phối hoặc thực hiện đồng bộ TNCN.
 
 - **3. TNCN có pipeline riêng trong SYNC không?**
   - Trạng thái: Chưa thống nhất. Không mặc định tái sử dụng pipeline hóa đơn của INVOIC.
