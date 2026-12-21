@@ -48,8 +48,12 @@ Các nội dung cần rà soát:
 - Luồng phân biệt trạng thái pháp lý của chứng từ, trạng thái tài nguyên dữ liệu và trạng thái xử lý đồng bộ.
 - Luồng xử lý kết quả thành công, thất bại, thành công một phần và dữ liệu không lấy được từ CQT.
 
+### Các vấn đề đã thống nhất trong Đợt 2
+
+- ~~9. TNCN có đồng bộ tự động trong phạm vi mSMI v2.0 không?~~
+  - **Đã thống nhất:** Đưa đồng bộ tự động TNCN vào phạm vi v2.0. Admin/Agent bật hoặc tắt luồng TNCN và cấu hình ngày bắt đầu tại TAXACC. SYNC lấy cấu hình từ TAXACC, tự động lập lịch và thực thi đồng bộ bằng pipeline TNCN riêng. Khi bật luồng lần đầu hoặc lùi ngày bắt đầu, TAXACC thông báo để SYNC xem xét tạo job bù. Khi luồng bị tắt, SYNC không tạo job tự động mới cho luồng đó. Lịch chạy cụ thể, quy tắc checkpoint và cách xử lý job đang chạy khi tắt luồng sẽ được thống nhất riêng.
+
 **Các điểm cần xác nhận trước khi chốt:**
-- TNCN có đồng bộ tự động trong phạm vi v2 hay không.
 - Quy tắc chia khoảng thời gian đồng bộ và giới hạn mỗi lần đồng bộ.
 - Cách xử lý job đang chạy hoặc đang chờ khi người dùng tắt cấu hình/đăng xuất.
 - Quy tắc tiếp tục đồng bộ khi bật lại cấu hình.
