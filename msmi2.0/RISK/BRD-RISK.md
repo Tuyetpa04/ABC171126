@@ -211,18 +211,18 @@ Mục này liệt kê các Use Case và yêu cầu chức năng thuộc RISK. RI
 
 | Mã | Nội dung tình trạng NNT | Màu sắc hiển thị |
 |---|---|---|
-| 00 | NNT đang hoạt động (đã được cấp GCN ĐKT) | Theo màu được cấu hình cho trạng thái tương ứng |
-| 01 | NNT ngừng hoạt động và đã đóng MST | Theo màu được cấu hình cho trạng thái tương ứng |
-| 02 | NNT đã chuyển cơ quan thuế quản lý | Theo màu được cấu hình cho trạng thái tương ứng |
-| 03 | NNT ngừng hoạt động nhưng chưa hoàn thành thủ tục đóng MST | Theo màu được cấu hình cho trạng thái tương ứng |
-| 04 | NNT đang hoạt động (được cấp thông báo MST) | Theo màu được cấu hình cho trạng thái tương ứng |
-| 05 | NNT tạm nghỉ kinh doanh có thời hạn | Theo màu được cấu hình cho trạng thái tương ứng |
-| 06 | NNT không hoạt động tại địa chỉ đã đăng ký | Theo màu được cấu hình cho trạng thái tương ứng |
-| 07 | NNT chờ làm thủ tục phá sản | Theo màu được cấu hình cho trạng thái tương ứng |
-| 09 | NNT chờ xác minh tình trạng hoạt động tại địa chỉ đã đăng ký | Theo màu được cấu hình cho trạng thái tương ứng |
-| 10 | Mã số thuế chờ cập nhật thông tin số định danh cá nhân | Theo màu được cấu hình cho trạng thái tương ứng |
+| 00 | NNT đang hoạt động (đã được cấp GCN ĐKT) | Xanh lá |
+| 01 | NNT ngừng hoạt động và đã đóng MST | Đỏ |
+| 02 | NNT đã chuyển cơ quan thuế quản lý | Vàng |
+| 03 | NNT ngừng hoạt động nhưng chưa hoàn thành thủ tục đóng MST | Đỏ |
+| 04 | NNT đang hoạt động (được cấp thông báo MST) | Vàng |
+| 05 | NNT tạm nghỉ kinh doanh có thời hạn | Cam |
+| 06 | NNT không hoạt động tại địa chỉ đã đăng ký | Đỏ |
+| 07 | NNT chờ làm thủ tục phá sản | Đỏ |
+| 09 | NNT chờ xác minh tình trạng hoạt động tại địa chỉ đã đăng ký | Vàng |
+| 10 | Mã số thuế chờ cập nhật thông tin số định danh cá nhân | Vàng |
 
-**Nguyên tắc màu sắc:** Màu chữ và màu nền của từng trạng thái được lấy theo cấu hình màu của trạng thái MST tương ứng trên hệ thống; BRD không ấn định mã màu cụ thể.
+**Nguyên tắc màu sắc:** Áp dụng màu hiển thị theo từng mã trạng thái MST như quy định tại bảng: mã 00 màu xanh lá; mã 02, 04, 09, 10 màu vàng; mã 05 màu cam; mã 01, 03, 06, 07 màu đỏ.
 
 ### 8.3 Bảng nội dung chi tiết cảnh báo và vi phạm
 
