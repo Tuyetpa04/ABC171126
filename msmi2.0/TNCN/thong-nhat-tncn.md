@@ -53,6 +53,9 @@ Các nội dung cần rà soát:
 - ~~9. TNCN có đồng bộ tự động trong phạm vi mSMI v2.0 không?~~
   - **Đã thống nhất:** Đưa đồng bộ tự động TNCN vào phạm vi v2.0. Admin/Agent bật hoặc tắt luồng TNCN và cấu hình ngày bắt đầu tại TAXACC. SYNC lấy cấu hình từ TAXACC, tự động lập lịch và thực thi đồng bộ bằng pipeline TNCN riêng. Khi bật luồng lần đầu hoặc lùi ngày bắt đầu, TAXACC thông báo để SYNC xem xét tạo job bù. Khi luồng bị tắt, SYNC không tạo job tự động mới cho luồng đó. Lịch chạy cụ thể, quy tắc checkpoint và cách xử lý job đang chạy khi tắt luồng sẽ được thống nhất riêng.
 
+- ~~10. Quy tắc lịch chạy và checkpoint đồng bộ tự động TNCN được quản lý như thế nào?~~
+  - **Đã thống nhất:** SYNC quản lý lịch chạy và checkpoint của pipeline đồng bộ tự động TNCN. Lần đồng bộ đầu tiên căn cứ vào ngày bắt đầu được cấu hình tại TAXACC; các lần tiếp theo tiếp tục dựa trên checkpoint do SYNC quản lý. Checkpoint TNCN được quản lý riêng theo từng tài khoản và luồng TNCN, độc lập với checkpoint của pipeline hóa đơn INVOIC. Khi bật luồng lần đầu hoặc lùi ngày bắt đầu, SYNC xem xét tạo job đồng bộ bù cho khoảng thời gian cần bổ sung mà không làm mất checkpoint hiện có. Quy tắc cập nhật checkpoint phải bảo đảm khoảng thời gian tương ứng đã được xử lý thành công; cách xử lý trường hợp thành công một phần cần được thống nhất riêng.
+
 **Các điểm cần xác nhận trước khi chốt:**
 - Quy tắc chia khoảng thời gian đồng bộ và giới hạn mỗi lần đồng bộ.
 - Cách xử lý job đang chạy hoặc đang chờ khi người dùng tắt cấu hình/đăng xuất.
