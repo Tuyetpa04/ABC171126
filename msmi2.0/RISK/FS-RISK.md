@@ -16,6 +16,7 @@
 |---|---|---|---|---|
 |v0.1|25/11/2026|Tạo FS module RISK từ BRD-RISK|BA|Draft|
 |v0.2|19/12/2026|Hợp nhất đặc tả 8 FR theo BRD-RISK; cập nhật luồng, AC, tra cứu/xuất Excel, NFR và chi tiết kiểm tra ngày lập hóa đơn, XML/chữ ký số|BA|Draft|
+|v0.3|21/12/2026|Bổ sung RISK-UC-003 và RISK-FR-009 về tiếp nhận sự kiện từ SYNC và kích hoạt kiểm tra rủi ro|BA|Draft|
 
 # 1. Tổng quan
 
@@ -25,7 +26,7 @@ Tài liệu mô tả hành vi hệ thống, luồng xử lý và tiêu chí ch�
 
 ## 1.2. Phạm vi
 
-Bao gồm 8 chức năng thuộc hai use case:
+Bao gồm 9 chức năng thuộc ba use case:
 
 **RISK-UC-001 – Kiểm tra và ghi nhận kết quả rủi ro hóa đơn**
 - RISK-FR-001 – Kiểm tra tình trạng pháp lý MST người bán
@@ -38,6 +39,9 @@ Bao gồm 8 chức năng thuộc hai use case:
 
 **RISK-UC-002 – Tra cứu MST hoặc CCCD**
 - RISK-FR-008 – Tra cứu một mã hoặc nhiều mã
+
+**RISK-UC-003 – Tiếp nhận sự kiện và kích hoạt kiểm tra rủi ro**
+- RISK-FR-009 – Tiếp nhận sự kiện và kích hoạt kiểm tra rủi ro
 
 ## 1.3. Tài liệu tham chiếu
 
@@ -198,6 +202,25 @@ Bao gồm 8 chức năng thuộc hai use case:
 |**Tiêu chí chấp nhận (AC)**|**AC-01:** Có ít nhất một vi phạm thì kết quả tổng thể là Cảnh báo.<br>**AC-02:** Không có vi phạm và đủ điều kiện kết luận thì kết quả tổng thể là Hợp lệ.<br>**AC-03:** Trường hợp hóa đơn gửi bảng tổng hợp không có XML không tự động làm kết quả tổng thể thành Cảnh báo chỉ vì thiếu XML.<br>**AC-04:** Với hóa đơn MTT, thiếu chữ ký số, ngày ký hoặc thông tin người mua thì bỏ qua các bước kiểm tra phụ thuộc trực tiếp vào thông tin thiếu; với hóa đơn gửi BTH, thiếu ngày ký thì bỏ qua đối chiếu ngày ký với ngày lập. Việc thiếu các thông tin này không tự động làm kết quả tổng thể chuyển thành Cảnh báo; kết quả tổng thể căn cứ vào các bước còn thực hiện được và vi phạm thực tế.<br>**AC-05:** Khi retry thành công, hệ thống cập nhật kết quả tiêu chí và đánh giá lại kết quả tổng thể từ kết quả hiện tại của cả sáu nhóm.|
 
 **Vai trò – RISK-UC-002:** Người dùng đã đăng nhập mSMI.
+
+## RISK-FR-009: Tiếp nhận sự kiện và kích hoạt kiểm tra rủi ro
+
+#### *Đặc tả chức năng*
+
+|Thuộc tính|Mô tả chi tiết|
+|---|---|
+|**Mã chức năng**|RISK-FR-009 (RISK-UC-003)|
+|**Tên chức năng**|Tiếp nhận sự kiện và kích hoạt kiểm tra rủi ro|
+|**Mô tả ngắn**|Tiếp nhận sự kiện thông báo hóa đơn được đồng bộ hoặc dữ liệu hóa đơn được cập nhật thành công, từ đó kích hoạt các tiêu chí kiểm tra rủi ro tương ứng.|
+|**Trigger**|SYNC phát sinh sự kiện thông báo hóa đơn được đồng bộ thành công hoặc dữ liệu hóa đơn được cập nhật thành công.|
+|**Pre-conditions**|Hóa đơn đã được ghi nhận trong hệ thống và có thông tin để RISK xác định, truy xuất hóa đơn liên quan.|
+|**Luồng chính**|**Bước 1:** RISK tiếp nhận sự kiện do SYNC gửi đến, bao gồm thông tin nhận diện hóa đơn và loại sự kiện.<br>**Bước 2:** RISK kiểm tra sự kiện đã được tiếp nhận và xử lý trước đó hay chưa. Nếu sự kiện đã được xử lý thì áp dụng Luồng ngoại lệ EX-01.<br>**Bước 3:** RISK truy xuất dữ liệu hóa đơn hiện tại từ INVOIC.<br>**Bước 4:** RISK xác định phạm vi kiểm tra căn cứ vào loại sự kiện và dữ liệu hóa đơn hiện tại.<br>**Bước 5:** RISK kích hoạt các tiêu chí RISK-FR-001 đến RISK-FR-006 tương ứng. Đối với hóa đơn mới, thực hiện kiểm tra ban đầu; đối với hóa đơn được cập nhật, chỉ kích hoạt lại các tiêu chí chịu ảnh hưởng bởi nội dung thay đổi.<br>**Bước 6:** RISK ghi nhận kết quả các tiêu chí được kích hoạt và chuyển kết quả hiện tại sang RISK-FR-007 để tổng hợp, lưu kết quả kiểm tra rủi ro.<br>**Bước 7:** RISK ghi nhận trạng thái xử lý sự kiện.|
+|**Luồng thay thế**|Không có luồng thay thế.|
+|**Luồng ngoại lệ**|**EX-01:** Sự kiện được gửi lặp: RISK nhận diện sự kiện đã được tiếp nhận và xử lý trước đó, không kích hoạt lượt kiểm tra mới và không tạo kết quả trùng.<br>**EX-02:** Dữ liệu hóa đơn cập nhật chưa đầy đủ: RISK ghi nhận lý do thiếu dữ liệu tương ứng, tiếp tục thực hiện các tiêu chí độc lập có đủ dữ liệu và xử lý kết quả theo RISK-BR-003.|
+|**Post-conditions**|Trạng thái xử lý sự kiện được ghi nhận. Kết quả các tiêu chí được cập nhật và kết quả tổng thể được tổng hợp, lưu theo RISK-FR-007.|
+|**Phản hồi hệ thống**|Trạng thái tiếp nhận và xử lý sự kiện; kết quả kiểm tra rủi ro của hóa đơn sau khi xử lý (nếu có).|
+|**Quy tắc nghiệp vụ**|RISK-BR-001, RISK-BR-003, RISK-BR-010.|
+|**Tiêu chí chấp nhận (AC)**|**AC-01:** Khi SYNC thông báo hóa đơn được đồng bộ thành công, RISK tiếp nhận sự kiện và kích hoạt kiểm tra rủi ro cho hóa đơn tương ứng.<br>**AC-02:** Khi SYNC thông báo dữ liệu hóa đơn được cập nhật thành công, RISK xác định các tiêu chí chịu ảnh hưởng và chỉ kích hoạt lại các tiêu chí tương ứng.<br>**AC-03:** Kết quả kiểm tra hoặc kiểm tra lại được chuyển sang RISK-FR-007 để tổng hợp và lưu kết quả hiện tại.<br>**AC-04:** Sự kiện gửi lặp không tạo lượt kiểm tra hoặc kết quả trùng.<br>**AC-05:** Khi dữ liệu hóa đơn cập nhật chưa đầy đủ, RISK ghi nhận lý do thiếu dữ liệu và vẫn thực hiện các tiêu chí độc lập có đủ dữ liệu.|
 
 ## RISK-FR-008: Tra cứu một mã hoặc nhiều mã
 
