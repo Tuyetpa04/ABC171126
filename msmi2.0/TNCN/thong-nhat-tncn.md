@@ -20,8 +20,8 @@
 - **4. Ai chịu trách nhiệm khởi tạo yêu cầu đồng bộ TNCN?**
   - Trạng thái: Đã được xác định trong nguyên tắc phân vai ở mục 1; cần cụ thể hóa theo từng luồng nghiệp vụ ở bước rà soát tiếp theo.
 
-- **5. Ai quản lý lịch sử, trạng thái và tiến độ đồng bộ TNCN?**
-  - Trạng thái: Chưa thống nhất chi tiết.
+- ~~5. Ai quản lý lịch sử, trạng thái và tiến độ đồng bộ TNCN?~~
+  - **Đã thống nhất:** SYNC quản lý trạng thái và tiến độ xử lý job/chunk; TNCN tiếp nhận kết quả từ SYNC để hiển thị và phục vụ nghiệp vụ. Lịch sử đồng bộ kỹ thuật thuộc SYNC. TNCN không có lịch sử thao tác nghiệp vụ của người dùng.
 
 - **6. Ai sở hữu và ghi dữ liệu vào Kho chứng từ?**
   - Trạng thái: Chưa thống nhất ranh giới giữa dữ liệu nguồn từ CQT và dữ liệu do người dùng tạo/tải lên.
