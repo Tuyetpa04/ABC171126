@@ -53,7 +53,7 @@ M \- Mới, S \- Sửa, X \- Xóa
 
 |**Yếu tố**|**Nội dung chi tiết**|
 |---|---|
-|**Bối cảnh (Context)**|Hóa đơn mua vào được RISK kiểm tra theo cơ chế định kỳ của hệ thống, đối chiếu với sáu nhóm tiêu chí rủi ro và lưu kết quả cùng các vi phạm/lý do thiếu dữ liệu vào CSDL.|
+|**Bối cảnh (Context)**|Hóa đơn mua vào được RISK kiểm tra theo cơ chế của hệ thống dựa trên năm nhóm tiêu chí đánh giá rủi ro (RISK-FR-002 đến RISK-FR-006); RISK-FR-001 thực hiện tra cứu tình trạng MST để lưu nội dung và màu sắc hiển thị. Kết quả đánh giá rủi ro cùng các vi phạm/lý do thiếu dữ liệu được lưu vào CSDL.|
 |**Nhu cầu của Doanh nghiệp (Business Needs)**|1. Biết hóa đơn mua vào nào đang Cảnh báo và nguyên nhân tương ứng.<br>2. Tra cứu tình trạng MST hoặc CCCD.<br>3. Quản lý việc sử dụng hóa đơn thuộc danh sách 1.500 doanh nghiệp theo quy trình kê khai.|
 |**Giá trị mang lại (Values)**|1. Kiểm soát rủi ro thống nhất trên hóa đơn mua vào thông thường và hóa đơn MTT.<br>2. Kết quả và danh sách vi phạm được lưu tập trung để các module liên quan sử dụng.|
 
@@ -66,7 +66,7 @@ M \- Mới, S \- Sửa, X \- Xóa
 |**STT**|**Nhóm chức năng**|**Tên chức năng triển khai**|**Mục đích**|
 |---|---|---|---|
 |1|**Gắn kết quả kiểm tra**|Kiểm tra, tổng hợp và lưu kết quả rủi ro của hóa đơn mua vào.|Cung cấp kết quả kiểm tra rủi ro cho các module sử dụng.|
-|2|**Sáu nhóm tiêu chí rủi ro**|Kiểm tra thông tin người bán, trạng thái hóa đơn, XML, chữ ký số và thông tin các bên trên hóa đơn.|Phát hiện và lưu kết quả, vi phạm và lý do thiếu dữ liệu theo từng tiêu chí.|
+|2|**Năm nhóm tiêu chí đánh giá rủi ro và tra cứu tình trạng MST**|Kiểm tra thông tin người bán, trạng thái hóa đơn, XML, chữ ký số và thông tin các bên trên hóa đơn.|Phát hiện và lưu kết quả, vi phạm và lý do thiếu dữ liệu theo từng tiêu chí.|
 |3|**Tra cứu định danh**|Tra cứu thông tin người nộp thuế theo MST, CMND/CCCD; hỗ trợ nhập và xuất dữ liệu Excel.|Tra cứu thông tin người nộp thuế khi cần.|
 |4|**Tiếp nhận sự kiện và kích hoạt kiểm tra**|Tiếp nhận sự kiện từ SYNC khi hóa đơn được đồng bộ hoặc dữ liệu hóa đơn được cập nhật thành công.|Kích hoạt kiểm tra rủi ro ban đầu hoặc kiểm tra lại các tiêu chí chịu ảnh hưởng bởi nội dung cập nhật.|
 
@@ -108,7 +108,7 @@ Ngoài phạm vi triển khai \(Out of Scope\)
 flowchart TD
     A([Hóa đơn mua vào đồng bộ thành công hoặc đến lịch kiểm tra định kỳ]) --> B[Thực hiện kiểm tra]
     E0([SYNC phát sự kiện hóa đơn mới hoặc dữ liệu hóa đơn cập nhật thành công]) --> B
-    B --> C[Kiểm tra lần lượt sáu nhóm tiêu chí]
+    B --> C[Tra cứu tình trạng MST và kiểm tra năm nhóm tiêu chí đánh giá rủi ro]
     C --> D{Hóa đơn có đủ dữ liệu đầu vào cho tiêu chí?}
     D -->|Không| E{Có thuộc trường hợp được miễn xử lý thiếu dữ liệu theo BR-003?}
     E -->|Có| N
@@ -123,7 +123,7 @@ flowchart TD
     K -->|Có| L[Ghi nhận vi phạm]
     K -->|Không| M[Không ghi nhận vi phạm]
     E1 --> N
-    N{Đã xử lý hết sáu nhóm tiêu chí?}
+    N{Đã xử lý tra cứu MST và năm nhóm tiêu chí đánh giá rủi ro?}
     J --> N
     L --> N
     M --> N
@@ -135,11 +135,11 @@ flowchart TD
     Q --> R
     R --> S[INVOIC hiển thị; Báo cáo/Tờ khai sử dụng kết quả]
     J -. Retry thành công sau đó .-> T[Cập nhật kết quả tiêu chí]
-    T --> U[Đánh giá lại kết quả tổng thể từ kết quả hiện tại của sáu nhóm]
+    T --> U[Đánh giá lại kết quả tổng thể từ kết quả hiện tại của năm nhóm tiêu chí đánh giá rủi ro (RISK-FR-002 đến RISK-FR-006)]
     U --> R
 ```
 
-**Nguyên tắc xử lý dữ liệu và retry:** (1) Nếu hóa đơn thiếu dữ liệu đầu vào, RISK ghi nhận lý do, bỏ qua phần kiểm tra phụ thuộc dữ liệu đó và tiếp tục các tiêu chí khác; không retry. Các trường hợp được miễn xử lý thiếu dữ liệu theo BR-003 không bị tính là thiếu dữ liệu gây Cảnh báo. (2) Nếu hóa đơn có dữ liệu đầu vào nhưng truy vấn nguồn dữ liệu đối chiếu thất bại, RISK ghi nhận lỗi/thiếu dữ liệu, đưa vào cơ chế retry và tiếp tục các tiêu chí khác có đủ dữ liệu. Trong thời gian chưa lấy được dữ liệu, tiêu chí đó được xử lý theo nguyên tắc thiếu dữ liệu và có thể làm kết quả tổng thể là **Cảnh báo**. Khi retry thành công, cập nhật kết quả tiêu chí và đánh giá lại kết quả tổng thể từ kết quả hiện tại của sáu nhóm. Số lần và khoảng thời gian retry chưa được quy định trong BRD. **Nguyên tắc trạng thái:** Hệ thống chỉ sử dụng trạng thái thực hiện kiểm tra **Đã kiểm tra**; không bổ sung trạng thái riêng như Đang kiểm tra, Chưa kiểm tra hoặc Kiểm tra lỗi.
+**Nguyên tắc xử lý dữ liệu và retry:** (1) Nếu hóa đơn thiếu dữ liệu đầu vào, RISK ghi nhận lý do, bỏ qua phần kiểm tra phụ thuộc dữ liệu đó và tiếp tục các tiêu chí khác; không retry. Các trường hợp được miễn xử lý thiếu dữ liệu theo BR-003 không bị tính là thiếu dữ liệu gây Cảnh báo. (2) Nếu hóa đơn có dữ liệu đầu vào nhưng truy vấn nguồn dữ liệu đối chiếu thất bại, RISK ghi nhận lỗi/thiếu dữ liệu, đưa vào cơ chế retry và tiếp tục các tiêu chí khác có đủ dữ liệu. Trong thời gian chưa lấy được dữ liệu, tiêu chí đó được xử lý theo nguyên tắc thiếu dữ liệu và có thể làm kết quả tổng thể là **Cảnh báo**. Khi retry thành công đối với một trong năm nhóm tiêu chí đánh giá rủi ro (RISK-FR-002 đến RISK-FR-006), cập nhật kết quả tiêu chí và đánh giá lại kết quả tổng thể từ kết quả hiện tại của năm nhóm. Retry của RISK-FR-001 chỉ cập nhật thông tin tình trạng MST phục vụ hiển thị, không làm thay đổi kết quả tổng thể. Số lần và khoảng thời gian retry chưa được quy định trong BRD. **Nguyên tắc trạng thái:** Hệ thống chỉ sử dụng trạng thái thực hiện kiểm tra **Đã kiểm tra**; không bổ sung trạng thái riêng như Đang kiểm tra, Chưa kiểm tra hoặc Kiểm tra lỗi.
 
 ## 5. Danh sách Use Case & Yêu cầu chức năng
 
@@ -153,7 +153,7 @@ Mục này liệt kê các Use Case và yêu cầu chức năng thuộc RISK. RI
 |RISK-UC-001|Kiểm tra và ghi nhận kết quả rủi ro hóa đơn|RISK-FR-004|Kiểm tra trạng thái nghiệp vụ hóa đơn|Ghi nhận và xử lý thay đổi trạng thái nghiệp vụ của hóa đơn.|Must|Lưu kết quả tiêu chí và thông tin cảnh báo/vi phạm tương ứng.|
 |RISK-UC-001|Kiểm tra và ghi nhận kết quả rủi ro hóa đơn|RISK-FR-005|Kiểm tra XML, chữ ký số và thông tin người bán/người mua|Kiểm tra cấu trúc XML, chữ ký số và mức độ phù hợp của thông tin người bán, người mua trên hóa đơn.|Must|Lưu kết quả kiểm tra, vi phạm và thông tin cảnh báo ngoại lệ.|
 |RISK-UC-001|Kiểm tra và ghi nhận kết quả rủi ro hóa đơn|RISK-FR-006|Kiểm tra ngày ký so với ngày lập hóa đơn|Đối chiếu ngày ký với ngày lập hóa đơn và ghi nhận trường hợp không trùng khớp.|Must|Lưu kết quả tiêu chí và cảnh báo nếu có.|
-|RISK-UC-001|Kiểm tra và ghi nhận kết quả rủi ro hóa đơn|RISK-FR-007|Tổng hợp và lưu kết quả kiểm tra rủi ro|Tổng hợp kết quả sáu nhóm tiêu chí để xác định trạng thái rủi ro tổng thể của hóa đơn.|Must|Lưu kết quả tổng thể và chi tiết kết quả kiểm tra vào CSDL.|
+|RISK-UC-001|Kiểm tra và ghi nhận kết quả rủi ro hóa đơn|RISK-FR-007|Tổng hợp và lưu kết quả kiểm tra rủi ro|Tổng hợp kết quả năm nhóm tiêu chí đánh giá rủi ro (RISK-FR-002 đến RISK-FR-006) để xác định trạng thái rủi ro tổng thể của hóa đơn; RISK-FR-001 chỉ tra cứu tình trạng MST phục vụ hiển thị.|Must|Lưu kết quả tổng thể và chi tiết kết quả kiểm tra vào CSDL.|
 |RISK-UC-002|Tra cứu MST hoặc CCCD|RISK-FR-008|Tra cứu một mã hoặc nhiều mã|Tra cứu thông tin theo một hoặc nhiều MST/CMND/CCCD; hỗ trợ nhập danh sách bằng Excel và xuất toàn bộ kết quả tra cứu đang hiển thị theo RISK-BR-011.|Must|Cung cấp kết quả tra cứu cho người dùng.|
 |RISK-UC-003|Tiếp nhận sự kiện và kích hoạt kiểm tra rủi ro|RISK-FR-009|Tiếp nhận sự kiện và kích hoạt kiểm tra rủi ro|Tiếp nhận sự kiện từ SYNC khi hóa đơn được đồng bộ hoặc dữ liệu hóa đơn được cập nhật thành công; kích hoạt các tiêu chí kiểm tra tương ứng.|Must|Điều phối kích hoạt kiểm tra ban đầu hoặc kiểm tra lại các tiêu chí bị ảnh hưởng; chuyển kết quả sang RISK-FR-007 để tổng hợp.|
 
@@ -172,7 +172,7 @@ Mục này liệt kê các Use Case và yêu cầu chức năng thuộc RISK. RI
 |RISK-BR-007|Tiêu chí trạng thái nghiệp vụ hóa đơn chỉ được xử lý khi trạng thái hóa đơn thay đổi; không phát sinh vi phạm trạng thái ở lần lưu/đồng bộ đầu tiên. Sử dụng sáu mã và nhãn tại mục 8.1:<br>- Mã 1, 2, 3: không phát sinh vi phạm theo tiêu chí trạng thái.<br>- Khi chuyển sang mã 4 (Hóa đơn đã bị thay thế) hoặc mã 5 (Hóa đơn đã bị điều chỉnh): chỉ ghi nội dung tương ứng vào ô cảnh báo để INVOIC hiển thị; không ghi nhận vi phạm và không đánh giá lại kết quả kiểm tra tổng thể. Nếu không có vi phạm khác, kết quả tổng thể vẫn là **Hợp lệ** kèm nội dung cảnh báo tương ứng.<br>- Khi chuyển sang mã 6 (Hóa đơn đã bị hủy): ghi nội dung cảnh báo và ghi nhận 01 vi phạm để tham gia đánh giá kết quả kiểm tra tổng thể.<br>|
 |RISK-BR-008|Kiểm tra XML, chữ ký số và thông tin chủ thể:<br>(a) Cây thẻ XML thiếu hoặc XML sai định dạng cú pháp là một vi phạm độc lập; hiển thị nội dung “Lỗi XML”.<br>(b) Kiểm tra tính toàn vẹn dữ liệu XML sau khi ký theo thông tin chữ ký số; nếu dữ liệu không khớp thì ghi nhận vi phạm.<br>(c) Chứng thư số vi phạm khi thời điểm ký signingTime nằm ngoài khoảng hiệu lực từ validFrom đến validTo.<br>(d) Đối chiếu tên và địa chỉ người bán/người mua trên hóa đơn theo các nguồn thông tin sau:<br>1. **Người bán:** Đối chiếu tên và địa chỉ trên hóa đơn với thông tin doanh nghiệp tra cứu theo MST người bán.<br>2. **Người mua:** Đối chiếu tên và địa chỉ trên hóa đơn với thông tin đăng ký của tài khoản doanh nghiệp lưu trong CSDL.<br>3. **Ngưỡng tương đồng áp dụng cho thông tin được đối chiếu:**<br>&nbsp;&nbsp;- Từ 95% trở lên (bao gồm 95%): hợp lệ, không phát sinh vi phạm.<br>&nbsp;&nbsp;- Dưới 95%: ghi nhận vi phạm. BRD không phân loại màu hoặc cấp độ hiển thị riêng giữa các trường hợp vi phạm.|
 |RISK-BR-009|Đối chiếu ngày lập và ngày ký hóa đơn: nếu ngày ký trùng ngày lập thì tiêu chí hợp lệ, không phát sinh cảnh báo; nếu ngày ký khác ngày lập thì phát sinh cảnh báo với nội dung chính xác “Ngày ký hóa đơn không trùng ngày lập” và làm kết quả kiểm tra tổng thể chuyển thành **Cảnh báo**. Trường hợp này được phân loại là **cảnh báo có ảnh hưởng đến kết quả tổng thể**, không ghi nhận là vi phạm và không cộng vào số lượng vi phạm. Đối với hóa đơn gửi BTH hoặc hóa đơn MTT không có ngày ký, bỏ qua đối chiếu ngày ký với ngày lập; việc thiếu ngày ký trong các trường hợp này không được tính là thiếu dữ liệu ảnh hưởng đến kết quả rủi ro tổng thể và không tự động làm kết quả tổng thể chuyển thành **Cảnh báo**.|
-|RISK-BR-010|Các tiêu chí rủi ro được hệ thống kiểm tra khi hóa đơn mua vào đồng bộ thành công hoặc theo lịch kiểm tra định kỳ của hệ thống; BRD không quy định thời điểm hoặc tần suất cụ thể. Khi một tiêu chí không đủ dữ liệu để kết luận, RISK ghi nhận lý do tương ứng và tiếp tục kiểm tra các tiêu chí khác có đủ dữ liệu. Trường hợp việc kiểm tra hoặc truy vấn nguồn dữ liệu thất bại, hệ thống áp dụng cơ chế retry; số lần và khoảng thời gian retry không được quy định trong BRD. Khi retry thành công, RISK cập nhật kết quả của tiêu chí đó và đánh giá lại kết quả tổng thể dựa trên kết quả hiện tại của cả sáu nhóm.|
+|RISK-BR-010|Các tiêu chí rủi ro được hệ thống kiểm tra khi hóa đơn mua vào đồng bộ thành công hoặc theo lịch kiểm tra định kỳ của hệ thống; BRD không quy định thời điểm hoặc tần suất cụ thể. Khi một tiêu chí không đủ dữ liệu để kết luận, RISK ghi nhận lý do tương ứng và tiếp tục kiểm tra các tiêu chí khác có đủ dữ liệu. Trường hợp việc kiểm tra hoặc truy vấn nguồn dữ liệu thất bại, hệ thống áp dụng cơ chế retry; số lần và khoảng thời gian retry không được quy định trong BRD. Khi retry thành công, RISK cập nhật kết quả của tiêu chí đó và đánh giá lại kết quả tổng thể dựa trên kết quả hiện tại của năm nhóm tiêu chí đánh giá rủi ro (RISK-FR-002 đến RISK-FR-006). Retry của RISK-FR-001 chỉ cập nhật thông tin hiển thị, không làm thay đổi kết quả tổng thể.|
 |RISK-BR-011|Khi tra cứu nhiều MST/CMND/CCCD bằng file Excel, hệ thống bỏ qua dòng trống và loại bỏ giá trị trùng trước khi tra cứu. Nếu file hoặc phạm vi dữ liệu được chọn không có giá trị để tra cứu, hệ thống thông báo “Không tìm thấy dữ liệu” và không thực hiện tra cứu. Giá trị có dữ liệu nhưng sai định dạng vẫn được gửi tra cứu; nếu không tìm thấy thông tin thì hiển thị “Không tìm thấy thông tin” cho giá trị đó. Khi xuất kết quả tra cứu ra Excel, hệ thống xuất toàn bộ các dòng kết quả đang hiển thị trên màn hình, bao gồm cả các dòng không tìm thấy thông tin hoặc mã không hợp lệ (nếu có); giữ nguyên nội dung và thứ tự hiển thị.|
 |RISK-BR-012|Trạng thái “Ẩn cảnh báo” chỉ ảnh hưởng đến việc hiển thị cảnh báo, không ảnh hưởng đến việc thực hiện kiểm tra rủi ro. RISK vẫn thực hiện kiểm tra hoặc kiểm tra lại khi hóa đơn được đồng bộ mới hoặc cập nhật dữ liệu theo các quy định tương ứng. Trường hợp phát sinh cảnh báo mới hoặc cảnh báo thay đổi sau kiểm tra, hóa đơn vẫn giữ trạng thái “Ẩn cảnh báo”; hệ thống không tự động bỏ trạng thái ẩn cảnh báo.|
 
