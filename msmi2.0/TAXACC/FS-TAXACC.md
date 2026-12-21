@@ -99,6 +99,12 @@ Tài liệu mô tả chi tiết hành vi hệ thống, luồng xử lý, dữ li
 
 ##### Đặc tả giao diện
 
+![Image](https://internal-api-drive-stream-sg.larksuite.com/space/api/box/stream/download/authcode/?code=MTU0MGFhZGZhY2Y2YjE0YzA5ZmJlMjg5M2UyNmJmNzhfNjExY2FkM2YwYzIwNmZjZTgzY2ViYWVkZTVkZDZkYjlfSUQ6NzcxOTA1NTQ2ODg5NDcwMzM3MV8xNzk3ODkzMDY2OjE3OTc5Nzk0NjZfVjM)
+
+![Image](https://internal-api-drive-stream-sg.larksuite.com/space/api/box/stream/download/authcode/?code=MjBjNjNhMzRmYmZkYjMzOTMzZWVmZThmZWY4OWQ5NTlfNjA0YjdmOGRhYjc2MWYxMDk0YjczZjQ3OTJiMzAyYjlfSUQ6NzcxOTA1NTQ3NDk2ODAzOTE3NV8xNzk3ODkzMDY2OjE3OTc5Nzk0NjZfVjM)
+
+
+
 |Trường/cột|Mô tả|Kiểu dữ liệu|Ghi chú|
 |---|---|---|---|
 |Tài khoản \(MST\)|MST của tài khoản|String|Hiển thị MST tài khoản CQT|
@@ -128,14 +134,20 @@ Tài liệu mô tả chi tiết hành vi hệ thống, luồng xử lý, dữ li
 |**Trigger**|Admin/Agent chọn Thêm hoặc Sửa tại màn hình Danh sách tài khoản\.|
 |**Vai trò**|Admin, Agent\.|
 |**Tiền điều kiện**|Người dùng đã đăng nhập mSMI; có thông tin tài khoản Cổng HĐĐT\.|
-|**Luồng chính**|**Bước 1:** Người dùng chọn Thêm hoặc Sửa\.<br>**Bước 2:** Hệ thống hiển thị form\. Với Sửa, nạp thông tin tài khoản và 5 nhóm cấu hình hiện tại\.<br>**Bước 3:** Người dùng nhập username, mật khẩu \(khi tạo mới hoặc cần đổi\), cờ bật/tắt và ngày bắt đầu từng nhóm\.<br>**Bước 4:** Người dùng chọn Lưu\.<br>**Bước 5:** Hệ thống kiểm tra dữ liệu theo TAXACC\-BR\-001 và TAXACC\-BR\-002\. Không hợp lệ thì báo lỗi và không lưu\.<br>**Bước 6:** Hệ thống lưu thông tin tài khoản và cấu hình\.<br>**Bước ****7****:** Nếu tạo mới, đổi mật khẩu hoặc tài khoản chưa có token, hệ thống đăng nhập Cổng HĐĐT theo TAXACC\-BR\-003 và TAXACC\-BR\-011\.<br>**Bước 8:** Nếu có thêm mới/thay đổi cấu hình luồng thuộc diện thông báo, hệ thống thông báo SYNC theo TAXACC\-FR\-010 với các trường hợp:<br>- Thay đổi bật 1 luồng đang tắt<br>- Thay đổi lùi ngày bắt đầu của 1 luồng đang bật<br>- Thêm mới tài khoản có luồng bật\.<br>**Bước 9:** Hệ thống thông báo kết quả lưu/đăng nhập và cập nhật danh sách\.|
+|**Luồng chính**|**Bước 1:** Người dùng chọn Thêm hoặc Sửa\.<br>**Bước 2:** Hệ thống hiển thị form\. Với Sửa, nạp thông tin tài khoản và 5 nhóm cấu hình hiện tại\.<br>**Bước 3:** Người dùng nhập username, mật khẩu \(khi tạo mới hoặc cần đổi\), cờ bật/tắt và ngày bắt đầu từng nhóm\.<br>**Bước 4:** Người dùng chọn Lưu\.<br>**Bước 5:** Hệ thống kiểm tra dữ liệu theo TAXACC\-BR\-001 và TAXACC\-BR\-002\. Không hợp lệ thì báo lỗi và không lưu\.<br>**Bước 6:** Hệ thống lưu thông tin tài khoản và cấu hình\.<br>**Bước ****7****:** Nếu tạo mới, đổi mật khẩu hoặc tài khoản chưa có token, hệ thống đăng nhập Cổng HĐĐT theo TAXACC\-BR\-003 và TAXACC\-BR\-007\.<br>**Bước 8:** Nếu có thêm mới/thay đổi cấu hình luồng thuộc diện thông báo, hệ thống thông báo SYNC theo TAXACC\-FR\-010 với các trường hợp:<br>- Thay đổi bật 1 luồng đang tắt<br>- Thay đổi lùi ngày bắt đầu của 1 luồng đang bật<br>- Thêm mới tài khoản có luồng bật\.<br>**Bước 9:** Hệ thống thông báo kết quả lưu/đăng nhập và cập nhật danh sách\.|
 |**Luồng thay thế**|**AF\-01:** Đóng/hủy form trước khi lưu → không ghi nhận thay đổi\.<br>**AF\-02:** Sửa cấu hình không đổi mật khẩu và tài khoản đã có token → chỉ cập nhật cấu hình, không đăng nhập lại\.<br>**AF\-03: **Thêm/Sửa ngày bắt đầu của 1 luồng đang tắt → không cho thêm/sửa|
-|**Luồng ngoại lệ**|**EX\-01:** Username rỗng hoặc chứa khoảng trắng → từ chối lưu\.<br>**EX\-02:** Bật một nhóm mà không nhập ngày bắt đầu tương ứng → từ chối lưu\.<br>**EX\-03:** Ngày bắt đầu của bất kỳ nhóm nào \(bán ra, bán ra MTT, mua vào, mua vào MTT, TNCN\) lớn hơn ngày hiện tại → từ chối lưu\.<br>**EX\-04:** Khi sửa, ngày bắt đầu của bất kỳ nhóm nào lớn hơn ngày bắt đầu đã lưu của chính nhóm đó → từ chối lưu\.<br>**EX\-05:** Hệ thống không xác nhận lưu thành công → hiển thị lỗi lưu tài khoản\.<br>**EX\-06:** Lưu thành công nhưng đăng nhập Cổng HĐĐT thất bại → giữ tài khoản và cấu hình đã lưu; trạng thái Chưa kết nối; hiển thị lỗi và cho phép đăng nhập lại\.<br>**EX\-07:** Lưu thành công nhưng thông báo SYNC lỗi → không hoàn tác cấu hình; ghi log; gửi lại theo TAXACC\-BR\-020 \(Q\-19\)\.|
+|**Luồng ngoại lệ**|**EX\-01:** Username rỗng hoặc chứa khoảng trắng → từ chối lưu\.<br>**EX\-02:** Bật một nhóm mà không nhập ngày bắt đầu tương ứng → từ chối lưu\.<br>**EX\-03:** Ngày bắt đầu của bất kỳ nhóm nào \(bán ra, bán ra MTT, mua vào, mua vào MTT, TNCN\) lớn hơn ngày hiện tại → từ chối lưu\.<br>**EX\-04:** Khi sửa, ngày bắt đầu của bất kỳ nhóm nào lớn hơn ngày bắt đầu đã lưu của chính nhóm đó → từ chối lưu\.<br>**EX\-05:** Hệ thống không xác nhận lưu thành công → hiển thị lỗi lưu tài khoản\.<br>**EX\-06:** Lưu thành công nhưng đăng nhập Cổng HĐĐT thất bại → giữ tài khoản và cấu hình đã lưu; trạng thái Chưa kết nối; hiển thị lỗi và cho phép đăng nhập lại\.<br>**EX\-07:** Lưu thành công nhưng thông báo SYNC lỗi → không hoàn tác cấu hình; ghi log; gửi lại\.|
 |**Hậu điều kiện**|Thông tin tài khoản và 5 nhóm cấu hình được lưu\. Lưu tài khoản không đồng nghĩa đã kết nối\. SYNC được thông báo nếu cấu hình luồng mở rộng khoảng dữ liệu\.|
 |**Quy tắc nghiệp vụ**|TAXACC\-BR\-001, 002, 003, 007, 008, 009|
 |**Tiêu chí chấp nhận**|**AC\-01:** Username được cắt khoảng trắng đầu/cuối; rỗng hoặc chứa khoảng trắng bị từ chối\.<br>**AC\-02:** Form có 5 nhóm; mỗi nhóm một cờ và một ngày bắt đầu\.<br>**AC\-03:** Bật nhóm thì ngày bắt đầu tương ứng bắt buộc \(áp dụng đủ cả 5 nhóm\)\.<br>**AC\-04:** Ngày bắt đầu không lớn hơn ngày hiện tại\.<br>**AC\-05:** Khi sửa, ngày bắt đầu từng nhóm chỉ giữ nguyên hoặc lùi về trước; không đẩy về sau\.<br>**AC\-06:** Không thêm/sửa được ngày bắt đầu của luồng đang tắt\.<br>**AC\-07:** Tạo mới, đổi mật khẩu hoặc chưa có token thì đăng nhập Cổng HĐĐT\.<br>**AC\-08:** Sửa cấu hình không đổi mật khẩu và đã có token thì không đăng nhập lại\.<br>**AC\-09:** Đăng nhập thất bại không làm mất tài khoản/cấu hình đã lưu\.<br>**AC\-10:** Mật khẩu được mã hóa khi lưu, không trả về qua API, không ghi log\.<br>**AC\-11:** Bật luồng đang tắt hoặc lùi ngày bắt đầu hoặc thêm mới tài khoản có luồng bật → SYNC nhận yêu cầu đồng bộ kèm thông tin\.<br>**AC\-12:** Thay đổi không mở rộng khoảng dữ liệu \(ví dụ chỉ đổi mật khẩu\) → không yêu cầu SYNC\.|
 
 ##### Đặc tả giao diện
+
+![Image](https://internal-api-drive-stream-sg.larksuite.com/space/api/box/stream/download/authcode/?code=YWJkMDZkM2MwNWI0Zjc3ZjIxMDJlNTUyNjFmNDdiYjBfNzgxYjFjNzk3NTQ3ZTcyNDJhN2Q0MWM0ZTFjOWZjMmNfSUQ6NzcxOTA1NTgzMzYzMTMzMDA2NV8xNzk3ODkzMDY2OjE3OTc5Nzk0NjZfVjM)
+
+![Image](https://internal-api-drive-stream-sg.larksuite.com/space/api/box/stream/download/authcode/?code=ZmQ1NjljZjUyY2VhMjE5NDdiYzk2OGFjZTI0YjQ3MDFfNzE4YjVmNGU4MzQzZDMwZmIyMTkwMjVhZTU1NTNiODZfSUQ6NzcxOTA1NTg3MDcxMzIzNzI1OV8xNzk3ODkzMDY2OjE3OTc5Nzk0NjZfVjM)
+
+![Image](https://internal-api-drive-stream-sg.larksuite.com/space/api/box/stream/download/authcode/?code=MDdmYzQ5OWY0OTk2MTk1N2FmYWM4ZjYzOWVlMWEyODlfOGUzNjAxZGI1OGRkOWMyMjM1N2I2MDZjYWRkMDBkZTlfSUQ6NzcxOTA1ODQ1MzY5MTM3MTI3M18xNzk3ODkzMDY2OjE3OTc5Nzk0NjZfVjM)
 
 |Tên trường|Mô tả|Kiểu dữ liệu|Bắt buộc|Quy tắc/giá trị hợp lệ|
 |---|---|---|---|---|
@@ -173,9 +185,15 @@ Tài liệu mô tả chi tiết hành vi hệ thống, luồng xử lý, dữ li
 |**Luồng ngoại lệ**|**EX\-01:** Đăng nhập không thành công → hệ thống xử lý theo chính sách thử lại tương ứng với từng loại lỗi tại TAXACC\-BR\-007, mục 8\.2\.A của BRD; ghi nhận lỗi, cập nhật trạng thái và lam mới danh sách cảnh báo\.|
 |**Hậu điều kiện**|Thành công: có phiên hợp lệ\. Thất bại: chưa kết nối; lỗi được ghi nhận\.|
 |**Quy tắc nghiệp vụ**|TAXACC\-BR\-003, 004, 007, 008|
-|**Tiêu chí chấp nhận**|**AC\-01:** Admin, Agent và Kế toán viên có quyền yêu cầu đăng nhập lại tài khoản thuộc phạm vi được phép truy cập\.<br>**AC\-02:** Hệ thống mặc định sử dụng mật khẩu đã lưu để đăng nhập lại\.<br>**AC\-03:** Chỉ Admin/Agent được nhập hoặc cập nhật mật khẩu mới; Kế toán viên không được cập nhật mật khẩu\.<br>**AC\-04:** Mật khẩu đã lưu không được hiển thị hoặc trả về qua API\.<br>**AC\-05: **Hệ thống không thực hiện đăng nhập CQT nếu lần thất bại gần nhất là sai mật khẩu và chưa thực hiện đổi\.<br>**AC\-06: **Hệ thống không thực hiện đăng nhập nếu vẫn còn trong thời gian Retry\-After của lần thất bại gần nhất <br>**AC\-07:** Hệ thống chỉ xác định đăng nhập thành công khi nhận được phiên CQT hợp lệ\.<br>**AC\-08:** CAPTCHA được xử lý tự động phía server; người dùng không phải nhập CAPTCHA trên form đăng nhập lại\.<br>**AC\-09:** Chính sách thử lại được áp dụng theo từng loại lỗi tại mục 8\.2\.A của BRD; không tự động thử lại đối với lỗi sai username/mật khẩu hoặc tài khoản bị khóa\.<br>**AC\-10:** Khi đăng nhập thành công, phiên hợp lệ được cung cấp cho SYNC theo TAXACC\-FR\-010\.<br>**AC\-09:** Khi đăng nhập thất bại, hệ thống ghi nhận lỗi và cập nhật trạng thái tài khoản theo TAXACC\-BR\-004\.|
+|**Tiêu chí chấp nhận**|**AC\-01:** Admin, Agent và Kế toán viên có quyền yêu cầu đăng nhập lại tài khoản thuộc phạm vi được phép truy cập\.<br>**AC\-02:** Hệ thống mặc định sử dụng mật khẩu đã lưu để đăng nhập lại\.<br>**AC\-03:** Chỉ Admin/Agent được nhập hoặc cập nhật mật khẩu mới; Kế toán viên không được cập nhật mật khẩu\.<br>**AC\-04:** Mật khẩu đã lưu không được hiển thị hoặc trả về qua API\.<br>**AC\-05: **Hệ thống không thực hiện đăng nhập CQT nếu lần thất bại gần nhất là sai mật khẩu và chưa thực hiện đổi\.<br>**AC\-06: **Hệ thống không thực hiện đăng nhập nếu vẫn còn trong thời gian Retry\-After của lần thất bại gần nhất <br>**AC\-07:** Hệ thống chỉ xác định đăng nhập thành công khi nhận được phiên CQT hợp lệ\.<br>**AC\-08:** CAPTCHA được xử lý tự động phía server; người dùng không phải nhập CAPTCHA trên form đăng nhập lại\.<br>**AC\-09:** Chính sách thử lại được áp dụng theo từng loại lỗi tại mục 8\.2\.A của BRD; không tự động thử lại đối với lỗi sai username/mật khẩu hoặc tài khoản bị khóa\.<br>**AC\-10:** Khi đăng nhập thành công, phiên hợp lệ được cung cấp cho SYNC theo TAXACC\-FR\-010\.<br>**AC\-11:** Khi đăng nhập thất bại, hệ thống ghi nhận lỗi và cập nhật trạng thái tài khoản theo TAXACC\-BR\-004\.|
 
 ##### Đặc tả giao diện
+
+![Image](https://internal-api-drive-stream-sg.larksuite.com/space/api/box/stream/download/authcode/?code=Zjk5YjZhNmIyZjIzNzA5ODY0MTBiODA0NmZjZmVhNmZfOTE2MTkzN2JmYmRmMjI1N2YxNzRjODc2MzYyNDhmMzhfSUQ6NzcxOTA1ODkzMzc4NTY0NDc4MF8xNzk3ODkzMDY2OjE3OTc5Nzk0NjZfVjM)
+
+![Image](https://internal-api-drive-stream-sg.larksuite.com/space/api/box/stream/download/authcode/?code=OGRkMDk5NTUyMWExMDBlMzhjOTgyMTZiOTNhMzY3MmJfYmQ4Y2MxZjQxZDU5ODU1MjVmZmE5Y2RlMDEyOGU0NmFfSUQ6NzcxOTA1ODk0MzU2OTM2Njc5M18xNzk3ODkzMDY2OjE3OTc5Nzk0NjZfVjM)
+
+
 
 |Tên trường|Mô tả|Kiểu dữ liệu|Quy tắc|
 |---|---|---|---|
@@ -206,6 +224,16 @@ Tài liệu mô tả chi tiết hành vi hệ thống, luồng xử lý, dữ li
 |**Quy tắc nghiệp vụ**|TAXACC\-BR\-006\.|
 |**Tiêu chí chấp nhận**|**AC\-01:** Chỉ Admin/Agent được đăng xuất CQT\.<br>**AC\-02:** Phải xác nhận trước khi đăng xuất\.<br>**AC\-03:** Chọn Hủy không làm thay đổi dữ liệu\.<br>**AC\-04:** Không làm mất phiên đăng nhập mSMI\.<br>**AC\-05:** Sau đăng xuất, `auto_login` và **5 cờ đồng bộ** đều tắt\.<br>**AC\-06:** Dữ liệu đã đồng bộ không bị xóa; bản quyền đã dùng không hoàn lại\.<br>**AC\-07:** Cấu hình đồng bộ theo đối tượng của SYNC không bị thay đổi\.<br>**AC\-08:** Muốn đồng bộ lại, Admin/Agent kết nối lại và bật các luồng có nhu cầu \(việc bật lại có thể phát sinh job bù theo FR\-010\)\.|
 
+##### Đặc tả giao diện
+
+![Image](https://internal-api-drive-stream-sg.larksuite.com/space/api/box/stream/download/authcode/?code=ZDExNGVjZjlkZWVhMDYwNTZiOGViNjI5M2RlMGNjZGJfNzkzYjkxOGJlNzNiYTVmYmRhMzE5MWNlNTk3YzllMDRfSUQ6NzcxOTA1OTU1NTIwNzk3NDY3NF8xNzk3ODkzMDY2OjE3OTc5Nzk0NjZfVjM)
+
+![Image](https://internal-api-drive-stream-sg.larksuite.com/space/api/box/stream/download/authcode/?code=Y2E1NGEyYTdkY2U3NjQzYWQzYjhjZDc1MjdjZTNhNjFfMzU5ZjAyZmI2YmFhM2U0OWU0ZTE5MGJlOGI1YjYwYzRfSUQ6NzcxOTA1OTU5MDcwMDEwOTU3M18xNzk3ODkzMDY2OjE3OTc5Nzk0NjZfVjM)
+
+![Image](https://internal-api-drive-stream-sg.larksuite.com/space/api/box/stream/download/authcode/?code=NDEyYTMwOTRmNWFlMGI1ZjFhMThiNGNhNzBiYjEwMWZfMjhmNmQ1ODY2ZGNjNzI0OTQ4OTJjMGY0YWE2NmU4M2FfSUQ6NzcxOTA1OTYwNDY2MjkxNDgyMV8xNzk3ODkzMDY2OjE3OTc5Nzk0NjZfVjM)
+
+
+
 ---
 
 ### 2\.5\. TAXACC\-UC\-005 – Cấu hình hiển thị tài khoản CQT
@@ -230,6 +258,10 @@ Tài liệu mô tả chi tiết hành vi hệ thống, luồng xử lý, dữ li
 |**Tiêu chí chấp nhận**|**AC\-01:** Chỉ Admin/Agent cấu hình hiển thị\.<br>**AC\-02:** Không lưu nếu thiếu số thứ tự\.<br>**AC\-03:** Không lưu nếu tất cả đều bị ẩn\.<br>**AC\-04:** Thông báo xác nhận nêu rõ vẫn đồng bộ, vẫn tính bản quyền, vẫn cảnh báo\.<br>**AC\-05:** Danh sách thông thường phản ánh đúng thứ tự và ẩn/hiện\.<br>**AC\-06:** Tài khoản ẩn vẫn nằm trong danh sách mà SYNC lấy để đồng bộ nếu đủ điều kiện \(SYNC\-BR\-013, TAXACC\-BR\-005\)\.<br>**AC\-07:** Tài khoản ẩn vẫn thuộc phạm vi cảnh báo kết nối\.|
 
 ##### Đặc tả giao diện
+
+![Image](https://internal-api-drive-stream-sg.larksuite.com/space/api/box/stream/download/authcode/?code=NzlkODMxYWUzZjc4NmUyMWU3ZDdlZWE3YWU2YTVhM2RfODUxNmI2M2Q0NDg5OGE3ZjQxOGUwYzFkMGJmN2ZjYjhfSUQ6NzcxOTA2MDY3MTg5MTAwMTEwNV8xNzk3ODkzMDY2OjE3OTc5Nzk0NjZfVjM)
+
+![Image](https://internal-api-drive-stream-sg.larksuite.com/space/api/box/stream/download/authcode/?code=NmFiY2Y4NjY5NTMyZmU5MzI3NTFlNGU0YjEyODk2MzNfNjc5N2JkYzE2ZTFiOTY3YjFjYmIyNzMyZjU5YzY4OTRfSUQ6NzcxOTA2MDY2OTY2MTMxODkxNV8xNzk3ODkzMDY2OjE3OTc5Nzk0NjZfVjM)
 
 |Tên trường|Mô tả|Kiểu dữ liệu|Bắt buộc|Quy tắc|
 |---|---|---|---|---|
@@ -260,6 +292,18 @@ Tài liệu mô tả chi tiết hành vi hệ thống, luồng xử lý, dữ li
 |**Quy tắc nghiệp vụ**|TAXACC\-BR\-004, 005\.|
 |**Tiêu chí chấp nhận**|**AC\-01:** Số tài khoản mất kết nối bằng số tài khoản không có token trong phạm vi người dùng\.<br>**AC\-02:** Tài khoản mật khẩu hết hạn nằm trong danh sách cảnh báo\.<br>**AC\-03:** Tài khoản ẩn vẫn thuộc phạm vi cảnh báo\.<br>**AC\-04:** Đăng nhập thành công thì cảnh báo được cập nhật theo thông tin tài khoản\.<br>**AC\-05:** Cảnh báo suy từ dữ liệu tài khoản, không phải kiểm tra phiên CQT thời gian thực\.|
 
+##### Đặc tả giao diện
+
+![Image](https://internal-api-drive-stream-sg.larksuite.com/space/api/box/stream/download/authcode/?code=YjgwY2Y1NjAzMDE2NmMyM2FkYjhhMzY2NzlmMzliZDdfOTU2OTk0OWI5YTJhYzk0NTZiNTg2NGMyZmE0MzY3ZDZfSUQ6NzcxOTA2MzUyODY2OTMzNTMxNF8xNzk3ODkzMDY2OjE3OTc5Nzk0NjZfVjM)
+
+
+
+![Image](https://internal-api-drive-stream-sg.larksuite.com/space/api/box/stream/download/authcode/?code=Zjc5MzE0Y2NjNzRiZjVjZGVlOTFmM2MyNmM0YTI0NzJfN2ZmNzRmMzVjZDM0YWUxY2Y1ZmZjOGJkMzkwNGJiOTFfSUQ6NzcxOTA2MjMyMzI3NjY0ODE5N18xNzk3ODkzMDY2OjE3OTc5Nzk0NjZfVjM)
+
+![Image](https://internal-api-drive-stream-sg.larksuite.com/space/api/box/stream/download/authcode/?code=N2FlYWRhMjdjMjlhMGUzNTdjMDUxNjgzMDZiZjM0YjhfZjQzZTM2OWY3ZTU2MzJhZWIyNDYxZDAzOThkOGY3YTBfSUQ6NzcxOTA2MjMyNDEyODA3NTUzNl8xNzk3ODkzMDY2OjE3OTc5Nzk0NjZfVjM)
+
+
+
 ---
 
 ### 2\.8\. TAXACC\-UC\-007 – Quản trị tự đăng nhập
@@ -282,6 +326,12 @@ Tài liệu mô tả chi tiết hành vi hệ thống, luồng xử lý, dữ li
 |**Quy tắc nghiệp vụ**|TAXACC\-BR\-007|
 |**Tiêu chí chấp nhận**|**AC\-01:** Chỉ Admin truy cập được\.<br>**AC\-02:** Tắt chính sách thì hệ thống không tự đăng nhập lại; tài khoản hết phiên chuyển Chưa kết nối và job SYNC ở Chờ phiên cho đến khi người dùng đăng nhập lại\.<br>**AC\-03:** Thay đổi chính sách không đổi 5 cờ luồng của tài khoản và không đổi cấu hình của SYNC\.|
 
+##### Đặc tả giao diện
+
+![Image](https://internal-api-drive-stream-sg.larksuite.com/space/api/box/stream/download/authcode/?code=ZWZmOWE1NDNiMDgxMTU0MDljY2MyMGI3MzhhZGQwYWFfMjQwZjZiOTcyYTVhNzhiNTMxZDZhNDE0YjU3ZTJmMjFfSUQ6NzcxOTA2MzgyMzM2NTMxMjI1OV8xNzk3ODkzMDY2OjE3OTc5Nzk0NjZfVjM)
+
+
+
 ---
 
 ### 2\.9\. TAXACC\-UC\-008 – Khai báo ngày kê khai
@@ -297,7 +347,7 @@ Tài liệu mô tả chi tiết hành vi hệ thống, luồng xử lý, dữ li
 |**Mô tả**|Hiển thị cấu hình khai báo ngày kê khai mà từng tài khoản thuế đang áp dụng; tìm kiếm; xem trước cấu hình; chọn nhanh các tài khoản cùng cấu hình\.|
 |**Trigger**|Người dùng chọn Người dùng → Khai báo ngày kê khai\.|
 |**Vai trò**|Admin đơn vị/ Agent\.|
-|**Tiền điều kiện**|Đã đăng nhập mSMI; có quyền theo TAXACC\-BR\-021\.|
+|**Tiền điều kiện**|Đã đăng nhập mSMI\.|
 |**Luồng chính**|**Bước 1:** Người dùng mở menu người dùng và chọn Khai báo ngày kê khai\.<br>**Bước 2:** Hệ thống lấy các tài khoản thuế trong phạm vi quản lý\.<br>**Bước 3:** Hệ thống hiển thị bảng "Tài khoản thuế" gồm STT, MST, Tên công ty, Tên cấu hình, Tự động update, Chức năng; mỗi dòng có ô tích chọn\.<br>**Bước 4:** Người dùng thao tác: tìm kiếm, sắp xếp, xem trước, tích chọn, hoặc chuyển sang FR\-009\.|
 |**Luồng thay thế**|**AF\-01 – Tìm kiếm:** nhập vào ô lọc ở đầu cột Mã số thuế, Tên công ty hoặc Tên cấu hình → danh sách lọc theo giá trị nhập\. Cột Tự động update có ô lọc dạng tích chọn\.<br>**AF\-02 – Sắp xếp:** nhấn biểu tượng sắp xếp ở tiêu đề cột MST, Tên công ty, Tên cấu hình, Tự động update\.<br>**AF\-03 – Xem trước:** nhấn biểu tượng mắt ở một dòng → mở form chỉ đọc hiển thị cấu hình của tài khoản đó \(cờ tự động, tên cấu hình, bảng ngày kê khai theo loại hóa đơn\); chỉ có nút Đóng, các lựa chọn bị khóa\. Tài khoản chưa có cấu hình: xem trước hiển thị cấu hình mặc định\.<br>**AF\-04 – Chọn các tài khoản cùng cấu hình:** tích chọn vào tên một cấu hình → hệ thống tự tích chọn mọi tài khoản khác có cùng cấu hình\.<br>**AF\-05 – Sửa một tài khoản:** nhấn biểu tượng sửa ở tài khoản→ FR\-009 cho tài khoản đó\.<br>**AF\-06 – Khai báo nhiều tài khoản:** tích chọn nhiều tài khoản rồi nhấn Khai báo ngày kê khai → FR\-009\.|
 |**Luồng ngoại lệ**|**EX\-01:** Không có quyền → không hiển thị menu/không cho truy cập\.<br>**EX\-02:** Không tải được dữ liệu → báo lỗi và cho tải lại\.<br>**EX\-03:** Không có kết quả tìm kiếm → danh sách rỗng\.<br>**EX\-04:** Nhấn Khai báo ngày kê khai khi chưa tích chọn tài khoản → thông báo yêu cầu chọn ít nhất một tài khoản\.|
@@ -339,7 +389,21 @@ Tài liệu mô tả chi tiết hành vi hệ thống, luồng xử lý, dữ li
 |**Quy tắc nghiệp vụ**|TAXACC\-BR\-010, 011|
 |**Tiêu chí chấp nhận**|**AC\-01:** Chỉ người dùng có quyền mở được form\.<br>**AC\-02:** Xác nhận khi Lưu cho nhiều tài khoản → mọi tài khoản đã tích chọn có cùng Tên cấu hình, cờ và bảng căn cứ\.<br>**AC\-03:** Tích Tự động thêm ngày kê khai → hóa đơn đồng bộ về sau thời điểm lưu được gán ngày kê khai theo căn cứ của đúng tổ hợp loại hóa đơn/có mã/chiều\.<br>**AC\-04:** Bỏ tích → hóa đơn vẫn đồng bộ về, ngày kê khai để trống\.<br>**AC\-05:** Lưu cấu hình không làm đổi ngày kê khai của hóa đơn đã đồng bộ trước đó\.<br>**AC\-06:** Khôi phục mặc định đưa form về giá trị mặc định; không lưu nếu người dùng nhấn Đóng\.<br>**AC\-07:** Sau khi lưu, danh sách FR\-008 hiển thị Tên cấu hình và cờ mới của các tài khoản vừa lưu\.<br>**AC\-08:** Đồng bộ lại hóa đơn không đổi ngày kê khai đã gán\.<br>**AC\-09:** Lưu cấu hình ngày kê khai không phát sinh thông báo SYNC và không tạo job đồng bộ\.<br>Không xác nhận khi Lưu cho nhiều tài khoản Không lưu cấu hình, quay lại giao diện sửa thông tin cấu hình, các thông tin sửa cấu hình trước khi Xác nhận lưu vẫn còn\.|
 
-##### Đặc tả giao diện – Form "Khai báo ngày kê khai"
+##### Đặc tả giao diện 
+
+![Image](https://internal-api-drive-stream-sg.larksuite.com/space/api/box/stream/download/authcode/?code=NDMzZTk3MmM2NzQxY2MzM2VhNzJjOTM5YWIyMzVkNWRfMGQwMmU0MzY5YjAzOWJmN2U5ZDYwZWU1OWQ1ZjM1MWZfSUQ6NzcxOTA2NDgwMzYxMTg1NjY0Nl8xNzk3ODkzMDY2OjE3OTc5Nzk0NjZfVjM)
+
+![Image](https://internal-api-drive-stream-sg.larksuite.com/space/api/box/stream/download/authcode/?code=YzY4ODMxODZkZWI1N2FlNDVkODRmMjVmYzMyMWJhMTdfYjFmNjYxZjM0ZTljN2Q1NmNhYWYzODNlMDBmNjc5MTFfSUQ6NzcxOTA2NDQwNTM4NzgyNDkwNV8xNzk3ODkzMDY2OjE3OTc5Nzk0NjZfVjM)
+
+![Image](https://internal-api-drive-stream-sg.larksuite.com/space/api/box/stream/download/authcode/?code=OWZlMGZiZmNiZTdlOWRjYWM3ODI2NTg1M2MxMjEzZmFfY2FlODRkMTlkNmM4YmQxNjUyODNjZDk2NGMzYTk3NDdfSUQ6NzcxOTA2NTAzNDU0MTgxMzUyMl8xNzk3ODkzMDY2OjE3OTc5Nzk0NjZfVjM)
+
+![Image](https://internal-api-drive-stream-sg.larksuite.com/space/api/box/stream/download/authcode/?code=NjBjYTViNjQ0NzhhN2E3YzAyM2QxNzBhODhhNDgyZWNfYTQwYmY4OWJkNzljYmEwYWYwNjY2NWVmYjgzZjc2OWFfSUQ6NzcxOTA2NTE2MjU1MTk1NTIwOV8xNzk3ODkzMDY2OjE3OTc5Nzk0NjZfVjM)
+
+![Image](https://internal-api-drive-stream-sg.larksuite.com/space/api/box/stream/download/authcode/?code=MjhlMjJjZDc2MDAwODQ3MzA0N2IzYWUxYjI0Nzc1MWJfNzU3NzEwN2JiMjc5MTc3OTQ1N2MzMmUzYmI3ZGExMzJfSUQ6NzcxOTA2NTI0MzkwODg4NjI5MF8xNzk3ODkzMDY2OjE3OTc5Nzk0NjZfVjM)
+
+
+
+![Image](https://internal-api-drive-stream-sg.larksuite.com/space/api/box/stream/download/authcode/?code=ZjFiZTc0MThlYWY5NWI3NTUyZGNmOGZhMzY5MGU3MmVfYThjYTc0YTVjM2Q4YTM2ZDYzM2MwYWNlMzFjNzk5NThfSUQ6NzcxOTA2NDQwOTkzNDU2NTEyNV8xNzk3ODkzMDY2OjE3OTc5Nzk0NjZfVjM)
 
 |Tên trường|Mô tả|Kiểu dữ liệu|Bắt buộc|Quy tắc/giá trị hợp lệ|
 |---|---|---|---|---|
