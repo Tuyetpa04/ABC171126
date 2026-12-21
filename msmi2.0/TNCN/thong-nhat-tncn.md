@@ -29,8 +29,8 @@
 - ~~7. Ai xử lý yêu cầu bổ sung XML/tài liệu còn thiếu?~~
   - **Đã thống nhất:** TNCN xác định nhu cầu nghiệp vụ và khởi tạo yêu cầu bổ sung XML/tài liệu. SYNC tiếp nhận và thực thi yêu cầu thông qua pipeline TNCN, quản lý job, tiến độ và kết quả. SYNC ghi tài nguyên nguồn lấy được từ CQT vào Kho chứng từ theo nguyên tắc đã thống nhất ở mục 6. TNCN tiếp nhận kết quả để cập nhật trạng thái tài nguyên và hiển thị cho người dùng.
 
-- **8. TAXACC cung cấp phiên đăng nhập và cấu hình luồng cho SYNC như thế nào khi áp dụng TNCN?**
-  - Trạng thái: Nguyên tắc trách nhiệm đã thống nhất ở mục 1; hợp đồng dữ liệu, sự kiện và xử lý lỗi chưa thống nhất.
+- ~~8. TAXACC cung cấp phiên đăng nhập và cấu hình luồng cho SYNC như thế nào khi áp dụng TNCN?~~
+  - **Đã thống nhất:** TAXACC là nguồn cung cấp thông tin phiên đăng nhập CQT hợp lệ và cấu hình luồng TNCN cho SYNC. SYNC lấy thông tin phiên và cấu hình từ TAXACC để thực thi pipeline TNCN; không tự quản lý thông tin xác thực tài khoản CQT. Khi cấu hình luồng thay đổi, TAXACC thông báo cho SYNC để xử lý theo cấu hình mới. Khi phiên đăng nhập hết hạn hoặc không hợp lệ, SYNC xử lý job theo cơ chế chờ phiên đã định nghĩa trong SYNC; TAXACC chịu trách nhiệm đăng nhập lại và cung cấp phiên hợp lệ.
 
 **Kết quả cần có:** Thống nhất ranh giới trách nhiệm TAXACC – SYNC – TNCN trước khi sửa chi tiết các luồng.
 
