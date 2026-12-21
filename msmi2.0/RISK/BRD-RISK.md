@@ -207,7 +207,7 @@ Mục này liệt kê các Use Case và yêu cầu chức năng thuộc RISK. RI
 |5|Hóa đơn đã bị điều chỉnh|Có|
 |6|Hóa đơn đã bị hủy|Có|
 
-### 8\\.2 Bảng mã **tình trạng người nộp thuế**
+### 8.2 Bảng mã **tình trạng người nộp thuế**
 
 | Mã | Nhãn | Phân loại cảnh báo |
 |---|---|---|
