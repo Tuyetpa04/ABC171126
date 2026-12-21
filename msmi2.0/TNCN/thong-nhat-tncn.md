@@ -26,8 +26,8 @@
 - ~~6. Ai sở hữu và ghi dữ liệu vào Kho chứng từ?~~
   - **Đã thống nhất:** SYNC ghi dữ liệu nguồn lấy từ CQT vào Kho chứng từ theo phạm vi được phân quyền. TNCN quản lý dữ liệu nghiệp vụ do TNCN tạo ra hoặc người dùng tải lên. Khi đồng bộ lại, SYNC không được ghi đè dữ liệu do người dùng tạo/tải lên.
 
-- **7. Ai xử lý yêu cầu bổ sung XML/tài liệu còn thiếu?**
-  - Trạng thái: Chưa thống nhất.
+- ~~7. Ai xử lý yêu cầu bổ sung XML/tài liệu còn thiếu?~~
+  - **Đã thống nhất:** TNCN xác định nhu cầu nghiệp vụ và khởi tạo yêu cầu bổ sung XML/tài liệu. SYNC tiếp nhận và thực thi yêu cầu thông qua pipeline TNCN, quản lý job, tiến độ và kết quả. SYNC ghi tài nguyên nguồn lấy được từ CQT vào Kho chứng từ theo nguyên tắc đã thống nhất ở mục 6. TNCN tiếp nhận kết quả để cập nhật trạng thái tài nguyên và hiển thị cho người dùng.
 
 - **8. TAXACC cung cấp phiên đăng nhập và cấu hình luồng cho SYNC như thế nào khi áp dụng TNCN?**
   - Trạng thái: Nguyên tắc trách nhiệm đã thống nhất ở mục 1; hợp đồng dữ liệu, sự kiện và xử lý lỗi chưa thống nhất.
