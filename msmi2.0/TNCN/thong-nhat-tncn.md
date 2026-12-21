@@ -23,8 +23,8 @@
 - ~~5. Ai quản lý lịch sử, trạng thái và tiến độ đồng bộ TNCN?~~
   - **Đã thống nhất:** SYNC quản lý trạng thái và tiến độ xử lý job/chunk; TNCN tiếp nhận kết quả từ SYNC để hiển thị và phục vụ nghiệp vụ. Lịch sử đồng bộ kỹ thuật thuộc SYNC. TNCN không có lịch sử thao tác nghiệp vụ của người dùng.
 
-- **6. Ai sở hữu và ghi dữ liệu vào Kho chứng từ?**
-  - Trạng thái: Chưa thống nhất ranh giới giữa dữ liệu nguồn từ CQT và dữ liệu do người dùng tạo/tải lên.
+- ~~6. Ai sở hữu và ghi dữ liệu vào Kho chứng từ?~~
+  - **Đã thống nhất:** SYNC ghi dữ liệu nguồn lấy từ CQT vào Kho chứng từ theo phạm vi được phân quyền. TNCN quản lý dữ liệu nghiệp vụ do TNCN tạo ra hoặc người dùng tải lên. Khi đồng bộ lại, SYNC không được ghi đè dữ liệu do người dùng tạo/tải lên.
 
 - **7. Ai xử lý yêu cầu bổ sung XML/tài liệu còn thiếu?**
   - Trạng thái: Chưa thống nhất.
