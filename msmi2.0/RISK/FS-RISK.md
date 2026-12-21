@@ -77,16 +77,16 @@ Bao gồm 9 chức năng thuộc ba use case:
 |---|---|
 |**Mã chức năng**|RISK-FR-001 (RISK-UC-001)|
 |**Tên chức năng**|Kiểm tra tình trạng pháp lý MST người bán|
-|**Mô tả ngắn**|Tra cứu tình trạng MST người bán trên hóa đơn mua vào và xác định các mã tình trạng NNT bất thường.|
+|**Mô tả ngắn**|Tra cứu tình trạng MST người bán trên hóa đơn mua vào; lưu thông tin tình trạng NNT để hiển thị nội dung và màu sắc tương ứng theo RISK-BR-004 và Phụ lục 4.2. Việc xác định vi phạm theo mốc thời gian pháp lý thực hiện riêng theo RISK-FR-002.|
 |**Trigger**|Hóa đơn mua vào đồng bộ thành công hoặc đến lịch kiểm tra định kỳ của hệ thống.|
 |**Pre-conditions**|Hóa đơn mua vào đã đồng bộ về hệ thống.|
-|**Luồng chính**|**Bước 1:** Hệ thống lấy MST người bán từ hóa đơn mua vào.<br>**Bước 2:** Hệ thống tra cứu tình trạng pháp lý của MST người bán từ nguồn dữ liệu tương ứng.<br>**Bước 3:** Khi tra cứu thành công, hệ thống đối chiếu mã tình trạng NNT với Phụ lục 4.2.<br>**Bước 4:** Nếu mã tình trạng là 01, 02, 03, 05, 06, 07 hoặc 09, hệ thống ghi nhận vi phạm và nhãn tình trạng tương ứng. Nếu mã tình trạng là 00 hoặc 04, hệ thống xác định tình trạng NNT hợp lệ và không ghi nhận vi phạm theo tiêu chí này.<br>**Bước 5:** Nếu không đủ dữ liệu để kết luận, hệ thống ghi nhận lý do cụ thể và bỏ qua phần kiểm tra phụ thuộc dữ liệu đó.<br>|
+|**Luồng chính**|**Bước 1:** Hệ thống lấy MST người bán từ hóa đơn mua vào.<br>**Bước 2:** Hệ thống tra cứu tình trạng pháp lý của MST người bán từ nguồn dữ liệu tương ứng.<br>**Bước 3:** Khi tra cứu thành công, hệ thống xác định nội dung tình trạng NNT và màu sắc hiển thị tương ứng theo mã trạng thái tại Phụ lục 4.2. Tất cả mã trạng thái được quy định tại Phụ lục 4.2 đều được hỗ trợ hiển thị; mã trạng thái không hiển thị trên giao diện.<br>**Bước 4:** Hệ thống lưu thông tin tình trạng NNT để hiển thị trên màn Tra cứu MST/CCCD và chi tiết hóa đơn. Việc thay đổi tình trạng MST chỉ làm thay đổi nội dung và màu sắc hiển thị, không tự ghi nhận vi phạm và không làm thay đổi kết quả kiểm tra rủi ro tổng thể. Việc xác định vi phạm theo ngày lập hóa đơn và các mốc thời gian pháp lý được thực hiện riêng theo RISK-FR-002.<br>**Bước 5:** Nếu không đủ dữ liệu để kết luận, hệ thống ghi nhận lý do cụ thể và bỏ qua phần kiểm tra phụ thuộc dữ liệu đó.<br>|
 |**Luồng thay thế**|Không có luồng thay thế được xác định trong BRD-RISK.|
 |**Luồng ngoại lệ**|**EX-01:** Truy vấn nguồn dữ liệu tình trạng MST thất bại: hệ thống ghi nhận lỗi/thiếu dữ liệu và đưa tiêu chí vào cơ chế retry. Khi retry thành công, hệ thống cập nhật kết quả tiêu chí và đánh giá lại kết quả tổng thể theo RISK-FR-007. Số lần và khoảng thời gian retry không được quy định.|
 |**Post-conditions**|Kết quả tiêu chí được ghi nhận để RISK-FR-007 tổng hợp.|
 |**Phản hồi hệ thống**|Kết quả tiêu chí; nội dung vi phạm hoặc lý do truy vấn chưa thành công (nếu có).|
 |**Quy tắc nghiệp vụ**|RISK-BR-001, RISK-BR-003, RISK-BR-004, RISK-BR-010|
-|**Tiêu chí chấp nhận (AC)**|**AC-01:** Hệ thống chỉ kiểm tra MST người bán của hóa đơn mua vào.<br>**AC-02:** MST có mã tình trạng 01, 02, 03, 05, 06, 07 hoặc 09 thì ghi nhận vi phạm theo nhãn tương ứng tại Phụ lục 4.2; mã 00 hoặc 04 được xác định là tình trạng NNT hợp lệ và không phát sinh vi phạm theo tiêu chí này.<br>**AC-03:** Khi không đủ dữ liệu để kết luận, hệ thống ghi nhận lý do cụ thể và tiếp tục các tiêu chí khác.<br>**AC-04:** Khi truy vấn nguồn dữ liệu thất bại, hệ thống ghi nhận lỗi và áp dụng cơ chế retry; khi retry thành công, cập nhật kết quả tiêu chí và đánh giá lại kết quả tổng thể.|
+|**Tiêu chí chấp nhận (AC)**|**AC-01:** Hệ thống chỉ kiểm tra MST người bán của hóa đơn mua vào.<br>**AC-02:** Với mọi mã trạng thái được liệt kê tại Phụ lục 4.2, hệ thống lưu và hiển thị nội dung tình trạng NNT tương ứng; không hiển thị mã trạng thái trên giao diện. Màu sắc hiển thị tuân theo Phụ lục 4.2. Bản thân tình trạng MST không làm phát sinh vi phạm hoặc thay đổi kết quả kiểm tra rủi ro tổng thể.<br>**AC-03:** Khi không đủ dữ liệu để kết luận, hệ thống ghi nhận lý do cụ thể và tiếp tục các tiêu chí khác.<br>**AC-04:** Khi truy vấn nguồn dữ liệu thất bại, hệ thống ghi nhận lỗi và áp dụng cơ chế retry; khi retry thành công, cập nhật kết quả tiêu chí và đánh giá lại kết quả tổng thể.|
 
 ## RISK-FR-002: Kiểm tra ngày lập hóa đơn với thời gian hoạt động của MST người bán
 
@@ -220,7 +220,7 @@ Bao gồm 9 chức năng thuộc ba use case:
 |**Post-conditions**|Màn hình hiển thị kết quả của lần tra cứu vừa thực hiện. Xuất Excel không làm thay đổi dữ liệu đã lưu. Tra cứu không làm thay đổi kết quả kiểm tra rủi ro trên hóa đơn.|
 |**Phản hồi hệ thống**|Kết quả tra cứu được hiển thị trên màn hình. Trường hợp mã không tìm thấy thông tin, hệ thống hiển thị “Không tìm thấy thông tin” tại cột “Tình trạng”. Trường hợp lỗi kỹ thuật hoặc dịch vụ tra cứu không phản hồi, hệ thống hiển thị thông báo “Tra cứu thất bại, vui lòng thử lại”.|
 |**Quy tắc nghiệp vụ**|RISK-BR-011|
-|**Tiêu chí chấp nhận (AC)**|**AC-01:** Người dùng chọn tra cứu theo MST hoặc CMND/CCCD, nhập một mã hợp lệ và chọn Tìm kiếm thì hệ thống hiển thị kết quả tương ứng.<br>**AC-02:** Người dùng tra cứu nhiều mã bằng file Excel và khai báo đúng cột/dòng chứa dữ liệu thì hệ thống bỏ qua dòng trống, loại bỏ mã trùng trước khi tra cứu và trả kết quả cho từng giá trị duy nhất còn lại.<br>**AC-03:** File Excel không có dữ liệu hoặc phạm vi được chọn không có dữ liệu thì hệ thống thông báo “Không tìm thấy dữ liệu”, không thực hiện tra cứu, không đóng form tải Excel lên và không xóa file/thông tin người dùng đã nhập.<br>**AC-04:** Có ít nhất một dòng kết quả thì hệ thống xuất toàn bộ các dòng đang hiển thị, bao gồm cả dòng không tìm thấy thông tin hoặc mã không hợp lệ (nếu có), và giữ nguyên thứ tự.<br>**AC-05:** Khi tra cứu một hoặc nhiều mã, giá trị có dữ liệu nhưng không tìm thấy thông tin trên nguồn tra cứu, kể cả giá trị không đúng định dạng MST/CCCD/CMND, vẫn được giữ lại thành dòng kết quả và hiển thị “Không tìm thấy thông tin” tại cột “Tình trạng”.<br>**AC-06:** Tra cứu và xuất Excel không làm thay đổi kết quả kiểm tra rủi ro của hóa đơn.<br>**AC-07:** Trên màn hình Tra cứu MST/CCCD, hệ thống hiển thị màu tình trạng người nộp thuế theo bảng mã tình trạng người nộp thuế tại Phụ lục 4.2 của FS-RISK (đối chiếu nội dung tương ứng với Phụ lục 8.2 của BRD-RISK) và quy tắc RISK-BR-004.|
+|**Tiêu chí chấp nhận (AC)**|**AC-01:** Người dùng chọn tra cứu theo MST hoặc CMND/CCCD, nhập một mã hợp lệ và chọn Tìm kiếm thì hệ thống hiển thị kết quả tương ứng.<br>**AC-02:** Người dùng tra cứu nhiều mã bằng file Excel và khai báo đúng cột/dòng chứa dữ liệu thì hệ thống bỏ qua dòng trống, loại bỏ mã trùng trước khi tra cứu và trả kết quả cho từng giá trị duy nhất còn lại.<br>**AC-03:** File Excel không có dữ liệu hoặc phạm vi được chọn không có dữ liệu thì hệ thống thông báo “Không tìm thấy dữ liệu”, không thực hiện tra cứu, không đóng form tải Excel lên và không xóa file/thông tin người dùng đã nhập.<br>**AC-04:** Có ít nhất một dòng kết quả thì hệ thống xuất toàn bộ các dòng đang hiển thị, bao gồm cả dòng không tìm thấy thông tin hoặc mã không hợp lệ (nếu có), và giữ nguyên thứ tự.<br>**AC-05:** Khi tra cứu một hoặc nhiều mã, giá trị có dữ liệu nhưng không tìm thấy thông tin trên nguồn tra cứu, kể cả giá trị không đúng định dạng MST/CCCD/CMND, vẫn được giữ lại thành dòng kết quả và hiển thị “Không tìm thấy thông tin” tại cột “Tình trạng”.<br>**AC-06:** Tra cứu và xuất Excel không làm thay đổi kết quả kiểm tra rủi ro của hóa đơn.<br>**AC-07:** Trên màn hình Tra cứu MST/CCCD, hệ thống chỉ hiển thị nội dung tình trạng NNT, không hiển thị mã trạng thái MST; màu sắc hiển thị theo Phụ lục 4.2 và RISK-BR-004. Quy tắc hiển thị nội dung và màu sắc tình trạng NNT cũng được áp dụng tại chi tiết hóa đơn.|
 
 ## RISK-FR-009: Tiếp nhận sự kiện và kích hoạt kiểm tra rủi ro
 
@@ -265,20 +265,22 @@ Bao gồm 9 chức năng thuộc ba use case:
 |5|Hóa đơn đã bị điều chỉnh|Có|
 |6|Hóa đơn đã bị hủy|Có|
 
-## 4.2. Bảng mã tình trạng người nộp thuế
+## 4.2. Bảng mã, nội dung và màu sắc hiển thị tình trạng người nộp thuế
 
-| Mã | Nhãn | Phân loại cảnh báo |
+| Mã | Nội dung tình trạng NNT | Màu sắc hiển thị |
 |---|---|---|
-| 00 | NNT đang hoạt động (đã được cấp GCN ĐKT) | Không cảnh báo |
-| 01 | NNT ngừng hoạt động và đã đóng MST | Cảnh báo thông tin |
-| 02 | NNT đã chuyển cơ quan thuế quản lý | Không cảnh báo |
-| 03 | NNT ngừng hoạt động nhưng chưa hoàn thành thủ tục đóng MST | Cảnh báo thông tin |
-| 04 | NNT đang hoạt động (được cấp thông báo MST) | Không cảnh báo |
-| 05 | NNT tạm nghỉ kinh doanh có thời hạn | Cảnh báo thông tin |
-| 06 | NNT không hoạt động tại địa chỉ đã đăng ký | Cảnh báo thông tin |
-| 07 | NNT chờ làm thủ tục phá sản | Cảnh báo thông tin |
-| 09 | NNT chờ xác minh tình trạng hoạt động tại địa chỉ đã đăng ký | Cảnh báo thông tin |
-| 10 | Mã số thuế chờ cập nhật thông tin số định danh cá nhân | Không cảnh báo |
+| 00 | NNT đang hoạt động (đã được cấp GCN ĐKT) | Xanh lá |
+| 01 | NNT ngừng hoạt động và đã đóng MST | Đỏ |
+| 02 | NNT đã chuyển cơ quan thuế quản lý | Vàng |
+| 03 | NNT ngừng hoạt động nhưng chưa hoàn thành thủ tục đóng MST | Đỏ |
+| 04 | NNT đang hoạt động (được cấp thông báo MST) | Vàng |
+| 05 | NNT tạm nghỉ kinh doanh có thời hạn | Cam |
+| 06 | NNT không hoạt động tại địa chỉ đã đăng ký | Đỏ |
+| 07 | NNT chờ làm thủ tục phá sản | Đỏ |
+| 09 | NNT chờ xác minh tình trạng hoạt động tại địa chỉ đã đăng ký | Vàng |
+| 10 | Mã số thuế chờ cập nhật thông tin số định danh cá nhân | Vàng |
+
+Mã trạng thái MST chỉ dùng để xác định nội dung và màu sắc tương ứng; không hiển thị mã trên giao diện.
 
 ## 4.3. Bảng nội dung chi tiết cảnh báo và vi phạm
 
