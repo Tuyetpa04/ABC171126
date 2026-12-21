@@ -50,7 +50,7 @@ Tài liệu mô tả chi tiết hành vi hệ thống, luồng xử lý, dữ li
 |BRD\-SYNC, FS\-SYNC|Nơi tiếp nhận phần đồng bộ; API và event tích hợp \(FS\-SYNC mục 4\.3\)|
 |BRD/FS\-INVOIC|Kê khai \(BR\-002, BR\-010, BR\-011, FR\-006\), điểm tiêu thụ cấu hình ngày kê khai|
 |HDSD "Khai báo ngày kê khai" \(docx\)|Nguồn FR\-008, FR\-009 \(hiện trạng v1\)|
-|FE as\-is `frontend-mSMI-docs-as-is`|Màn hình tài khoản\. Màn khai báo ngày kê khai chưa có tài liệu as\-is \(Q\-20\)|
+|FE as\-is `frontend-mSMI-docs-as-is`|Màn hình tài khoản\|
 |HDSD mSMI v1|Kết nối cơ quan thuế|
 
 ### 1\.4\. Thuật ngữ và từ viết tắt
