@@ -267,17 +267,18 @@ Bao gồm 9 chức năng thuộc ba use case:
 
 ## 4.2. Bảng mã tình trạng người nộp thuế
 
-|Mã|Nhãn|Bất thường (RISK-BR-004)|
+| Mã | Nhãn | Phân loại cảnh báo |
 |---|---|---|
-|00|NNT đang hoạt động (đã được cấp GCN ĐKT)|Không|
-|01|NNT ngừng hoạt động và đã đóng MST|Có|
-|02|NNT đã chuyển cơ quan thuế quản lý|Có|
-|03|NNT ngừng hoạt động nhưng chưa hoàn thành thủ tục đóng MST|Có|
-|04|NNT đang hoạt động (được cấp thông báo MST)|Không|
-|05|NNT tạm nghỉ kinh doanh có thời hạn|Có|
-|06|NNT không hoạt động tại địa chỉ đã đăng ký|Có|
-|07|NNT chờ làm thủ tục phá sản|Có|
-|09|NNT chờ xác minh tình trạng hoạt động tại địa chỉ đã đăng ký|Có|
+| 00 | NNT đang hoạt động (đã được cấp GCN ĐKT) | Không cảnh báo |
+| 01 | NNT ngừng hoạt động và đã đóng MST | Cảnh báo thông tin |
+| 02 | NNT đã chuyển cơ quan thuế quản lý | Không cảnh báo |
+| 03 | NNT ngừng hoạt động nhưng chưa hoàn thành thủ tục đóng MST | Cảnh báo thông tin |
+| 04 | NNT đang hoạt động (được cấp thông báo MST) | Không cảnh báo |
+| 05 | NNT tạm nghỉ kinh doanh có thời hạn | Cảnh báo thông tin |
+| 06 | NNT không hoạt động tại địa chỉ đã đăng ký | Cảnh báo thông tin |
+| 07 | NNT chờ làm thủ tục phá sản | Cảnh báo thông tin |
+| 09 | NNT chờ xác minh tình trạng hoạt động tại địa chỉ đã đăng ký | Cảnh báo thông tin |
+| 10 | Mã số thuế chờ cập nhật thông tin số định danh cá nhân | Không cảnh báo |
 
 ## 4.3. Bảng nội dung chi tiết cảnh báo và vi phạm
 
