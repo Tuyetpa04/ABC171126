@@ -12,21 +12,21 @@ UC mô tả mục tiêu của tác nhân và tương tác với INVOIC để đ�
 
 ## 2. Danh sách Ca sử dụng
 
-| UC ID | Tên | Tác nhân | Kết quả mong muốn | FR |
-|---|---|---|---|---|
-| INVOIC-UC-001 | Tra cứu và lọc danh sách hóa đơn | ACT-001, ACT-002, ACT-003 | Tìm hóa đơn theo chiều, tài khoản và điều kiện lọc | FR-001 |
-| INVOIC-UC-002 | Xem chi tiết bản thể hiện hóa đơn | ACT-001, ACT-002, ACT-003 | Xem bản thể hiện và thông tin kiểm tra | FR-002 |
-| INVOIC-UC-003 | Xem XML gốc | ACT-001, ACT-002, ACT-003 | Xem XML ở chế độ chỉ đọc | FR-003 |
-| INVOIC-UC-004 | Tải hóa đơn đơn lẻ và hàng loạt | ACT-001, ACT-002, ACT-003 | Tải XML/PDF của hóa đơn được chọn | FR-004 |
-| INVOIC-UC-005 | Gán nhãn hóa đơn | ACT-001, ACT-002, ACT-003 | Phân loại một/nhiều hóa đơn | FR-005 |
-| INVOIC-UC-006 | Gán/Hủy ngày kê khai | ACT-001, ACT-002, ACT-003 | Ghi nhận hoặc hủy ngày kê khai | FR-006 |
-| INVOIC-UC-007 | Quản lý tệp đính kèm chứng từ | ACT-001, ACT-002, ACT-003 | Quản lý tệp chứng từ gắn với hóa đơn | FR-007 |
-| INVOIC-UC-008 | Ghi chú nội bộ | ACT-001, ACT-002, ACT-003 | Lưu hoặc gỡ ghi chú | FR-008 |
-| INVOIC-UC-009 | In một hoặc nhiều hóa đơn | ACT-001, ACT-002, ACT-003 | In bản thể hiện hóa đơn | FR-009 |
-| INVOIC-UC-010 | Quản lý danh mục nhãn | ACT-001, ACT-002, ACT-003 | Quản lý nhãn phân loại | FR-010 |
-| INVOIC-UC-011 | Ẩn/Hiện cảnh báo | ACT-001, ACT-002, ACT-003 | Ẩn cảnh báo đã xác minh hoặc yêu cầu đánh giá lại | FR-011 |
-| INVOIC-UC-012 | Xem thông tin liên quan của hóa đơn | ACT-001, ACT-002, ACT-003 | Xem nhanh 04/SS và hóa đơn liên quan | FR-012 |
-| INVOIC-UC-013 | Đồng bộ hóa đơn ngay | ACT-001, ACT-003, ACT-004 | Gửi yêu cầu SYNC và theo dõi kết quả | FR-013 |
+| UC ID | Tên | Tác nhân | Kết quả mong muốn | BR liên quan | FR liên quan |
+|---|---|---|---|---|---|
+| INVOIC-UC-001 | Tra cứu và lọc danh sách hóa đơn | ACT-001, ACT-002, ACT-003 | Tìm hóa đơn theo chiều, tài khoản và điều kiện lọc | BR-002, BR-003, BR-004, BR-018, BR-022 | INVOIC-FR-001 |
+| INVOIC-UC-002 | Xem chi tiết bản thể hiện hóa đơn | ACT-001, ACT-002, ACT-003 | Xem bản thể hiện và thông tin kiểm tra | BR-005, BR-015, BR-016, BR-020, BR-022 | INVOIC-FR-002 |
+| INVOIC-UC-003 | Xem XML gốc | ACT-001, ACT-002, ACT-003 | Xem XML ở chế độ chỉ đọc | BR-005, BR-006, BR-020 | INVOIC-FR-003 |
+| INVOIC-UC-004 | Tải hóa đơn đơn lẻ và hàng loạt | ACT-001, ACT-002, ACT-003 | Tải XML/PDF của hóa đơn được chọn | BR-005, BR-006, BR-007, BR-020 | INVOIC-FR-004 |
+| INVOIC-UC-005 | Gán nhãn hóa đơn | ACT-001, ACT-002, ACT-003 | Phân loại một/nhiều hóa đơn | BR-003, BR-013, BR-014 | INVOIC-FR-005 |
+| INVOIC-UC-006 | Gán/Hủy ngày kê khai | ACT-001, ACT-002, ACT-003 | Ghi nhận hoặc hủy ngày kê khai | BR-009, BR-010 | INVOIC-FR-006 |
+| INVOIC-UC-007 | Quản lý tệp đính kèm chứng từ | ACT-001, ACT-002, ACT-003 | Quản lý tệp chứng từ gắn với hóa đơn | BR-003, BR-011, BR-015 | INVOIC-FR-007 |
+| INVOIC-UC-008 | Ghi chú nội bộ | ACT-001, ACT-002, ACT-003 | Lưu hoặc gỡ ghi chú | BR-003, BR-012 | INVOIC-FR-008 |
+| INVOIC-UC-009 | In một hoặc nhiều hóa đơn | ACT-001, ACT-002, ACT-003 | In bản thể hiện hóa đơn | BR-005, BR-008, BR-016, BR-020 | INVOIC-FR-009 |
+| INVOIC-UC-010 | Quản lý danh mục nhãn | ACT-001, ACT-002, ACT-003 | Quản lý nhãn phân loại | BR-013, BR-014 | INVOIC-FR-010 |
+| INVOIC-UC-011 | Ẩn/Hiện cảnh báo | ACT-001, ACT-002, ACT-003 | Ẩn hoặc hiện cảnh báo theo kết quả đánh giá hiện có | BR-003, BR-017, BR-021, BR-022 | INVOIC-FR-011 |
+| INVOIC-UC-012 | Xem thông tin liên quan của hóa đơn | ACT-001, ACT-002, ACT-003 | Xem nhanh 04/SS và hóa đơn liên quan | BR-022, BR-023 | INVOIC-FR-012 |
+| INVOIC-UC-013 | Đồng bộ hóa đơn ngay | ACT-001, ACT-003, ACT-004 | Gửi yêu cầu SYNC và theo dõi kết quả | BR-003, BR-019, BR-020, BR-021 | INVOIC-FR-013 |
 
 ## 3. Đặc tả chi tiết Ca sử dụng
 
