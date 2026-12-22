@@ -108,6 +108,7 @@
 * **Action:**
   1. **Chia khoảng ngày đồng bộ:**
      1. **Kiểm tra khoảng thời gian:** SYNC xác định chênh lệch giữa ngày kết thúc và ngày bắt đầu theo hai tham số `le` và `ge`:
+
         [
         \Delta t = Date(le) - Date(ge)
         ]
