@@ -106,16 +106,17 @@
 * **Condition:** Khi SYNC tiếp nhận yêu cầu đồng bộ dữ liệu có phạm vi thời gian xác định bởi tham số `ge` và `le`.
 
 * **Action:**
-  1. **Kiểm tra khoảng thời gian:** SYNC xác định chênh lệch giữa ngày kết thúc và ngày bắt đầu theo hai tham số `le` và `ge`:
-     [
-     \Delta t = Date(le) - Date(ge)
-     ]
-  2. **Tra cứu trong phạm vi không quá 31 ngày:** Nếu `Δt ≤ 31 ngày`, SYNC gửi một request tra cứu với nguyên giá trị `ge` và `le` của yêu cầu, không chia chunk.
-  3. **Chia chunk khi phạm vi vượt quá 31 ngày:** Nếu `Δt > 31 ngày`, SYNC chia khoảng thời gian thành chuỗi chunk liên tiếp, không chồng lấn và không bỏ sót ngày nào: `[ge₁, le₁], [ge₂, le₂], …, [geₙ, leₙ]`. Mỗi chunk có khoảng thời gian tối đa 31 ngày; chunk đầu bắt đầu tại `ge`, chunk cuối kết thúc tại `le`.
-  4. **Thực hiện tuần tự và giãn cách request:** SYNC gửi request theo thứ tự thời gian, lần lượt từng chunk. Giữa hai request chunk liên tiếp, SYNC chờ một khoảng ngẫu nhiên từ 1,5 đến 3 giây trước khi gửi request tiếp theo.
-  5. **Xử lý kết quả từng chunk:** SYNC ghi nhận độc lập kết quả từng chunk ngay khi hoàn tất. Nếu một chunk lỗi, SYNC ghi nhận lỗi của chunk đó và tiếp tục xử lý các chunk tiếp theo, không làm mất kết quả của các chunk đã thành công. Việc tiếp tục chỉ áp dụng khi lỗi không thuộc trường hợp buộc dừng job theo chính sách lỗi tại SYNC-BR-012.
-  6. **Cập nhật checkpoint:** Checkpoint đồng bộ tự động chỉ được cập nhật qua các chunk thành công liên tục cuối cùng, không vượt qua chunk lỗi hoặc khoảng dữ liệu chưa hoàn tất. Đồng bộ thủ công không cập nhật `last_sync_date`.
-  7. **Mốc đồng bộ tự động và quét lùi:** Lần tự động đầu tiên lấy mốc từ ngày bắt đầu luồng do TAXACC cấu hình; các lần sau tiếp tục theo checkpoint tương ứng tài khoản, luồng và pha. Các lần tự động áp dụng cửa sổ quét lùi do Admin SYNC cấu hình theo đối tượng để nhận diện dữ liệu cập nhật muộn, điều chỉnh, hủy hoặc thay thế.
+  1. **Chia khoảng ngày đồng bộ:**
+     1. **Kiểm tra khoảng thời gian:** SYNC xác định chênh lệch giữa ngày kết thúc và ngày bắt đầu theo hai tham số `le` và `ge`:
+        [
+        \Delta t = Date(le) - Date(ge)
+        ]
+     2. **Tra cứu trong phạm vi không quá 31 ngày:** Nếu `Δt ≤ 31 ngày`, SYNC gửi một request tra cứu với nguyên giá trị `ge` và `le` của yêu cầu, không chia chunk.
+     3. **Chia chunk khi phạm vi vượt quá 31 ngày:** Nếu `Δt > 31 ngày`, SYNC chia khoảng thời gian thành chuỗi chunk liên tiếp, không chồng lấn và không bỏ sót ngày nào: `[ge₁, le₁], [ge₂, le₂], …, [geₙ, leₙ]`. Mỗi chunk có khoảng thời gian tối đa 31 ngày; chunk đầu bắt đầu tại `ge`, chunk cuối kết thúc tại `le`.
+     4. **Thực hiện tuần tự và giãn cách request:** SYNC gửi request theo thứ tự thời gian, lần lượt từng chunk. Giữa hai request chunk liên tiếp, SYNC chờ một khoảng ngẫu nhiên từ 1,5 đến 3 giây trước khi gửi request tiếp theo.
+  2. **Xử lý kết quả từng chunk:** SYNC ghi nhận độc lập kết quả từng chunk ngay khi hoàn tất. Nếu một chunk lỗi, SYNC ghi nhận lỗi của chunk đó và tiếp tục xử lý các chunk tiếp theo, không làm mất kết quả của các chunk đã thành công. Việc tiếp tục chỉ áp dụng khi lỗi không thuộc trường hợp buộc dừng job theo chính sách lỗi tại SYNC-BR-012.
+  3. **Cập nhật checkpoint:** Checkpoint đồng bộ tự động chỉ được cập nhật qua các chunk thành công liên tục cuối cùng, không vượt qua chunk lỗi hoặc khoảng dữ liệu chưa hoàn tất. Đồng bộ thủ công không cập nhật `last_sync_date`.
+  4. **Mốc đồng bộ tự động và quét lùi:** Lần tự động đầu tiên lấy mốc từ ngày bắt đầu luồng do TAXACC cấu hình; các lần sau tiếp tục theo checkpoint tương ứng tài khoản, luồng và pha. Các lần tự động áp dụng cửa sổ quét lùi do Admin SYNC cấu hình theo đối tượng để nhận diện dữ liệu cập nhật muộn, điều chỉnh, hủy hoặc thay thế.
 
 * **Exception:** Nếu một chunk lỗi nhưng lỗi không thuộc trường hợp buộc dừng job, SYNC ghi nhận lỗi và tiếp tục các chunk tiếp theo; chunk lỗi vẫn được giữ là chưa hoàn tất và checkpoint không được vượt qua chunk đó. Nếu lỗi thuộc trường hợp phải dừng job theo SYNC-BR-012, SYNC dừng chuỗi request và ghi nhận trạng thái job tương ứng. Nếu job bị gián đoạn, SYNC giữ kết quả các chunk đã hoàn tất và tiếp tục phần chưa xử lý theo tiến trình đã lưu. Nếu khoảng thời gian không hợp lệ hoặc `ge` lớn hơn `le`, SYNC không thực hiện request và ghi nhận lỗi tham số.
 
