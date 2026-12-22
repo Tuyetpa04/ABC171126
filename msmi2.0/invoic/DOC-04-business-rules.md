@@ -47,7 +47,13 @@ Tài liệu này mô tả **điều kiện và chính sách nghiệp vụ**, kh�
 
 - **Statement:** Khóa định danh hóa đơn gồm MST người bán, ký hiệu mẫu số, ký hiệu hóa đơn và số hóa đơn đã chuẩn hóa.
 - **Condition:** Khi hệ thống xác định/đối chiếu một hóa đơn trong danh sách hóa đơn.
-- **Action:** Chuẩn hóa số hóa đơn bằng cách bỏ các số 0 ở đầu; sử dụng tổ hợp các thành phần nêu trên làm khóa định danh.
+- **Action:** Sử dụng tổ hợp duy nhất của 4 trường nghiệp vụ sau làm khóa định danh (Unique Business Key) cho mỗi hóa đơn:
+  1. **Mã số thuế bên bán** (`nbmst`): mã số thuế của người xuất hóa đơn.
+  2. **Ký hiệu mẫu số hóa đơn** (`khmshdon`): ký hiệu mẫu số, ví dụ `1` (hóa đơn GTGT), `2` (hóa đơn bán hàng).
+  3. **Ký hiệu hóa đơn** (`khhdon`): ký hiệu hóa đơn, ví dụ `C24TAV`, `1C24MAA`.
+  4. **Số hóa đơn** (`shdon`): chuẩn hóa về dạng số tự nhiên bằng cách loại bỏ các số 0 vô nghĩa ở đầu trước khi tạo khóa; ví dụ `00000125` được chuẩn hóa thành `125`.
+  
+  Khóa định danh được tạo từ tổ hợp `nbmst + khmshdon + khhdon + shdon` sau chuẩn hóa; không sử dụng riêng lẻ bất kỳ trường nào làm khóa định danh.
 - **Exception:** BRD/FS không quy định trường hợp ngoại lệ riêng.
 - **Source:** BRD-INVOIC v0.2, mục 6, INVOIC-BR-001.
 
