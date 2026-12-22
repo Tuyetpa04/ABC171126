@@ -144,24 +144,33 @@
 
 ### 2.7. SYNC-BR-007 — Điều phối hàng đợi và ưu tiên job
 
-* **Statement:** SYNC điều phối thứ tự thực thi job và phân bổ lượt xử lý.
+* **Statement:** SYNC điều phối thứ tự thực thi các job đã được tiếp nhận và phân bổ lượt xử lý giữa các tài khoản.
 
-* **Condition:** Khi có nhiều job cùng chờ thực thi hoặc nhiều tài khoản cần được xử lý.
-
+* **Condition:** Khi có từ hai job trở lên đủ điều kiện thực thi hoặc có nhiều tài khoản cùng có job chờ xử lý.
 
 * **Action:**
-  1. **Thứ tự ưu tiên job:**
-     - (i) Tải chi tiết theo nhu cầu người dùng.
+  1. **Thứ tự ưu tiên thực thi:** Khi lựa chọn job tiếp theo, SYNC áp dụng thứ tự ưu tiên từ cao xuống thấp:
+     - (i) Tải chi tiết hoặc tải bổ sung theo nhu cầu người dùng.
      - (ii) Đồng bộ thủ công.
      - (iii) Đồng bộ tự động theo job.
      - (iv) Quét lại bản ghi lỗi.
-  2. Tải bổ sung được xếp đầu hàng đợi nhưng không chạy xen khi luồng đang có job khác.
-  3. SYNC chia lượt xử lý giữa các tài khoản.
-* **Exception:** Nếu luồng đang có job chạy, job khác không được chạy đồng thời trên cùng luồng mà phải chờ theo hàng đợi. Riêng yêu cầu tự động đến khi luồng đang có job chạy hoặc đang chờ thì bị bỏ lượt theo SYNC-BR-002; yêu cầu thủ công và tải bổ sung không bị loại chỉ vì luồng đang bận.
+
+  2. **Kiểm soát thực thi đồng thời theo luồng:**
+     - Tại cùng một thời điểm, mỗi luồng của một tài khoản chỉ được thực thi một job.
+     - Nếu luồng đang có job chạy, các job khác thuộc cùng luồng phải chờ; không thực thi đồng thời trên cùng luồng.
+     - Job đang chờ không được chạy xen vào giữa các pha hoặc chunk của job đang thực thi.
+     - Khi job hiện tại kết thúc hoặc chuyển sang trạng thái chờ, SYNC xem xét job đủ điều kiện tiếp theo của luồng theo thứ tự ưu tiên.
+     - Việc bỏ lượt của yêu cầu đồng bộ tự động khi luồng đã có job chạy hoặc đang chờ được xử lý tại bước tiếp nhận yêu cầu tự động, không thuộc cơ chế điều phối job đã được tiếp nhận của BR này.
+
+  3. **Phân bổ lượt xử lý giữa các tài khoản:**
+     - Khi nhiều tài khoản có job đủ điều kiện thực thi, SYNC phân bổ lượt xử lý giữa các tài khoản, tránh để hàng đợi của một tài khoản chiếm toàn bộ lượt xử lý.
+     - Việc phân bổ lượt giữa các tài khoản không làm thay đổi thứ tự ưu tiên các nhóm job quy định tại khoản 1.
+
+* **Exception:** Nếu một luồng của tài khoản đang có job thực thi, job khác thuộc cùng luồng không được chạy đồng thời mà phải chờ. Yêu cầu tự động phát sinh khi luồng đã có job chạy hoặc đang chờ bị bỏ lượt ngay tại bước tiếp nhận theo quy tắc của SYNC-BR-002 và chức năng tiếp nhận yêu cầu tự động; không tạo job chờ trong trường hợp này. Job thủ công và job tải chi tiết/tải bổ sung đã được tiếp nhận vẫn được giữ trong hàng đợi để thực thi khi luồng đủ điều kiện.
+
 * **Source:** `BRD-SYNC.md`; `FS-SYNC.md`.
 
 ---
-
 ### 2.8. SYNC-BR-008 — Cấu hình và thực thi lịch đồng bộ tự động
 
 * **Statement:** SYNC quản lý cấu hình và việc tạo job đồng bộ tự động theo đối tượng.
