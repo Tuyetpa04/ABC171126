@@ -28,7 +28,7 @@
 
 ## 2. Đặc tả Chi tiết Yêu cầu Chức năng
 
-## 2\. Đặc tả chức năng chi tiết
+
 
 ### 2\.1\. SYNC\-UC\-001 – Tiếp nhận yêu cầu đồng bộ
 
