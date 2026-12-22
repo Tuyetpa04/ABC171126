@@ -1,61 +1,32 @@
 # DOC-06 — Đặc tả Yêu cầu Phần mềm Phân hệ Đồng bộ Dữ liệu (SYNC)
 
 | Phiên bản | Ngày | Tác giả | Trạng thái |
-|---|---|---|---|
-| 0.1 | 2026-12-08 | BA | Draft — tách từ BRD-SYNC / FS-SYNC |
+|:---:|:---:|:---:|:---:|
+| 0.1 | 2026-12-08 | BA | Draft — chuẩn hóa cấu trúc từ BRD-SYNC / FS-SYNC |
 
 > **Tiêu chuẩn tham khảo:** ISO/IEC/IEEE 29148:2018 / IEEE 830  
 > **Phân hệ:** `SYNC` — Đồng bộ dữ liệu từ cơ quan thuế  
-> **Nguồn:** `FS-SYNC.md`.
+> **Căn cứ tài liệu gốc:** `FS-SYNC.md`, `BRD-SYNC.md`.
 
 ---
 
-## 1\. Giới thiệu
+## 1. Yêu cầu Chức năng (Functional Requirements Register)
 
-### 1\.1\. Mục đích
-
-Tài liệu mô tả hành vi hệ thống, luồng xử lý, dữ liệu vào/ra và tiêu chí chấp nhận của các yêu cầu chức năng thuộc module SYNC\. Dùng làm căn cứ phát triển, kiểm thử và nghiệm thu\.
-
-### 1\.2\. Phạm vi chức năng
-
-|**Mã UC**|**Use Case**|**Mã FR**|**Chức năng**|
-|---|---|---|---|
-|SYNC\-UC\-001|Tiếp nhận yêu cầu đồng bộ|SYNC\-FR\-001|Tiếp nhận yêu cầu đồng bộ thủ công|
-|||SYNC\-FR\-002|Tiếp nhận yêu cầu đồng bộ tự động|
-|SYNC\-UC\-002|Đồng bộ dữ liệu hóa đơn|SYNC\-FR\-003|Đồng bộ danh sách và chi tiết hóa đơn|
-|||SYNC\-FR\-004|Đồng bộ bổ sung dữ liệu hóa đơn|
-|SYNC\-UC\-003|Đồng bộ dữ liệu thông báo 04/SS|SYNC\-FR\-005|Đồng bộ dữ liệu thông báo 04/SS|
-|SYNC\-UC\-004|Quản lý cấu hình và lịch đồng bộ|SYNC\-FR\-006|Quản lý cấu hình đồng bộ theo đối tượng|
-|||SYNC\-FR\-007|Lập lịch và khởi tạo job đồng bộ tự động|
-|||SYNC\-FR\-008|Bù đồng bộ khi thay đổi cấu hình|
-|SYNC\-UC\-005|Theo dõi và xử lý lỗi đồng bộ|SYNC\-FR\-009|Tra cứu lịch sử và nhật ký đồng bộ|
-
-### 1\.3\. Tài liệu tham chiếu
-
-|**Tài liệu**|**Nội dung tham chiếu**|
-|---|---|
-|BRD\-SYNC v0\.1|Phạm vi, UC–FR, BR, phụ lục|
-|Định hướng tách module SYNC \(07/12/2026\)|Vai trò SYNC, pipeline, tích hợp \(T/I/B/R\)|
-|BRD/FS\-TAXACC|Đồng bộ tự động/thủ công, lịch sử, quản trị job, chính sách thử lại, `last_sync_date`|
-|BRD/FS\-INVOIC|Đồng bộ chi tiết theo nhu cầu, tải hàng loạt, khóa định danh, bảo toàn dữ liệu kế toán|
-|BRD/FS\-TBSS|Đồng bộ 04/SS, phân loại chiều, liên kết hóa đơn|
-|BRD/FS\-RISK|Kiểm tra sau đồng bộ \(nhận event\)|
-
-### 1\.4\. Tác nhân và thuật ngữ
-
-Thuật ngữ dùng chung theo BRD\-SYNC mục 3\. Tác nhân bổ sung:
-
-|**Tác nhân**|**Mô tả**|
-|---|---|
-|Module nghiệp vụ|INVOIC, TBSS: kiểm tra điều kiện nghiệp vụ rồi gọi API SYNC; hiển thị trạng thái và kết quả|
-|Scheduler|Thành phần lập lịch của SYNC|
-|TAXACC|Cung cấp phiên hợp lệ, danh sách tài khoản và cấu hình luồng|
-|Admin SYNC|Quản trị cấu hình vận hành, giám sát toàn hệ thống|
-|Agent, Kế toán viên|Xem lịch sử, tạo job qua module nghiệp vụ, thử lại trong phạm vi tài khoản được gán|
+| FR ID | Tên Yêu cầu | Mô tả Chi tiết | Mức ưu tiên | Source (UC / BR) |
+|:---:|---|---|:---:|---|
+| **SYNC-FR-001** | Tiếp nhận yêu cầu đồng bộ thủ công | Nhận yêu cầu đồng bộ do module nghiệp vụ gửi qua API sau khi người dùng thao tác (ví dụ Đồng bộ hóa đơn ngay, Đồng bộ 04/SS). Kiểm tra kỹ thuật và trùng lặp, tạo job, trả mã tham chiếu.| | Must | SYNC-UC-001 |
+| **SYNC-FR-002** | Tiếp nhận yêu cầu đồng bộ tự động | Cổng tiếp nhận trigger tự động như lịch (FR-007), 04/SS sau job hóa đơn và tác nhân tự động khác. Riêng job bù từ FR-008 được phân loại phương thức Thủ công và áp dụng chính sách hàng đợi của FR-001, không áp dụng quy tắc bỏ lượt tự động tại chức năng này. Áp dụng cùng kiểm tra kỹ thuật và trùng lặp như FR-001.| | Must | SYNC-UC-001 |
+| **SYNC-FR-003** | Đồng bộ danh sách và chi tiết hóa đơn | Pipeline hóa đơn lấy danh sách/tiêu đề và chi tiết dòng hàng từ Cổng HĐĐT theo từng luồng bán ra, mua vào, bán ra MTT, mua vào MTT. Trong quá trình đọc, phân tích và chuẩn hóa dữ liệu hóa đơn, SYNC nhận diện thông tin liên kết hóa đơn, xác định ngày kê khai theo căn cứ/cấu hình nghiệp vụ được cung cấp và lưu các thông tin này cùng dữ liệu hóa đơn.  | Must | SYNC-UC-002 |
+| **SYNC-FR-004** | Đồng bộ bổ sung dữ liệu hóa đơn | Tải bổ sung chi tiết hoặc XML cho một hoặc nhiều hóa đơn cụ thể theo tập bộ khóa, ưu tiên cao nhất, phục vụ xem, in, tải hóa đơn tại INVOIC. Khi dữ liệu bổ sung có thông tin phục vụ nhận diện liên kết hóa đơn hoặc xác định ngày kê khai, SYNC xử lý và cập nhật theo SYNC-BR-025, SYNC-BR-026. PDF nhà cung cấp thuộc INVOIC.| | Must | SYNC-UC-002 |
+| **SYNC-FR-005** | Đồng bộ dữ liệu thông báo 04/SS | Pipeline 04/SS lấy toàn bộ thông báo từ CQT, lưu vào vùng nguồn của bảng thuộc TBSS. | | Must | SYNC-UC-003 |
+| **SYNC-FR-006** | Quản lý cấu hình đồng bộ theo đối tượng | Admin SYNC cấu hình đồng bộ tự động riêng cho từng đối tượng đồng bộ (hóa đơn, 04/SS,...). Cấu hình là căn cứ để Scheduler tạo job. Đối tượng là loại dữ liệu (pipeline), không gồm tài khoản; cờ bật luồng và ngày bắt đầu theo tài khoản do TAXACC quản lý.| | Must | SYNC-UC-004 |
+| **SYNC-FR-007** | Lập lịch và khởi tạo job đồng bộ tự động | Scheduler tạo job tự động theo cấu hình của từng đối tượng (FR-006). Chỉ lấy tài khoản còn phiên hợp lệ và có luồng đang bật.| | Must | SYNC-UC-004 |
+| **SYNC-FR-008** | Bù đồng bộ khi thay đổi cấu hình | Khi TAXACC xác nhận cấu hình luồng của tài khoản thay đổi, SYNC xem xét và tạo job bù theo phạm vi và điều kiện xác định. TAXACC sở hữu cấu hình, SYNC không thay đổi cấu hình đó.| | Should | SYNC-UC-004 |
+| **SYNC-FR-009** | Tra cứu lịch sử và nhật ký đồng bộ | Màn hình Lịch sử đồng bộ: tra cứu theo tài khoản, đối tượng, phương thức, thời gian; xem trigger, chunk, pha, trạng thái, tiến độ, nguyên nhân lỗi. Admin SYNC xem toàn hệ thống.| | Must | SYNC-UC-005 |
 
 ---
 
----
+## 2. Đặc tả Chi tiết Yêu cầu Chức năng
 
 ## 2\. Đặc tả chức năng chi tiết
 
@@ -264,6 +235,10 @@ Thuật ngữ dùng chung theo BRD\-SYNC mục 3\. Tác nhân bổ sung:
 #### 
 
 ---
+
+---
+
+## 3. Yêu cầu Phi chức năng và Chính sách xử lý
 
 ## 3\. Yêu cầu phi chức năng
 
