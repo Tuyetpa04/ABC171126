@@ -104,7 +104,7 @@ Thuật ngữ dùng chung theo BRD\-SYNC mục 3\. Tác nhân bổ sung:
 |---|---|
 |**Mã chức năng**|SYNC\-FR\-002|
 |**Tên chức năng**|Tiếp nhận yêu cầu đồng bộ tự động|
-|**Mô tả**|Cổng chung cho trigger không do người dùng thao tác: lịch \(FR\-007\), chạy bù \(FR\-008\), 04/SS sau job hóa đơn, tác nhân tự động khác\. Áp dụng cùng kiểm tra kỹ thuật và trùng lặp như FR\-001\.|
+|**Mô tả**|Cổng tiếp nhận trigger tự động như lịch \(FR\-007\), 04/SS sau job hóa đơn và tác nhân tự động khác\. Riêng job bù từ FR\-008 được phân loại phương thức Thủ công và áp dụng chính sách hàng đợi của FR\-001, không áp dụng quy tắc bỏ lượt tự động tại chức năng này\. Áp dụng cùng kiểm tra kỹ thuật và trùng lặp như FR\-001\.|
 |**Trigger**|Scheduler hoặc tác nhân tự động của hệ thống gửi yêu cầu\.|
 |**Vai trò**|Hệ thống\.|
 |**Tiền điều kiện**|Điều kiện chạy \(job không bị tạm dừng khẩn cấp, tài khoản đủ điều kiện\) do bên phát sinh trigger xác định theo FR\-007 và FR\-008\.|
@@ -227,16 +227,11 @@ Thuật ngữ dùng chung theo BRD\-SYNC mục 3\. Tác nhân bổ sung:
 |**Trigger**|TAXACC thông báo thay đổi cấu hình đã lưu \(bật luồng, lùi ngày bắt đầu về trước mốc đã xử lý\)\.|
 |**Vai trò**|Hệ thống\.|
 |**Tiền điều kiện**|Cấu hình mới đã được TAXACC lưu thành công\.|
-|**Luồng chính**|**Bước 1:** Nhận thông báo thay đổi \(tài khoản, luồng, ngày bắt đầu cũ và mới\)\.<br>**Bước 2:** Xác định khoảng ngày cần bù \(phần được bổ sung\):<br>- Bật luồng: từ `last_sync_date` đến ngày hiện tại<br>- Thay đổi ngày: từ Ngày bắt đầu mới đến ngày ngay trước Ngày bắt đầu cũ\.<br>**Bước 3:** Gửi yêu cầu bù qua FR\-002 với phương thức Tự động\.|
+|**Luồng chính**|**Bước 1:** Nhận thông báo thay đổi \(tài khoản, luồng, ngày bắt đầu cũ và mới\)\.<br>**Bước 2:** Xác định khoảng ngày cần bù \(phần được bổ sung\):<br>- Bật luồng: từ `last_sync_date` đến ngày hiện tại<br>- Thay đổi ngày: từ Ngày bắt đầu mới đến ngày ngay trước Ngày bắt đầu cũ\.<br>**Bước 3:** Gửi yêu cầu bù qua cơ chế tiếp nhận job, phân loại phương thức Thủ công và áp dụng chính sách hàng đợi của FR\-001\. Job bù phải được giữ trong hàng đợi khi luồng đang bận, không bị bỏ lượt theo quy tắc dành cho job tự động tại FR\-002; khi luồng khả dụng, job được lấy ra xử lý theo thứ tự ưu tiên của hàng đợi thủ công\.
 |**Luồng thay thế**|**AF\-01:** Thay đổi không mở rộng khoảng dữ liệu → không tạo job bù\.|
 |**Hậu điều kiện**|Job bù được tạo nếu có khoảng cần bù\.|
 |**Quy tắc nghiệp vụ**|SYNC\-BR\-004, SYNC\-BR\-010, SYNC\-BR\-014, SYNC\-BR\-016, SYNC\-BR\-017, SYNC\-BR\-018, SYNC\-BR\-019, SYNC\-BR\-020, SYNC\-BR\-022|
-|**Tiêu chí chấp nhận**|**AC\-01:** Lùi ngày bắt đầu về trước mốc đã xử lý thì phát sinh job bù cho khoảng được bổ sung\.<br>**AC\-0****2****:** SYNC không sửa cấu hình của TAXACC\.|
-
-### 2\.5\. SYNC\-UC\-005 – Theo dõi và xử lý lỗi đồng bộ
-
-#### SYNC\-FR\-009: Tra cứu lịch sử và nhật ký đồng bộ
-
+|**Tiêu chí chấp nhận**|**AC\-01:** Lùi ngày bắt đầu về trước mốc đã xử lý thì phát sinh job bù cho khoảng được bổ sung\.<br>**AC\-0****2****:** SYNC không sửa cấu hình của TAXACC\.<br>**AC\-03:** Job bù được ghi nhận với phương thức Thủ công và được đưa vào hàng đợi theo chính sách của FR\-001\.<br>**AC\-04:** Khi luồng đang có job chạy hoặc đang chờ, job bù vẫn được giữ trong hàng đợi, không bị bỏ lượt như job tự động\.<br>**AC\-05:** Khi luồng khả dụng, job bù được lấy ra xử lý theo thứ tự ưu tiên của hàng đợi thủ công; khoảng ngày cần bù được giữ nguyên\.
 |**Thuộc tính**|**Mô tả chi tiết**|
 |---|---|
 |**Mã chức năng**|SYNC\-FR\-009|
