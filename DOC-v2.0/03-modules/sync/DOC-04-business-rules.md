@@ -35,14 +35,15 @@
 
 ### 2.1. SYNC-BR-001 — Phân định trách nhiệm kiểm tra điều kiện đồng bộ
 
-* **Statement:** Module nghiệp vụ (INVOIC, TBSS) kiểm tra điều kiện nghiệp vụ rồi mới gọi SYNC: quyền trên MST, khoảng ngày (không tương lai, từ ngày ≤ đến ngày, không trước ngày bắt đầu của luồng), luồng đang bật, phiên kết nối, hóa đơn thực sự thiếu chi tiết. Cấu hình luồng và ngày bắt đầu do TAXACC sở hữu; module nghiệp vụ đọc qua TAXACC. SYNC chỉ kiểm tra kỹ thuật (pipeline được hỗ trợ, tham số đúng cấu trúc), trùng lặp và khóa job; SYNC không kiểm tra lại điều kiện nghiệp vụ.
+* **Statement:** Module nghiệp vụ và SYNC kiểm tra điều kiện đồng bộ theo đúng phạm vi trách nhiệm của từng module.
 
 * **Condition:** Khi module nghiệp vụ yêu cầu SYNC thực hiện một tác vụ đồng bộ.
 
 
 * **Action:**
-  1. SYNC thực hiện xử lý theo nội dung quy tắc nêu tại phần Phát biểu quy tắc.
-  2. Việc phối hợp với module nghiệp vụ hoặc module sở hữu cấu hình được thực hiện theo ranh giới trách nhiệm đã nêu trong BRD-SYNC / FS-SYNC.
+  1. Module nghiệp vụ (INVOIC, TBSS) kiểm tra các điều kiện nghiệp vụ trước khi gọi SYNC, gồm quyền trên MST, khoảng ngày hợp lệ, trạng thái luồng, phiên kết nối và điều kiện phát sinh nhu cầu tải dữ liệu.
+  2. Cấu hình luồng và ngày bắt đầu do TAXACC sở hữu; module nghiệp vụ đọc thông tin này thông qua TAXACC.
+  3. SYNC chỉ kiểm tra các điều kiện thuộc phạm vi kỹ thuật như pipeline được hỗ trợ, cấu trúc tham số, yêu cầu trùng lặp và khóa job; không thực hiện lại việc kiểm tra điều kiện nghiệp vụ.
 * **Exception:** DOC-04 hiện không quy định thêm nhánh ngoại lệ riêng ngoài nội dung của quy tắc; trường hợp lỗi được xử lý theo quy tắc ghi nhận, phân loại lỗi và thử lại tương ứng.
 * **Source:** `BRD-SYNC.md`; `FS-SYNC.md`.
 
@@ -50,14 +51,17 @@
 
 ### 2.2. SYNC-BR-002 — Tiếp nhận và xử lý yêu cầu đồng bộ trùng hoặc khi luồng bận
 
-* **Statement:** Yêu cầu cùng tài khoản + flow + khoảng ngày với job đang chạy hoặc đang chờ bị chặn, SYNC trả mã job hiện có. Giới hạn mỗi queue chỉ có một job chạy tại một thời điểm áp dụng ở bước thực thi, không áp dụng ở bước tiếp nhận; khóa phiên có thời hạn. Yêu cầu thủ công và tải bổ sung khi luồng đang có job khác được xếp hàng theo mức ưu tiên (SYNC-BR-007); tải bổ sung ưu tiên cao chỉ được xếp đầu hàng đợi, không chạy xen khi luồng đang có job khác. Yêu cầu tự động gặp luồng đang có job thì bỏ lượt; lượt sau chạy lại theo checkpoint. Khóa chunk theo tổ hợp tài khoản, luồng, pha, ngày bắt đầu, ngày kết thúc.
+* **Statement:** SYNC kiểm soát yêu cầu đồng bộ trùng và xử lý theo trạng thái của luồng.
 
 * **Condition:** Khi SYNC tiếp nhận yêu cầu có khả năng trùng với job hiện hữu hoặc khi luồng liên quan đang bận.
 
 
 * **Action:**
-  1. SYNC thực hiện xử lý theo nội dung quy tắc nêu tại phần Phát biểu quy tắc.
-  2. Việc phối hợp với module nghiệp vụ hoặc module sở hữu cấu hình được thực hiện theo ranh giới trách nhiệm đã nêu trong BRD-SYNC / FS-SYNC.
+  1. Yêu cầu có cùng tài khoản, flow và khoảng ngày với job đang chạy hoặc đang chờ bị chặn; SYNC trả về mã job hiện có.
+  2. Giới hạn mỗi queue chỉ có một job chạy tại một thời điểm được áp dụng ở bước thực thi, không áp dụng ở bước tiếp nhận. Khóa phiên có thời hạn.
+  3. Yêu cầu thủ công và tải bổ sung khi luồng đang có job khác được xếp hàng theo mức ưu tiên tại SYNC-BR-007. Tải bổ sung ưu tiên cao được xếp đầu hàng đợi nhưng không chạy xen khi luồng đang có job khác.
+  4. Yêu cầu tự động gặp luồng đang có job thì bỏ lượt; lượt sau tiếp tục theo checkpoint.
+  5. Khóa chunk được xác định theo tổ hợp tài khoản, luồng, pha, ngày bắt đầu và ngày kết thúc.
 * **Exception:** DOC-04 hiện không quy định thêm nhánh ngoại lệ riêng ngoài nội dung của quy tắc; trường hợp lỗi được xử lý theo quy tắc ghi nhận, phân loại lỗi và thử lại tương ứng.
 * **Source:** `BRD-SYNC.md`; `FS-SYNC.md`.
 
@@ -65,7 +69,7 @@
 
 ### 2.3. SYNC-BR-003 — Ghi nhận và cập nhật dữ liệu hóa đơn
 
-* **Statement:** SYNC phải định danh và cập nhật hóa đơn theo bộ khóa thống nhất; chỉ ghi các trường thuộc phạm vi dữ liệu nguồn do SYNC quản lý; nhận diện và lưu liên kết hóa đơn khi có căn cứ từ dữ liệu nguồn; xác định và lưu ngày kê khai theo căn cứ/cấu hình nghiệp vụ được cung cấp. Khi đồng bộ lại, SYNC không tạo bản ghi hóa đơn trùng và không ghi đè dữ liệu do người dùng hoặc module khác quản lý.
+* **Statement:** SYNC ghi nhận và cập nhật dữ liệu hóa đơn theo quy tắc nghiệp vụ thống nhất.
 
 * **Condition:** Khi SYNC ghi nhận hoặc cập nhật dữ liệu hóa đơn từ nguồn CQT.
 
@@ -77,9 +81,10 @@
 
 
 * **Action:**
-  1. SYNC chuẩn hóa khóa định danh của hóa đơn trước khi ghi nhận.
-  2. SYNC cập nhật các trường thuộc phạm vi quản lý theo dữ liệu nguồn.
-  3. SYNC trích xuất và lưu thông tin liên kết, ngày kê khai khi có đủ căn cứ.
+  1. SYNC chuẩn hóa khóa định danh gồm MST người bán, ký hiệu mẫu số, ký hiệu hóa đơn và số hóa đơn trước khi ghi nhận; không tạo bản ghi trùng khi đồng bộ lại.
+  2. SYNC chỉ ghi các trường dữ liệu nguồn thuộc phạm vi quản lý; không ghi đè dữ liệu do người dùng hoặc module khác quản lý.
+  3. SYNC trích xuất và lưu liên kết hóa đơn khi dữ liệu nguồn có đủ căn cứ; không tự suy đoán quan hệ. Trường hợp hóa đơn liên quan chưa tồn tại, lưu thông tin định danh/quan hệ có được để đối chiếu khi hóa đơn đó được đồng bộ.
+  4. SYNC xác định, chuẩn hóa và lưu ngày kê khai theo căn cứ/cấu hình nghiệp vụ được cung cấp; không ghi đè giá trị do người dùng hoặc module nghiệp vụ chủ động chỉnh sửa/xác nhận nếu hệ thống cho phép chỉnh sửa/xác nhận trường này.
 * **Exception:** Hóa đơn thiếu thành phần bắt buộc của khóa định danh bị từ chối và ghi nhận lỗi. Dữ liệu liên kết hoặc ngày kê khai không đủ căn cứ thì không tự suy đoán; các trường hợp này không làm mất dữ liệu hóa đơn nguồn hợp lệ.
 * **Source:** `BRD-SYNC.md`; `FS-SYNC.md`.
 
@@ -87,14 +92,15 @@
 
 ### 2.4. SYNC-BR-004 — Phạm vi dữ liệu của pipeline hóa đơn
 
-* **Statement:** Gồm tải danh sách/tiêu đề, tải chi tiết dòng hàng và tải XML.
+* **Statement:** Pipeline hóa đơn bao gồm các pha tải danh sách/tiêu đề, chi tiết dòng hàng và XML.
 
 * **Condition:** Khi pipeline hóa đơn được thực thi.
 
 
 * **Action:**
-  1. SYNC thực hiện xử lý theo nội dung quy tắc nêu tại phần Phát biểu quy tắc.
-  2. Việc phối hợp với module nghiệp vụ hoặc module sở hữu cấu hình được thực hiện theo ranh giới trách nhiệm đã nêu trong BRD-SYNC / FS-SYNC.
+  1. SYNC thực hiện pha tải danh sách/tiêu đề hóa đơn.
+  2. SYNC thực hiện pha tải chi tiết dòng hàng hóa/dịch vụ.
+  3. SYNC thực hiện pha tải XML của hóa đơn.
 * **Exception:** DOC-04 hiện không quy định thêm nhánh ngoại lệ riêng ngoài nội dung của quy tắc; trường hợp lỗi được xử lý theo quy tắc ghi nhận, phân loại lỗi và thử lại tương ứng.
 * **Source:** `BRD-SYNC.md`; `FS-SYNC.md`.
 
@@ -102,7 +108,7 @@
 
 ### 2.5. SYNC-BR-005 — Quản lý tiến trình đồng bộ
 
-* **Statement:** SYNC phải quản lý phạm vi và tiến trình đồng bộ theo từng phần dữ liệu. Khoảng ngày dài hơn 31 ngày được chia thành các chunk liên tiếp, mỗi chunk tối đa 31 ngày lịch; việc chia chunk không làm thay đổi khoảng ngày đã yêu cầu. Kết quả của từng chunk phải được ghi nhận độc lập ngay khi hoàn tất. Checkpoint của đồng bộ tự động được cập nhật theo chunk thành công liên tục cuối cùng, không nhảy qua khoảng lỗi. Đồng bộ thủ công không cập nhật `last_sync_date`. Các lần tự động tiếp theo sử dụng checkpoint tương ứng tài khoản, luồng và pha, có áp dụng cửa sổ quét lùi do Admin SYNC cấu hình theo đối tượng.
+* **Statement:** SYNC quản lý tiến trình đồng bộ theo chunk, kết quả xử lý và checkpoint.
 
 * **Condition:** Khi yêu cầu đồng bộ có phạm vi thời gian và tiến trình được xử lý theo chunk/checkpoint.
 
@@ -114,9 +120,11 @@
 
 
 * **Action:**
-  1. SYNC xác định khoảng ngày cần xử lý và chia thành các chunk.
-  2. SYNC ghi nhận kết quả từng chunk độc lập.
-  3. Sau khi xử lý, SYNC cập nhật checkpoint theo nguyên tắc liên tục và áp dụng cửa sổ quét lùi ở lần tự động kế tiếp.
+  1. SYNC chia khoảng ngày thành các chunk liên tiếp, mỗi chunk tối đa 31 ngày lịch; việc chia chunk không làm thay đổi khoảng ngày đã yêu cầu.
+  2. Kết quả từng chunk được ghi nhận độc lập ngay khi hoàn tất. Lỗi ở một chunk không làm mất kết quả của chunk khác.
+  3. Checkpoint đồng bộ tự động được cập nhật theo chunk thành công liên tục cuối cùng, không vượt qua khoảng lỗi. Đồng bộ thủ công không cập nhật last_sync_date.
+  4. Lần tự động đầu tiên lấy mốc từ ngày bắt đầu luồng do TAXACC cấu hình; các lần sau tiếp tục theo checkpoint tương ứng tài khoản, luồng và pha.
+  5. Các lần tự động áp dụng cửa sổ quét lùi do Admin SYNC cấu hình theo đối tượng để nhận diện dữ liệu cập nhật muộn, điều chỉnh, hủy hoặc thay thế.
 * **Exception:** Chunk lỗi không làm mất kết quả của chunk đã thành công. Checkpoint không được vượt qua chunk lỗi hoặc khoảng dữ liệu chưa hoàn tất.
 * **Source:** `BRD-SYNC.md`; `FS-SYNC.md`.
 
@@ -124,14 +132,16 @@
 
 ### 2.6. SYNC-BR-006 — Quản lý hạn mức đồng bộ
 
-* **Statement:** Hạn mức chỉ tính theo hóa đơn (không tính 04/SS), do SYNC kiểm tra và tính. Mỗi hóa đơn theo bộ khóa chỉ tính một lần. Hết hạn mức (`QUOTA_EXCEEDED`) thì dừng phần chưa tải, giữ phần đã tải, không tự thử lại; lượt kế tiếp tự tiếp tục sau khi có thêm hạn mức.
+* **Statement:** SYNC kiểm tra và tính hạn mức đồng bộ theo hóa đơn.
 
 * **Condition:** Khi SYNC kiểm tra và ghi nhận mức sử dụng hạn mức trong quá trình đồng bộ hóa đơn.
 
 
 * **Action:**
-  1. SYNC thực hiện xử lý theo nội dung quy tắc nêu tại phần Phát biểu quy tắc.
-  2. Việc phối hợp với module nghiệp vụ hoặc module sở hữu cấu hình được thực hiện theo ranh giới trách nhiệm đã nêu trong BRD-SYNC / FS-SYNC.
+  1. Hạn mức chỉ tính theo hóa đơn, không tính thông báo 04/SS.
+  2. Mỗi hóa đơn theo bộ khóa định danh chỉ được tính một lần.
+  3. Khi hết hạn mức (QUOTA_EXCEEDED), SYNC dừng phần dữ liệu chưa tải và giữ phần đã tải thành công.
+  4. SYNC không tự động thử lại phần bị dừng do hết hạn mức; lượt đồng bộ tiếp theo tiếp tục khi có thêm hạn mức.
 * **Exception:** Khi hết hạn mức (`QUOTA_EXCEEDED`), SYNC dừng phần dữ liệu chưa tải, giữ phần đã tải thành công và không tự động thử lại. Lượt đồng bộ tiếp theo tiếp tục khi có thêm hạn mức.
 * **Source:** `BRD-SYNC.md`; `FS-SYNC.md`.
 
@@ -139,14 +149,15 @@
 
 ### 2.7. SYNC-BR-007 — Điều phối hàng đợi và ưu tiên job
 
-* **Statement:** Thứ tự ưu tiên: (1) tải chi tiết theo nhu cầu người dùng; (2) đồng bộ thủ công; (3) đồng bộ tự động theo job; (4) quét lại bản ghi lỗi. Tải bổ sung được xếp đầu hàng đợi nhưng không chạy xen khi luồng đang có job khác. SYNC chia lượt giữa các tài khoản.
+* **Statement:** SYNC điều phối thứ tự thực thi job và phân bổ lượt xử lý.
 
 * **Condition:** Khi có nhiều job cùng chờ thực thi hoặc nhiều tài khoản cần được xử lý.
 
 
 * **Action:**
-  1. SYNC thực hiện xử lý theo nội dung quy tắc nêu tại phần Phát biểu quy tắc.
-  2. Việc phối hợp với module nghiệp vụ hoặc module sở hữu cấu hình được thực hiện theo ranh giới trách nhiệm đã nêu trong BRD-SYNC / FS-SYNC.
+  1. Thứ tự ưu tiên job: (i) tải chi tiết theo nhu cầu người dùng; (ii) đồng bộ thủ công; (iii) đồng bộ tự động theo job; (iv) quét lại bản ghi lỗi.
+  2. Tải bổ sung được xếp đầu hàng đợi nhưng không chạy xen khi luồng đang có job khác.
+  3. SYNC chia lượt xử lý giữa các tài khoản.
 * **Exception:** DOC-04 hiện không quy định thêm nhánh ngoại lệ riêng ngoài nội dung của quy tắc; trường hợp lỗi được xử lý theo quy tắc ghi nhận, phân loại lỗi và thử lại tương ứng.
 * **Source:** `BRD-SYNC.md`; `FS-SYNC.md`.
 
@@ -154,14 +165,15 @@
 
 ### 2.8. SYNC-BR-008 — Cấu hình và thực thi lịch đồng bộ tự động
 
-* **Statement:** Admin SYNC cấu hình đồng bộ tự động riêng cho từng đối tượng (hóa đơn, 04/SS,...); tài khoản CQT không có lịch riêng. Job chỉ lấy tài khoản còn phiên hợp lệ và có luồng đang bật theo cấu hình TAXACC, kể cả tài khoản đang ẩn. Tắt bật đồng bộ tự động của một đối tượng thì Scheduler không tạo job cho đối tượng đó.
+* **Statement:** SYNC quản lý cấu hình và việc tạo job đồng bộ tự động theo đối tượng.
 
 * **Condition:** Khi Scheduler đánh giá lịch tự động và lựa chọn tài khoản/luồng để tạo job.
 
 
 * **Action:**
-  1. SYNC thực hiện xử lý theo nội dung quy tắc nêu tại phần Phát biểu quy tắc.
-  2. Việc phối hợp với module nghiệp vụ hoặc module sở hữu cấu hình được thực hiện theo ranh giới trách nhiệm đã nêu trong BRD-SYNC / FS-SYNC.
+  1. Admin SYNC cấu hình đồng bộ tự động riêng cho từng đối tượng dữ liệu (hóa đơn, 04/SS,...); tài khoản CQT không có lịch riêng.
+  2. Scheduler chỉ tạo job cho tài khoản còn phiên hợp lệ và có luồng đang bật theo cấu hình TAXACC, kể cả tài khoản đang ẩn.
+  3. Khi đồng bộ tự động của một đối tượng bị tắt, Scheduler không tạo job tự động cho đối tượng đó.
 * **Exception:** DOC-04 hiện không quy định thêm nhánh ngoại lệ riêng ngoài nội dung của quy tắc; trường hợp lỗi được xử lý theo quy tắc ghi nhận, phân loại lỗi và thử lại tương ứng.
 * **Source:** `BRD-SYNC.md`; `FS-SYNC.md`.
 
@@ -169,14 +181,15 @@
 
 ### 2.9. SYNC-BR-009 — Chạy bù khi thay đổi cấu hình đồng bộ
 
-* **Statement:** Khi TAXACC xác nhận cấu hình đồng bộ thay đổi (bật đồng bộ, lùi ngày bắt đầu về trước mốc đã xử lý), SYNC tạo job bù theo phạm vi và điều kiện được xác định. TAXACC sở hữu cấu hình; SYNC không tự thay đổi cấu hình.
+* **Statement:** SYNC tạo job bù khi thay đổi cấu hình làm phát sinh dữ liệu cần đồng bộ.
 
 * **Condition:** Khi TAXACC thông báo thay đổi cấu hình có thể làm phát sinh khoảng dữ liệu chưa được đồng bộ.
 
 
 * **Action:**
-  1. SYNC thực hiện xử lý theo nội dung quy tắc nêu tại phần Phát biểu quy tắc.
-  2. Việc phối hợp với module nghiệp vụ hoặc module sở hữu cấu hình được thực hiện theo ranh giới trách nhiệm đã nêu trong BRD-SYNC / FS-SYNC.
+  1. Khi TAXACC xác nhận thay đổi cấu hình đồng bộ, SYNC xác định phạm vi dữ liệu cần bù theo thay đổi được thông báo.
+  2. Các trường hợp thay đổi được nêu gồm bật đồng bộ hoặc lùi ngày bắt đầu về trước mốc đã xử lý.
+  3. SYNC tạo job bù theo phạm vi và điều kiện đã xác định; không tự thay đổi cấu hình do TAXACC sở hữu.
 * **Exception:** DOC-04 hiện không quy định thêm nhánh ngoại lệ riêng ngoài nội dung của quy tắc; trường hợp lỗi được xử lý theo quy tắc ghi nhận, phân loại lỗi và thử lại tương ứng.
 * **Source:** `BRD-SYNC.md`; `FS-SYNC.md`.
 
@@ -184,14 +197,16 @@
 
 ### 2.10. SYNC-BR-010 — Đồng bộ dữ liệu thông báo 04/SS
 
-* **Statement:** Đồng bộ tự động sau khi job hóa đơn hoàn tất hoặc hoàn tất một phần; đồng bộ thủ công theo người yêu cầu qua TBSS. SYNC lưu toàn bộ thông báo (XML gốc, MST gửi, danh sách hóa đơn, trạng thái CQT), không thực hiện liên kết hóa đơn dựa trên khóa (MST bán, Mẫu số HĐ,Ký hiệu HĐ, Số HĐ). Đồng bộ lại không tạo thông báo trùng dựa trên khóa (MST + Mã thông báo); cập nhật trạng thái CQT nếu thay đổi.
+* **Statement:** SYNC đồng bộ và lưu trữ dữ liệu thông báo 04/SS theo quy tắc chống trùng.
 
 * **Condition:** Khi có yêu cầu đồng bộ thông báo 04/SS thủ công hoặc tự động.
 
 
 * **Action:**
-  1. SYNC thực hiện xử lý theo nội dung quy tắc nêu tại phần Phát biểu quy tắc.
-  2. Việc phối hợp với module nghiệp vụ hoặc module sở hữu cấu hình được thực hiện theo ranh giới trách nhiệm đã nêu trong BRD-SYNC / FS-SYNC.
+  1. Đồng bộ tự động 04/SS được thực hiện sau khi job hóa đơn hoàn tất hoặc hoàn tất một phần; đồng bộ thủ công được thực hiện theo yêu cầu qua TBSS.
+  2. SYNC lưu dữ liệu thông báo gồm XML gốc, MST gửi, danh sách hóa đơn và trạng thái CQT.
+  3. SYNC không thực hiện liên kết hóa đơn dựa trên khóa MST bán, mẫu số hóa đơn, ký hiệu hóa đơn và số hóa đơn.
+  4. Khi đồng bộ lại, SYNC chống trùng thông báo theo khóa MST + mã thông báo và cập nhật trạng thái CQT nếu có thay đổi.
 * **Exception:** DOC-04 hiện không quy định thêm nhánh ngoại lệ riêng ngoài nội dung của quy tắc; trường hợp lỗi được xử lý theo quy tắc ghi nhận, phân loại lỗi và thử lại tương ứng.
 * **Source:** `BRD-SYNC.md`; `FS-SYNC.md`.
 
@@ -199,14 +214,16 @@
 
 ### 2.11. SYNC-BR-011 — Sử dụng phiên kết nối CQT
 
-* **Statement:** SYNC lấy phiên hợp lệ từ TAXACC qua API, không nhận thông tin xác thực thô. Phiên hết hạn trong lúc chạy thì job chuyển sang chờ phiên; chỉ tiếp tục khi có phiên hợp lệ. Xác thực, tự đăng nhập, chính sách thử lại đăng nhập thuộc TAXACC. INVOIC chỉ hiển thị hướng dẫn dựa trên trạng thái job, không tự xử lý phiên.
+* **Statement:** SYNC sử dụng phiên kết nối CQT do TAXACC quản lý.
 
 * **Condition:** Khi job cần truy cập CQT thông qua phiên kết nối do TAXACC quản lý.
 
 
 * **Action:**
-  1. SYNC thực hiện xử lý theo nội dung quy tắc nêu tại phần Phát biểu quy tắc.
-  2. Việc phối hợp với module nghiệp vụ hoặc module sở hữu cấu hình được thực hiện theo ranh giới trách nhiệm đã nêu trong BRD-SYNC / FS-SYNC.
+  1. SYNC lấy phiên hợp lệ từ TAXACC thông qua API; không tiếp nhận thông tin xác thực thô.
+  2. Nếu phiên hết hạn trong khi job đang chạy, job chuyển sang trạng thái chờ phiên và chỉ tiếp tục khi có phiên hợp lệ.
+  3. Việc xác thực, tự đăng nhập và chính sách thử lại đăng nhập thuộc trách nhiệm TAXACC.
+  4. INVOIC chỉ hiển thị hướng dẫn dựa trên trạng thái job, không tự xử lý phiên kết nối.
 * **Exception:** DOC-04 hiện không quy định thêm nhánh ngoại lệ riêng ngoài nội dung của quy tắc; trường hợp lỗi được xử lý theo quy tắc ghi nhận, phân loại lỗi và thử lại tương ứng.
 * **Source:** `BRD-SYNC.md`; `FS-SYNC.md`.
 
@@ -214,14 +231,14 @@
 
 ### 2.12. SYNC-BR-012 — Chính sách thử lại theo nhóm lỗi
 
-* **Statement:** Áp dụng bảng chính sách tại mục 8.2. `LIMIT` (CQT giới hạn truy cập) được phân biệt với `QUOTA_EXCEEDED`.
+* **Statement:** SYNC áp dụng chính sách thử lại theo nhóm lỗi.
 
 * **Condition:** Khi một chunk hoặc pha đồng bộ phát sinh lỗi thuộc nhóm có chính sách retry.
 
 
 * **Action:**
-  1. SYNC thực hiện xử lý theo nội dung quy tắc nêu tại phần Phát biểu quy tắc.
-  2. Việc phối hợp với module nghiệp vụ hoặc module sở hữu cấu hình được thực hiện theo ranh giới trách nhiệm đã nêu trong BRD-SYNC / FS-SYNC.
+  1. SYNC phân loại lỗi và áp dụng chính sách thử lại tương ứng theo bảng tại mục 8.2.
+  2. Lỗi LIMIT (CQT giới hạn truy cập) được xử lý phân biệt với QUOTA_EXCEEDED (hết hạn mức đồng bộ); không áp dụng cùng một chính sách cho hai nhóm lỗi này.
 * **Exception:** DOC-04 hiện không quy định thêm nhánh ngoại lệ riêng ngoài nội dung của quy tắc; trường hợp lỗi được xử lý theo quy tắc ghi nhận, phân loại lỗi và thử lại tương ứng.
 * **Source:** `BRD-SYNC.md`; `FS-SYNC.md`.
 
@@ -229,14 +246,15 @@
 
 ### 2.13. SYNC-BR-013 — Phát sự kiện sau khi ghi nhận dữ liệu thành công
 
-* **Statement:** Chỉ phát sau khi dữ liệu commit thành công. Event mang định danh và metadata cần thiết, không nhất thiết mang toàn bộ payload; module nhận tự quyết định đọc lại dữ liệu và tự tổ chức xử lý (RISK tự quyết kiểm tra ngay hoặc theo lịch riêng).
+* **Statement:** SYNC chỉ phát sự kiện sau khi dữ liệu được ghi nhận thành công.
 
 * **Condition:** Khi dữ liệu đồng bộ đã được ghi nhận thành công và cần thông báo cho module liên quan.
 
 
 * **Action:**
-  1. SYNC thực hiện xử lý theo nội dung quy tắc nêu tại phần Phát biểu quy tắc.
-  2. Việc phối hợp với module nghiệp vụ hoặc module sở hữu cấu hình được thực hiện theo ranh giới trách nhiệm đã nêu trong BRD-SYNC / FS-SYNC.
+  1. SYNC chỉ phát event sau khi dữ liệu đã commit thành công.
+  2. Event mang định danh và metadata cần thiết, không bắt buộc chứa toàn bộ payload.
+  3. Module nhận tự quyết định việc đọc lại dữ liệu và tổ chức xử lý tiếp; RISK tự quyết định kiểm tra ngay hay theo lịch riêng.
 * **Exception:** DOC-04 hiện không quy định thêm nhánh ngoại lệ riêng ngoài nội dung của quy tắc; trường hợp lỗi được xử lý theo quy tắc ghi nhận, phân loại lỗi và thử lại tương ứng.
 * **Source:** `BRD-SYNC.md`; `FS-SYNC.md`.
 
@@ -244,14 +262,15 @@
 
 ### 2.14. SYNC-BR-014 — Ghi nhận lịch sử và nhật ký đồng bộ
 
-* **Statement:** Mỗi yêu cầu là một trigger; kết quả ghi ở cấp chunk và pha. Ghi phương thức tự động hoặc thủ công. Không ghi mật khẩu hoặc token vào log.
+* **Statement:** SYNC ghi nhận lịch sử và nhật ký của quá trình đồng bộ.
 
 * **Condition:** Khi SYNC tiếp nhận, thực thi hoặc kết thúc một yêu cầu đồng bộ.
 
 
 * **Action:**
-  1. SYNC thực hiện xử lý theo nội dung quy tắc nêu tại phần Phát biểu quy tắc.
-  2. Việc phối hợp với module nghiệp vụ hoặc module sở hữu cấu hình được thực hiện theo ranh giới trách nhiệm đã nêu trong BRD-SYNC / FS-SYNC.
+  1. Mỗi yêu cầu đồng bộ được ghi nhận như một trigger.
+  2. Kết quả xử lý được ghi nhận ở cấp chunk và pha; phương thức kích hoạt được ghi nhận là tự động hoặc thủ công.
+  3. Nhật ký không lưu mật khẩu hoặc token.
 * **Exception:** DOC-04 hiện không quy định thêm nhánh ngoại lệ riêng ngoài nội dung của quy tắc; trường hợp lỗi được xử lý theo quy tắc ghi nhận, phân loại lỗi và thử lại tương ứng.
 * **Source:** `BRD-SYNC.md`; `FS-SYNC.md`.
 
@@ -259,14 +278,15 @@
 
 ### 2.15. SYNC-BR-015 — Phân quyền sử dụng và quản trị SYNC
 
-* **Statement:** Admin SYNC, Agent, kế toán viên đều xem trạng thái, lịch sử, tạo job (qua module nghiệp vụ). Cấu hình đồng bộ theo đối tượng và giám sát toàn hệ thống chỉ Admin SYNC. Ma trận tại mục 8.1.
+* **Statement:** SYNC kiểm soát quyền sử dụng, cấu hình và giám sát theo vai trò.
 
 * **Condition:** Khi người dùng hoặc thành phần hệ thống truy cập chức năng quản trị, giám sát hoặc tra cứu SYNC.
 
 
 * **Action:**
-  1. SYNC thực hiện xử lý theo nội dung quy tắc nêu tại phần Phát biểu quy tắc.
-  2. Việc phối hợp với module nghiệp vụ hoặc module sở hữu cấu hình được thực hiện theo ranh giới trách nhiệm đã nêu trong BRD-SYNC / FS-SYNC.
+  1. Admin SYNC, Agent và kế toán viên được xem trạng thái, lịch sử và tạo job thông qua module nghiệp vụ.
+  2. Chỉ Admin SYNC được cấu hình đồng bộ theo đối tượng và giám sát toàn hệ thống.
+  3. Việc phân quyền thực hiện theo ma trận tại mục 8.1.
 * **Exception:** DOC-04 hiện không quy định thêm nhánh ngoại lệ riêng ngoài nội dung của quy tắc; trường hợp lỗi được xử lý theo quy tắc ghi nhận, phân loại lỗi và thử lại tương ứng.
 * **Source:** `BRD-SYNC.md`; `FS-SYNC.md`.
 
@@ -274,14 +294,15 @@
 
 ### 2.16. SYNC-BR-016 — Vòng đời và trạng thái job
 
-* **Statement:** **Vòng đời job**. Mỗi job, chunk, pha có trạng thái: Đã tiếp nhận, Đang chạy, Chờ phiên, Chờ thử lại, Hoàn tất, Hoàn tất một phần, Thất bại. Không kết luận Hoàn tất khi còn chunk hoặc pha lỗi hoặc chưa xong. Job gián đoạn chạy tiếp được, không bỏ sót phần chưa xử lý.
+* **Statement:** SYNC quản lý vòng đời và trạng thái của job, chunk và pha đồng bộ.
 
 * **Condition:** Khi job, chunk hoặc pha đồng bộ được tiếp nhận, thực thi, tạm dừng hoặc kết thúc.
 
 
 * **Action:**
-  1. SYNC thực hiện xử lý theo nội dung quy tắc nêu tại phần Phát biểu quy tắc.
-  2. Việc phối hợp với module nghiệp vụ hoặc module sở hữu cấu hình được thực hiện theo ranh giới trách nhiệm đã nêu trong BRD-SYNC / FS-SYNC.
+  1. Job, chunk và pha có các trạng thái: Đã tiếp nhận, Đang chạy, Chờ phiên, Chờ thử lại, Hoàn tất, Hoàn tất một phần và Thất bại.
+  2. Không kết luận job Hoàn tất khi còn chunk hoặc pha lỗi hoặc chưa xử lý xong.
+  3. Job bị gián đoạn có thể tiếp tục chạy; phần dữ liệu chưa xử lý không bị bỏ sót.
 * **Exception:** DOC-04 hiện không quy định thêm nhánh ngoại lệ riêng ngoài nội dung của quy tắc; trường hợp lỗi được xử lý theo quy tắc ghi nhận, phân loại lỗi và thử lại tương ứng.
 * **Source:** `BRD-SYNC.md`; `FS-SYNC.md`.
 
@@ -289,14 +310,15 @@
 
 ### 2.17. SYNC-BR-017 — Ghi nhận và phân loại lỗi đồng bộ
 
-* **Statement:** Lỗi được ghi theo chunk kèm mã lỗi, nhóm lỗi, nguyên nhân hiển thị được, thời điểm, số lần thử. Nhóm lỗi: tạm thời (kết nối, timeout, 5xx); CQT trả sai loại dữ liệu; phiên; giới hạn truy cập (LIMIT); hết hạn mức (QUOTA_EXCEEDED); nội bộ xử lý hoặc lưu; dữ liệu hóa đơn không hợp lệ (thiếu MST người bán hoặc số hóa đơn). Lỗi không phân loại được xếp vào lỗi nội bộ.
+* **Statement:** SYNC ghi nhận và phân loại lỗi phát sinh trong quá trình đồng bộ.
 
 * **Condition:** Khi quá trình đồng bộ phát sinh lỗi ở bất kỳ chunk hoặc pha xử lý nào.
 
 
 * **Action:**
-  1. SYNC thực hiện xử lý theo nội dung quy tắc nêu tại phần Phát biểu quy tắc.
-  2. Việc phối hợp với module nghiệp vụ hoặc module sở hữu cấu hình được thực hiện theo ranh giới trách nhiệm đã nêu trong BRD-SYNC / FS-SYNC.
+  1. Lỗi được ghi nhận theo chunk, gồm mã lỗi, nhóm lỗi, nguyên nhân hiển thị được, thời điểm và số lần thử.
+  2. Các nhóm lỗi gồm: lỗi tạm thời (kết nối, timeout, 5xx); CQT trả sai loại dữ liệu; lỗi phiên; giới hạn truy cập (LIMIT); hết hạn mức (QUOTA_EXCEEDED); lỗi xử lý hoặc lưu dữ liệu nội bộ; dữ liệu hóa đơn không hợp lệ (thiếu MST người bán hoặc số hóa đơn).
+  3. Lỗi không phân loại được được xếp vào nhóm lỗi nội bộ.
 * **Exception:** DOC-04 hiện không quy định thêm nhánh ngoại lệ riêng ngoài nội dung của quy tắc; trường hợp lỗi được xử lý theo quy tắc ghi nhận, phân loại lỗi và thử lại tương ứng.
 * **Source:** `BRD-SYNC.md`; `FS-SYNC.md`.
 
