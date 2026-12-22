@@ -72,14 +72,14 @@
 * **Condition:** Khi SYNC ghi nhận hoặc cập nhật dữ liệu hóa đơn từ nguồn CQT.
 
 * **Quy tắc con:**
-  1. **Định danh và chống trùng hóa đơn:** Mỗi hóa đơn được xác định theo MST người bán, ký hiệu mẫu số, ký hiệu hóa đơn và số hóa đơn đã chuẩn hóa. Hóa đơn thiếu MST người bán hoặc số hóa đơn bị từ chối và ghi log lỗi.
+  1. **Định danh và chống trùng hóa đơn:** Mỗi hóa đơn được định danh bằng một bộ khóa gồm đúng 4 thành phần: (1) mã số thuế người bán (`nbmst`); (2) ký hiệu mẫu số (` khmshdon`); (3) ký hiệu hóa đơn (`khhdon`); và (4) số hóa đơn (`shdon`). SYNC chuẩn hóa các thành phần của bộ khóa trước khi đối chiếu và ghi nhận; hóa đơn thiếu mã số thuế người bán hoặc số hóa đơn bị từ chối và ghi log lỗi.
   2. **Phạm vi dữ liệu được phép ghi:** SYNC được ghi dữ liệu nguồn của hóa đơn gồm header, chi tiết, trạng thái và tài nguyên nguồn như XML. SYNC không ghi đè nhãn, ghi chú, tệp đính kèm, PDF nhà cung cấp do người dùng cập nhật, `hide_status`, kết quả RISK hoặc dữ liệu quản lý tài khoản TAXACC.
   3. **Liên kết hóa đơn:** SYNC nhận diện thông tin hóa đơn liên quan có trong dữ liệu nguồn, chuẩn hóa định danh và lưu quan hệ. Không suy đoán quan hệ khi thiếu căn cứ. Nếu hóa đơn liên quan chưa tồn tại, lưu thông tin định danh/quan hệ lấy được để đối chiếu khi hóa đơn đó được đồng bộ.
   4. **Ngày kê khai:** SYNC xác định ngày kê khai theo căn cứ/cấu hình nghiệp vụ được cung cấp, chuẩn hóa và lưu cùng dữ liệu hóa đơn. Không ghi đè giá trị do người dùng hoặc module nghiệp vụ chủ động chỉnh sửa/xác nhận nếu hệ thống cho phép chỉnh sửa/xác nhận trường này.
 
 
 * **Action:**
-  1. SYNC chuẩn hóa khóa định danh gồm MST người bán, ký hiệu mẫu số, ký hiệu hóa đơn và số hóa đơn trước khi ghi nhận; không tạo bản ghi trùng khi đồng bộ lại.
+  1. SYNC chuẩn hóa và sử dụng bộ khóa định danh gồm đúng 4 thành phần: mã số thuế người bán (`nbmst`), ký hiệu mẫu số (`khmshdon`), ký hiệu hóa đơn (`khhdon`) và số hóa đơn (`shdon`) để đối chiếu hóa đơn trước khi ghi nhận; không tạo bản ghi trùng khi đồng bộ lại.
   2. SYNC chỉ ghi các trường dữ liệu nguồn thuộc phạm vi quản lý; không ghi đè dữ liệu do người dùng hoặc module khác quản lý.
   3. SYNC trích xuất và lưu liên kết hóa đơn khi dữ liệu nguồn có đủ căn cứ; không tự suy đoán quan hệ. Trường hợp hóa đơn liên quan chưa tồn tại, lưu thông tin định danh/quan hệ có được để đối chiếu khi hóa đơn đó được đồng bộ.
   4. SYNC xác định, chuẩn hóa và lưu ngày kê khai theo căn cứ/cấu hình nghiệp vụ được cung cấp; không ghi đè giá trị do người dùng hoặc module nghiệp vụ chủ động chỉnh sửa/xác nhận nếu hệ thống cho phép chỉnh sửa/xác nhận trường này.
