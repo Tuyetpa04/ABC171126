@@ -232,6 +232,8 @@ Thuật ngữ dùng chung theo BRD\-SYNC mục 3\. Tác nhân bổ sung:
 |**Quy tắc nghiệp vụ**|SYNC\-BR\-004, SYNC\-BR\-010, SYNC\-BR\-014, SYNC\-BR\-016, SYNC\-BR\-017, SYNC\-BR\-018, SYNC\-BR\-019, SYNC\-BR\-020, SYNC\-BR\-022|
 |**Tiêu chí chấp nhận**|**AC\-01:** Lùi ngày bắt đầu về trước mốc đã xử lý thì phát sinh job bù cho khoảng được bổ sung\.<br>**AC\-0****2****:** SYNC không sửa cấu hình của TAXACC\.<br>**AC\-03:** Job bù được ghi nhận với phương thức Thủ công và được đưa vào hàng đợi theo chính sách của FR\-001\.<br>**AC\-04:** Khi luồng đang có job chạy hoặc đang chờ, job bù vẫn được giữ trong hàng đợi, không bị bỏ lượt như job tự động\.<br>**AC\-05:** Khi luồng khả dụng, job bù được lấy ra xử lý theo thứ tự ưu tiên của hàng đợi thủ công; khoảng ngày cần bù được giữ nguyên\.
 
+#### SYNC\-FR\-009: Tra cứu lịch sử và nhật ký đồng bộ
+
 |**Thuộc tính**|**Mô tả chi tiết**|
 |---|---|
 |**Mã chức năng**|SYNC\-FR\-009|
