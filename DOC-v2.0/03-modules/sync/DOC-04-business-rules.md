@@ -92,7 +92,7 @@
 
 **Truy vết:** DOC-06 — các FR liên quan.
 
-### 2.7. SYNC-BR-007 — Đồng bộ**** hóa đơn
+### 2.7. SYNC-BR-007 — Đồng bộ hóa đơn
 
 **Nội dung quy tắc:** Gồm tải danh sách/tiêu đề, tải chi tiết dòng hàng và tải XML.
 
