@@ -54,9 +54,6 @@ Tài liệu này mô tả **điều kiện và chính sách nghiệp vụ**, kh�
   4. **Số hóa đơn** (`shdon`): chuẩn hóa về dạng số tự nhiên bằng cách loại bỏ các số 0 vô nghĩa ở đầu trước khi tạo khóa; ví dụ `00000125` được chuẩn hóa thành `125`.
   
   Khóa định danh được tạo từ tổ hợp `nbmst + khmshdon + khhdon + shdon` sau chuẩn hóa; không sử dụng riêng lẻ bất kỳ trường nào làm khóa định danh.
-  - Khi hóa đơn đã tồn tại theo khóa định danh, hợp nhất/cập nhật dữ liệu đồng bộ vào bản ghi hiện có, không tạo bản ghi hóa đơn trùng lặp.
-  - Việc cập nhật dữ liệu đồng bộ không được ghi đè các thông tin nghiệp vụ do người dùng quản lý: ngày kê khai, ghi chú, nhãn và trạng thái ẩn cảnh báo.
-  - Bổ sung/cập nhật dữ liệu chi tiết và liên kết tệp hóa đơn khi nguồn đồng bộ cung cấp dữ liệu còn thiếu hoặc mới hơn.
 - **Exception:** BRD/FS không quy định trường hợp ngoại lệ riêng.
 - **Source:** BRD-INVOIC v0.2, mục 6, INVOIC-BR-001; docs-minipower/DOC-v2.0/03-modules/invoic/DOC-04, mục 2.1.
 
