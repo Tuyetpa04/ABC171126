@@ -81,15 +81,14 @@ Tài liệu này mô tả **điều kiện và chính sách nghiệp vụ**, kh�
 
 - **Statement:** Điều kiện lọc phải đáp ứng các ràng buộc đầu vào được quy định.
 - **Condition:** Khi người dùng thực hiện tra cứu/lọc danh sách hóa đơn.
-**Action:**
-
-- a) Kiểm tra khoảng ngày: Từ ngày không lớn hơn Đến ngày.
-- b) Kiểm tra số hóa đơn: độ dài không quá 8 ký tự.
-- c) Kiểm tra MST người bán/người mua: nếu có nhập thì phải đúng định dạng.
-- d) Hiểu điều kiện lọc để trống là không giới hạn theo điều kiện đó.
-- e) Khi điều kiện lọc hợp lệ, làm mới lựa chọn dòng và tổng tiền theo kết quả lọc.
-- f) Hỗ trợ điều kiện lọc “Chưa gán nhãn”.
-- g) Hóa đơn đã ẩn cảnh báo được lọc theo kết quả “Hợp lệ”.
+- **Action:**
+  - a) Kiểm tra khoảng ngày: Từ ngày không lớn hơn Đến ngày.
+  - b) Kiểm tra số hóa đơn: độ dài không quá 8 ký tự.
+  - c) Kiểm tra MST người bán/người mua: nếu có nhập thì phải đúng định dạng.
+  - d) Hiểu điều kiện lọc để trống là không giới hạn theo điều kiện đó.
+  - e) Khi điều kiện lọc hợp lệ, làm mới lựa chọn dòng và tổng tiền theo kết quả lọc.
+  - f) Hỗ trợ điều kiện lọc “Chưa gán nhãn”.
+  - g) Hóa đơn đã ẩn cảnh báo được lọc theo kết quả “Hợp lệ”.
 - **Exception:** Nếu vi phạm một trong các điều kiện (a)–(c), không thực hiện truy vấn.
 - **Source:** BRD-INVOIC v0.2, mục 6, INVOIC-BR-004.
 
