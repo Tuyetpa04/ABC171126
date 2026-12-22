@@ -299,7 +299,7 @@
 
 ## 3. Yêu cầu Phi chức năng và Chính sách xử lý
 
-## 3\. Yêu cầu phi chức năng
+### 3.1. Yêu cầu phi chức năng
 
 |**Mã**|**Yêu cầu / ràng buộc**|**Phạm vi áp dụng**|
 |---|---|---|
@@ -314,9 +314,9 @@
 
 ---
 
-## 4\. Ghi chú trạng thái và chính sách lỗi
+### 3.2. Ghi chú trạng thái và chính sách lỗi
 
-### 4\.1\. Trạng thái job 
+#### 3.2.1. Trạng thái job 
 
 |**Trạng thái**|**Ý nghĩa**|**Chuyển tới**|
 |---|---|---|
@@ -328,7 +328,7 @@
 |Hoàn tất một phần|Có chunk thành công và có chunk lỗi hoặc chưa xong|\(kết thúc\)|
 |Thất bại|Không có chunk thành công hoặc hết lượt thử lại|\(kết thúc\)|
 
-### 4\.2\. Chính sách thử lại
+#### 3.2.2. Chính sách thử lại
 
 |**Mã**|**Loại lỗi**|**Tự động thử lại**|**Cách xử lý**|
 |---|---|---|---|
@@ -340,7 +340,7 @@
 |B6|Lỗi nội bộ xử lý/lưu dữ liệu|Không tự động|Ghi log, hiển thị lỗi, thử lại thủ công nếu đủ điều kiện|
 |B7|Dữ liệu hóa đơn không hợp lệ \(thiếu MST người bán hoặc số hóa đơn\) |Không|Từ chối hóa đơn đó, ghi log, tiếp tục các hóa đơn khác|
 
-### 4\.3\. Quy ước tích hợp 
+#### 3.2.3. Quy ước tích hợp 
 
 - **API tạo yêu cầu \(module nghiệp vụ → SYNC\):** FR\-001\. Trả mã job hoặc lỗi\.
 
