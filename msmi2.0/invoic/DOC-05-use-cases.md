@@ -48,7 +48,9 @@ UC mô tả mục tiêu của tác nhân và tương tác với INVOIC để đ�
 
 ### 3.2. INVOIC-UC-002 — Xem chi tiết bản thể hiện hóa đơn
 - **Mục tiêu:** Xem bản thể hiện hóa đơn và thông tin kiểm tra liên quan.
-- **Tác nhân:** ACT-001, ACT-002, ACT-003. **Tiền điều kiện:** Có quyền xem hóa đơn. **Kích hoạt:** Chọn hóa đơn và yêu cầu Xem.
+- **Tác nhân:** ACT-001, ACT-002, ACT-003.
+- **Tiền điều kiện:** Có quyền xem hóa đơn.
+- **Kích hoạt:** Chọn hóa đơn và yêu cầu Xem.
 - **Luồng chính:**
   1. Hệ thống kiểm tra dữ liệu chi tiết của hóa đơn.
   2. Nếu dữ liệu còn thiếu, hệ thống yêu cầu SYNC bổ sung và theo dõi job.
@@ -61,7 +63,9 @@ UC mô tả mục tiêu của tác nhân và tương tác với INVOIC để đ�
 
 ### 3.3. INVOIC-UC-003 — Xem XML gốc
 - **Mục tiêu:** Kiểm tra XML gốc.
-- **Tác nhân:** ACT-001, ACT-002, ACT-003. **Tiền điều kiện:** Có quyền xem; XML có sẵn hoặc có thể yêu cầu đồng bộ. **Kích hoạt:** Chọn Xem XML.
+- **Tác nhân:** ACT-001, ACT-002, ACT-003.
+- **Tiền điều kiện:** Có quyền xem; XML có sẵn hoặc có thể yêu cầu đồng bộ.
+- **Kích hoạt:** Chọn Xem XML.
 - **Luồng chính:**
   1. Hệ thống kiểm tra tình trạng XML của hóa đơn.
   2. Nếu XML còn thiếu, hệ thống yêu cầu SYNC bổ sung.
@@ -72,7 +76,9 @@ UC mô tả mục tiêu của tác nhân và tương tác với INVOIC để đ�
 
 ### 3.4. INVOIC-UC-004 — Tải hóa đơn đơn lẻ và hàng loạt
 - **Mục tiêu:** Lưu XML hoặc PDF của một/nhiều hóa đơn.
-- **Tác nhân:** ACT-001, ACT-002, ACT-003. **Tiền điều kiện:** Có quyền tải. **Kích hoạt:** Chọn hóa đơn và loại tệp.
+- **Tác nhân:** ACT-001, ACT-002, ACT-003.
+- **Tiền điều kiện:** Có quyền tải.
+- **Kích hoạt:** Chọn hóa đơn và loại tệp.
 - **Luồng chính:**
   1. Hệ thống kiểm tra số lượng hóa đơn được chọn và tình trạng tệp tương ứng.
   2. Tải các hóa đơn đã có đủ dữ liệu.
@@ -85,7 +91,9 @@ UC mô tả mục tiêu của tác nhân và tương tác với INVOIC để đ�
 
 ### 3.5. INVOIC-UC-005 — Gán nhãn hóa đơn
 - **Mục tiêu:** Gắn nhãn phân loại.
-- **Tác nhân:** ACT-001, ACT-002, ACT-003. **Tiền điều kiện:** Có quyền; danh mục nhãn khả dụng. **Kích hoạt:** Chọn Gán nhãn.
+- **Tác nhân:** ACT-001, ACT-002, ACT-003.
+- **Tiền điều kiện:** Có quyền; danh mục nhãn khả dụng.
+- **Kích hoạt:** Chọn Gán nhãn.
 - **Luồng chính:**
   1. Chọn một hoặc nhiều nhãn cần gán.
   2. Hệ thống bổ sung nhãn được chọn vào hóa đơn và giữ nguyên các nhãn đã có.
@@ -97,7 +105,9 @@ UC mô tả mục tiêu của tác nhân và tương tác với INVOIC để đ�
 
 ### 3.6. INVOIC-UC-006 — Gán/Hủy ngày kê khai
 - **Mục tiêu:** Ghi nhận hóa đơn vào kỳ kê khai hoặc bỏ ghi nhận.
-- **Tác nhân:** ACT-001, ACT-002, ACT-003. **Tiền điều kiện:** Có quyền thao tác hóa đơn. **Kích hoạt:** Chọn Gán ngày kê khai/Hủy kê khai.
+- **Tác nhân:** ACT-001, ACT-002, ACT-003.
+- **Tiền điều kiện:** Có quyền thao tác hóa đơn.
+- **Kích hoạt:** Chọn Gán ngày kê khai/Hủy kê khai.
 - **Luồng chính:**
   1. Khi gán ngày kê khai, chọn Ngày cấp mã hoặc Ngày lập.
   2. Xác nhận thao tác gán ngày kê khai.
@@ -111,7 +121,9 @@ UC mô tả mục tiêu của tác nhân và tương tác với INVOIC để đ�
 
 ### 3.7. INVOIC-UC-007 — Quản lý tệp đính kèm chứng từ
 - **Mục tiêu:** Lưu và truy xuất chứng từ đi kèm hóa đơn.
-- **Tác nhân:** ACT-001, ACT-002, ACT-003. **Tiền điều kiện:** Có quyền truy cập hóa đơn. **Kích hoạt:** Mở khu vực tệp đính kèm.
+- **Tác nhân:** ACT-001, ACT-002, ACT-003.
+- **Tiền điều kiện:** Có quyền truy cập hóa đơn.
+- **Kích hoạt:** Mở khu vực tệp đính kèm.
 - **Luồng chính:**
   1. Người dùng chọn tệp cần đính kèm.
   2. Hệ thống kiểm tra định dạng, dung lượng, số lượng tệp và quyền truy cập.
@@ -124,7 +136,9 @@ UC mô tả mục tiêu của tác nhân và tương tác với INVOIC để đ�
 
 ### 3.8. INVOIC-UC-008 — Ghi chú nội bộ
 - **Mục tiêu:** Ghi nhận thông tin trao đổi/hạch toán nội bộ.
-- **Tác nhân:** ACT-001, ACT-002, ACT-003. **Tiền điều kiện:** Có quyền thao tác. **Kích hoạt:** Mở Ghi chú.
+- **Tác nhân:** ACT-001, ACT-002, ACT-003.
+- **Tiền điều kiện:** Có quyền thao tác.
+- **Kích hoạt:** Mở Ghi chú.
 - **Luồng chính:**
   1. Người dùng nhập mới hoặc chỉnh sửa nội dung ghi chú, tối đa 500 ký tự.
   2. Người dùng thực hiện lưu ghi chú.
@@ -136,7 +150,9 @@ UC mô tả mục tiêu của tác nhân và tương tác với INVOIC để đ�
 
 ### 3.9. INVOIC-UC-009 — In một hoặc nhiều hóa đơn
 - **Mục tiêu:** Có bản thể hiện để in.
-- **Tác nhân:** ACT-001, ACT-002, ACT-003. **Tiền điều kiện:** Có quyền xem/in. **Kích hoạt:** Chọn In.
+- **Tác nhân:** ACT-001, ACT-002, ACT-003.
+- **Tiền điều kiện:** Có quyền xem/in.
+- **Kích hoạt:** Chọn In.
 - **Luồng chính:**
   1. Hệ thống kiểm tra dữ liệu chi tiết của hóa đơn.
   2. Nếu dữ liệu còn thiếu, hệ thống yêu cầu SYNC bổ sung.
@@ -149,7 +165,9 @@ UC mô tả mục tiêu của tác nhân và tương tác với INVOIC để đ�
 
 ### 3.10. INVOIC-UC-010 — Quản lý danh mục nhãn
 - **Mục tiêu:** Duy trì danh mục nhãn.
-- **Tác nhân:** ACT-001, ACT-002, ACT-003. **Tiền điều kiện:** Tài khoản thuế hợp lệ. **Kích hoạt:** Mở quản lý nhãn.
+- **Tác nhân:** ACT-001, ACT-002, ACT-003.
+- **Tiền điều kiện:** Tài khoản thuế hợp lệ.
+- **Kích hoạt:** Mở quản lý nhãn.
 - **Luồng chính:**
   1. Người dùng chọn thao tác tạo mới, sửa hoặc xóa nhãn.
   2. Hệ thống kiểm tra tên nhãn bắt buộc, không trùng và không vượt quá 50 ký tự (đối với thao tác tạo/sửa).
@@ -161,7 +179,9 @@ UC mô tả mục tiêu của tác nhân và tương tác với INVOIC để đ�
 
 ### 3.11. INVOIC-UC-011 — Ẩn/Hiện cảnh báo
 - **Mục tiêu:** Ẩn cảnh báo đã xác minh hoặc yêu cầu hiển thị lại để RISK đánh giá.
-- **Tác nhân:** ACT-001, ACT-002, ACT-003. **Tiền điều kiện:** Có quyền; hóa đơn đang Cảnh báo và chưa ẩn khi thực hiện ẩn. **Kích hoạt:** Chọn Ẩn/Hiện cảnh báo.
+- **Tác nhân:** ACT-001, ACT-002, ACT-003.
+- **Tiền điều kiện:** Có quyền; hóa đơn đang Cảnh báo và chưa ẩn khi thực hiện ẩn.
+- **Kích hoạt:** Chọn Ẩn/Hiện cảnh báo.
 - **Luồng chính:**
   1. Khi ẩn hàng loạt, người dùng chọn tối đa 100 hóa đơn.
   2. Người dùng xác nhận thao tác ẩn cảnh báo.
@@ -174,7 +194,9 @@ UC mô tả mục tiêu của tác nhân và tương tác với INVOIC để đ�
 
 ### 3.12. INVOIC-UC-012 — Xem thông tin liên quan của hóa đơn
 - **Mục tiêu:** Xem nhanh 04/SS và hóa đơn có quan hệ thay thế/điều chỉnh.
-- **Tác nhân:** ACT-001, ACT-002, ACT-003. **Tiền điều kiện:** Có quyền xem; dữ liệu liên quan đã đồng bộ nếu có. **Kích hoạt:** Chọn Thông tin liên quan hoặc nhấn trạng thái liên quan.
+- **Tác nhân:** ACT-001, ACT-002, ACT-003.
+- **Tiền điều kiện:** Có quyền xem; dữ liệu liên quan đã đồng bộ nếu có.
+- **Kích hoạt:** Chọn Thông tin liên quan hoặc nhấn trạng thái liên quan.
 - **Luồng chính:**
   1. Người dùng yêu cầu xem thông tin liên quan của hóa đơn.
   2. Hệ thống hiển thị thông tin 04/SS gồm ngày thông báo, tính chất, lý do và tình trạng tiếp nhận CQT; hoặc danh sách hóa đơn liên quan đã được đồng bộ.
