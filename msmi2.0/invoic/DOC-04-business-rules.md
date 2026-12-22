@@ -83,7 +83,7 @@ Tài liệu này mô tả **điều kiện và chính sách nghiệp vụ**, kh�
 
 - **Statement:** INVOIC không tự gọi CQT; khi thiếu dữ liệu chi tiết/XML cần thiết, INVOIC yêu cầu SYNC bổ sung.
 - **Condition:** Người dùng xem/in hóa đơn thiếu `detail_id` hoặc danh sách hàng hóa chi tiết; hoặc xem/tải XML khi chưa có XML.
-- **Action:** Xác nhận dữ liệu thực sự thiếu; kiểm tra trạng thái kết nối CQT theo thông tin TAXACC; gửi yêu cầu SYNC với bộ khóa theo BR-019. Chỉ mở nội dung cần dữ liệu sau khi SYNC báo thành công.
+- **Action:** Xác nhận dữ liệu thực sự thiếu; kiểm tra trạng thái kết nối CQT theo thông tin TAXACC; gửi yêu cầu SYNC theo cấu trúc tích hợp được quy định tại FR/tài liệu tích hợp liên quan. Chỉ mở nội dung cần dữ liệu sau khi SYNC báo thành công.
 - **Exception:** Yêu cầu bổ sung chi tiết/XML không bị chặn bởi hạn mức hóa đơn. Nếu SYNC chưa báo thành công thì chưa mở nội dung cần dữ liệu.
 - **Source:** BRD-INVOIC v0.2, mục 6, INVOIC-BR-005; FS-INVOIC v0.2.
 
@@ -183,21 +183,6 @@ Tài liệu này mô tả **điều kiện và chính sách nghiệp vụ**, kh�
 - **Exception:** Ẩn không đổi `tthai`/`ttxly` và không xóa vi phạm. Nếu RISK đánh giá lỗi, giữ kết quả gần nhất, không tự chuyển thành Hợp lệ. SYNC không ghi đè `hide_status`.
 - **Source:** BRD-INVOIC v0.2, mục 6, INVOIC-BR-017; FS-INVOIC v0.2.
 
-## 5. Nội dung thuộc yêu cầu chức năng, không phải BR
-
-Các nội dung dưới đây vẫn là yêu cầu của phân hệ INVOIC, nhưng mô tả khả năng, cách tương tác hoặc cơ chế triển khai của hệ thống. Vì vậy, không đưa vào danh mục Business Rule; cần được quản lý tại DOC-06 (FR) và/hoặc tài liệu kỹ thuật liên quan. Việc chuyển nhóm không đồng nghĩa loại bỏ yêu cầu.
-
-| Mã tham chiếu cũ | Nội dung | Phân loại phù hợp | Phạm vi cần duy trì ở tài liệu đích |
-|---|---|---|---|
-| INVOIC-BR-018 | Cấu hình cột danh sách | FR / UI configuration | Cho phép đổi tên, độ rộng, ẩn/hiện, thứ tự cột; lưu cấu hình tại localStorage và không đồng bộ giữa thiết bị. |
-| INVOIC-BR-019 | Khởi tạo đồng bộ qua SYNC | FR / Integration | Lấy cấu hình tài khoản/luồng từ TAXACC; kiểm tra đầu vào; tạo yêu cầu SYNC và tách yêu cầu theo từng loại hóa đơn khi chọn nhiều loại. |
-| INVOIC-BR-020 | Hiển thị kết quả đồng bộ | FR / Integration | Nhận mã job, theo dõi trạng thái do SYNC trả về và hiển thị trạng thái/thống kê; xử lý trường hợp job trùng hoặc trạng thái chờ thử lại theo đặc tả. |
-| INVOIC-BR-021 | Nhận event SYNC | FR / Integration | Tiếp nhận event sau khi SYNC commit và làm mới dữ liệu hiển thị tương ứng; không lưu bản sao dữ liệu nguồn tại INVOIC. |
-| INVOIC-BR-022 | Hiển thị trạng thái/màu sắc | FR / UI presentation | Hiển thị trạng thái hóa đơn, cảnh báo và kết quả kiểm tra theo nội dung/màu sắc đã được quy định trong BRD-INVOIC. |
-| INVOIC-BR-023 | Thông tin liên quan | FR / Data presentation | Hiển thị thông báo 04/SS và danh sách hóa đơn thay thế/điều chỉnh liên quan đã đồng bộ; nghiệp vụ quản lý thông báo thuộc TBSS. |
-
-**Lưu ý phân loại:** Các điều kiện nghiệp vụ làm căn cứ cho hành vi vẫn được giữ trong các BR có liên quan (ví dụ: quyền truy cập tại BR-003, điều kiện cần dữ liệu bổ sung tại BR-005, giới hạn và điều kiện tải/in tại BR-007/008, thứ tự chọn bản thể hiện tại BR-016). DOC-06 mô tả hệ thống phải cung cấp hành vi nào để thực thi các quy tắc đó; tài liệu tích hợp mô tả chi tiết giao tiếp giữa các module.
-
 ## 4. Bảng quyết định
 
 ### 4.1. Quyết định nguồn bản thể hiện (INVOIC-BR-016)
@@ -222,17 +207,32 @@ Các nội dung dưới đây vẫn là yêu cầu của phân hệ INVOIC, như
 
 **Ranh giới trách nhiệm:** SYNC nhận diện MTT trong quá trình đồng bộ và gán `type` tương ứng. INVOIC chỉ đọc `type`; không kiểm tra ký tự thứ 5 của Ký hiệu hóa đơn hoặc `ttxly` để tự phân loại.
 
+## 5. Nội dung thuộc yêu cầu chức năng, không phải BR
+
+Các nội dung dưới đây vẫn là yêu cầu của phân hệ INVOIC, nhưng mô tả khả năng, cách tương tác hoặc cơ chế triển khai của hệ thống. Vì vậy, không đưa vào danh mục Business Rule; cần được quản lý tại DOC-06 (FR) và/hoặc tài liệu kỹ thuật liên quan. Việc chuyển nhóm không đồng nghĩa loại bỏ yêu cầu.
+
+| Mã tham chiếu cũ | Nội dung | Phân loại phù hợp | Phạm vi cần duy trì ở tài liệu đích |
+|---|---|---|---|
+| INVOIC-BR-018 | Cấu hình cột danh sách | FR / UI configuration | Cho phép đổi tên, độ rộng, ẩn/hiện, thứ tự cột; lưu cấu hình tại localStorage và không đồng bộ giữa thiết bị. |
+| INVOIC-BR-019 | Khởi tạo đồng bộ qua SYNC | FR / Integration | Lấy cấu hình tài khoản/luồng từ TAXACC; kiểm tra đầu vào; tạo yêu cầu SYNC và tách yêu cầu theo từng loại hóa đơn khi chọn nhiều loại. |
+| INVOIC-BR-020 | Hiển thị kết quả đồng bộ | FR / Integration | Nhận mã job, theo dõi trạng thái do SYNC trả về và hiển thị trạng thái/thống kê; xử lý trường hợp job trùng hoặc trạng thái chờ thử lại theo đặc tả. |
+| INVOIC-BR-021 | Nhận event SYNC | FR / Integration | Tiếp nhận event sau khi SYNC commit và làm mới dữ liệu hiển thị tương ứng; không lưu bản sao dữ liệu nguồn tại INVOIC. |
+| INVOIC-BR-022 | Hiển thị trạng thái/màu sắc | FR / UI presentation | Hiển thị trạng thái hóa đơn, cảnh báo và kết quả kiểm tra theo nội dung/màu sắc đã được quy định trong BRD-INVOIC. |
+| INVOIC-BR-023 | Thông tin liên quan | FR / Data presentation | Hiển thị thông báo 04/SS và danh sách hóa đơn thay thế/điều chỉnh liên quan đã đồng bộ; nghiệp vụ quản lý thông báo thuộc TBSS. |
+
+**Lưu ý phân loại:** Các điều kiện nghiệp vụ làm căn cứ cho hành vi vẫn được giữ trong các BR có liên quan (ví dụ: quyền truy cập tại BR-003, điều kiện cần dữ liệu bổ sung tại BR-005, giới hạn và điều kiện tải/in tại BR-007/008, thứ tự chọn bản thể hiện tại BR-016). DOC-06 mô tả hệ thống phải cung cấp hành vi nào để thực thi các quy tắc đó; tài liệu tích hợp mô tả chi tiết giao tiếp giữa các module.
+
 ## 6. Ranh giới sở hữu và liên kết
 
 - **INVOIC:** ngày kê khai, nhãn, ghi chú, tệp đính kèm/PDF NCC và `hide_status`.
 - **TAXACC:** kết nối/phiên CQT, cấu hình luồng và ngày bắt đầu đồng bộ.
 - **SYNC:** thực thi đồng bộ, nhận diện/phân loại hóa đơn (bao gồm MTT) và gán trường `type` (`purchase`, `purchase_sco`, `sold`, `sold_sco`), quản lý job, dữ liệu nguồn đồng bộ và event. **INVOIC:** chỉ đọc `type` do SYNC cung cấp để xác định chiều/nhóm hóa đơn; không tự nhận diện MTT.
 - **RISK:** logic đánh giá và kết quả cảnh báo; INVOIC quản lý ẩn/hiện theo BR-017.
-- **TBSS:** quản lý thông báo 04/SS; INVOIC chỉ liên kết/hiển thị theo BR-023.
+- **TBSS:** quản lý thông báo 04/SS; INVOIC chỉ liên kết/hiển thị theo yêu cầu chức năng tại mục 5.
 - **REPORT:** bảng kê và tờ khai; INVOIC quản lý ngày kê khai nhưng không sửa tờ khai đã lưu.
 
 ## 7. Điểm cần đối chiếu trước baseline
 
 1. Một số đoạn FS-INVOIC sử dụng tham chiếu BR không đồng nhất với danh mục BR trong BRD-INVOIC. Mapping UC/FR ở tài liệu này được trình bày theo nội dung quy tắc và danh sách UC–FR của BRD; cần BA xác nhận khi baseline.
 2. Với các mục mà BRD/FS không quy định rõ ngoại lệ hoặc nguồn chi tiết hơn, tài liệu ghi nhận rõ khoảng trống; không tự bổ sung chính sách mới.
-3. Priority được gán theo mức bắt buộc của ràng buộc trong nội dung BRD/FS; mục cấu hình cột được đánh dấu Should do không ảnh hưởng tính đúng đắn dữ liệu/nghiệp vụ.
+3. Priority của 17 BR được gán theo mức bắt buộc của ràng buộc trong nội dung BRD/FS. Các yêu cầu cấu hình/giao diện và tích hợp đã được tách khỏi danh mục BR, không còn gán Priority trong tài liệu này.
