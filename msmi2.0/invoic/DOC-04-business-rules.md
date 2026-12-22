@@ -40,12 +40,6 @@ Tài liệu này mô tả **điều kiện và chính sách nghiệp vụ**, kh�
 | INVOIC-BR-015 | PDF nhà cung cấp | Cho phép tải lên nhiều PDF NCC, mỗi lần một tệp; áp dụng giới hạn tệp chung; bản mới nhất được ưu tiên, xóa bản mới nhất thì dùng bản trước. | Data handling / Constraint | Must | UC-002, UC-007 / FR-002, FR-007 |
 | INVOIC-BR-016 | Thứ tự chọn bản thể hiện | Chọn PDF khả dụng theo thứ tự ưu tiên đã quy định; nếu không có PDF thì hiển thị HTML, không sinh PDF. | Decision / Selection | Must | UC-002, UC-009 / FR-002, FR-009 |
 | INVOIC-BR-017 | Ẩn/hiện cảnh báo | INVOIC quản lý cờ ẩn; không thay đổi trạng thái hóa đơn hoặc xóa vi phạm; hiện lại thì yêu cầu RISK đánh giá lại. | State management | Must | UC-011 / FR-011 |
-| INVOIC-BR-018 | Cấu hình cột | Người dùng cấu hình tên, độ rộng, ẩn/hiện và thứ tự cột; FE lưu localStorage, không đồng bộ thiết bị. | Configuration | Should | UC-001 / FR-001 |
-| INVOIC-BR-019 | Khởi tạo đồng bộ qua SYNC | INVOIC lấy cấu hình tài khoản/luồng từ TAXACC, kiểm tra điều kiện trước khi gửi yêu cầu; nhiều loại hóa đơn được gửi thành yêu cầu riêng. | Validation / Orchestration | Must | UC-013 / FR-013 |
-| INVOIC-BR-020 | Hiển thị kết quả đồng bộ | INVOIC theo dõi trạng thái job do SYNC trả về và hiển thị kết quả; không tự suy luận trạng thái. | Data presentation | Must | UC-002, UC-003, UC-004, UC-009, UC-013 / FR-002, FR-003, FR-004, FR-009, FR-013 |
-| INVOIC-BR-021 | Nhận event SYNC | Sau khi SYNC commit và phát event, INVOIC làm mới dữ liệu hiển thị tương ứng; không giữ bản sao dữ liệu nguồn. | Data consistency | Must | UC-011, UC-013 / FR-011, FR-013 |
-| INVOIC-BR-022 | Hiển thị trạng thái/màu sắc | Hiển thị trạng thái hóa đơn, cảnh báo và kết quả kiểm tra theo nội dung/màu được quy định trong BRD-INVOIC. | Presentation | Must | UC-001, UC-002, UC-009, UC-011, UC-012 / FR-001, FR-002, FR-009, FR-011, FR-012 |
-| INVOIC-BR-023 | Thông tin liên quan | Cho phép xem thông báo 04/SS và danh sách hóa đơn thay thế/điều chỉnh liên quan đã đồng bộ. | Data presentation | Must | UC-012 / FR-012 |
 
 ## 3. Chi tiết quy tắc
 
@@ -189,53 +183,20 @@ Tài liệu này mô tả **điều kiện và chính sách nghiệp vụ**, kh�
 - **Exception:** Ẩn không đổi `tthai`/`ttxly` và không xóa vi phạm. Nếu RISK đánh giá lỗi, giữ kết quả gần nhất, không tự chuyển thành Hợp lệ. SYNC không ghi đè `hide_status`.
 - **Source:** BRD-INVOIC v0.2, mục 6, INVOIC-BR-017; FS-INVOIC v0.2.
 
-### INVOIC-BR-018 — Cấu hình cột
+## 5. Nội dung thuộc yêu cầu chức năng, không phải BR
 
-- **Statement:** Người dùng có thể tùy chỉnh cách hiển thị các cột trong danh sách hóa đơn.
-- **Condition:** Khi người dùng thay đổi cấu hình cột.
-- **Action:** Cho phép cấu hình tên, độ rộng, trạng thái ẩn/hiện và thứ tự cột; FE lưu cấu hình tại localStorage.
-- **Exception:** Cấu hình không đồng bộ giữa các thiết bị.
-- **Source:** BRD-INVOIC v0.2 và FS-INVOIC v0.2, phần cấu hình danh sách.
+Các nội dung dưới đây vẫn là yêu cầu của phân hệ INVOIC, nhưng mô tả khả năng, cách tương tác hoặc cơ chế triển khai của hệ thống. Vì vậy, không đưa vào danh mục Business Rule; cần được quản lý tại DOC-06 (FR) và/hoặc tài liệu kỹ thuật liên quan. Việc chuyển nhóm không đồng nghĩa loại bỏ yêu cầu.
 
-### INVOIC-BR-019 — Khởi tạo đồng bộ qua SYNC
+| Mã tham chiếu cũ | Nội dung | Phân loại phù hợp | Phạm vi cần duy trì ở tài liệu đích |
+|---|---|---|---|
+| INVOIC-BR-018 | Cấu hình cột danh sách | FR / UI configuration | Cho phép đổi tên, độ rộng, ẩn/hiện, thứ tự cột; lưu cấu hình tại localStorage và không đồng bộ giữa thiết bị. |
+| INVOIC-BR-019 | Khởi tạo đồng bộ qua SYNC | FR / Integration | Lấy cấu hình tài khoản/luồng từ TAXACC; kiểm tra đầu vào; tạo yêu cầu SYNC và tách yêu cầu theo từng loại hóa đơn khi chọn nhiều loại. |
+| INVOIC-BR-020 | Hiển thị kết quả đồng bộ | FR / Integration | Nhận mã job, theo dõi trạng thái do SYNC trả về và hiển thị trạng thái/thống kê; xử lý trường hợp job trùng hoặc trạng thái chờ thử lại theo đặc tả. |
+| INVOIC-BR-021 | Nhận event SYNC | FR / Integration | Tiếp nhận event sau khi SYNC commit và làm mới dữ liệu hiển thị tương ứng; không lưu bản sao dữ liệu nguồn tại INVOIC. |
+| INVOIC-BR-022 | Hiển thị trạng thái/màu sắc | FR / UI presentation | Hiển thị trạng thái hóa đơn, cảnh báo và kết quả kiểm tra theo nội dung/màu sắc đã được quy định trong BRD-INVOIC. |
+| INVOIC-BR-023 | Thông tin liên quan | FR / Data presentation | Hiển thị thông báo 04/SS và danh sách hóa đơn thay thế/điều chỉnh liên quan đã đồng bộ; nghiệp vụ quản lý thông báo thuộc TBSS. |
 
-- **Statement:** INVOIC chỉ khởi tạo yêu cầu đồng bộ sau khi kiểm tra điều kiện và sử dụng thông tin cấu hình do TAXACC cung cấp.
-- **Condition:** Khi người dùng yêu cầu đồng bộ hóa đơn ngay.
-- **Action:** Lấy tài khoản, trạng thái kết nối CQT, cấu hình luồng và ngày bắt đầu từ TAXACC; chỉ hiển thị luồng đang bật. Kiểm tra Từ ngày không sau Đến ngày, không chọn ngày tương lai, Từ ngày không trước ngày bắt đầu luồng và tài khoản có kết nối CQT hợp lệ. Payload gồm module gọi, người yêu cầu, tài khoản, loại hóa đơn, khoảng ngày hoặc bộ khóa hóa đơn và phạm vi dữ liệu (Danh sách/Chi tiết/XML). Nếu chọn nhiều loại, gửi yêu cầu riêng cho từng loại.
-- **Exception:** Nếu điều kiện không hợp lệ, không gửi yêu cầu SYNC.
-- **Source:** BRD-INVOIC v0.2, mục 6, INVOIC-BR-019; FS-INVOIC v0.2.
-
-### INVOIC-BR-020 — Hiển thị kết quả đồng bộ
-
-- **Statement:** Trạng thái và kết quả job do SYNC cung cấp; INVOIC chỉ theo dõi và hiển thị, không tự suy luận trạng thái.
-- **Condition:** Sau khi INVOIC gửi yêu cầu và nhận mã job từ SYNC.
-- **Action:** Theo dõi API trạng thái job; hiển thị mã job, trạng thái và thống kê thiếu chi tiết, thiếu XML, không tải được khi job kết thúc.
-- **Exception:** Job trùng đang chạy/chờ thì hiển thị job hiện có. Trạng thái LIMIT/Chờ thử lại được thông báo là đang chờ thử lại.
-- **Source:** BRD-INVOIC v0.2, mục 6, INVOIC-BR-020; FS-INVOIC v0.2.
-
-### INVOIC-BR-021 — Nhận event SYNC
-
-- **Statement:** INVOIC làm mới dữ liệu hiển thị sau khi SYNC hoàn tất ghi dữ liệu nguồn và phát event.
-- **Condition:** Khi nhận event do SYNC phát sau commit.
-- **Action:** Làm mới dữ liệu đang hiển thị tương ứng với event; không duy trì bản sao dữ liệu nguồn tại INVOIC.
-- **Exception:** BRD/FS không quy định ngoại lệ.
-- **Source:** BRD-INVOIC v0.2, mục 6, INVOIC-BR-021; FS-INVOIC v0.2.
-
-### INVOIC-BR-022 — Hiển thị trạng thái/màu sắc
-
-- **Statement:** Trạng thái hóa đơn, cảnh báo và kết quả kiểm tra phải hiển thị theo nội dung và màu sắc quy định trong BRD-INVOIC.
-- **Condition:** Khi hiển thị danh sách hoặc chi tiết hóa đơn có các trạng thái/kết quả liên quan.
-- **Action:** Sử dụng bảng nội dung và màu sắc tương ứng được quy định trong BRD-INVOIC.
-- **Exception:** Không tự định nghĩa hoặc thay đổi ý nghĩa trạng thái/kết quả do phân hệ sở hữu dữ liệu cung cấp.
-- **Source:** BRD-INVOIC v0.2, phần quy định hiển thị trạng thái/màu sắc và INVOIC-BR-022.
-
-### INVOIC-BR-023 — Thông tin liên quan
-
-- **Statement:** Người dùng có thể xem thông tin thông báo 04/SS và các hóa đơn có quan hệ thay thế/điều chỉnh với hóa đơn đang xem.
-- **Condition:** Khi người dùng mở thông tin liên quan của hóa đơn.
-- **Action:** Hiển thị nhanh thông báo 04/SS, kể cả thông báo liên quan hóa đơn đã bị hủy; hiển thị danh sách hóa đơn thay thế, điều chỉnh, bị thay thế hoặc bị điều chỉnh đã đồng bộ.
-- **Exception:** INVOIC chỉ hiển thị/liên kết dữ liệu; nghiệp vụ quản lý thông báo 04/SS thuộc TBSS.
-- **Source:** BRD-INVOIC v0.2, mục 6, INVOIC-BR-023.
+**Lưu ý phân loại:** Các điều kiện nghiệp vụ làm căn cứ cho hành vi vẫn được giữ trong các BR có liên quan (ví dụ: quyền truy cập tại BR-003, điều kiện cần dữ liệu bổ sung tại BR-005, giới hạn và điều kiện tải/in tại BR-007/008, thứ tự chọn bản thể hiện tại BR-016). DOC-06 mô tả hệ thống phải cung cấp hành vi nào để thực thi các quy tắc đó; tài liệu tích hợp mô tả chi tiết giao tiếp giữa các module.
 
 ## 4. Bảng quyết định
 
@@ -261,7 +222,7 @@ Tài liệu này mô tả **điều kiện và chính sách nghiệp vụ**, kh�
 
 **Ranh giới trách nhiệm:** SYNC nhận diện MTT trong quá trình đồng bộ và gán `type` tương ứng. INVOIC chỉ đọc `type`; không kiểm tra ký tự thứ 5 của Ký hiệu hóa đơn hoặc `ttxly` để tự phân loại.
 
-## 5. Ranh giới sở hữu và liên kết
+## 6. Ranh giới sở hữu và liên kết
 
 - **INVOIC:** ngày kê khai, nhãn, ghi chú, tệp đính kèm/PDF NCC và `hide_status`.
 - **TAXACC:** kết nối/phiên CQT, cấu hình luồng và ngày bắt đầu đồng bộ.
@@ -270,7 +231,7 @@ Tài liệu này mô tả **điều kiện và chính sách nghiệp vụ**, kh�
 - **TBSS:** quản lý thông báo 04/SS; INVOIC chỉ liên kết/hiển thị theo BR-023.
 - **REPORT:** bảng kê và tờ khai; INVOIC quản lý ngày kê khai nhưng không sửa tờ khai đã lưu.
 
-## 6. Điểm cần đối chiếu trước baseline
+## 7. Điểm cần đối chiếu trước baseline
 
 1. Một số đoạn FS-INVOIC sử dụng tham chiếu BR không đồng nhất với danh mục BR trong BRD-INVOIC. Mapping UC/FR ở tài liệu này được trình bày theo nội dung quy tắc và danh sách UC–FR của BRD; cần BA xác nhận khi baseline.
 2. Với các mục mà BRD/FS không quy định rõ ngoại lệ hoặc nguồn chi tiết hơn, tài liệu ghi nhận rõ khoảng trống; không tự bổ sung chính sách mới.
