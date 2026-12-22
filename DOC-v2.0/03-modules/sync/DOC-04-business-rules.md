@@ -71,19 +71,14 @@
 
 * **Condition:** Khi SYNC ghi nhận hoặc cập nhật dữ liệu hóa đơn từ nguồn CQT.
 
-* **Quy tắc con:**
-  1. **Định danh và chống trùng hóa đơn:** Mỗi hóa đơn được định danh bằng một bộ khóa gồm đúng 4 thành phần: (1) mã số thuế người bán (`nbmst`); (2) ký hiệu mẫu số (` khmshdon`); (3) ký hiệu hóa đơn (`khhdon`); và (4) số hóa đơn (`shdon`). SYNC chuẩn hóa các thành phần của bộ khóa trước khi đối chiếu và ghi nhận; hóa đơn thiếu mã số thuế người bán hoặc số hóa đơn bị từ chối và ghi log lỗi.
+* **Action:**
+  1. **Định danh và chống trùng hóa đơn:** Mỗi hóa đơn được định danh bằng một bộ khóa gồm đúng 4 thành phần: (1) mã số thuế người bán (`nbmst`); (2) ký hiệu mẫu số (`khmshdon`); (3) ký hiệu hóa đơn (`khhdon`); và (4) số hóa đơn (`shdon`). SYNC chuẩn hóa các thành phần của bộ khóa trước khi đối chiếu và ghi nhận; hóa đơn thiếu mã số thuế người bán hoặc số hóa đơn bị từ chối và ghi log lỗi. Khi đồng bộ lại, SYNC cập nhật bản ghi theo bộ khóa này, không tạo bản ghi hóa đơn trùng.
   2. **Phạm vi dữ liệu được phép ghi:** SYNC được ghi dữ liệu nguồn của hóa đơn gồm header, chi tiết, trạng thái và tài nguyên nguồn như XML. SYNC không ghi đè nhãn, ghi chú, tệp đính kèm, PDF nhà cung cấp do người dùng cập nhật, `hide_status`, kết quả RISK hoặc dữ liệu quản lý tài khoản TAXACC.
   3. **Liên kết hóa đơn:** SYNC nhận diện thông tin hóa đơn liên quan có trong dữ liệu nguồn, chuẩn hóa định danh và lưu quan hệ. Không suy đoán quan hệ khi thiếu căn cứ. Nếu hóa đơn liên quan chưa tồn tại, lưu thông tin định danh/quan hệ lấy được để đối chiếu khi hóa đơn đó được đồng bộ.
-  4. **Ngày kê khai:** SYNC chỉ xác định, chuẩn hóa và gán ngày kê khai khi hóa đơn được ghi nhận mới vào hệ thống, theo căn cứ/cấu hình nghiệp vụ được cung cấp (Ngày lập, Ngày ký hoặc Ngày cấp mã). Đối với hóa đơn đã tồn tại, các lần đồng bộ tiếp theo không gán bổ sung, khôi phục hoặc ghi đè ngày kê khai, kể cả khi trường ngày kê khai đang trống.
+  4. **Ngày kê khai:** Khi tạo bản ghi hóa đơn mới, SYNC xác định và gán ngày kê khai theo cấu hình được cung cấp: Ngày lập, Ngày ký hoặc Ngày cấp mã. Khi hóa đơn đã tồn tại, SYNC không thực hiện gán ngày kê khai trong lần đồng bộ lại; không bổ sung hoặc khôi phục giá trị kể cả khi trường ngày kê khai đang trống, và không ghi đè giá trị hiện có.
 
+* **Exception:** Nếu hóa đơn thiếu MST người bán hoặc số hóa đơn, SYNC từ chối riêng hóa đơn đó và ghi log lỗi, không dừng toàn bộ chunk. Nếu dữ liệu nguồn không đủ căn cứ xác định hóa đơn liên quan, SYNC không tự suy đoán quan hệ nhưng vẫn tiếp tục ghi nhận dữ liệu hóa đơn hợp lệ khác. Nếu hóa đơn liên quan chưa tồn tại, SYNC lưu thông tin định danh/quan hệ có được để đối chiếu sau. Nếu hóa đơn mới không có dữ liệu của trường ngày được chọn làm căn cứ trong cấu hình, SYNC không tự thay bằng trường ngày còn lại và không tự suy đoán ngày kê khai. Nếu hóa đơn đã tồn tại nhưng ngày kê khai đang trống, SYNC giữ nguyên trạng thái trống, không tự gán hoặc khôi phục ngày kê khai khi đồng bộ lại.
 
-* **Action:**
-  1. SYNC chuẩn hóa và sử dụng bộ khóa định danh gồm đúng 4 thành phần: mã số thuế người bán (`nbmst`), ký hiệu mẫu số (`khmshdon`), ký hiệu hóa đơn (`khhdon`) và số hóa đơn (`shdon`) để đối chiếu hóa đơn trước khi ghi nhận; không tạo bản ghi trùng khi đồng bộ lại.
-  2. SYNC chỉ ghi các trường dữ liệu nguồn thuộc phạm vi quản lý; không ghi đè dữ liệu do người dùng hoặc module khác quản lý.
-  3. SYNC trích xuất và lưu liên kết hóa đơn khi dữ liệu nguồn có đủ căn cứ; không tự suy đoán quan hệ. Trường hợp hóa đơn liên quan chưa tồn tại, lưu thông tin định danh/quan hệ có được để đối chiếu khi hóa đơn đó được đồng bộ.
-  4. Khi tạo bản ghi hóa đơn mới, SYNC xác định và gán ngày kê khai theo cấu hình được cung cấp (Ngày lập, Ngày ký hoặc Ngày cấp mã). Khi hóa đơn đã tồn tại, SYNC không thực hiện gán ngày kê khai trong lần đồng bộ lại; không bổ sung hoặc khôi phục giá trị kể cả khi trường ngày kê khai đang trống, và không ghi đè giá trị hiện có.
-* **Exception:** Nếu hóa đơn mới không có dữ liệu của trường ngày được chọn làm căn cứ trong cấu hình, SYNC không tự thay bằng trường ngày còn lại và không tự suy đoán ngày kê khai. Nếu hóa đơn đã tồn tại nhưng ngày kê khai đang trống, SYNC vẫn giữ nguyên trạng thái trống, không tự gán hoặc khôi phục ngày kê khai khi đồng bộ lại. Các lỗi định danh hóa đơn và xử lý liên kết hóa đơn thực hiện theo các quy tắc con tương ứng.
 * **Source:** `BRD-SYNC.md`; `FS-SYNC.md`.
 
 ---
