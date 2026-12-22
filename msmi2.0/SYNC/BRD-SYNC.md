@@ -68,7 +68,7 @@ Phạm vi hiện tại là **POC**, tập trung vào các luồng phục vụ ng
 
 - **Hiển thị trạng thái, tiến độ, kết quả đồng bộ trên giao diện** → INVOIC, TBSS\.
 
-- **Lấy PDF từ nhà cung cấp, tra cứu hóa đơn để xem/in/tải, PDF nhà cung cấp do người dùng cập nhật, dữ liệu người dùng trên hóa đơn** \(nhãn, ghi chú, kê khai, tệp đính kèm\) → `INVOIC`\. Trường `hide_status` do INVOIC hoặc RISK quyết định sau\.
+ - **Lấy PDF từ nhà cung cấp, tra cứu hóa đơn để xem/in/tải, PDF nhà cung cấp do người dùng cập nhật và dữ liệu người dùng trên hóa đơn** (nhãn, ghi chú, tệp đính kèm) → `INVOIC`. SYNC xử lý thông tin liên kết giữa các hóa đơn và ngày kê khai trong quá trình đồng bộ theo SYNC-BR-025 và SYNC-BR-026. Trường `hide_status` do INVOIC quyết định và cập nhật; SYNC không tạo, thay đổi hoặc ghi đè trường này.
 
 - Liên kết thông báo 04/SS với hóa đơn: TBSS\.
 
@@ -133,9 +133,9 @@ Phạm vi hiện tại là **POC**, tập trung vào các luồng phục vụ ng
 
 |**Module**|**Trách nhiệm**|
 |---|---|
-|**SYNC**|Tiếp nhận trigger; tạo và điều phối job; lịch, hàng đợi, ưu tiên, đồng thời, throttle; trạng thái, tiến độ, retry, checkpoint; lịch sử và log; gọi nguồn lấy dữ liệu; thực thi pipeline; tính hạn mức theo hóa đơn; phát event sau commit|
+|**SYNC**|Tiếp nhận trigger; tạo và điều phối job; lịch, hàng đợi, ưu tiên, đồng thời, throttle; trạng thái, tiến độ, retry, checkpoint; lịch sử và log; gọi nguồn lấy dữ liệu; thực thi pipeline; chuẩn hóa và lưu dữ liệu hóa đơn, bao gồm thông tin liên kết hóa đơn và ngày kê khai; tính hạn mức theo hóa đơn; phát event sau commit|
 |**TAXACC**|Tài khoản, xác thực, phiên, tự đăng nhập, cảnh báo kết nối, cấu hình luồng và ngày bắt đầu; cung cấp phiên hợp lệ và cấu hình cho SYNC|
-|**INVOIC**|Kiểm tra điều kiện nghiệp vụ rồi gọi SYNC; hiển thị trạng thái, thống kê thiếu; dữ liệu người dùng; PDF nhà cung cấp|
+|**INVOIC**|Kiểm tra điều kiện nghiệp vụ rồi gọi SYNC; hiển thị trạng thái, thống kê thiếu; quản lý dữ liệu người dùng; quyết định và cập nhật trạng thái ẩn/hiện cảnh báo (`hide_status`); PDF nhà cung cấp|
 |**TBSS**|Kiểm tra điều kiện rồi gọi SYNC; liên kết 04/SS vói hoa đơn, hiển thị, in 04/SS|
 |**RISK**|Nhận event; tự quyết kiểm tra ngay hoặc theo lịch riêng; ghi kết quả rủi ro|
 
@@ -166,7 +166,7 @@ Phạm vi hiện tại là **POC**, tập trung vào các luồng phục vụ ng
 |SYNC\-BR\-003|**Ranh giới kiểm tra điều kiện\.** Module nghiệp vụ \(INVOIC, TBSS\) kiểm tra điều kiện nghiệp vụ rồi mới gọi SYNC: quyền trên MST, khoảng ngày \(không tương lai, từ ngày ≤ đến ngày, không trước ngày bắt đầu của luồng\), luồng đang bật, phiên kết nối, hóa đơn thực sự thiếu chi tiết\. Cấu hình luồng và ngày bắt đầu do TAXACC sở hữu; module nghiệp vụ đọc qua TAXACC\. SYNC chỉ kiểm tra kỹ thuật \(pipeline được hỗ trợ, tham số đúng cấu trúc\), trùng lặp và khóa job; SYNC không kiểm tra lại điều kiện nghiệp vụ\.|
 |SYNC\-BR\-004|**Trùng lặp đồng bộ\.** Yêu cầu cùng tài khoản \+ flow \+ khoảng ngày với job đang chạy hoặc đang chờ bị chặn, SYNC trả mã job hiện có\. Giới hạn mỗi queue chỉ có một job chạy tại một thời điểm áp dụng ở bước thực thi, không áp dụng ở bước tiếp nhận; khóa phiên có thời hạn\. Yêu cầu thủ công và tải bổ sung khi luồng đang có job khác được xếp hàng theo mức ưu tiên \(SYNC\-BR\-013\); tải bổ sung ưu tiên cao chỉ được xếp đầu hàng đợi, không chạy xen khi luồng đang có job khác\. Yêu cầu tự động gặp luồng đang có job thì bỏ lượt; lượt sau chạy lại theo checkpoint\. Khóa chunk theo tổ hợp tài khoản, luồng, pha, ngày bắt đầu, ngày kết thúc\.|
 |SYNC\-BR\-005|**Trùng lặp hóa đơn\.** Mỗi hóa đơn duy nhất theo bộ khóa: MST người bán \+ ký hiệu mẫu số \+ ký hiệu hóa đơn \+ số hóa đơn \(chuẩn hóa, bỏ số 0 đầu\)\. Hóa đơn thiếu MST người bán hoặc số hóa đơn bị từ chối và ghi log lỗi\. Đồng bộ lại cập nhật theo bộ khóa, không tạo bản ghi trùng\.|
-|SYNC\-BR\-006|**Phân vùng dữ liệu và quyền ghi\.** SYNC chỉ ghi vùng dữ liệu nguồn \(header, chi tiết, trạng thái, tài nguyên nguồn như XML\)\. SYNC không ghi đè dữ liệu người dùng và nghiệp vụ trên hóa đơn \(nhãn, ghi chú, kê khai, tệp đính kèm, gồm PDF nhà cung cấp người dùng cập nhật, ẩn cảnh báo `hide_status`\), không ghi kết quả RISK, không ghi dữ liệu quản lý tài khoản của TAXACC\.|
+|SYNC\-BR\-006|**Phân vùng dữ liệu và quyền ghi\.** SYNC được ghi vùng dữ liệu nguồn của hóa đơn (header, chi tiết, trạng thái, tài nguyên nguồn như XML) và các thông tin được xác định trong quá trình xử lý dữ liệu nguồn, gồm thông tin liên kết giữa các hóa đơn và ngày kê khai theo căn cứ/cấu hình nghiệp vụ được cung cấp\. Khi đồng bộ lại, SYNC cập nhật các trường thuộc phạm vi SYNC quản lý theo dữ liệu nguồn và quy tắc tương ứng\. SYNC không ghi đè dữ liệu người dùng/nghiệp vụ do module khác quản lý, gồm nhãn, ghi chú, tệp đính kèm, PDF nhà cung cấp do người dùng cập nhật và trạng thái ẩn/hiện cảnh báo `hide_status`\. `hide_status` do INVOIC quyết định và cập nhật; SYNC không tạo, thay đổi hoặc ghi đè trường này\. SYNC không ghi kết quả RISK hoặc dữ liệu quản lý tài khoản TAXACC\.|
 |SYNC\-BR\-007|**Đồng bộ**** hóa đơn\.** Gồm tải danh sách/tiêu đề, tải chi tiết dòng hàng và tải XML\. |
 |SYNC\-BR\-008|**Chunk\.** Khoảng ngày dài hơn 31 ngày được chia thành các chunk liên tiếp, mỗi chunk tối đa 31 ngày lịch\. Cấu hình chunk không làm đổi khoảng ngày đã yêu cầu; không cảnh báo chỉ vì khoảng ngày vượt 30 hoặc 31 ngày\.|
 |SYNC\-BR\-009|**Cập nhật kết quả theo chunk\.** Chunk nào hoàn tất thì cập nhật kết quả chunk đó ngay, không chờ các chunk còn lại\. Không kết luận cả job thành công chỉ vì một chunk thành công; lỗi một chunk không làm mất kết quả chunk khác\. Khi job kết thúc, SYNC thông báo kết quả và thống kê số hóa đơn thiếu chi tiết, thiếu XML, không tải được; module nghiệp vụ hiển thị\.|
@@ -185,6 +185,8 @@ Phạm vi hiện tại là **POC**, tập trung vào các luồng phục vụ ng
 |SYNC\-BR\-022|**Vòng đời job**\. Mỗi job, chunk, pha có trạng thái: Đã tiếp nhận, Đang chạy, Chờ phiên, Chờ thử lại, Hoàn tất, Hoàn tất một phần, Thất bại\. Không kết luận Hoàn tất khi còn chunk hoặc pha lỗi hoặc chưa xong\. Job gián đoạn chạy tiếp được, không bỏ sót phần chưa xử lý\. |
 |SYNC\-BR\-023|**Trạng thái và tiến độ cho module nghiệp vụ\.** SYNC cung cấp qua API: trạng thái và tiến độ theo job, chunk; trạng thái từng hóa đơn của job tải bổ sung; khi job kết thúc, thống kê số hóa đơn thiếu chi tiết, thiếu XML, không tải được; nguyên nhân lỗi\. Module nghiệp vụ chịu trách nhiệm hiển thị; SYNC không hiển thị trên giao diện nghiệp vụ\.|
 |SYNC\-BR\-024|**Ghi nhận và phân loại lỗi\.** Lỗi được ghi theo chunk kèm mã lỗi, nhóm lỗi, nguyên nhân hiển thị được, thời điểm, số lần thử\. Nhóm lỗi: tạm thời \(kết nối, timeout, 5xx\); CQT trả sai loại dữ liệu; phiên; giới hạn truy cập \(LIMIT\); hết hạn mức \(QUOTA\_EXCEEDED\); nội bộ xử lý hoặc lưu; dữ liệu hóa đơn không hợp lệ \(thiếu MST người bán hoặc số hóa đơn\)\. Lỗi không phân loại được xếp vào lỗi nội bộ\.|
+|SYNC\-BR\-025|**Nhận diện và lưu liên kết hóa đơn\.** Trong quá trình đọc, phân tích và chuẩn hóa dữ liệu hóa đơn từ CQT, SYNC nhận diện thông tin về hóa đơn liên quan có trong dữ liệu nguồn, chuẩn hóa thông tin định danh và lưu quan hệ tương ứng với hóa đơn hiện tại\. SYNC không suy đoán quan hệ khi thiếu căn cứ\. Nếu hóa đơn liên quan chưa tồn tại, SYNC vẫn lưu thông tin định danh/quan hệ lấy được để đối chiếu khi hóa đơn liên quan được đồng bộ sau\.|
+|SYNC\-BR\-026|**Xác định và lưu ngày kê khai\.** Trong quá trình xử lý dữ liệu hóa đơn, SYNC xác định ngày kê khai theo căn cứ/cấu hình nghiệp vụ được cung cấp, chuẩn hóa và lưu cùng dữ liệu hóa đơn\. Khi đồng bộ lại, SYNC không ghi đè giá trị ngày kê khai do người dùng hoặc module nghiệp vụ chủ động chỉnh sửa/xác nhận, nếu hệ thống cho phép chỉnh sửa/xác nhận trường này\.|
 
 ---
 
