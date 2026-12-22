@@ -39,7 +39,7 @@ Tài liệu này mô tả **điều kiện và chính sách nghiệp vụ**, kh�
 | INVOIC-BR-014 | Xóa/đổi tên nhãn | Xóa nhãn đang dùng cần xác nhận và gỡ nhãn khỏi hóa đơn; đổi tên cập nhật trên các hóa đơn đang gắn. | Data integrity | Must | UC-010 / FR-010 |
 | INVOIC-BR-015 | PDF nhà cung cấp | Cho phép tải lên nhiều PDF NCC, mỗi lần một tệp; áp dụng giới hạn tệp chung; bản mới nhất được ưu tiên, xóa bản mới nhất thì dùng bản trước. | Data handling / Constraint | Must | UC-002, UC-007 / FR-002, FR-007 |
 | INVOIC-BR-016 | Thứ tự chọn bản thể hiện | Chọn PDF khả dụng theo thứ tự ưu tiên đã quy định; nếu không có PDF thì hiển thị HTML, không sinh PDF. | Decision / Selection | Must | UC-002, UC-009 / FR-002, FR-009 |
-| INVOIC-BR-017 | Ẩn/hiện cảnh báo | INVOIC quản lý cờ ẩn; không thay đổi trạng thái hóa đơn hoặc xóa vi phạm; hiện lại thì yêu cầu RISK đánh giá lại. | State management | Must | UC-011 / FR-011 |
+| INVOIC-BR-017 | Ẩn/hiện cảnh báo | INVOIC quản lý cờ ẩn; không thay đổi trạng thái hóa đơn hoặc xóa vi phạm; hiện lại không yêu cầu RISK đánh giá lại. | State management | Must | UC-011 / FR-011 |
 
 ## 3. Chi tiết quy tắc
 
@@ -202,10 +202,13 @@ Tài liệu này mô tả **điều kiện và chính sách nghiệp vụ**, kh�
 
 ### INVOIC-BR-017 — Ẩn/hiện cảnh báo
 
-- **Statement:** INVOIC quản lý cờ `hide_status`; RISK quản lý logic và kết quả kiểm tra.
+- **Statement:** INVOIC quản lý trạng thái ẩn/hiện cảnh báo; RISK quản lý logic và kết quả đánh giá.
 - **Condition:** Khi người dùng ẩn hoặc hiện lại cảnh báo của hóa đơn.
-- **Action:** Ẩn đặt `hide_status = true`, chỉ áp dụng cảnh báo chưa ẩn; ẩn hàng loạt tối đa 100 hóa đơn và cần xác nhận, còn ẩn từ màn chi tiết thực hiện ngay. Hiện lại bỏ cờ ẩn và yêu cầu RISK đánh giá lại.
-- **Exception:** Ẩn không đổi `tthai`/`ttxly` và không xóa vi phạm. Nếu RISK đánh giá lỗi, giữ kết quả gần nhất, không tự chuyển thành Hợp lệ. SYNC không ghi đè `hide_status`.
+- **Action:**
+  - Ẩn cảnh báo: đặt `hide_status = true`, chỉ áp dụng với hóa đơn đang có cảnh báo và chưa bị ẩn.
+  - Ẩn hàng loạt: tối đa 100 hóa đơn/lần và yêu cầu người dùng xác nhận; ẩn từ màn hình chi tiết được thực hiện ngay.
+  - Hiện lại cảnh báo: bỏ trạng thái ẩn (`hide_status`), cho phép cảnh báo được hiển thị trở lại theo kết quả đánh giá hiện có; không yêu cầu RISK đánh giá lại.
+- **Exception:** Việc ẩn/hiện cảnh báo không thay đổi trạng thái hóa đơn (`tthai`/`ttxly`) và không xóa vi phạm. SYNC không ghi đè `hide_status`.
 - **Source:** BRD-INVOIC v0.2, mục 6, INVOIC-BR-017; FS-INVOIC v0.2.
 
 ## 4. Bảng quyết định
