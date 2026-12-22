@@ -51,7 +51,6 @@
 **Phạm vi áp dụng:** Module SYNC.
 
 **Truy vết:** DOC-06 — các FR liên quan.
-* **Điều kiện áp dụng (Condition):** Áp dụng khi phát sinh yêu cầu hoặc xử lý dữ liệu thuộc phạm vi nghiệp vụ được quy định tại quy tắc này. Điều kiện kích hoạt chi tiết được xác định theo luồng tương ứng trong BRD-SYNC và FS-SYNC.
 * **Hành động & Quy trình xử lý nghiệp vụ (Business Workflow):**
   1. SYNC thực hiện xử lý theo nội dung quy tắc nêu tại phần Phát biểu quy tắc.
   2. Việc phối hợp với module nghiệp vụ hoặc module sở hữu cấu hình được thực hiện theo ranh giới trách nhiệm đã nêu trong BRD-SYNC / FS-SYNC.
@@ -67,7 +66,6 @@
 **Phạm vi áp dụng:** Module SYNC.
 
 **Truy vết:** DOC-06 — các FR liên quan.
-* **Điều kiện áp dụng (Condition):** Áp dụng khi phát sinh yêu cầu hoặc xử lý dữ liệu thuộc phạm vi nghiệp vụ được quy định tại quy tắc này. Điều kiện kích hoạt chi tiết được xác định theo luồng tương ứng trong BRD-SYNC và FS-SYNC.
 * **Hành động & Quy trình xử lý nghiệp vụ (Business Workflow):**
   1. SYNC thực hiện xử lý theo nội dung quy tắc nêu tại phần Phát biểu quy tắc.
   2. Việc phối hợp với module nghiệp vụ hoặc module sở hữu cấu hình được thực hiện theo ranh giới trách nhiệm đã nêu trong BRD-SYNC / FS-SYNC.
@@ -83,7 +81,6 @@
 **Phạm vi áp dụng:** Module SYNC.
 
 **Truy vết:** DOC-06 — các FR liên quan.
-* **Điều kiện áp dụng (Condition):** Áp dụng khi phát sinh yêu cầu hoặc xử lý dữ liệu thuộc phạm vi nghiệp vụ được quy định tại quy tắc này. Điều kiện kích hoạt chi tiết được xác định theo luồng tương ứng trong BRD-SYNC và FS-SYNC.
 * **Hành động & Quy trình xử lý nghiệp vụ (Business Workflow):**
   1. SYNC thực hiện xử lý theo nội dung quy tắc nêu tại phần Phát biểu quy tắc.
   2. Việc phối hợp với module nghiệp vụ hoặc module sở hữu cấu hình được thực hiện theo ranh giới trách nhiệm đã nêu trong BRD-SYNC / FS-SYNC.
@@ -99,7 +96,6 @@
 **Phạm vi áp dụng:** Module SYNC.
 
 **Truy vết:** DOC-06 — các FR liên quan.
-* **Điều kiện áp dụng (Condition):** Áp dụng khi phát sinh yêu cầu hoặc xử lý dữ liệu thuộc phạm vi nghiệp vụ được quy định tại quy tắc này. Điều kiện kích hoạt chi tiết được xác định theo luồng tương ứng trong BRD-SYNC và FS-SYNC.
 * **Hành động & Quy trình xử lý nghiệp vụ (Business Workflow):**
   1. SYNC thực hiện xử lý theo nội dung quy tắc nêu tại phần Phát biểu quy tắc.
   2. Việc phối hợp với module nghiệp vụ hoặc module sở hữu cấu hình được thực hiện theo ranh giới trách nhiệm đã nêu trong BRD-SYNC / FS-SYNC.
@@ -115,7 +111,6 @@
 **Phạm vi áp dụng:** Module SYNC.
 
 **Truy vết:** DOC-06 — các FR liên quan.
-* **Điều kiện áp dụng (Condition):** Áp dụng khi phát sinh yêu cầu hoặc xử lý dữ liệu thuộc phạm vi nghiệp vụ được quy định tại quy tắc này. Điều kiện kích hoạt chi tiết được xác định theo luồng tương ứng trong BRD-SYNC và FS-SYNC.
 * **Hành động & Quy trình xử lý nghiệp vụ (Business Workflow):**
   1. SYNC thực hiện xử lý theo nội dung quy tắc nêu tại phần Phát biểu quy tắc.
   2. Việc phối hợp với module nghiệp vụ hoặc module sở hữu cấu hình được thực hiện theo ranh giới trách nhiệm đã nêu trong BRD-SYNC / FS-SYNC.
@@ -131,7 +126,6 @@
 **Phạm vi áp dụng:** Module SYNC.
 
 **Truy vết:** DOC-06 — các FR liên quan.
-* **Điều kiện áp dụng (Condition):** Áp dụng khi phát sinh yêu cầu hoặc xử lý dữ liệu thuộc phạm vi nghiệp vụ được quy định tại quy tắc này. Điều kiện kích hoạt chi tiết được xác định theo luồng tương ứng trong BRD-SYNC và FS-SYNC.
 * **Hành động & Quy trình xử lý nghiệp vụ (Business Workflow):**
   1. SYNC thực hiện xử lý theo nội dung quy tắc nêu tại phần Phát biểu quy tắc.
   2. Việc phối hợp với module nghiệp vụ hoặc module sở hữu cấu hình được thực hiện theo ranh giới trách nhiệm đã nêu trong BRD-SYNC / FS-SYNC.
@@ -147,7 +141,6 @@
 **Phạm vi áp dụng:** Module SYNC.
 
 **Truy vết:** DOC-06 — các FR liên quan.
-* **Điều kiện áp dụng (Condition):** Áp dụng khi phát sinh yêu cầu hoặc xử lý dữ liệu thuộc phạm vi nghiệp vụ được quy định tại quy tắc này. Điều kiện kích hoạt chi tiết được xác định theo luồng tương ứng trong BRD-SYNC và FS-SYNC.
 * **Hành động & Quy trình xử lý nghiệp vụ (Business Workflow):**
   1. SYNC thực hiện xử lý theo nội dung quy tắc nêu tại phần Phát biểu quy tắc.
   2. Việc phối hợp với module nghiệp vụ hoặc module sở hữu cấu hình được thực hiện theo ranh giới trách nhiệm đã nêu trong BRD-SYNC / FS-SYNC.
@@ -163,7 +156,6 @@
 **Phạm vi áp dụng:** Module SYNC.
 
 **Truy vết:** DOC-06 — các FR liên quan.
-* **Điều kiện áp dụng (Condition):** Áp dụng khi phát sinh yêu cầu hoặc xử lý dữ liệu thuộc phạm vi nghiệp vụ được quy định tại quy tắc này. Điều kiện kích hoạt chi tiết được xác định theo luồng tương ứng trong BRD-SYNC và FS-SYNC.
 * **Hành động & Quy trình xử lý nghiệp vụ (Business Workflow):**
   1. SYNC thực hiện xử lý theo nội dung quy tắc nêu tại phần Phát biểu quy tắc.
   2. Việc phối hợp với module nghiệp vụ hoặc module sở hữu cấu hình được thực hiện theo ranh giới trách nhiệm đã nêu trong BRD-SYNC / FS-SYNC.
@@ -179,7 +171,6 @@
 **Phạm vi áp dụng:** Module SYNC.
 
 **Truy vết:** DOC-06 — các FR liên quan.
-* **Điều kiện áp dụng (Condition):** Áp dụng khi phát sinh yêu cầu hoặc xử lý dữ liệu thuộc phạm vi nghiệp vụ được quy định tại quy tắc này. Điều kiện kích hoạt chi tiết được xác định theo luồng tương ứng trong BRD-SYNC và FS-SYNC.
 * **Hành động & Quy trình xử lý nghiệp vụ (Business Workflow):**
   1. SYNC thực hiện xử lý theo nội dung quy tắc nêu tại phần Phát biểu quy tắc.
   2. Việc phối hợp với module nghiệp vụ hoặc module sở hữu cấu hình được thực hiện theo ranh giới trách nhiệm đã nêu trong BRD-SYNC / FS-SYNC.
@@ -195,7 +186,6 @@
 **Phạm vi áp dụng:** Module SYNC.
 
 **Truy vết:** DOC-06 — các FR liên quan.
-* **Điều kiện áp dụng (Condition):** Áp dụng khi phát sinh yêu cầu hoặc xử lý dữ liệu thuộc phạm vi nghiệp vụ được quy định tại quy tắc này. Điều kiện kích hoạt chi tiết được xác định theo luồng tương ứng trong BRD-SYNC và FS-SYNC.
 * **Hành động & Quy trình xử lý nghiệp vụ (Business Workflow):**
   1. SYNC thực hiện xử lý theo nội dung quy tắc nêu tại phần Phát biểu quy tắc.
   2. Việc phối hợp với module nghiệp vụ hoặc module sở hữu cấu hình được thực hiện theo ranh giới trách nhiệm đã nêu trong BRD-SYNC / FS-SYNC.
@@ -211,7 +201,6 @@
 **Phạm vi áp dụng:** Module SYNC.
 
 **Truy vết:** DOC-06 — các FR liên quan.
-* **Điều kiện áp dụng (Condition):** Áp dụng khi phát sinh yêu cầu hoặc xử lý dữ liệu thuộc phạm vi nghiệp vụ được quy định tại quy tắc này. Điều kiện kích hoạt chi tiết được xác định theo luồng tương ứng trong BRD-SYNC và FS-SYNC.
 * **Hành động & Quy trình xử lý nghiệp vụ (Business Workflow):**
   1. SYNC thực hiện xử lý theo nội dung quy tắc nêu tại phần Phát biểu quy tắc.
   2. Việc phối hợp với module nghiệp vụ hoặc module sở hữu cấu hình được thực hiện theo ranh giới trách nhiệm đã nêu trong BRD-SYNC / FS-SYNC.
@@ -227,7 +216,6 @@
 **Phạm vi áp dụng:** Module SYNC.
 
 **Truy vết:** DOC-06 — các FR liên quan.
-* **Điều kiện áp dụng (Condition):** Áp dụng khi phát sinh yêu cầu hoặc xử lý dữ liệu thuộc phạm vi nghiệp vụ được quy định tại quy tắc này. Điều kiện kích hoạt chi tiết được xác định theo luồng tương ứng trong BRD-SYNC và FS-SYNC.
 * **Hành động & Quy trình xử lý nghiệp vụ (Business Workflow):**
   1. SYNC thực hiện xử lý theo nội dung quy tắc nêu tại phần Phát biểu quy tắc.
   2. Việc phối hợp với module nghiệp vụ hoặc module sở hữu cấu hình được thực hiện theo ranh giới trách nhiệm đã nêu trong BRD-SYNC / FS-SYNC.
@@ -243,7 +231,6 @@
 **Phạm vi áp dụng:** Module SYNC.
 
 **Truy vết:** DOC-06 — các FR liên quan.
-* **Điều kiện áp dụng (Condition):** Áp dụng khi phát sinh yêu cầu hoặc xử lý dữ liệu thuộc phạm vi nghiệp vụ được quy định tại quy tắc này. Điều kiện kích hoạt chi tiết được xác định theo luồng tương ứng trong BRD-SYNC và FS-SYNC.
 * **Hành động & Quy trình xử lý nghiệp vụ (Business Workflow):**
   1. SYNC thực hiện xử lý theo nội dung quy tắc nêu tại phần Phát biểu quy tắc.
   2. Việc phối hợp với module nghiệp vụ hoặc module sở hữu cấu hình được thực hiện theo ranh giới trách nhiệm đã nêu trong BRD-SYNC / FS-SYNC.
@@ -259,7 +246,6 @@
 **Phạm vi áp dụng:** Module SYNC.
 
 **Truy vết:** DOC-06 — các FR liên quan.
-* **Điều kiện áp dụng (Condition):** Áp dụng khi phát sinh yêu cầu hoặc xử lý dữ liệu thuộc phạm vi nghiệp vụ được quy định tại quy tắc này. Điều kiện kích hoạt chi tiết được xác định theo luồng tương ứng trong BRD-SYNC và FS-SYNC.
 * **Hành động & Quy trình xử lý nghiệp vụ (Business Workflow):**
   1. SYNC thực hiện xử lý theo nội dung quy tắc nêu tại phần Phát biểu quy tắc.
   2. Việc phối hợp với module nghiệp vụ hoặc module sở hữu cấu hình được thực hiện theo ranh giới trách nhiệm đã nêu trong BRD-SYNC / FS-SYNC.
@@ -275,7 +261,6 @@
 **Phạm vi áp dụng:** Module SYNC.
 
 **Truy vết:** DOC-06 — các FR liên quan.
-* **Điều kiện áp dụng (Condition):** Áp dụng khi phát sinh yêu cầu hoặc xử lý dữ liệu thuộc phạm vi nghiệp vụ được quy định tại quy tắc này. Điều kiện kích hoạt chi tiết được xác định theo luồng tương ứng trong BRD-SYNC và FS-SYNC.
 * **Hành động & Quy trình xử lý nghiệp vụ (Business Workflow):**
   1. SYNC thực hiện xử lý theo nội dung quy tắc nêu tại phần Phát biểu quy tắc.
   2. Việc phối hợp với module nghiệp vụ hoặc module sở hữu cấu hình được thực hiện theo ranh giới trách nhiệm đã nêu trong BRD-SYNC / FS-SYNC.
@@ -291,7 +276,6 @@
 **Phạm vi áp dụng:** Module SYNC.
 
 **Truy vết:** DOC-06 — các FR liên quan.
-* **Điều kiện áp dụng (Condition):** Áp dụng khi phát sinh yêu cầu hoặc xử lý dữ liệu thuộc phạm vi nghiệp vụ được quy định tại quy tắc này. Điều kiện kích hoạt chi tiết được xác định theo luồng tương ứng trong BRD-SYNC và FS-SYNC.
 * **Hành động & Quy trình xử lý nghiệp vụ (Business Workflow):**
   1. SYNC thực hiện xử lý theo nội dung quy tắc nêu tại phần Phát biểu quy tắc.
   2. Việc phối hợp với module nghiệp vụ hoặc module sở hữu cấu hình được thực hiện theo ranh giới trách nhiệm đã nêu trong BRD-SYNC / FS-SYNC.
@@ -307,7 +291,6 @@
 **Phạm vi áp dụng:** Module SYNC.
 
 **Truy vết:** DOC-06 — các FR liên quan.
-* **Điều kiện áp dụng (Condition):** Áp dụng khi phát sinh yêu cầu hoặc xử lý dữ liệu thuộc phạm vi nghiệp vụ được quy định tại quy tắc này. Điều kiện kích hoạt chi tiết được xác định theo luồng tương ứng trong BRD-SYNC và FS-SYNC.
 * **Hành động & Quy trình xử lý nghiệp vụ (Business Workflow):**
   1. SYNC thực hiện xử lý theo nội dung quy tắc nêu tại phần Phát biểu quy tắc.
   2. Việc phối hợp với module nghiệp vụ hoặc module sở hữu cấu hình được thực hiện theo ranh giới trách nhiệm đã nêu trong BRD-SYNC / FS-SYNC.
@@ -323,7 +306,6 @@
 **Phạm vi áp dụng:** Module SYNC.
 
 **Truy vết:** DOC-06 — các FR liên quan.
-* **Điều kiện áp dụng (Condition):** Áp dụng khi phát sinh yêu cầu hoặc xử lý dữ liệu thuộc phạm vi nghiệp vụ được quy định tại quy tắc này. Điều kiện kích hoạt chi tiết được xác định theo luồng tương ứng trong BRD-SYNC và FS-SYNC.
 * **Hành động & Quy trình xử lý nghiệp vụ (Business Workflow):**
   1. SYNC thực hiện xử lý theo nội dung quy tắc nêu tại phần Phát biểu quy tắc.
   2. Việc phối hợp với module nghiệp vụ hoặc module sở hữu cấu hình được thực hiện theo ranh giới trách nhiệm đã nêu trong BRD-SYNC / FS-SYNC.
@@ -339,7 +321,6 @@
 **Phạm vi áp dụng:** Module SYNC.
 
 **Truy vết:** DOC-06 — các FR liên quan.
-* **Điều kiện áp dụng (Condition):** Áp dụng khi phát sinh yêu cầu hoặc xử lý dữ liệu thuộc phạm vi nghiệp vụ được quy định tại quy tắc này. Điều kiện kích hoạt chi tiết được xác định theo luồng tương ứng trong BRD-SYNC và FS-SYNC.
 * **Hành động & Quy trình xử lý nghiệp vụ (Business Workflow):**
   1. SYNC thực hiện xử lý theo nội dung quy tắc nêu tại phần Phát biểu quy tắc.
   2. Việc phối hợp với module nghiệp vụ hoặc module sở hữu cấu hình được thực hiện theo ranh giới trách nhiệm đã nêu trong BRD-SYNC / FS-SYNC.
@@ -355,7 +336,6 @@
 **Phạm vi áp dụng:** Module SYNC.
 
 **Truy vết:** DOC-06 — các FR liên quan.
-* **Điều kiện áp dụng (Condition):** Áp dụng khi phát sinh yêu cầu hoặc xử lý dữ liệu thuộc phạm vi nghiệp vụ được quy định tại quy tắc này. Điều kiện kích hoạt chi tiết được xác định theo luồng tương ứng trong BRD-SYNC và FS-SYNC.
 * **Hành động & Quy trình xử lý nghiệp vụ (Business Workflow):**
   1. SYNC thực hiện xử lý theo nội dung quy tắc nêu tại phần Phát biểu quy tắc.
   2. Việc phối hợp với module nghiệp vụ hoặc module sở hữu cấu hình được thực hiện theo ranh giới trách nhiệm đã nêu trong BRD-SYNC / FS-SYNC.
@@ -371,7 +351,6 @@
 **Phạm vi áp dụng:** Module SYNC.
 
 **Truy vết:** DOC-06 — các FR liên quan.
-* **Điều kiện áp dụng (Condition):** Áp dụng khi phát sinh yêu cầu hoặc xử lý dữ liệu thuộc phạm vi nghiệp vụ được quy định tại quy tắc này. Điều kiện kích hoạt chi tiết được xác định theo luồng tương ứng trong BRD-SYNC và FS-SYNC.
 * **Hành động & Quy trình xử lý nghiệp vụ (Business Workflow):**
   1. SYNC thực hiện xử lý theo nội dung quy tắc nêu tại phần Phát biểu quy tắc.
   2. Việc phối hợp với module nghiệp vụ hoặc module sở hữu cấu hình được thực hiện theo ranh giới trách nhiệm đã nêu trong BRD-SYNC / FS-SYNC.
@@ -387,7 +366,6 @@
 **Phạm vi áp dụng:** Module SYNC.
 
 **Truy vết:** DOC-06 — các FR liên quan.
-* **Điều kiện áp dụng (Condition):** Áp dụng khi phát sinh yêu cầu hoặc xử lý dữ liệu thuộc phạm vi nghiệp vụ được quy định tại quy tắc này. Điều kiện kích hoạt chi tiết được xác định theo luồng tương ứng trong BRD-SYNC và FS-SYNC.
 * **Hành động & Quy trình xử lý nghiệp vụ (Business Workflow):**
   1. SYNC thực hiện xử lý theo nội dung quy tắc nêu tại phần Phát biểu quy tắc.
   2. Việc phối hợp với module nghiệp vụ hoặc module sở hữu cấu hình được thực hiện theo ranh giới trách nhiệm đã nêu trong BRD-SYNC / FS-SYNC.
@@ -403,7 +381,6 @@
 **Phạm vi áp dụng:** Module SYNC.
 
 **Truy vết:** DOC-06 — các FR liên quan.
-* **Điều kiện áp dụng (Condition):** Áp dụng khi phát sinh yêu cầu hoặc xử lý dữ liệu thuộc phạm vi nghiệp vụ được quy định tại quy tắc này. Điều kiện kích hoạt chi tiết được xác định theo luồng tương ứng trong BRD-SYNC và FS-SYNC.
 * **Hành động & Quy trình xử lý nghiệp vụ (Business Workflow):**
   1. SYNC thực hiện xử lý theo nội dung quy tắc nêu tại phần Phát biểu quy tắc.
   2. Việc phối hợp với module nghiệp vụ hoặc module sở hữu cấu hình được thực hiện theo ranh giới trách nhiệm đã nêu trong BRD-SYNC / FS-SYNC.
@@ -419,7 +396,6 @@
 **Phạm vi áp dụng:** Module SYNC.
 
 **Truy vết:** DOC-06 — các FR liên quan.
-* **Điều kiện áp dụng (Condition):** Áp dụng khi phát sinh yêu cầu hoặc xử lý dữ liệu thuộc phạm vi nghiệp vụ được quy định tại quy tắc này. Điều kiện kích hoạt chi tiết được xác định theo luồng tương ứng trong BRD-SYNC và FS-SYNC.
 * **Hành động & Quy trình xử lý nghiệp vụ (Business Workflow):**
   1. SYNC thực hiện xử lý theo nội dung quy tắc nêu tại phần Phát biểu quy tắc.
   2. Việc phối hợp với module nghiệp vụ hoặc module sở hữu cấu hình được thực hiện theo ranh giới trách nhiệm đã nêu trong BRD-SYNC / FS-SYNC.
@@ -435,7 +411,6 @@
 **Phạm vi áp dụng:** Module SYNC.
 
 **Truy vết:** DOC-06 — các FR liên quan.
-* **Điều kiện áp dụng (Condition):** Áp dụng khi phát sinh yêu cầu hoặc xử lý dữ liệu thuộc phạm vi nghiệp vụ được quy định tại quy tắc này. Điều kiện kích hoạt chi tiết được xác định theo luồng tương ứng trong BRD-SYNC và FS-SYNC.
 * **Hành động & Quy trình xử lý nghiệp vụ (Business Workflow):**
   1. SYNC thực hiện xử lý theo nội dung quy tắc nêu tại phần Phát biểu quy tắc.
   2. Việc phối hợp với module nghiệp vụ hoặc module sở hữu cấu hình được thực hiện theo ranh giới trách nhiệm đã nêu trong BRD-SYNC / FS-SYNC.
@@ -454,7 +429,6 @@
 
 
 ---
-* **Điều kiện áp dụng (Condition):** Áp dụng khi phát sinh yêu cầu hoặc xử lý dữ liệu thuộc phạm vi nghiệp vụ được quy định tại quy tắc này. Điều kiện kích hoạt chi tiết được xác định theo luồng tương ứng trong BRD-SYNC và FS-SYNC.
 * **Hành động & Quy trình xử lý nghiệp vụ (Business Workflow):**
   1. SYNC thực hiện xử lý theo nội dung quy tắc nêu tại phần Phát biểu quy tắc.
   2. Việc phối hợp với module nghiệp vụ hoặc module sở hữu cấu hình được thực hiện theo ranh giới trách nhiệm đã nêu trong BRD-SYNC / FS-SYNC.
