@@ -192,16 +192,46 @@
 
 ### 2.7. SYNC-BR-008 — Cấu hình và thực thi lịch đồng bộ tự động
 
-* **Statement:** SYNC quản lý cấu hình và việc tạo job đồng bộ tự động theo đối tượng.
+* **Statement:** SYNC quản lý cấu hình lịch đồng bộ tự động theo từng đối tượng dữ liệu. Scheduler sử dụng cấu hình này để xác định thời điểm chạy, phạm vi dữ liệu và các tài khoản/luồng đủ điều kiện tạo job; lịch tự động không được cấu hình riêng theo từng tài khoản CQT.
 
-* **Condition:** Khi Scheduler đánh giá lịch tự động và lựa chọn tài khoản/luồng để tạo job.
-
+* **Condition:** Khi đến thời điểm chạy theo cấu hình của đối tượng dữ liệu hoặc khi job hóa đơn của một tài khoản hoàn tất/hoàn tất một phần và đủ điều kiện kích hoạt đồng bộ 04/SS tự động.
 
 * **Action:**
-  1. Admin SYNC cấu hình đồng bộ tự động riêng cho từng đối tượng dữ liệu (hóa đơn, 04/SS,...); tài khoản CQT không có lịch riêng.
-  2. Scheduler chỉ tạo job cho tài khoản còn phiên hợp lệ và có luồng đang bật theo cấu hình TAXACC, kể cả tài khoản đang ẩn.
-  3. Khi đồng bộ tự động của một đối tượng bị tắt, Scheduler không tạo job tự động cho đối tượng đó.
-* **Exception:** Nếu tài khoản không có phiên hợp lệ hoặc luồng không được bật theo cấu hình TAXACC, Scheduler không tạo job cho tài khoản/luồng đó trong lượt chạy. Nếu cấu hình đồng bộ tự động của đối tượng bị tắt, Scheduler không tạo job tự động cho đối tượng đó.
+  1. **Cấu hình lịch theo đối tượng dữ liệu:**
+     - Admin SYNC tạo và quản lý cấu hình độc lập cho từng đối tượng đồng bộ, ví dụ hóa đơn và 04/SS.
+     - Mỗi cấu hình xác định đối tượng đồng bộ, trạng thái bật/tắt đồng bộ tự động, chu kỳ đồng bộ, đơn vị chu kỳ (ngày/giờ/phút), thời gian bắt đầu chạy trong ngày và cửa sổ quét lùi tính theo ngày.
+     - Admin SYNC có thể thêm hoặc sửa cấu hình. Hệ thống chỉ lưu khi các tham số bắt buộc có giá trị hợp lệ; cấu hình đã lưu được Scheduler áp dụng từ lần lập lịch kế tiếp.
+     - Việc thay đổi cấu hình lịch của đối tượng không làm thay đổi cờ bật luồng hoặc ngày bắt đầu của từng tài khoản; các thông tin này do TAXACC quản lý. Thay đổi cấu hình lịch cũng không tự hủy job đang chạy.
+
+  2. **Xác định tài khoản và luồng đủ điều kiện:**
+     - Khi đến lượt chạy, Scheduler đọc cấu hình của đối tượng. Nếu cấu hình đang tắt đồng bộ tự động, Scheduler không tạo job cho đối tượng đó.
+     - Với cấu hình đang bật, Scheduler lấy từ TAXACC danh sách tài khoản còn phiên CQT hợp lệ và có luồng tương ứng đang bật.
+     - Tài khoản đang ẩn vẫn thuộc phạm vi xem xét; trạng thái ẩn không phải là điều kiện loại trừ nếu tài khoản còn phiên hợp lệ và luồng tương ứng đang bật.
+     - Scheduler không tự bật luồng, thay đổi ngày bắt đầu hoặc sửa cấu hình tài khoản trên TAXACC.
+
+  3. **Xác định khoảng dữ liệu cho từng tài khoản/luồng:**
+     - Với lần đồng bộ tự động đầu tiên của luồng, mốc bắt đầu lấy theo ngày bắt đầu luồng do TAXACC cung cấp.
+     - Với các lần tiếp theo, Scheduler sử dụng checkpoint `last_sync_date` tương ứng với đúng tài khoản, luồng và pha; khoảng bắt đầu được lùi theo số ngày cửa sổ quét lùi trong cấu hình của đối tượng.
+     - Scheduler xác định khoảng ngày riêng cho từng tài khoản/luồng đủ điều kiện và gửi yêu cầu tạo job qua cơ chế tiếp nhận job tự động tại SYNC-FR-002.
+     - Việc cập nhật checkpoint và xử lý chunk thuộc quy tắc tại SYNC-BR-005; Scheduler không tự đánh dấu dữ liệu là đã đồng bộ khi job chưa đạt điều kiện cập nhật checkpoint.
+
+  4. **Kích hoạt đồng bộ 04/SS sau job hóa đơn:**
+     - Khi job hóa đơn của một tài khoản kết thúc ở trạng thái Hoàn tất hoặc Hoàn tất một phần, Scheduler phát sinh yêu cầu đồng bộ 04/SS tự động cho tài khoản đó qua SYNC-FR-002.
+     - Việc kích hoạt 04/SS theo kết quả job hóa đơn là trigger sau job, không phụ thuộc việc đến chu kỳ lịch định kỳ tiếp theo của đối tượng 04/SS.
+     - Nếu job hóa đơn thất bại hoàn toàn hoặc chưa kết thúc, điều kiện kích hoạt 04/SS sau job chưa được đáp ứng.
+
+  5. **Điều phối yêu cầu tự động:**
+     - Mỗi yêu cầu được gửi qua cơ chế tiếp nhận job tự động và chịu kiểm tra trùng lặp, điều kiện luồng bận và chính sách bỏ lượt tại SYNC-BR-002.
+     - Việc Scheduler tạo yêu cầu không đồng nghĩa job chắc chắn được tạo; kết quả tiếp nhận hoặc bỏ lượt phải được ghi nhận theo trigger/lịch sử đồng bộ.
+
+* **Exception:**
+  - Nếu cấu hình đối tượng bị tắt, Scheduler không tạo job tự động cho đối tượng đó.
+  - Nếu không lấy được danh sách tài khoản hoặc cấu hình luồng từ TAXACC, Scheduler ghi nhận lỗi, không tạo job cho phạm vi không xác định được và chờ lượt lập lịch tiếp theo.
+  - Nếu tài khoản không có phiên CQT hợp lệ hoặc luồng tương ứng không được bật, Scheduler không tạo job cho tài khoản/luồng đó trong lượt chạy; tài khoản không có phiên hợp lệ được ghi nhận để theo dõi.
+  - Nếu tài khoản/luồng đã có job đang chạy hoặc đang chờ, yêu cầu tự động của lượt hiện tại được xử lý theo quy tắc bỏ lượt tại SYNC-BR-002; không tạo thêm job chờ.
+  - Nếu cấu hình được thêm hoặc sửa nhưng chưa lưu thành công, Scheduler tiếp tục sử dụng cấu hình đã lưu trước đó; không áp dụng các giá trị chưa được lưu.
+  - Nếu job hóa đơn thất bại hoàn toàn, Scheduler không kích hoạt job 04/SS tự động theo kết quả của job hóa đơn đó.
+
 * **Source:** `BRD-SYNC.md`; `FS-SYNC.md`.
 
 ---
