@@ -24,7 +24,7 @@ Tài liệu này mô tả **điều kiện và chính sách nghiệp vụ**, kh�
 | ID | Tên | Mô tả rule | Loại | Priority | Trace (UC/FR) |
 |---|---|---|---|---|---|
 | INVOIC-BR-001 | Khóa định danh hóa đơn | MST người bán + ký hiệu mẫu số + ký hiệu hóa đơn + số hóa đơn đã chuẩn hóa (bỏ số 0 đầu) xác định hóa đơn. | Validation / Identification | Must | UC-001 / FR-001 |
-| INVOIC-BR-002 | Phân loại chiều và loại hóa đơn | Trong quá trình SYNC đồng bộ hóa đơn, phân loại hóa đơn theo chiều mua vào/bán ra và xác định nhóm MTT theo ký tự thứ 5 của Ký hiệu hóa đơn là `M` hoặc cờ CQT `ttxly = 9`; kết quả loại hóa đơn được thể hiện qua `type` tương ứng. | Classification | Must | UC-001 / FR-001 |
+| INVOIC-BR-002 | Xác định chiều hóa đơn theo `type` | INVOIC sử dụng trường `type` do SYNC cung cấp để xác định chiều mua vào/bán ra và nhóm hóa đơn thông thường/MTT; không tự nhận diện hoặc phân loại MTT. | Data classification | Must | UC-001 / FR-001 |
 | INVOIC-BR-003 | Phạm vi dữ liệu và quyền | Chỉ người dùng có quyền với tài khoản thuế được xem/thao tác hóa đơn thuộc tài khoản đó. | Authorization | Must | UC-001, UC-005, UC-007, UC-008, UC-011, UC-013 / FR-001, FR-005, FR-007, FR-008, FR-011, FR-013 |
 | INVOIC-BR-004 | Điều kiện lọc hợp lệ | Kiểm tra khoảng ngày, độ dài số hóa đơn và định dạng MST; điều kiện trống không giới hạn; dữ liệu lọc đặc biệt theo nhãn và kết quả kiểm tra. | Validation | Must | UC-001 / FR-001 |
 | INVOIC-BR-005 | Đồng bộ bổ sung theo nhu cầu | Khi dữ liệu chi tiết/XML còn thiếu, INVOIC kiểm tra kết nối CQT và yêu cầu SYNC bổ sung; chỉ mở nội dung cần dữ liệu sau khi đồng bộ thành công. | Orchestration / Constraint | Must | UC-002, UC-003, UC-004, UC-009 / FR-002, FR-003, FR-004, FR-009 |
@@ -57,14 +57,17 @@ Tài liệu này mô tả **điều kiện và chính sách nghiệp vụ**, kh�
 - **Exception:** BRD/FS không quy định trường hợp ngoại lệ riêng.
 - **Source:** BRD-INVOIC v0.2, mục 6, INVOIC-BR-001.
 
-### INVOIC-BR-002 — Phân luồng hóa đơn
+### INVOIC-BR-002 — Xác định chiều hóa đơn theo `type`
 
-- **Statement:** Trong quá trình SYNC đồng bộ hóa đơn, hóa đơn được phân loại theo chiều mua vào/bán ra và nhóm hóa đơn máy tính tiền (MTT). Việc phân loại MTT căn cứ vào ký tự thứ 5 của Ký hiệu hóa đơn hoặc cờ xác nhận máy tính tiền do Cơ quan Thuế cung cấp.
-- **Condition:** Khi SYNC tiếp nhận và xử lý dữ liệu hóa đơn để xác định loại hóa đơn.
-- **Action:** (a) Xác định chiều hóa đơn là mua vào hoặc bán ra; (b) nếu ký tự thứ 5 của Ký hiệu hóa đơn mang giá trị `M` (ví dụ `1C24MAA`, `2C24MTT`) theo quy chuẩn Thông tư 78/2021/TT-BTC, hoặc dữ liệu hóa đơn có cờ xác nhận máy tính tiền từ Cơ quan Thuế `ttxly = 9`, phân loại hóa đơn vào nhóm MTT; (c) gán loại tương ứng theo chiều: `purchase_sco` đối với hóa đơn mua vào MTT hoặc `sold_sco` đối với hóa đơn bán ra MTT; (d) trường hợp không thuộc nhóm MTT, sử dụng loại thông thường tương ứng là `purchase` hoặc `sold`.
-- **Exception:** Nếu không có điều kiện nhận diện MTT nêu trên, không phân loại hóa đơn vào nhóm MTT. BRD/FS không quy định thêm trường hợp ngoại lệ.
-- **Quy ước sử dụng dữ liệu:** Các module sử dụng dữ liệu hóa đơn phải căn cứ vào thông tin `type` do SYNC cung cấp để xác định chiều và nhóm hóa đơn; không tự xây dựng một quy tắc nhận diện MTT khác tại từng module.
-- **Source:** Quy tắc nhận diện MTT do người dùng xác nhận; BRD-INVOIC v0.2, mục 6, INVOIC-BR-002.
+- **Statement:** INVOIC không thực hiện nhận diện hoặc phân loại hóa đơn máy tính tiền (MTT). INVOIC chỉ đọc trường `type` do SYNC cung cấp để xác định chiều hóa đơn và nhóm hóa đơn khi hiển thị, lọc hoặc xử lý nghiệp vụ.
+- **Condition:** Khi INVOIC tiếp nhận và sử dụng dữ liệu hóa đơn đã được SYNC đồng bộ.
+- **Action:** Căn cứ giá trị `type` để xác định:
+  - `purchase`: hóa đơn mua vào thông thường.
+  - `purchase_sco`: hóa đơn mua vào thuộc nhóm MTT.
+  - `sold`: hóa đơn bán ra thông thường.
+  - `sold_sco`: hóa đơn bán ra thuộc nhóm MTT.
+- **Exception:** INVOIC không suy luận lại loại hóa đơn từ Ký hiệu hóa đơn hoặc `ttxly`; việc xác định và gán `type` thuộc trách nhiệm của SYNC.
+- **Source:** Quy ước phân định trách nhiệm module do người dùng xác nhận.
 
 ### INVOIC-BR-003 — Phạm vi dữ liệu và quyền
 
@@ -247,19 +250,22 @@ Tài liệu này mô tả **điều kiện và chính sách nghiệp vụ**, kh�
 | 5 | Tự tra cứu PDF | Không có nguồn 1–4 và thỏa điều kiện tra cứu nêu trong BRD |
 | 6 | HTML hóa đơn | Không có PDF khả dụng; không sinh PDF |
 
-### 4.2. Điều kiện nhận diện MTT (INVOIC-BR-002)
+### 4.2. Diễn giải chiều và nhóm hóa đơn từ `type` (INVOIC-BR-002)
 
-| Điều kiện | Phân loại |
+| Giá trị `type` SYNC cung cấp | Cách INVOIC hiểu và sử dụng |
 |---|---|
-| Ký tự thứ 5 của Ký hiệu hóa đơn là `M` (ví dụ `1C24MAA`, `2C24MTT`) | Phân loại MTT; gán `purchase_sco` nếu mua vào hoặc `sold_sco` nếu bán ra |
-| `ttxly = 9` do Cơ quan Thuế cung cấp | Phân loại MTT; gán `purchase_sco` nếu mua vào hoặc `sold_sco` nếu bán ra |
-| Không thỏa cả hai điều kiện trên | Phân loại thông thường; gán `purchase` nếu mua vào hoặc `sold` nếu bán ra |
+| `purchase` | Hóa đơn mua vào thông thường |
+| `purchase_sco` | Hóa đơn mua vào thuộc nhóm MTT |
+| `sold` | Hóa đơn bán ra thông thường |
+| `sold_sco` | Hóa đơn bán ra thuộc nhóm MTT |
+
+**Ranh giới trách nhiệm:** SYNC nhận diện MTT trong quá trình đồng bộ và gán `type` tương ứng. INVOIC chỉ đọc `type`; không kiểm tra ký tự thứ 5 của Ký hiệu hóa đơn hoặc `ttxly` để tự phân loại.
 
 ## 5. Ranh giới sở hữu và liên kết
 
 - **INVOIC:** ngày kê khai, nhãn, ghi chú, tệp đính kèm/PDF NCC và `hide_status`.
 - **TAXACC:** kết nối/phiên CQT, cấu hình luồng và ngày bắt đầu đồng bộ.
-- **SYNC:** thực thi đồng bộ, job, dữ liệu nguồn đồng bộ và event; INVOIC kiểm tra điều kiện, gọi API và hiển thị kết quả.
+- **SYNC:** thực thi đồng bộ, nhận diện/phân loại hóa đơn (bao gồm MTT) và gán trường `type` (`purchase`, `purchase_sco`, `sold`, `sold_sco`), quản lý job, dữ liệu nguồn đồng bộ và event. **INVOIC:** chỉ đọc `type` do SYNC cung cấp để xác định chiều/nhóm hóa đơn; không tự nhận diện MTT.
 - **RISK:** logic đánh giá và kết quả cảnh báo; INVOIC quản lý ẩn/hiện theo BR-017.
 - **TBSS:** quản lý thông báo 04/SS; INVOIC chỉ liên kết/hiển thị theo BR-023.
 - **REPORT:** bảng kê và tờ khai; INVOIC quản lý ngày kê khai nhưng không sửa tờ khai đã lưu.
