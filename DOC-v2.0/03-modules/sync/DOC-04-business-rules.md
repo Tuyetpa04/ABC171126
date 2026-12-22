@@ -14,7 +14,7 @@
 | ID | Tên Quy tắc | Mô tả Tóm tắt Rule | Loại Rule | Mức ưu tiên | Trace (UC / FR) |
 |:---:|---|---|:---:|:---:|---|
 | **SYNC-BR-001** | Phân định trách nhiệm kiểm tra điều kiện đồng bộ | Module nghiệp vụ kiểm tra điều kiện nghiệp vụ; SYNC kiểm tra điều kiện kỹ thuật và tiếp nhận job. | Validation | Must | SYNC-FR-001–009 |
-| **SYNC-BR-002** | Tiếp nhận và xử lý yêu cầu đồng bộ trùng hoặc khi luồng bận | Chống trùng yêu cầu; phân biệt xử lý yêu cầu thủ công, chạy bù và tự động khi luồng bận. | Process / Validation | Must | SYNC-FR-001–009 |
+| **SYNC-BR-002** | Kiểm soát yêu cầu đồng bộ | Kiểm tra yêu cầu trùng trước khi tạo job mới. | Validation | Must | SYNC-FR-001–009 |
 | **SYNC-BR-003** | Ghi nhận và cập nhật dữ liệu hóa đơn | Định danh, chống trùng, giới hạn quyền ghi, lưu liên kết hóa đơn và ngày kê khai. | Data / Validation | Must | SYNC-FR-001–009 |
 | **SYNC-BR-004** | Phạm vi dữ liệu của pipeline hóa đơn | Pipeline hóa đơn gồm tải danh sách/tiêu đề, chi tiết dòng hàng và XML. | Process | Must | SYNC-FR-001–009 |
 | **SYNC-BR-005** | Quản lý tiến trình đồng bộ | Quản lý chunk, kết quả từng chunk, checkpoint và cửa sổ quét lùi. | Process / Data | Must | SYNC-FR-001–009 |
@@ -49,20 +49,18 @@
 
 ---
 
-### 2.2. SYNC-BR-002 — Tiếp nhận và xử lý yêu cầu đồng bộ trùng hoặc khi luồng bận
+### 2.2. SYNC-BR-002 — Kiểm soát yêu cầu đồng bộ
 
-* **Statement:** SYNC kiểm soát yêu cầu đồng bộ trùng và xử lý theo trạng thái của luồng.
+* **Statement:** SYNC kiểm soát tính trùng lặp của yêu cầu đồng bộ trước khi tạo job.
 
-* **Condition:** Khi SYNC tiếp nhận yêu cầu có khả năng trùng với job hiện hữu hoặc khi luồng liên quan đang bận.
+* **Condition:** Khi SYNC tiếp nhận yêu cầu đồng bộ mới.
 
 
 * **Action:**
-  1. Yêu cầu có cùng tài khoản, flow và khoảng ngày với job đang chạy hoặc đang chờ bị chặn; SYNC trả về mã job hiện có.
-  2. Giới hạn mỗi queue chỉ có một job chạy tại một thời điểm được áp dụng ở bước thực thi, không áp dụng ở bước tiếp nhận. Khóa phiên có thời hạn.
-  3. Yêu cầu thủ công và tải bổ sung khi luồng đang có job khác được xếp hàng theo mức ưu tiên tại SYNC-BR-007. Tải bổ sung ưu tiên cao được xếp đầu hàng đợi nhưng không chạy xen khi luồng đang có job khác.
-  4. Yêu cầu tự động gặp luồng đang có job thì bỏ lượt; lượt sau tiếp tục theo checkpoint.
-  5. Khóa chunk được xác định theo tổ hợp tài khoản, luồng, pha, ngày bắt đầu và ngày kết thúc.
-* **Exception:** Nếu yêu cầu trùng tài khoản + flow + khoảng ngày với job đang chạy hoặc đang chờ, SYNC không tạo job mới và trả mã job hiện có. Nếu luồng đang bận nhưng yêu cầu không trùng, yêu cầu thủ công/tải bổ sung vẫn được xếp hàng; riêng yêu cầu tự động bị bỏ lượt và ghi log, lượt sau tiếp tục theo checkpoint.
+  1. Khi tiếp nhận yêu cầu, SYNC kiểm tra job hiện hữu theo tổ hợp tài khoản, flow và khoảng ngày.
+  2. Nếu đã có job cùng tổ hợp đang chạy hoặc đang chờ, SYNC không tạo job mới và trả về mã job hiện hữu.
+  3. Nếu không có job trùng, SYNC tiếp nhận yêu cầu để xử lý theo quy tắc điều phối hàng đợi và ưu tiên job tại SYNC-BR-007.
+* **Exception:** Nếu yêu cầu trùng tài khoản + flow + khoảng ngày với job đang chạy hoặc đang chờ, SYNC không tạo job mới và trả mã job hiện hữu. Nếu không tìm thấy job trùng, yêu cầu được chuyển sang xử lý theo quy tắc điều phối tại SYNC-BR-007.
 * **Source:** `BRD-SYNC.md`; `FS-SYNC.md`.
 
 ---
