@@ -101,25 +101,25 @@
 
 ### 2.5. SYNC-BR-005 — Quản lý tiến trình đồng bộ
 
-* **Statement:** SYNC quản lý tiến trình đồng bộ theo chunk, kết quả xử lý và checkpoint.
+* **Statement:** SYNC quản lý tiến trình đồng bộ theo khoảng thời gian, chunk, kết quả xử lý và checkpoint.
 
-* **Condition:** Khi yêu cầu đồng bộ có phạm vi thời gian và tiến trình được xử lý theo chunk/checkpoint.
-
-* **Quy tắc con:**
-  1. **Phân đoạn khoảng thời gian:** Chia khoảng ngày thành các chunk liên tiếp, tối đa 31 ngày lịch mỗi chunk.
-  2. **Ghi nhận kết quả:** Chunk hoàn tất phải được cập nhật ngay; lỗi một chunk không làm mất kết quả chunk khác và không được kết luận toàn job thành công chỉ vì có chunk thành công.
-  3. **Checkpoint:** Lần tự động đầu tiên lấy từ ngày bắt đầu luồng do TAXACC cấu hình; các lần sau tiếp tục từ checkpoint của đúng tài khoản/luồng/pha. Chỉ tiến checkpoint qua các chunk thành công liên tục cuối cùng. Đồng bộ thủ công không cập nhật checkpoint.
-  4. **Quét lùi:** Các lần tự động quét lùi theo số ngày được Admin SYNC cấu hình theo đối tượng để nhận diện dữ liệu cập nhật muộn, điều chỉnh, hủy hoặc thay thế.
-
+* **Condition:** Khi SYNC tiếp nhận yêu cầu đồng bộ dữ liệu có phạm vi thời gian xác định bởi tham số `ge` và `le`.
 
 * **Action:**
-  1. SYNC chia khoảng ngày thành các chunk liên tiếp, mỗi chunk tối đa 31 ngày lịch; việc chia chunk không làm thay đổi khoảng ngày đã yêu cầu.
-  2. Kết quả từng chunk được ghi nhận độc lập ngay khi hoàn tất. Lỗi ở một chunk không làm mất kết quả của chunk khác.
-  3. Checkpoint đồng bộ tự động được cập nhật theo chunk thành công liên tục cuối cùng, không vượt qua khoảng lỗi. Đồng bộ thủ công không cập nhật last_sync_date.
-  4. Lần tự động đầu tiên lấy mốc từ ngày bắt đầu luồng do TAXACC cấu hình; các lần sau tiếp tục theo checkpoint tương ứng tài khoản, luồng và pha.
-  5. Các lần tự động áp dụng cửa sổ quét lùi do Admin SYNC cấu hình theo đối tượng để nhận diện dữ liệu cập nhật muộn, điều chỉnh, hủy hoặc thay thế.
-* **Exception:** Nếu một chunk lỗi, SYNC ghi nhận lỗi chunk và tiếp tục xử lý các chunk khác theo khả năng thực thi; kết quả chunk đã hoàn tất vẫn được giữ. Checkpoint không vượt qua chunk lỗi hoặc khoảng dữ liệu chưa hoàn tất. Nếu job bị gián đoạn, phần chưa xử lý được tiếp tục theo tiến trình đã lưu.
-* **Source:** `BRD-SYNC.md`; `FS-SYNC.md`.
+  1. **Kiểm tra khoảng thời gian:** SYNC xác định chênh lệch giữa ngày kết thúc và ngày bắt đầu theo hai tham số `le` và `ge`:
+     [
+     \Delta t = Date(le) - Date(ge)
+     ]
+  2. **Tra cứu trong phạm vi không quá 31 ngày:** Nếu `Δt ≤ 31 ngày`, SYNC gửi một request tra cứu với nguyên giá trị `ge` và `le` của yêu cầu, không chia chunk.
+  3. **Chia chunk khi phạm vi vượt quá 31 ngày:** Nếu `Δt > 31 ngày`, SYNC chia khoảng thời gian thành chuỗi chunk liên tiếp, không chồng lấn và không bỏ sót ngày nào: `[ge₁, le₁], [ge₂, le₂], …, [geₙ, leₙ]`. Mỗi chunk có khoảng thời gian tối đa 31 ngày; chunk đầu bắt đầu tại `ge`, chunk cuối kết thúc tại `le`.
+  4. **Thực hiện tuần tự và giãn cách request:** SYNC gửi request theo thứ tự thời gian, lần lượt từng chunk. Giữa hai request chunk liên tiếp, SYNC chờ một khoảng ngẫu nhiên từ 1,5 đến 3 giây trước khi gửi request tiếp theo.
+  5. **Xử lý kết quả từng chunk:** SYNC ghi nhận độc lập kết quả từng chunk ngay khi hoàn tất. Nếu một chunk lỗi, SYNC ghi nhận lỗi của chunk đó và tiếp tục xử lý các chunk tiếp theo, không làm mất kết quả của các chunk đã thành công. Việc tiếp tục chỉ áp dụng khi lỗi không thuộc trường hợp buộc dừng job theo chính sách lỗi tại SYNC-BR-012.
+  6. **Cập nhật checkpoint:** Checkpoint đồng bộ tự động chỉ được cập nhật qua các chunk thành công liên tục cuối cùng, không vượt qua chunk lỗi hoặc khoảng dữ liệu chưa hoàn tất. Đồng bộ thủ công không cập nhật `last_sync_date`.
+  7. **Mốc đồng bộ tự động và quét lùi:** Lần tự động đầu tiên lấy mốc từ ngày bắt đầu luồng do TAXACC cấu hình; các lần sau tiếp tục theo checkpoint tương ứng tài khoản, luồng và pha. Các lần tự động áp dụng cửa sổ quét lùi do Admin SYNC cấu hình theo đối tượng để nhận diện dữ liệu cập nhật muộn, điều chỉnh, hủy hoặc thay thế.
+
+* **Exception:** Nếu một chunk lỗi nhưng lỗi không thuộc trường hợp buộc dừng job, SYNC ghi nhận lỗi và tiếp tục các chunk tiếp theo; chunk lỗi vẫn được giữ là chưa hoàn tất và checkpoint không được vượt qua chunk đó. Nếu lỗi thuộc trường hợp phải dừng job theo SYNC-BR-012, SYNC dừng chuỗi request và ghi nhận trạng thái job tương ứng. Nếu job bị gián đoạn, SYNC giữ kết quả các chunk đã hoàn tất và tiếp tục phần chưa xử lý theo tiến trình đã lưu. Nếu khoảng thời gian không hợp lệ hoặc `ge` lớn hơn `le`, SYNC không thực hiện request và ghi nhận lỗi tham số.
+
+* **Source:** `BRD-SYNC.md`; `FS-SYNC.md`; xác nhận của Dev về jitter delay 1,5–3 giây.
 
 ---
 
