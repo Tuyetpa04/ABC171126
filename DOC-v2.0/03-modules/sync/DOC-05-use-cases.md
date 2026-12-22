@@ -1,58 +1,95 @@
-# DOC-05 — Đặc tả Ca sử dụng Phân hệ Đồng bộ Dữ liệu (SYNC)
+# DOC-05 — Ca sử dụng Phân hệ Đồng bộ Dữ liệu (SYNC)
 
 | Phiên bản | Ngày | Tác giả | Trạng thái |
-|---|---|---|---|
-| 0.1 | 2026-12-08 | BA | Draft — tách từ BRD-SYNC / FS-SYNC |
+|:---:|:---:|:---:|:---:|
+| 0.1 | 2026-12-08 | BA | Draft — chuẩn hóa cấu trúc từ BRD-SYNC / FS-SYNC |
 
 > **Phân hệ:** `SYNC` — Đồng bộ dữ liệu từ cơ quan thuế  
-> **Nguồn:** `BRD-SYNC.md` mục 5 và `FS-SYNC.md` mục 1.2, 1.4.
+> **Căn cứ tài liệu gốc:** `BRD-SYNC.md` mục 4–6; `FS-SYNC.md` mục 1–2.
 
 ---
 
-### 1\.2\. Phạm vi chức năng
+## 1. Danh sách Ca sử dụng (Use Cases Register)
 
-|**Mã UC**|**Use Case**|**Mã FR**|**Chức năng**|
-|---|---|---|---|
-|SYNC\-UC\-001|Tiếp nhận yêu cầu đồng bộ|SYNC\-FR\-001|Tiếp nhận yêu cầu đồng bộ thủ công|
-|||SYNC\-FR\-002|Tiếp nhận yêu cầu đồng bộ tự động|
-|SYNC\-UC\-002|Đồng bộ dữ liệu hóa đơn|SYNC\-FR\-003|Đồng bộ danh sách và chi tiết hóa đơn|
-|||SYNC\-FR\-004|Đồng bộ bổ sung dữ liệu hóa đơn|
-|SYNC\-UC\-003|Đồng bộ dữ liệu thông báo 04/SS|SYNC\-FR\-005|Đồng bộ dữ liệu thông báo 04/SS|
-|SYNC\-UC\-004|Quản lý cấu hình và lịch đồng bộ|SYNC\-FR\-006|Quản lý cấu hình đồng bộ theo đối tượng|
-|||SYNC\-FR\-007|Lập lịch và khởi tạo job đồng bộ tự động|
-|||SYNC\-FR\-008|Bù đồng bộ khi thay đổi cấu hình|
-|SYNC\-UC\-005|Theo dõi và xử lý lỗi đồng bộ|SYNC\-FR\-009|Tra cứu lịch sử và nhật ký đồng bộ|
-
-### 1\.4\. Tác nhân và thuật ngữ
-
-Thuật ngữ dùng chung theo BRD\-SYNC mục 3\. Tác nhân bổ sung:
-
-|**Tác nhân**|**Mô tả**|
-|---|---|
-|Module nghiệp vụ|INVOIC, TBSS: kiểm tra điều kiện nghiệp vụ rồi gọi API SYNC; hiển thị trạng thái và kết quả|
-|Scheduler|Thành phần lập lịch của SYNC|
-|TAXACC|Cung cấp phiên hợp lệ, danh sách tài khoản và cấu hình luồng|
-|Admin SYNC|Quản trị cấu hình vận hành, giám sát toàn hệ thống|
-|Agent, Kế toán viên|Xem lịch sử, tạo job qua module nghiệp vụ, thử lại trong phạm vi tài khoản được gán|
+| UC ID | Tên Use Case | Tác nhân chính | Mức ưu tiên | Trace (BR / FR) |
+|:---:|---|---|:---:|---|
+| **SYNC-UC-001** | Tiếp nhận yêu cầu đồng bộ | Module nghiệp vụ, Scheduler, hệ thống | Must | SYNC-BR-003, SYNC-BR-004, SYNC-BR-012, SYNC-BR-020, SYNC-BR-022<br>SYNC-FR-001, SYNC-FR-002 |
+| **SYNC-UC-002** | Đồng bộ dữ liệu hóa đơn | Worker SYNC; INVOIC là module yêu cầu | Must | SYNC-BR-005 đến SYNC-BR-012, SYNC-BR-016 đến SYNC-BR-019, SYNC-BR-023 đến SYNC-BR-026<br>SYNC-FR-003, SYNC-FR-004 |
+| **SYNC-UC-003** | Đồng bộ dữ liệu thông báo 04/SS | Worker SYNC; TBSS là module yêu cầu/nhận dữ liệu | Must | SYNC-BR-001, SYNC-BR-015, SYNC-BR-018 đến SYNC-BR-020<br>SYNC-FR-005 |
+| **SYNC-UC-004** | Quản lý cấu hình và lịch đồng bộ | Admin SYNC, Scheduler, TAXACC | Must | SYNC-BR-010, SYNC-BR-013, SYNC-BR-014<br>SYNC-FR-006, SYNC-FR-007, SYNC-FR-008 |
+| **SYNC-UC-005** | Theo dõi và xử lý lỗi đồng bộ | Admin SYNC, Agent, Kế toán viên | Must | SYNC-BR-020 đến SYNC-BR-024<br>SYNC-FR-009 |
 
 ---
 
----
+## 2. Đặc tả Chi tiết Ca sử dụng
 
-## 2. Danh mục Use Case
+### 2.1. SYNC-UC-001: Tiếp nhận yêu cầu đồng bộ
 
-## 5\. Danh sách Use Case \& Yêu cầu chức năng
+* **Actor**: Module nghiệp vụ, Scheduler, hệ thống.
+* **Preconditions**: Module gọi đã kiểm tra điều kiện nghiệp vụ thuộc phạm vi quản lý; tài khoản, luồng và phiên kết nối đáp ứng điều kiện tương ứng.
+* **Basic Path**:
+  1. Module hoặc tác nhân khởi tạo yêu cầu theo phương thức phù hợp.
+  2. SYNC tiếp nhận, xác định pipeline/flow và kiểm tra cấu trúc tham số.
+  3. SYNC kiểm tra trùng lặp, tạo hoặc xếp job theo chính sách ưu tiên.
+  4. Worker thực thi pipeline/flow tương ứng, ghi nhận kết quả theo chunk/pha.
+  5. SYNC cập nhật trạng thái, tiến độ, log và phát event sau khi dữ liệu commit thành công.
+* **Alternative / Exception**: Theo luồng thay thế, ngoại lệ và chính sách trạng thái tại SYNC-FR-001, SYNC-FR-002.
+* **Postconditions**: Job và kết quả xử lý được ghi nhận; module nghiệp vụ có thể truy vấn trạng thái/kết quả qua API.
+* **Traceability**: SYNC-BR-003, SYNC-BR-004, SYNC-BR-012, SYNC-BR-020, SYNC-BR-022; SYNC-FR-001, SYNC-FR-002.
 
-|**Mã UC**|**Use Case**|**Mã FR**|**Yêu cầu chức năng**|**Mô tả**|**Ưu tiên**|
-|---|---|---|---|---|---|
-|SYNC\-UC\-001|Tiếp nhận yêu cầu đồng bộ|SYNC\-FR\-001|Tiếp nhận yêu cầu đồng bộ thủ công|Nhận yêu cầu qua API từ module nghiệp vụ\.|Must|
-|||SYNC\-FR\-002|Tiếp nhận yêu cầu đồng bộ tự động|Tiếp nhận yêu cầu từ lịch hoặc tác nhân tự động \(lịch, bù đồng bộ, 04/SS sau hóa đơn\)|Must|
-|SYNC\-UC\-002|Đồng bộ dữ liệu hóa đơn|SYNC\-FR\-003|Đồng bộ danh sách và chi tiết hóa đơn|Đồng bộ theo luồng bán ra, mua vào, bán ra MTT, mua vào MTT\. |Must|
-|||SYNC\-FR\-004|Đồng bộ bổ sung dữ liệu hóa đơn<br>|Tải bổ sung chi tiết/XML theo hóa đơn, ưu tiên cao\. |Must|
-|SYNC\-UC\-003|Đồng bộ dữ liệu thông báo 04/SS|SYNC\-FR\-005|Đồng bộ dữ liệu thông báo 04/SS|Đồng bộ thông báo vào vùng nguồn của TBSS\. |Must|
-|SYNC\-UC\-004|Quản lý cấu hình và lịch đồng bộ|SYNC\-FR\-006|Quản lý cấu hình đồng bộ theo đối tượng|Admin SYNC cấu hình riêng lịch đồng bộ tự động từng đối tượng \(hóa đơn, 04/SS,\.\.\.\)|Must <br>|
-|||SYNC\-FR\-007|Lập lịch và khởi tạo job đồng bộ tự động|Scheduler tạo job theo cấu hình đối tượng; lấy tài khoản đủ điều kiện từ TAXACC;  04/SS chạy sau job hóa đơn hoàn tất hoặc hoàn tất một phần|Must|
-|||SYNC\-FR\-008|Bù đồng bộ khi thay đổi cấu hình|Nhận cấu hình ngày thay đổi đã xác nhận từ TAXACC, tạo job bù theo phạm vi xác định|Should|
-|SYNC\-UC\-005|Theo dõi và xử lý lỗi đồng bộ|SYNC\-FR\-009|Tra cứu lịch sử và nhật ký đồng bộ|Lọc theo tài khoản, đối tượng, phương thức, thời gian; xem trigger, chunk, pha, trạng thái, tiến độ, nguyên nhân lỗi; Admin xem toàn hệ thống|Must|
+### 2.2. SYNC-UC-002: Đồng bộ dữ liệu hóa đơn
 
----
+* **Actor**: Worker SYNC; INVOIC là module yêu cầu.
+* **Preconditions**: Module gọi đã kiểm tra điều kiện nghiệp vụ thuộc phạm vi quản lý; tài khoản, luồng và phiên kết nối đáp ứng điều kiện tương ứng.
+* **Basic Path**:
+  1. Module hoặc tác nhân khởi tạo yêu cầu theo phương thức phù hợp.
+  2. SYNC tiếp nhận, xác định pipeline/flow và kiểm tra cấu trúc tham số.
+  3. SYNC kiểm tra trùng lặp, tạo hoặc xếp job theo chính sách ưu tiên.
+  4. Worker thực thi pipeline/flow tương ứng, ghi nhận kết quả theo chunk/pha.
+  5. SYNC cập nhật trạng thái, tiến độ, log và phát event sau khi dữ liệu commit thành công.
+* **Alternative / Exception**: Theo luồng thay thế, ngoại lệ và chính sách trạng thái tại SYNC-FR-003, SYNC-FR-004.
+* **Postconditions**: Job và kết quả xử lý được ghi nhận; module nghiệp vụ có thể truy vấn trạng thái/kết quả qua API.
+* **Traceability**: SYNC-BR-005 đến SYNC-BR-012, SYNC-BR-016 đến SYNC-BR-019, SYNC-BR-023 đến SYNC-BR-026; SYNC-FR-003, SYNC-FR-004.
+
+### 2.3. SYNC-UC-003: Đồng bộ dữ liệu thông báo 04/SS
+
+* **Actor**: Worker SYNC; TBSS là module yêu cầu/nhận dữ liệu.
+* **Preconditions**: Module gọi đã kiểm tra điều kiện nghiệp vụ thuộc phạm vi quản lý; tài khoản, luồng và phiên kết nối đáp ứng điều kiện tương ứng.
+* **Basic Path**:
+  1. Module hoặc tác nhân khởi tạo yêu cầu theo phương thức phù hợp.
+  2. SYNC tiếp nhận, xác định pipeline/flow và kiểm tra cấu trúc tham số.
+  3. SYNC kiểm tra trùng lặp, tạo hoặc xếp job theo chính sách ưu tiên.
+  4. Worker thực thi pipeline/flow tương ứng, ghi nhận kết quả theo chunk/pha.
+  5. SYNC cập nhật trạng thái, tiến độ, log và phát event sau khi dữ liệu commit thành công.
+* **Alternative / Exception**: Theo luồng thay thế, ngoại lệ và chính sách trạng thái tại SYNC-FR-005.
+* **Postconditions**: Job và kết quả xử lý được ghi nhận; module nghiệp vụ có thể truy vấn trạng thái/kết quả qua API.
+* **Traceability**: SYNC-BR-001, SYNC-BR-015, SYNC-BR-018 đến SYNC-BR-020; SYNC-FR-005.
+
+### 2.4. SYNC-UC-004: Quản lý cấu hình và lịch đồng bộ
+
+* **Actor**: Admin SYNC, Scheduler, TAXACC.
+* **Preconditions**: Module gọi đã kiểm tra điều kiện nghiệp vụ thuộc phạm vi quản lý; tài khoản, luồng và phiên kết nối đáp ứng điều kiện tương ứng.
+* **Basic Path**:
+  1. Module hoặc tác nhân khởi tạo yêu cầu theo phương thức phù hợp.
+  2. SYNC tiếp nhận, xác định pipeline/flow và kiểm tra cấu trúc tham số.
+  3. SYNC kiểm tra trùng lặp, tạo hoặc xếp job theo chính sách ưu tiên.
+  4. Worker thực thi pipeline/flow tương ứng, ghi nhận kết quả theo chunk/pha.
+  5. SYNC cập nhật trạng thái, tiến độ, log và phát event sau khi dữ liệu commit thành công.
+* **Alternative / Exception**: Theo luồng thay thế, ngoại lệ và chính sách trạng thái tại SYNC-FR-006, SYNC-FR-007, SYNC-FR-008.
+* **Postconditions**: Job và kết quả xử lý được ghi nhận; module nghiệp vụ có thể truy vấn trạng thái/kết quả qua API.
+* **Traceability**: SYNC-BR-010, SYNC-BR-013, SYNC-BR-014; SYNC-FR-006, SYNC-FR-007, SYNC-FR-008.
+
+### 2.5. SYNC-UC-005: Theo dõi và xử lý lỗi đồng bộ
+
+* **Actor**: Admin SYNC, Agent, Kế toán viên.
+* **Preconditions**: Module gọi đã kiểm tra điều kiện nghiệp vụ thuộc phạm vi quản lý; tài khoản, luồng và phiên kết nối đáp ứng điều kiện tương ứng.
+* **Basic Path**:
+  1. Module hoặc tác nhân khởi tạo yêu cầu theo phương thức phù hợp.
+  2. SYNC tiếp nhận, xác định pipeline/flow và kiểm tra cấu trúc tham số.
+  3. SYNC kiểm tra trùng lặp, tạo hoặc xếp job theo chính sách ưu tiên.
+  4. Worker thực thi pipeline/flow tương ứng, ghi nhận kết quả theo chunk/pha.
+  5. SYNC cập nhật trạng thái, tiến độ, log và phát event sau khi dữ liệu commit thành công.
+* **Alternative / Exception**: Theo luồng thay thế, ngoại lệ và chính sách trạng thái tại SYNC-FR-009.
+* **Postconditions**: Job và kết quả xử lý được ghi nhận; module nghiệp vụ có thể truy vấn trạng thái/kết quả qua API.
+* **Traceability**: SYNC-BR-020 đến SYNC-BR-024; SYNC-FR-009.
+
