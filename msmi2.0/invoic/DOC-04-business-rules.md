@@ -54,8 +54,11 @@ Tài liệu này mô tả **điều kiện và chính sách nghiệp vụ**, kh�
   4. **Số hóa đơn** (`shdon`): chuẩn hóa về dạng số tự nhiên bằng cách loại bỏ các số 0 vô nghĩa ở đầu trước khi tạo khóa; ví dụ `00000125` được chuẩn hóa thành `125`.
   
   Khóa định danh được tạo từ tổ hợp `nbmst + khmshdon + khhdon + shdon` sau chuẩn hóa; không sử dụng riêng lẻ bất kỳ trường nào làm khóa định danh.
+  - Khi hóa đơn đã tồn tại theo khóa định danh, hợp nhất/cập nhật dữ liệu đồng bộ vào bản ghi hiện có, không tạo bản ghi hóa đơn trùng lặp.
+  - Việc cập nhật dữ liệu đồng bộ không được ghi đè các thông tin nghiệp vụ do người dùng quản lý: ngày kê khai, ghi chú, nhãn và trạng thái ẩn cảnh báo.
+  - Bổ sung/cập nhật dữ liệu chi tiết và liên kết tệp hóa đơn khi nguồn đồng bộ cung cấp dữ liệu còn thiếu hoặc mới hơn.
 - **Exception:** BRD/FS không quy định trường hợp ngoại lệ riêng.
-- **Source:** BRD-INVOIC v0.2, mục 6, INVOIC-BR-001.
+- **Source:** BRD-INVOIC v0.2, mục 6, INVOIC-BR-001; docs-minipower/DOC-v2.0/03-modules/invoic/DOC-04, mục 2.1.
 
 ### INVOIC-BR-002 — Xác định chiều hóa đơn theo `type`
 
@@ -112,9 +115,13 @@ Tài liệu này mô tả **điều kiện và chính sách nghiệp vụ**, kh�
 
 - **Statement:** Mỗi lượt tải chỉ xử lý một loại tệp XML hoặc PDF và tối đa 100 hóa đơn.
 - **Condition:** Khi người dùng tải một hoặc nhiều hóa đơn.
-- **Action:** Dòng đủ dữ liệu được tải trực tiếp; dòng thiếu dữ liệu được xử lý riêng và yêu cầu SYNC bổ sung. Chỉ tải dòng sẵn sàng hoặc đồng bộ thành công. Tạo ZIP gồm các tệp tải được; tên tệp theo MST bán_MST mua_Ký hiệu_Số HĐ.
-- **Exception:** BTH bị bỏ qua khi tải XML. Nếu có dòng không tải được, vẫn tạo gói cho phần tải được và kèm `DanhSachHoaDonChuaTaiDuoc.txt`.
-- **Source:** BRD-INVOIC v0.2, mục 6, INVOIC-BR-007.
+- **Action:**
+  - Mỗi lượt tải chỉ xử lý một loại tệp: XML hoặc PDF; tối đa 100 hóa đơn.
+  - Dòng đã có đủ dữ liệu cần thiết được tải trực tiếp; dòng thiếu dữ liệu được xử lý riêng và yêu cầu SYNC bổ sung. Chỉ đưa vào gói tải các dòng đã sẵn sàng hoặc đồng bộ bổ sung thành công.
+  - Đóng gói các tệp tải được thành ZIP. Tên tệp hóa đơn theo cấu trúc `[MST_Người_Bán]_[MST_Người_Mua]_[Ký_Hiệu]_[Số_Hóa_Đơn].[Định_Dạng]`.
+  - Nếu có hóa đơn không tải được, vẫn tạo gói ZIP cho các tệp tải thành công và kèm `DanhSachHoaDonChuaTaiDuoc.txt` tại thư mục gốc, liệt kê số hóa đơn, ngày lập và lý do chưa tải được.
+- **Exception:** BTH bị bỏ qua khi tải XML.
+- **Source:** BRD-INVOIC v0.2, mục 6, INVOIC-BR-007; docs-minipower/DOC-v2.0/03-modules/invoic/DOC-04, mục 2.4.
 
 ### INVOIC-BR-008 — In hóa đơn
 
@@ -144,9 +151,12 @@ Tài liệu này mô tả **điều kiện và chính sách nghiệp vụ**, kh�
 
 - **Statement:** Tệp chứng từ và PDF NCC phải tuân thủ giới hạn định dạng, dung lượng, số lượng và quyền truy cập.
 - **Condition:** Khi người dùng tải lên, xem hoặc tải xuống tệp đính kèm hóa đơn.
-- **Action:** Chấp nhận PDF, PNG, JPG, DOCX, XLSX; giới hạn 5 MB/tệp và 10 tệp/hóa đơn; lưu trữ mã hóa; chỉ người có quyền được xem/tải.
-- **Exception:** Chặn tệp thực thi/mã lệnh. Giới hạn áp dụng chung cho tệp chứng từ và PDF NCC; tách biệt với XML/PDF gắn từ email.
-- **Source:** BRD-INVOIC v0.2, mục 6, INVOIC-BR-011.
+- **Action:**
+  - Chỉ chấp nhận các định dạng PDF, PNG, JPG/JPEG, DOCX và XLSX; giới hạn dung lượng 5 MB cho mỗi tệp và tối đa 10 tệp trên một hóa đơn.
+  - Từ chối tệp thực thi hoặc tệp mã lệnh, bao gồm các định dạng như EXE, BAT, CMD, SH và JS.
+  - Tệp được lưu trữ theo cơ chế mã hóa; chỉ người dùng có quyền truy cập hóa đơn tương ứng mới được xem hoặc tải tệp.
+- **Exception:** Giới hạn áp dụng chung cho tệp chứng từ và PDF NCC; tách biệt với XML/PDF gắn từ email. Khi tệp vượt dung lượng hoặc sai định dạng cho phép, từ chối tiếp nhận và thông báo nguyên nhân.
+- **Source:** BRD-INVOIC v0.2, mục 6, INVOIC-BR-011; docs-minipower/DOC-v2.0/03-modules/invoic/DOC-04, mục 2.6.
 
 ### INVOIC-BR-012 — Ghi chú
 
@@ -160,9 +170,14 @@ Tài liệu này mô tả **điều kiện và chính sách nghiệp vụ**, kh�
 
 - **Statement:** Nhãn là danh mục dùng chung cho hóa đơn thuộc một tài khoản; một hóa đơn có thể gắn nhiều nhãn.
 - **Condition:** Khi tạo nhãn hoặc gán nhãn cho một/nhiều hóa đơn.
-- **Action:** Cho phép tạo nhãn ngay trong hộp thoại gán; tên nhãn bắt buộc, không trùng, tối đa 50 ký tự và có màu mặc định. Gán hàng loạt giữ nhãn hiện có và bổ sung nhãn mới.
-- **Exception:** BRD/FS không quy định ngoại lệ khác.
-- **Source:** BRD-INVOIC v0.2, mục 6, INVOIC-BR-013.
+- **Action:**
+  - Cho phép tạo nhãn ngay trong hộp thoại gán; tên nhãn là bắt buộc, tối đa 50 ký tự và có màu nhận diện.
+  - Tên nhãn không được trùng trong phạm vi cùng tài khoản; chuẩn hóa khoảng trắng đầu/cuối trước khi kiểm tra trùng tên.
+  - Một hóa đơn có thể được gán nhiều nhãn; hỗ trợ gán một nhãn cho nhiều hóa đơn cùng lúc.
+  - Hỗ trợ lọc hóa đơn theo một hoặc nhiều nhãn.
+  - Khi gán nhãn hàng loạt, giữ nguyên các nhãn hiện có và bổ sung nhãn được chọn.
+- **Exception:** Không cho phép tạo nhãn trùng tên trong cùng tài khoản.
+- **Source:** BRD-INVOIC v0.2, mục 6, INVOIC-BR-013; docs-minipower/DOC-v2.0/03-modules/invoic/DOC-04, mục 2.8.
 
 ### INVOIC-BR-014 — Xóa/đổi tên nhãn
 
@@ -170,7 +185,7 @@ Tài liệu này mô tả **điều kiện và chính sách nghiệp vụ**, kh�
 - **Condition:** Khi người dùng xóa hoặc đổi tên nhãn.
 - **Action:** Nếu nhãn đang được sử dụng, cảnh báo và yêu cầu xác nhận; khi xác nhận xóa, gỡ nhãn khỏi toàn bộ hóa đơn. Khi đổi tên, cập nhật tên trên các hóa đơn đang gắn.
 - **Exception:** Xóa nhãn không làm thay đổi dữ liệu gốc hóa đơn.
-- **Source:** BRD-INVOIC v0.2, mục 6, INVOIC-BR-014.
+- **Source:** BRD-INVOIC v0.2, mục 6, INVOIC-BR-014; docs-minipower/DOC-v2.0/03-modules/invoic/DOC-04, mục 2.8.
 
 ### INVOIC-BR-015 — PDF nhà cung cấp
 
