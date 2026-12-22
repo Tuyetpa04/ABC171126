@@ -24,7 +24,7 @@ Tài liệu này mô tả **điều kiện và chính sách nghiệp vụ**, kh�
 | ID | Tên | Mô tả rule | Loại | Priority | Trace (UC/FR) |
 |---|---|---|---|---|---|
 | INVOIC-BR-001 | Khóa định danh hóa đơn | MST người bán + ký hiệu mẫu số + ký hiệu hóa đơn + số hóa đơn đã chuẩn hóa (bỏ số 0 đầu) xác định hóa đơn. | Validation / Identification | Must | UC-001 / FR-001 |
-| INVOIC-BR-002 | Phân luồng hóa đơn | Phân tách mua vào/bán ra; nhận diện MTT theo ký tự thứ tư trong nhóm 6 ký tự ký hiệu là M hoặc `ttxly = 9`. | Classification | Must | UC-001 / FR-001 |
+| INVOIC-BR-002 | Phân loại chiều và loại hóa đơn | Trong quá trình SYNC đồng bộ hóa đơn, phân loại hóa đơn theo chiều mua vào/bán ra và xác định nhóm MTT theo ký tự thứ 5 của Ký hiệu hóa đơn là `M` hoặc cờ CQT `ttxly = 9`; kết quả loại hóa đơn được thể hiện qua `type` tương ứng. | Classification | Must | UC-001 / FR-001 |
 | INVOIC-BR-003 | Phạm vi dữ liệu và quyền | Chỉ người dùng có quyền với tài khoản thuế được xem/thao tác hóa đơn thuộc tài khoản đó. | Authorization | Must | UC-001, UC-005, UC-007, UC-008, UC-011, UC-013 / FR-001, FR-005, FR-007, FR-008, FR-011, FR-013 |
 | INVOIC-BR-004 | Điều kiện lọc hợp lệ | Kiểm tra khoảng ngày, độ dài số hóa đơn và định dạng MST; điều kiện trống không giới hạn; dữ liệu lọc đặc biệt theo nhãn và kết quả kiểm tra. | Validation | Must | UC-001 / FR-001 |
 | INVOIC-BR-005 | Đồng bộ bổ sung theo nhu cầu | Khi dữ liệu chi tiết/XML còn thiếu, INVOIC kiểm tra kết nối CQT và yêu cầu SYNC bổ sung; chỉ mở nội dung cần dữ liệu sau khi đồng bộ thành công. | Orchestration / Constraint | Must | UC-002, UC-003, UC-004, UC-009 / FR-002, FR-003, FR-004, FR-009 |
@@ -59,11 +59,12 @@ Tài liệu này mô tả **điều kiện và chính sách nghiệp vụ**, kh�
 
 ### INVOIC-BR-002 — Phân luồng hóa đơn
 
-- **Statement:** Hóa đơn được phân tách theo chiều mua vào/bán ra; hóa đơn máy tính tiền (MTT) được nhận diện theo điều kiện ký hiệu hoặc mã xử lý.
-- **Condition:** Khi xác định luồng hiển thị/loại hóa đơn.
-- **Action:** Tách `purchase` và `sold`; xác định MTT nếu ký tự thứ tư trong nhóm 6 ký tự của ký hiệu hóa đơn là `M` hoặc `ttxly = 9`.
-- **Exception:** BRD/FS không quy định thêm ngoại lệ ngoài điều kiện nhận diện nêu trên.
-- **Source:** BRD-INVOIC v0.2, mục 6, INVOIC-BR-002.
+- **Statement:** Trong quá trình SYNC đồng bộ hóa đơn, hóa đơn được phân loại theo chiều mua vào/bán ra và nhóm hóa đơn máy tính tiền (MTT). Việc phân loại MTT căn cứ vào ký tự thứ 5 của Ký hiệu hóa đơn hoặc cờ xác nhận máy tính tiền do Cơ quan Thuế cung cấp.
+- **Condition:** Khi SYNC tiếp nhận và xử lý dữ liệu hóa đơn để xác định loại hóa đơn.
+- **Action:** (a) Xác định chiều hóa đơn là mua vào hoặc bán ra; (b) nếu ký tự thứ 5 của Ký hiệu hóa đơn mang giá trị `M` (ví dụ `1C24MAA`, `2C24MTT`) theo quy chuẩn Thông tư 78/2021/TT-BTC, hoặc dữ liệu hóa đơn có cờ xác nhận máy tính tiền từ Cơ quan Thuế `ttxly = 9`, phân loại hóa đơn vào nhóm MTT; (c) gán loại tương ứng theo chiều: `purchase_sco` đối với hóa đơn mua vào MTT hoặc `sold_sco` đối với hóa đơn bán ra MTT; (d) trường hợp không thuộc nhóm MTT, sử dụng loại thông thường tương ứng là `purchase` hoặc `sold`.
+- **Exception:** Nếu không có điều kiện nhận diện MTT nêu trên, không phân loại hóa đơn vào nhóm MTT. BRD/FS không quy định thêm trường hợp ngoại lệ.
+- **Quy ước sử dụng dữ liệu:** Các module sử dụng dữ liệu hóa đơn phải căn cứ vào thông tin `type` do SYNC cung cấp để xác định chiều và nhóm hóa đơn; không tự xây dựng một quy tắc nhận diện MTT khác tại từng module.
+- **Source:** Quy tắc nhận diện MTT do người dùng xác nhận; BRD-INVOIC v0.2, mục 6, INVOIC-BR-002.
 
 ### INVOIC-BR-003 — Phạm vi dữ liệu và quyền
 
@@ -250,9 +251,9 @@ Tài liệu này mô tả **điều kiện và chính sách nghiệp vụ**, kh�
 
 | Điều kiện | Phân loại |
 |---|---|
-| Ký tự thứ tư trong nhóm 6 ký tự của ký hiệu hóa đơn là `M` | MTT |
-| `ttxly = 9` | MTT |
-| Không thỏa các điều kiện trên | Không xác định là MTT theo quy tắc này |
+| Ký tự thứ 5 của Ký hiệu hóa đơn là `M` (ví dụ `1C24MAA`, `2C24MTT`) | Phân loại MTT; gán `purchase_sco` nếu mua vào hoặc `sold_sco` nếu bán ra |
+| `ttxly = 9` do Cơ quan Thuế cung cấp | Phân loại MTT; gán `purchase_sco` nếu mua vào hoặc `sold_sco` nếu bán ra |
+| Không thỏa cả hai điều kiện trên | Phân loại thông thường; gán `purchase` nếu mua vào hoặc `sold` nếu bán ra |
 
 ## 5. Ranh giới sở hữu và liên kết
 
