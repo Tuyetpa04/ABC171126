@@ -14,12 +14,11 @@
 | ID | Tên Quy tắc | Mô tả Tóm tắt Rule | Loại Rule | Mức ưu tiên | Trace (UC / FR) |
 |:---:|---|---|:---:|:---:|---|
 | **SYNC-BR-001** | Phân định trách nhiệm kiểm tra điều kiện đồng bộ | Module nghiệp vụ kiểm tra điều kiện nghiệp vụ; SYNC kiểm tra điều kiện kỹ thuật và tiếp nhận job. | Validation | Must | SYNC-FR-001–009 |
-| **SYNC-BR-002** | Kiểm soát yêu cầu đồng bộ | Kiểm tra yêu cầu trùng trước khi tạo job mới. | Validation | Must | SYNC-FR-001–009 |
+| **SYNC-BR-002** | Kiểm soát và điều phối job đồng bộ | Kiểm soát yêu cầu trùng lặp, tiếp nhận, xếp hàng, ưu tiên và điều phối thực thi job. | Process / Validation | Must | SYNC-FR-001–009 |
 | **SYNC-BR-003** | Ghi nhận và cập nhật dữ liệu hóa đơn | Định danh, chống trùng, giới hạn quyền ghi, lưu liên kết hóa đơn và ngày kê khai. | Data / Validation | Must | SYNC-FR-001–009 |
 | **SYNC-BR-004** | Phạm vi dữ liệu của pipeline hóa đơn | Pipeline hóa đơn gồm tải danh sách/tiêu đề, chi tiết dòng hàng và XML. | Process | Must | SYNC-FR-001–009 |
 | **SYNC-BR-005** | Quản lý tiến trình đồng bộ | Quản lý chunk, kết quả từng chunk, checkpoint và cửa sổ quét lùi. | Process / Data | Must | SYNC-FR-001–009 |
 | **SYNC-BR-006** | Quản lý hạn mức đồng bộ | Hạn mức tính theo hóa đơn; quy định cách xử lý khi hết hạn mức. | Validation | Must | SYNC-FR-001–009 |
-| **SYNC-BR-007** | Điều phối hàng đợi và ưu tiên job | Quy định thứ tự ưu tiên, giới hạn thực thi và phân bổ lượt job. | Process | Must | SYNC-FR-001–009 |
 | **SYNC-BR-008** | Cấu hình và thực thi lịch đồng bộ tự động | Lịch cấu hình theo đối tượng và điều kiện lựa chọn tài khoản/luồng chạy. | Process | Must | SYNC-FR-001–009 |
 | **SYNC-BR-009** | Chạy bù khi thay đổi cấu hình đồng bộ | Tạo job bù khi thay đổi cấu hình làm phát sinh khoảng dữ liệu cần đồng bộ. | Process | Must | SYNC-FR-001–009 |
 | **SYNC-BR-010** | Đồng bộ dữ liệu thông báo 04/SS | Quy định kích hoạt, lưu trữ và chống trùng dữ liệu 04/SS. | Process / Data | Must | SYNC-FR-001–009 |
@@ -49,20 +48,46 @@
 
 ---
 
-### 2.2. SYNC-BR-002 — Kiểm soát yêu cầu đồng bộ
+### 2.2. SYNC-BR-002 — Kiểm soát và điều phối job đồng bộ
 
-* **Statement:** SYNC kiểm soát tính trùng lặp của yêu cầu đồng bộ trước khi tạo job.
+* **Statement:** SYNC kiểm soát việc tiếp nhận, xếp hàng và điều phối thực thi job đồng bộ, bảo đảm xử lý đúng thứ tự ưu tiên và không thực thi đồng thời nhiều job trên cùng một luồng của một tài khoản.
 
-* **Condition:** Khi SYNC tiếp nhận yêu cầu đồng bộ mới.
-
+* **Condition:** Khi SYNC tiếp nhận yêu cầu đồng bộ hoặc có job đang chờ đủ điều kiện được thực thi.
 
 * **Action:**
-  1. Khi tiếp nhận yêu cầu, SYNC kiểm tra job hiện hữu theo tổ hợp tài khoản, flow và khoảng ngày.
-  2. Nếu đã có job cùng tổ hợp đang chạy hoặc đang chờ, SYNC không tạo job mới và trả về mã job hiện hữu.
-  3. Nếu không có job trùng, SYNC tiếp nhận yêu cầu để xử lý theo quy tắc điều phối hàng đợi và ưu tiên job tại SYNC-BR-007.
-* **Exception:** Nếu yêu cầu trùng tài khoản + flow + khoảng ngày với job đang chạy hoặc đang chờ, SYNC không tạo job mới và trả mã job hiện hữu. Nếu không tìm thấy job trùng, yêu cầu được chuyển sang xử lý theo quy tắc điều phối tại SYNC-BR-007.
-* **Source:** `BRD-SYNC.md`; `FS-SYNC.md`.
+  1. **Kiểm tra yêu cầu trùng lặp:**
+     - SYNC kiểm tra job hiện hữu theo tổ hợp tài khoản, luồng đồng bộ và khoảng thời gian yêu cầu.
+     - Nếu đã có job cùng tổ hợp đang chạy hoặc đang chờ, SYNC không tạo job mới và trả về mã job đã tồn tại.
+     - Nếu không có job trùng lặp, SYNC tiếp nhận yêu cầu và tạo job theo quy định.
 
+  2. **Tiếp nhận và xếp hàng job:**
+     - Job thủ công và job tải chi tiết/tải bổ sung sau khi được tiếp nhận sẽ được đưa vào hàng đợi để chờ thực thi nếu luồng tương ứng đang có job chạy hoặc đang chờ.
+     - Job tự động được tiếp nhận và đưa vào hàng đợi khi luồng tương ứng chưa có job chạy hoặc đang chờ.
+     - Job đã được tiếp nhận phải được duy trì trong hàng đợi cho đến khi đủ điều kiện thực thi hoặc được xử lý theo quy tắc ngoại lệ tương ứng.
+
+  3. **Xác định thứ tự ưu tiên thực thi:** Khi lựa chọn job tiếp theo, SYNC áp dụng thứ tự ưu tiên từ cao xuống thấp:
+     - (i) Tải chi tiết hoặc tải bổ sung theo nhu cầu người dùng.
+     - (ii) Đồng bộ thủ công.
+     - (iii) Đồng bộ tự động theo job.
+     - (iv) Quét lại bản ghi lỗi.
+
+  4. **Kiểm soát thực thi đồng thời theo luồng:**
+     - Tại cùng một thời điểm, mỗi luồng của một tài khoản chỉ được thực thi một job.
+     - Nếu luồng đang có job chạy, các job khác thuộc cùng luồng phải chờ; không thực thi đồng thời trên cùng luồng.
+     - Job đang chờ không được chạy xen vào giữa các pha hoặc các chunk của job đang thực thi.
+     - Khi job hiện tại kết thúc, SYNC xem xét job đủ điều kiện tiếp theo của luồng theo thứ tự ưu tiên.
+
+  5. **Phân bổ lượt xử lý giữa các tài khoản:**
+     - Khi nhiều tài khoản có job đủ điều kiện thực thi, SYNC phân bổ lượt xử lý giữa các tài khoản, tránh để hàng đợi của một tài khoản chiếm toàn bộ lượt xử lý.
+     - Việc phân bổ lượt giữa các tài khoản không làm thay đổi thứ tự ưu tiên các nhóm job quy định tại khoản 3.
+
+* **Exception:**
+  - **Yêu cầu trùng lặp:** Nếu đã có job cùng tài khoản, luồng đồng bộ và khoảng thời gian yêu cầu đang chạy hoặc đang chờ, SYNC không tạo job mới và trả về mã job đã tồn tại.
+  - **Yêu cầu tự động khi luồng đang bận:** Nếu luồng của tài khoản đã có job đang chạy hoặc đang chờ, SYNC bỏ lượt yêu cầu đồng bộ tự động phát sinh tại thời điểm đó; không tạo job chờ cho yêu cầu này. Lượt đồng bộ tự động tiếp theo được xử lý theo cơ chế kích hoạt và checkpoint tương ứng.
+  - **Job thủ công hoặc tải chi tiết/tải bổ sung khi luồng đang bận:** Không bị bỏ lượt chỉ vì luồng đang có job chạy hoặc đang chờ; job được giữ trong hàng đợi để thực thi khi luồng đủ điều kiện.
+  - **Thực thi đồng thời:** Job khác thuộc cùng luồng không được thực thi đồng thời với job đang chạy; phải chờ đến khi luồng đủ điều kiện tiếp nhận lượt thực thi tiếp theo.
+
+* **Source:** `BRD-SYNC.md`; `FS-SYNC.md`.
 ---
 
 ### 2.3. SYNC-BR-003 — Ghi nhận và cập nhật dữ liệu hóa đơn
@@ -142,36 +167,7 @@
 
 ---
 
-### 2.7. SYNC-BR-007 — Điều phối hàng đợi và ưu tiên job
-
-* **Statement:** SYNC điều phối thứ tự thực thi các job đã được tiếp nhận và phân bổ lượt xử lý giữa các tài khoản.
-
-* **Condition:** Khi có từ hai job trở lên đủ điều kiện thực thi hoặc có nhiều tài khoản cùng có job chờ xử lý.
-
-* **Action:**
-  1. **Thứ tự ưu tiên thực thi:** Khi lựa chọn job tiếp theo, SYNC áp dụng thứ tự ưu tiên từ cao xuống thấp:
-     - (i) Tải chi tiết hoặc tải bổ sung theo nhu cầu người dùng.
-     - (ii) Đồng bộ thủ công.
-     - (iii) Đồng bộ tự động theo job.
-     - (iv) Quét lại bản ghi lỗi.
-
-  2. **Kiểm soát thực thi đồng thời theo luồng:**
-     - Tại cùng một thời điểm, mỗi luồng của một tài khoản chỉ được thực thi một job.
-     - Nếu luồng đang có job chạy, các job khác thuộc cùng luồng phải chờ; không thực thi đồng thời trên cùng luồng.
-     - Job đang chờ không được chạy xen vào giữa các pha hoặc chunk của job đang thực thi.
-     - Khi job hiện tại kết thúc hoặc chuyển sang trạng thái chờ, SYNC xem xét job đủ điều kiện tiếp theo của luồng theo thứ tự ưu tiên.
-     - Việc bỏ lượt của yêu cầu đồng bộ tự động khi luồng đã có job chạy hoặc đang chờ được xử lý tại bước tiếp nhận yêu cầu tự động, không thuộc cơ chế điều phối job đã được tiếp nhận của BR này.
-
-  3. **Phân bổ lượt xử lý giữa các tài khoản:**
-     - Khi nhiều tài khoản có job đủ điều kiện thực thi, SYNC phân bổ lượt xử lý giữa các tài khoản, tránh để hàng đợi của một tài khoản chiếm toàn bộ lượt xử lý.
-     - Việc phân bổ lượt giữa các tài khoản không làm thay đổi thứ tự ưu tiên các nhóm job quy định tại khoản 1.
-
-* **Exception:** Nếu một luồng của tài khoản đang có job thực thi, job khác thuộc cùng luồng không được chạy đồng thời mà phải chờ. Yêu cầu tự động phát sinh khi luồng đã có job chạy hoặc đang chờ bị bỏ lượt ngay tại bước tiếp nhận theo quy tắc của SYNC-BR-002 và chức năng tiếp nhận yêu cầu tự động; không tạo job chờ trong trường hợp này. Job thủ công và job tải chi tiết/tải bổ sung đã được tiếp nhận vẫn được giữ trong hàng đợi để thực thi khi luồng đủ điều kiện.
-
-* **Source:** `BRD-SYNC.md`; `FS-SYNC.md`.
-
----
-### 2.8. SYNC-BR-008 — Cấu hình và thực thi lịch đồng bộ tự động
+### 2.7. SYNC-BR-008 — Cấu hình và thực thi lịch đồng bộ tự động
 
 * **Statement:** SYNC quản lý cấu hình và việc tạo job đồng bộ tự động theo đối tượng.
 
@@ -187,7 +183,7 @@
 
 ---
 
-### 2.9. SYNC-BR-009 — Chạy bù khi thay đổi cấu hình đồng bộ
+### 2.8. SYNC-BR-009 — Chạy bù khi thay đổi cấu hình đồng bộ
 
 * **Statement:** SYNC tạo job bù khi thay đổi cấu hình làm phát sinh dữ liệu cần đồng bộ.
 
@@ -203,7 +199,7 @@
 
 ---
 
-### 2.10. SYNC-BR-010 — Đồng bộ dữ liệu thông báo 04/SS
+### 2.9. SYNC-BR-010 — Đồng bộ dữ liệu thông báo 04/SS
 
 * **Statement:** SYNC đồng bộ và lưu trữ dữ liệu thông báo 04/SS theo quy tắc chống trùng.
 
@@ -220,7 +216,7 @@
 
 ---
 
-### 2.11. SYNC-BR-011 — Sử dụng phiên kết nối CQT
+### 2.10. SYNC-BR-011 — Sử dụng phiên kết nối CQT
 
 * **Statement:** SYNC sử dụng phiên kết nối CQT do TAXACC quản lý.
 
@@ -237,7 +233,7 @@
 
 ---
 
-### 2.12. SYNC-BR-012 — Chính sách thử lại theo nhóm lỗi
+### 2.11. SYNC-BR-012 — Chính sách thử lại theo nhóm lỗi
 
 * **Statement:** SYNC áp dụng chính sách thử lại theo nhóm lỗi.
 
@@ -252,7 +248,7 @@
 
 ---
 
-### 2.13. SYNC-BR-013 — Phát sự kiện sau khi ghi nhận dữ liệu thành công
+### 2.12. SYNC-BR-013 — Phát sự kiện sau khi ghi nhận dữ liệu thành công
 
 * **Statement:** SYNC chỉ phát sự kiện sau khi dữ liệu được ghi nhận thành công.
 
@@ -268,7 +264,7 @@
 
 ---
 
-### 2.14. SYNC-BR-014 — Ghi nhận lịch sử và nhật ký đồng bộ
+### 2.13. SYNC-BR-014 — Ghi nhận lịch sử và nhật ký đồng bộ
 
 * **Statement:** SYNC ghi nhận lịch sử và nhật ký của quá trình đồng bộ.
 
@@ -284,7 +280,7 @@
 
 ---
 
-### 2.15. SYNC-BR-015 — Phân quyền sử dụng và quản trị SYNC
+### 2.14. SYNC-BR-015 — Phân quyền sử dụng và quản trị SYNC
 
 * **Statement:** SYNC kiểm soát quyền sử dụng, cấu hình và giám sát theo vai trò.
 
@@ -300,7 +296,7 @@
 
 ---
 
-### 2.16. SYNC-BR-016 — Vòng đời và trạng thái job
+### 2.15. SYNC-BR-016 — Vòng đời và trạng thái job
 
 * **Statement:** SYNC quản lý vòng đời và trạng thái của job, chunk và pha đồng bộ.
 
@@ -316,7 +312,7 @@
 
 ---
 
-### 2.17. SYNC-BR-017 — Ghi nhận và phân loại lỗi đồng bộ
+### 2.16. SYNC-BR-017 — Ghi nhận và phân loại lỗi đồng bộ
 
 * **Statement:** SYNC ghi nhận và phân loại lỗi phát sinh trong quá trình đồng bộ.
 
