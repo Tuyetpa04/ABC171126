@@ -110,16 +110,39 @@
 
 ### 2.4. SYNC-BR-004 — Phạm vi dữ liệu của pipeline hóa đơn
 
-* **Statement:** Pipeline hóa đơn bao gồm các pha tải danh sách/tiêu đề, chi tiết dòng hàng và XML.
+* **Statement:** Pipeline đồng bộ hóa đơn gồm ba nhóm dữ liệu: danh sách/tiêu đề hóa đơn, chi tiết dòng hàng hóa/dịch vụ và XML hóa đơn. SYNC thực hiện các pha tương ứng với loại job và phạm vi dữ liệu được yêu cầu.
 
-* **Condition:** Khi pipeline hóa đơn được thực thi.
-
+* **Condition:** Khi SYNC thực thi job đồng bộ hóa đơn theo khoảng thời gian hoặc job tải bổ sung dữ liệu cho các hóa đơn được chỉ định.
 
 * **Action:**
-  1. SYNC thực hiện pha tải danh sách/tiêu đề hóa đơn.
-  2. SYNC thực hiện pha tải chi tiết dòng hàng hóa/dịch vụ.
-  3. SYNC thực hiện pha tải XML của hóa đơn.
-* **Exception:** Nếu một pha tải dữ liệu phát sinh lỗi, SYNC ghi nhận lỗi ở chunk/pha tương ứng và xử lý theo chính sách lỗi, thử lại tại SYNC-BR-012 và SYNC-BR-017; không được coi các pha chưa hoàn tất là đã thành công.
+  1. **Xác định các pha của pipeline:**
+     - Pha danh sách/tiêu đề lấy tập hóa đơn thuộc tài khoản, luồng và khoảng thời gian của job; dữ liệu nhận được được xử lý và ghi nhận theo quy tắc tại SYNC-BR-003.
+     - Pha chi tiết tải các dòng hàng hóa/dịch vụ của hóa đơn thuộc phạm vi job.
+     - Pha XML tải tài nguyên XML tương ứng với hóa đơn thuộc phạm vi job.
+     - Đối với hóa đơn thường và hóa đơn máy tính tiền (MTT), SYNC sử dụng pipeline tương ứng với loại flow được yêu cầu; không tự chuyển một loại flow sang loại còn lại.
+
+  2. **Thực hiện pipeline đồng bộ theo khoảng thời gian:**
+     - SYNC thực hiện pha danh sách/tiêu đề để xác định các hóa đơn thuộc khoảng thời gian được yêu cầu.
+     - Trên cơ sở tập hóa đơn được xác định, SYNC thực hiện tải dữ liệu chi tiết và XML.
+     - Kết quả tải chi tiết và XML được ghi nhận theo từng hóa đơn; việc tải thành công một loại dữ liệu không được hiểu là loại dữ liệu còn lại cũng đã tải thành công.
+
+  3. **Thực hiện job tải bổ sung:**
+     - Khi nhận yêu cầu tải bổ sung, SYNC sử dụng tập khóa hóa đơn và loại tài nguyên được chỉ định để xác định dữ liệu cần tải.
+     - Nếu yêu cầu tải chi tiết, SYNC chỉ thực hiện pha tải chi tiết cho các hóa đơn được chỉ định.
+     - Nếu yêu cầu tải XML, SYNC chỉ thực hiện pha tải XML cho các hóa đơn được chỉ định.
+     - Job tải bổ sung không chạy lại pha danh sách/tiêu đề và không tự mở rộng sang loại tài nguyên hoặc hóa đơn ngoài phạm vi yêu cầu.
+
+  4. **Ghi nhận kết quả theo pha và hóa đơn:**
+     - SYNC ghi nhận kết quả của pha tải danh sách/tiêu đề ở phạm vi job hoặc chunk; kết quả tải chi tiết và XML được ghi nhận theo từng hóa đơn.
+     - Kết quả của từng loại dữ liệu phải phản ánh đúng việc tải và ghi nhận thực tế; không suy diễn thành công từ kết quả của pha hoặc loại dữ liệu khác.
+     - Dữ liệu đã ghi nhận thành công được giữ lại khi pha hoặc hóa đơn khác phát sinh lỗi; việc xác định trạng thái tổng thể của job thực hiện theo SYNC-BR-016.
+
+* **Exception:**
+  - Nếu pha danh sách/tiêu đề không lấy được dữ liệu cho một chunk, SYNC ghi nhận kết quả của chunk đó và không có tập hóa đơn từ chunk đó để thực hiện tải chi tiết hoặc XML.
+  - Nếu tải chi tiết hoặc XML thất bại đối với một hóa đơn, SYNC ghi nhận kết quả thất bại tương ứng; không làm mất dữ liệu đã tải thành công của hóa đơn đó hoặc các hóa đơn khác.
+  - Nếu yêu cầu tải bổ sung chứa khóa hóa đơn không xác định được bản ghi tương ứng, SYNC ghi nhận kết quả cho hóa đơn đó và không tự thay bằng hóa đơn khác.
+  - Nếu CQT không cung cấp XML cho hóa đơn được yêu cầu tải bổ sung, SYNC ghi nhận kết quả không có XML; không ghi nhận là tải XML thành công.
+
 * **Source:** `BRD-SYNC.md`; `FS-SYNC.md`.
 
 ---
