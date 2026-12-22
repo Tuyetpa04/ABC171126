@@ -150,7 +150,11 @@
 
 
 * **Action:**
-  1. Thứ tự ưu tiên job: (i) tải chi tiết theo nhu cầu người dùng; (ii) đồng bộ thủ công; (iii) đồng bộ tự động theo job; (iv) quét lại bản ghi lỗi.
+  1. **Thứ tự ưu tiên job:**
+     - (i) Tải chi tiết theo nhu cầu người dùng.
+     - (ii) Đồng bộ thủ công.
+     - (iii) Đồng bộ tự động theo job.
+     - (iv) Quét lại bản ghi lỗi.
   2. Tải bổ sung được xếp đầu hàng đợi nhưng không chạy xen khi luồng đang có job khác.
   3. SYNC chia lượt xử lý giữa các tài khoản.
 * **Exception:** Nếu luồng đang có job chạy, job khác không được chạy đồng thời trên cùng luồng mà phải chờ theo hàng đợi. Riêng yêu cầu tự động đến khi luồng đang có job chạy hoặc đang chờ thì bị bỏ lượt theo SYNC-BR-002; yêu cầu thủ công và tải bổ sung không bị loại chỉ vì luồng đang bận.
