@@ -5,15 +5,9 @@
 | 2.0 | 2026-11-08 | BA | Baseline Unified v2.0 |
 
 > **Phân hệ:** `INVOIC` — Quản lý Hóa đơn Mua vào / Bán ra  
+> **Căn cứ tài liệu (HDSD):** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.
+> **Căn cứ pháp lý:** Luật Quản lý thuế số 108/2025/QH15; Nghị định số 123/2020/NĐ-CP; Nghị định số 254/2026/NĐ-CP; Thông tư số 78/2021/TT-BTC; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
 
-
-## Căn cứ
-
-- mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx.
-- Luật Quản lý thuế số 108/2025/QH15: các quy định liên quan đến quản lý, sử dụng hóa đơn điện tử và chứng từ điện tử.
-- Nghị định số 254/2026/NĐ-CP: quy định về lập, quản lý, sử dụng hóa đơn điện tử; thời điểm lập, nội dung hóa đơn, xử lý hóa đơn có sai sót và quản lý dữ liệu hóa đơn.
-- Thông tư số 91/2026/TT-BTC: hướng dẫn nghiệp vụ hóa đơn điện tử, gồm đăng ký, sử dụng, xử lý sai sót, truyền nhận và khai thác dữ liệu.
-- Quyết định số 1233/QĐ-CT ngày 27/08/2026: quy định về thành phần dữ liệu nghiệp vụ hóa đơn, chứng từ điện tử và phương thức truyền nhận với cơ quan thuế.
 
 ---
 
