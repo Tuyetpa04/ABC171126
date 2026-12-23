@@ -875,3 +875,165 @@ Các câu hỏi và sản phẩm nêu trên là đề xuất phân tích để x
 | 1.0 | Tổng hợp thông tin dự án và phân tích định hướng BA từ thuyết minh BCKTKT và nội dung trao đổi |
 | 1.1 | Bổ sung phân tích Phụ lục I: nhóm quy trình, điểm cần làm rõ và sản phẩm BA đề xuất |
 | 1.2 | Bổ sung phân tích Phụ lục II: cấu trúc yêu cầu người dùng, nhóm nghiệp vụ, tác nhân, vấn đề cần xác nhận và sản phẩm BA |
+
+
+## 20. Phân tích Phụ lục III – Bảng sắp xếp thứ tự ưu tiên các yêu cầu chức năng
+
+### 20.1. Thông tin và vai trò của Phụ lục III
+
+Phụ lục III có tên **“Bảng sắp xếp thứ tự ưu tiên các yêu cầu chức năng (người sử dụng)”**, phiên bản 10/2026, có ghi nhận việc chỉnh sửa theo ý kiến thẩm định tại các mốc 14/9, 06/10, 13/10 và 15/10/2026.
+
+Phụ lục này liệt kê **265 yêu cầu chức năng**, mã yêu cầu được sử dụng để liên kết với Phụ lục IV và bảng Use Case trong dự toán. Đây là tài liệu quan trọng để BA quản lý danh mục yêu cầu, thứ tự triển khai và truy vết sang thiết kế, kiểm thử, nghiệm thu.
+
+### 20.2. Thống kê tổng quan
+
+| Tiêu chí | Số lượng |
+|---|---:|
+| Tổng số yêu cầu chức năng | 265 |
+| M1 | 167 |
+| M2 | 97 |
+| M3 | 1 |
+| Phân loại Input | 127 |
+| Phân loại Output | 138 |
+
+Theo cách thể hiện trong Phụ lục IV, cả 265 yêu cầu đều được đánh dấu là yêu cầu thuộc phạm vi bắt buộc (BMT = B). Vì vậy, cần phân biệt rõ **phạm vi yêu cầu** với **thứ tự ưu tiên**: M1/M2/M3 là thứ tự triển khai, kiểm thử và nghiệm thu, không tự động có nghĩa là loại bỏ yêu cầu khỏi phạm vi.
+
+### 20.3. Ý nghĩa các mức ưu tiên
+
+- **M1:** nhóm cần được triển khai trước khi chạy thí điểm. Bao gồm các năng lực nền tảng và vận hành cốt lõi như truy cập, phân quyền, danh mục, thu thập dữ liệu, giám sát, cảnh báo và kiểm thử xuyên suốt.
+- **M2:** nhóm cần hoàn thành trước khi kết thúc giai đoạn thí điểm. Nội dung gồm một số chức năng thống kê dashboard, dữ liệu SCADA, báo cáo, chia sẻ API, lịch sử cảnh báo trên Mobile và điều khiển thiết bị.
+- **M3:** nhóm ưu tiên sau cùng; trong bảng hiện có một yêu cầu là báo cáo thống kê lệnh điều khiển.
+
+**Lưu ý BA:** không diễn giải M2/M3 thành “ngoài phạm vi” hoặc “không cần nghiệm thu”. Cần xác nhận kế hoạch phát hành, mốc nghiệm thu và tiêu chí hoàn thành tương ứng với từng mức ưu tiên.
+
+### 20.4. Cấu trúc nhóm yêu cầu
+
+Phụ lục III tổ chức yêu cầu theo hai nền tảng chính:
+
+**A. Web – 13 nhóm chức năng**
+
+1. Quản lý truy cập.
+2. Quản lý vai trò/người dùng.
+3. Danh mục dùng chung.
+4. Quản lý thiết bị/kênh thu thập.
+5. Giám sát nhiệt độ và ắc quy tại TBA 110kV.
+6. Thu thập dữ liệu.
+7. Kiểm tra tín hiệu nhiệt độ/tem thời gian và kiểm thử xuyên suốt.
+8. Kết quả giám sát.
+9. Lịch sử cảnh báo/sự cố.
+10. Báo cáo thống kê.
+11. Cảnh báo/thông báo.
+12. Tích hợp với các hệ thống dùng chung EVNNPC.
+13. Điều khiển thiết bị tại TBA phân phối.
+
+**B. Mobile – 2 nhóm chức năng**
+
+1. Cảnh báo/thông báo phục vụ giám sát tại TBA 110kV.
+2. Lịch sử cảnh báo/sự cố.
+
+Khi lập danh mục yêu cầu, nên giữ nguyên mã và tên gốc của từng yêu cầu; có thể bổ sung các cột nền tảng, phân hệ, actor, mức ưu tiên, loại Input/Output và liên kết Use Case để thuận tiện quản lý.
+
+### 20.5. Các năng lực chức năng chính được thể hiện
+
+**Quản trị và danh mục**
+- Đăng nhập một lần (SSO/OIDC) liên kết với AD.
+- Quản lý vai trò, module, tài khoản và gán vai trò.
+- Đồng bộ thông tin nhân sự từ HRMS; quản lý nhật ký hoạt động và cấu hình thông báo.
+- Đồng bộ danh mục từ HRMS, PMIS, OMS; quản lý danh mục đơn vị, TBA và thiết bị.
+
+**Thiết bị, cấu hình và thu thập dữ liệu**
+- Quản lý thiết bị/kênh thu thập tại TBA 110kV và TBA phân phối.
+- Cấu hình và theo dõi tình trạng kết nối thiết bị.
+- Cấu hình ngưỡng giám sát nhiệt độ theo các cấp hệ thống, đơn vị, TBA, loại thiết bị, thiết bị và điểm đo.
+- Với ngưỡng nhiệt độ TBA phân phối, tài liệu nêu thứ tự ưu tiên cấu hình: TBA → đơn vị → hệ thống.
+- Giám sát ắc quy theo các nhóm chỉ tiêu được liệt kê trong tài liệu như điện áp cell, điện áp giàn, dòng điện giàn, điện trở kết nối, điện trở trong, nhiệt độ ắc quy và nhiệt độ phòng.
+- Thu thập dữ liệu ắc quy và dữ liệu TBA phân phối; các tín hiệu đo được nêu gồm nhiệt độ đầu cực hạ áp, ATM đầu pha, máy biến áp, đầu cực cao áp, FCO, dòng điện tổng, dòng trung tính MBA, điện áp pha/dây, hệ số công suất tổng, dòng nhánh và hệ số công suất nhánh.
+- Theo dõi dữ liệu LBS/Recloser từ OCC/SCADA.
+- Kiểm tra xuyên suốt giá trị đo và tem thời gian.
+
+**Giám sát, cảnh báo và khai thác dữ liệu**
+- Hiển thị dashboard, biểu đồ, sơ đồ một sợi, bản đồ eMap và dữ liệu hiện tại/lịch sử.
+- Các nhóm cảnh báo bao gồm nhiệt độ/thiết bị/môi trường tại TBA 110kV, mất kết nối, chỉ tiêu ắc quy, nhiệt độ TBA phân phối, máy biến áp, quá tải, mất cân bằng pha, mất điện, hệ số công suất thấp, điện áp cao/thấp, trạng thái thiết bị và kết nối.
+- Có các báo cáo về giám sát nhiệt độ, ắc quy, TBA phân phối, cảnh báo và hiệu quả hoạt động thiết bị/TBA.
+- Chia sẻ API đối với dữ liệu giám sát nhiệt độ, ắc quy, cảnh báo, MBA, ảnh/vị trí eMap, báo cáo, nhật ký; tài liệu cũng nêu dữ liệu SCADA DataDiOT và đồng bộ sự kiện SCADA.
+
+**Mobile**
+- Danh sách/chi tiết cảnh báo, bộ lọc, liên kết mở nội dung liên quan, xác nhận đã xem/tiếp nhận (ACK), ghi chú và đồng bộ với Web.
+- Một số yêu cầu mô tả lấy 20 bản ghi mỗi lần và lưu cache 50 bản ghi gần nhất khi offline. BA cần giữ nguyên điều kiện cụ thể của từng yêu cầu, không khái quát thành một quy tắc áp dụng cho toàn bộ Mobile.
+
+### 20.6. Nhóm điều khiển thiết bị tại TBA phân phối – UC256 đến UC265
+
+Phụ lục III bổ sung nhóm yêu cầu điều khiển thiết bị tại TBA phân phối, gồm các nội dung được gắn mã UC256–UC265:
+
+| Mã UC | Nội dung khái quát |
+|---|---|
+| UC256 | Quản lý danh mục điểm điều khiển; gắn TBA, thiết bị, loại điểm, địa chỉ lệnh và điểm phản hồi; điểm điều khiển ở trạng thái chưa xác thực cho đến khi được kiểm tra thực địa |
+| UC257 | Phân quyền và phê duyệt điều khiển theo người dùng, phạm vi, loại điều khiển, vai trò và thời hạn; có yêu cầu ngăn người dùng tự phê duyệt |
+| UC258 | Điều khiển bật/tắt chiếu sáng |
+| UC259 | Điều khiển quạt làm mát MBA với các chế độ được mô tả trong yêu cầu |
+| UC260 | Điều khiển đóng/mở ATM tổng; có yêu cầu phê duyệt, MFA, cờ trạng thái công tác, timeout và phản hồi sau lệnh |
+| UC261 | Điều khiển đóng/mở tụ bù; có yêu cầu liên động |
+| UC262 | Cấu hình quy tắc/điều kiện liên động; quản lý phiên bản, phê duyệt và kiểm thử |
+| UC263 | Theo dõi trạng thái lệnh và nhật ký không được sửa đổi |
+| UC264 | Báo cáo thống kê lệnh điều khiển |
+| UC265 | Tiếp nhận phản hồi lệnh và trạng thái điểm điều khiển |
+
+**Điều kiện phạm vi quan trọng:** nhóm UC256–UC265 chỉ được kích hoạt sau khi các điểm điều khiển đã được kiểm tra/xác thực tại hiện trường và quy tắc liên động được phê duyệt. Đây là điều kiện cần được thể hiện thành điều kiện sẵn sàng triển khai/nghiệm thu, không chỉ là ghi chú giao diện.
+
+Phụ lục phân biệt nhóm điều khiển tại TBA phân phối với giám sát LBS/Recloser thuộc OCC/SCADA. BA cần làm rõ ranh giới hệ thống, quyền sở hữu lệnh và trách nhiệm phản hồi giữa các hệ thống liên quan.
+
+Đối với phân tích yêu cầu, cần quản lý vòng đời lệnh ở mức trạng thái nghiệp vụ: tạo yêu cầu → chờ phê duyệt (nếu áp dụng) → được cho phép → đang xử lý → thành công/thất bại/hết hạn. Đây là **mô hình phân tích đề xuất**, không khẳng định là bộ trạng thái nguyên văn đã được phê duyệt trong tài liệu. Cần phân biệt rõ lệnh đã gửi, thiết bị đã phản hồi và trạng thái thực tế đã được xác nhận. Nội dung BA chỉ tập trung vào yêu cầu phân quyền, phê duyệt, liên động, phản hồi, nhật ký và tiêu chí nghiệm thu; không thay thế quy trình vận hành thiết bị chuyên ngành.
+
+### 20.7. Nhận định BA và các điểm cần xác nhận
+
+1. **Phạm vi và ưu tiên:** xác nhận mốc hoàn thành/kiểm thử/nghiệm thu của M1, M2, M3; bảo đảm không hiểu ưu tiên là loại trừ phạm vi.
+2. **Nguồn dữ liệu chuẩn:** xác định hệ thống nguồn (source of truth) cho từng danh mục và quy tắc xử lý khi dữ liệu giữa HRMS, PMIS, OMS và hệ thống đích khác nhau.
+3. **Đồng bộ dữ liệu:** làm rõ lịch đồng bộ, đồng bộ tăng/đầy đủ, retry, xử lý bản ghi trùng, dữ liệu thiếu và cơ chế bù dữ liệu.
+4. **Phân quyền:** tách quyền chức năng (được dùng module/thao tác nào) khỏi phạm vi dữ liệu (được xem/quản lý đơn vị, TBA, thiết bị nào).
+5. **Cấu hình ngưỡng:** xác nhận thứ tự ưu tiên cấu hình, cơ chế kế thừa, ghi đè, hiệu lực theo thời gian và lưu vết thay đổi.
+6. **Chất lượng dữ liệu:** thống nhất cách phân biệt dữ liệu hợp lệ, bất thường, đến muộn, trùng lặp, thiếu dữ liệu và mất kết nối; làm rõ cách xử lý tem thời gian.
+7. **Cảnh báo và sự cố:** phân biệt phát sinh cảnh báo, gửi thông báo, người dùng ACK, ghi nhận xử lý và đóng sự cố; xác định vai trò được thực hiện từng bước.
+8. **Mobile offline:** xác nhận phạm vi dữ liệu cache, thời gian lưu, cách đồng bộ lại, xử lý xung đột và hành vi khi người dùng ghi chú/ACK lúc mất mạng.
+9. **API và tích hợp:** xác định hệ thống tiêu thụ, chiều dữ liệu, cơ chế xác thực/ủy quyền, giới hạn truy cập, phiên bản API và xử lý lỗi.
+10. **Điều khiển:** xác nhận danh sách điểm điều khiển đủ điều kiện, thẩm quyền/phê duyệt, nguyên tắc chống tự phê duyệt, điều kiện liên động, timeout, phản hồi, trạng thái xác nhận và nhật ký kiểm toán.
+11. **Tiêu chí nghiệm thu:** mỗi yêu cầu cần có điều kiện tiền đề, dữ liệu kiểm thử, kết quả mong đợi và bằng chứng nghiệm thu tương ứng.
+
+### 20.8. Lưu ý khi quản lý và truy vết yêu cầu
+
+- Giữ nguyên mã yêu cầu và mã UC, kể cả khi thứ tự trình bày trong tài liệu không tăng dần. Nhóm UC256–UC265 được trình bày trước nhóm 215–255; khi chuẩn hóa danh mục có thể sắp xếp để dễ đọc nhưng không đổi mã gốc.
+- Một số yêu cầu có tên gần giống nhau giữa Web và Mobile hoặc giữa các nhóm nghiệp vụ. Không gộp chỉ dựa trên tên; cần kiểm tra actor, nền tảng, điều kiện, đầu vào/đầu ra và tiêu chí nghiệm thu.
+- Không suy luận chiều tích hợp API chỉ từ nhãn Input/Output. Cần đối chiếu mô tả chi tiết và tài liệu tích hợp.
+- Cần đối chiếu UC83 giữa Phụ lục II, III và IV để xác định đây là nội dung bị thiếu trong bản trích xuất hay vấn đề đánh số/tham chiếu.
+- Cần rà soát sự nhất quán của tên vai trò (ví dụ nhân sự kỹ thuật PC, nhân viên kỹ thuật, người vận hành được ủy quyền) và phạm vi thiết bị/đơn vị mà vai trò được phép truy cập.
+- Các điểm nêu trên là vấn đề BA cần xác nhận qua đối chiếu tài liệu và làm việc với chủ đầu tư/đơn vị nghiệp vụ; không tự ý sửa nội dung gốc của yêu cầu.
+
+### 20.9. Sản phẩm BA nên tạo từ Phụ lục III
+
+| Sản phẩm | Nội dung chính |
+|---|---|
+| Functional Requirement List | Danh mục 265 yêu cầu, mã, mô tả, nền tảng, phân hệ, Input/Output, M1/M2/M3 |
+| Requirement Catalogue | Actor, tiền điều kiện, luồng chính, ngoại lệ, quy tắc và tiêu chí nghiệm thu |
+| RTM | Liên kết yêu cầu Phụ lục III với quy trình Phụ lục I, yêu cầu người dùng Phụ lục II, UC Phụ lục IV, thiết kế và test case |
+| Business Rules Catalog | Quy tắc phân quyền, đồng bộ, ngưỡng, cảnh báo, ACK, liên động và trạng thái lệnh |
+| Data Dictionary | Danh mục, thiết bị, điểm đo, đơn vị đo, dữ liệu đo, cảnh báo và trạng thái |
+| Integration Specification | Nguồn/đích, mapping, tần suất, xác thực, lỗi và cơ chế đồng bộ |
+| Permission Matrix | Vai trò × chức năng × phạm vi dữ liệu |
+| UAT/Test Scenarios | Kịch bản theo mức ưu tiên, luồng bình thường, ngoại lệ và điều kiện nghiệm thu |
+| Control Command Lifecycle | Trạng thái nghiệp vụ, vai trò, phê duyệt, phản hồi và audit log của yêu cầu điều khiển |
+
+### 20.10. Kết luận BA từ Phụ lục III
+
+Phụ lục III là cơ sở để quản lý 265 yêu cầu chức năng theo mức ưu tiên và nền tảng Web/Mobile. Giá trị chính đối với BA là biến bảng yêu cầu thành danh mục có thể truy vết, phân rã thành Use Case, quy tắc nghiệp vụ, dữ liệu, tích hợp và kịch bản kiểm thử.
+
+Ba điểm cần kiểm soát xuyên suốt là: **(1)** không nhầm mức ưu tiên với phạm vi bắt buộc; **(2)** giữ nguyên mã yêu cầu để truy vết giữa các phụ lục; **(3)** quản lý riêng điều kiện sẵn sàng và kiểm soát đối với nhóm điều khiển UC256–UC265.
+
+Các nhận định và sản phẩm BA đề xuất trong mục này là nội dung phân tích, cần được xác nhận với các bên liên quan; chúng không tự động trở thành yêu cầu đã được phê duyệt.
+
+## 21. Nhật ký cập nhật
+
+| Phiên bản | Nội dung |
+|---|---|
+| 1.0 | Tổng hợp thông tin dự án và phân tích định hướng BA từ thuyết minh BCKTKT và nội dung trao đổi |
+| 1.1 | Bổ sung phân tích Phụ lục I: nhóm quy trình, điểm cần làm rõ và sản phẩm BA đề xuất |
+| 1.2 | Bổ sung phân tích Phụ lục II: cấu trúc yêu cầu người dùng, nhóm nghiệp vụ, tác nhân, vấn đề cần xác nhận và sản phẩm BA |
+| 1.3 | Bổ sung phân tích Phụ lục III: thống kê 265 yêu cầu, mức ưu tiên, nhóm Web/Mobile, UC256–UC265, điểm cần xác nhận và sản phẩm BA |
