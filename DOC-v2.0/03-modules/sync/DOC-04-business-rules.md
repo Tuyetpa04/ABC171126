@@ -39,16 +39,15 @@
 
 * **Condition:** Khi module nghiệp vụ yêu cầu SYNC thực hiện một tác vụ đồng bộ.
 
-
 * **Action:**
   1. Module nghiệp vụ (INVOIC, TBSS) kiểm tra các điều kiện nghiệp vụ trước khi gọi SYNC, gồm quyền trên MST, khoảng ngày hợp lệ, trạng thái luồng, phiên kết nối và điều kiện phát sinh nhu cầu tải dữ liệu.
   2. Cấu hình luồng và ngày bắt đầu do TAXACC sở hữu; module nghiệp vụ đọc thông tin này thông qua TAXACC.
   3. SYNC chỉ kiểm tra các điều kiện thuộc phạm vi kỹ thuật như pipeline được hỗ trợ, cấu trúc tham số, yêu cầu trùng lặp và khóa job; không thực hiện lại việc kiểm tra điều kiện nghiệp vụ.
+
 * **Exception:** Nếu pipeline/flow không được hỗ trợ, hoặc tham số bắt buộc bị thiếu/sai kiểu, SYNC từ chối yêu cầu và trả mã lỗi/nêu tham số lỗi. SYNC không từ chối thay module nghiệp vụ dựa trên các điều kiện nghiệp vụ thuộc trách nhiệm của module gọi.
 
----
-
 * **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.
+
 ### 2.2. SYNC-BR-002 — Kiểm soát và điều phối job đồng bộ
 
 * **Statement:** SYNC kiểm soát việc tiếp nhận, xếp hàng và điều phối thực thi job đồng bộ, bảo đảm xử lý đúng thứ tự ưu tiên và không thực thi đồng thời nhiều job trên cùng một luồng của một tài khoản.
@@ -88,9 +87,8 @@
   - **Job thủ công hoặc tải chi tiết/tải bổ sung khi luồng đang bận:** Không bị bỏ lượt chỉ vì luồng đang có job chạy hoặc đang chờ; job được giữ trong hàng đợi để thực thi khi luồng đủ điều kiện.
   - **Thực thi đồng thời:** Job khác thuộc cùng luồng không được thực thi đồng thời với job đang chạy; phải chờ đến khi luồng đủ điều kiện tiếp nhận lượt thực thi tiếp theo.
 
----
-
 * **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.
+
 ### 2.3. SYNC-BR-003 — Ghi nhận và cập nhật dữ liệu hóa đơn
 
 * **Statement:** SYNC ghi nhận và cập nhật dữ liệu hóa đơn theo quy tắc nghiệp vụ thống nhất.
@@ -105,10 +103,8 @@
 
 * **Exception:** Nếu hóa đơn thiếu MST người bán hoặc số hóa đơn, SYNC từ chối riêng hóa đơn đó và ghi log lỗi, không dừng toàn bộ chunk. Nếu dữ liệu nguồn không đủ căn cứ xác định hóa đơn liên quan, SYNC không tự suy đoán quan hệ nhưng vẫn tiếp tục ghi nhận dữ liệu hóa đơn hợp lệ khác. Nếu hóa đơn liên quan chưa tồn tại, SYNC lưu thông tin định danh/quan hệ có được để đối chiếu sau. Nếu hóa đơn mới không có dữ liệu của trường ngày được chọn làm căn cứ trong cấu hình, SYNC không tự thay bằng trường ngày còn lại và không tự suy đoán ngày kê khai. Nếu hóa đơn đã tồn tại nhưng ngày kê khai đang trống, SYNC giữ nguyên trạng thái trống, không tự gán hoặc khôi phục ngày kê khai khi đồng bộ lại.
 
-
----
-
 * **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
+
 ### 2.4. SYNC-BR-004 — Phạm vi dữ liệu của pipeline hóa đơn
 
 * **Statement:** Pipeline đồng bộ hóa đơn gồm ba nhóm dữ liệu: danh sách/tiêu đề hóa đơn, chi tiết dòng hàng hóa/dịch vụ và XML hóa đơn. SYNC thực hiện các pha tương ứng với loại job và phạm vi dữ liệu được yêu cầu.
@@ -144,10 +140,8 @@
   - Nếu yêu cầu tải bổ sung chứa khóa hóa đơn không xác định được bản ghi tương ứng, SYNC ghi nhận kết quả cho hóa đơn đó và không tự thay bằng hóa đơn khác.
   - Nếu CQT không cung cấp XML cho hóa đơn được yêu cầu tải bổ sung, SYNC ghi nhận kết quả không có XML; không ghi nhận là tải XML thành công.
 
-
----
-
 * **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
+
 ### 2.5. SYNC-BR-005 — Quản lý tiến trình đồng bộ
 
 * **Statement:** SYNC quản lý tiến trình đồng bộ theo khoảng thời gian, chunk, kết quả xử lý và checkpoint.
@@ -170,27 +164,24 @@
 
 * **Exception:** Nếu một chunk lỗi nhưng lỗi không thuộc trường hợp buộc dừng job, SYNC ghi nhận lỗi và tiếp tục các chunk tiếp theo; chunk lỗi vẫn được giữ là chưa hoàn tất và checkpoint không được vượt qua chunk đó. Nếu lỗi thuộc trường hợp phải dừng job theo SYNC-BR-012, SYNC dừng chuỗi request và ghi nhận trạng thái job tương ứng. Nếu job bị gián đoạn, SYNC giữ kết quả các chunk đã hoàn tất và tiếp tục phần chưa xử lý theo tiến trình đã lưu. Nếu khoảng thời gian không hợp lệ hoặc `ge` lớn hơn `le`, SYNC không thực hiện request và ghi nhận lỗi tham số.
 
-
----
-
 * **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.
+
 ### 2.6. SYNC-BR-006 — Quản lý hạn mức đồng bộ
 
 * **Statement:** SYNC kiểm tra và tính hạn mức đồng bộ theo hóa đơn.
 
 * **Condition:** Khi SYNC kiểm tra và ghi nhận mức sử dụng hạn mức trong quá trình đồng bộ hóa đơn.
 
-
 * **Action:**
   1. Hạn mức chỉ tính theo hóa đơn, không tính thông báo 04/SS.
   2. Mỗi hóa đơn theo bộ khóa định danh chỉ được tính một lần.
   3. Khi hết hạn mức (QUOTA_EXCEEDED), SYNC dừng phần dữ liệu chưa tải và giữ phần đã tải thành công.
   4. SYNC không tự động thử lại phần bị dừng do hết hạn mức; lượt đồng bộ tiếp theo tiếp tục khi có thêm hạn mức.
+
 * **Exception:** Khi CQT trả QUOTA_EXCEEDED, SYNC dừng phần dữ liệu chưa tải, giữ dữ liệu đã tải thành công và không tự động thử lại. Phần còn lại chỉ được tiếp tục ở lượt đồng bộ sau khi có thêm hạn mức.
 
----
-
 * **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.
+
 ### 2.7. SYNC-BR-008 — Cấu hình và thực thi lịch đồng bộ tự động
 
 * **Statement:** SYNC quản lý cấu hình lịch đồng bộ tự động theo từng đối tượng dữ liệu. Scheduler sử dụng cấu hình này để xác định thời điểm chạy, phạm vi dữ liệu và các tài khoản/luồng đủ điều kiện tạo job; lịch tự động không được cấu hình riêng theo từng tài khoản CQT.
@@ -233,154 +224,143 @@
   - Nếu cấu hình được thêm hoặc sửa nhưng chưa lưu thành công, Scheduler tiếp tục sử dụng cấu hình đã lưu trước đó; không áp dụng các giá trị chưa được lưu.
   - Nếu job hóa đơn thất bại hoàn toàn, Scheduler không kích hoạt job 04/SS tự động theo kết quả của job hóa đơn đó.
 
-
----
-
 * **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.
+
 ### 2.8. SYNC-BR-009 — Chạy bù khi thay đổi cấu hình đồng bộ
 
 * **Statement:** SYNC tạo job bù khi thay đổi cấu hình làm phát sinh dữ liệu cần đồng bộ.
 
 * **Condition:** Khi TAXACC thông báo thay đổi cấu hình có thể làm phát sinh khoảng dữ liệu chưa được đồng bộ.
 
-
 * **Action:**
   1. Khi TAXACC xác nhận thay đổi cấu hình đồng bộ, SYNC xác định phạm vi dữ liệu cần bù theo thay đổi được thông báo.
   2. Các trường hợp thay đổi được nêu gồm bật đồng bộ hoặc lùi ngày bắt đầu về trước mốc đã xử lý.
   3. SYNC tạo job bù theo phạm vi và điều kiện đã xác định; không tự thay đổi cấu hình do TAXACC sở hữu.
+
 * **Exception:** Nếu TAXACC không xác nhận thay đổi cấu hình thuộc trường hợp cần bù, SYNC không tự tạo job bù và không tự thay đổi cấu hình. Khi thay đổi được xác nhận nhưng không phát sinh khoảng dữ liệu cần đồng bộ bù, không tạo job bù.
 
----
-
 * **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.
+
 ### 2.9. SYNC-BR-010 — Đồng bộ dữ liệu thông báo 04/SS
 
 * **Statement:** SYNC đồng bộ và lưu trữ dữ liệu thông báo 04/SS theo quy tắc chống trùng.
 
 * **Condition:** Khi có yêu cầu đồng bộ thông báo 04/SS thủ công hoặc tự động.
 
-
 * **Action:**
   1. Đồng bộ tự động 04/SS được thực hiện sau khi job hóa đơn hoàn tất hoặc hoàn tất một phần; đồng bộ thủ công được thực hiện theo yêu cầu qua TBSS.
   2. SYNC lưu dữ liệu thông báo gồm XML gốc, MST gửi, danh sách hóa đơn và trạng thái CQT.
   3. SYNC không thực hiện liên kết hóa đơn dựa trên khóa MST bán, mẫu số hóa đơn, ký hiệu hóa đơn và số hóa đơn.
   4. Khi đồng bộ lại, SYNC chống trùng thông báo theo khóa MST + mã thông báo và cập nhật trạng thái CQT nếu có thay đổi.
+
 * **Exception:** Nếu job hóa đơn thất bại hoàn toàn, điều kiện kích hoạt tự động 04/SS sau job hóa đơn không được đáp ứng nên SYNC không tạo job 04/SS tự động. Nếu thông báo đã tồn tại theo khóa MST + mã thông báo, SYNC không tạo bản ghi trùng mà cập nhật trạng thái CQT khi có thay đổi.
 
----
-
 * **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026; Quyết định số 1450/QĐ-TCT và các văn bản sửa đổi, bổ sung liên quan.
+
 ### 2.10. SYNC-BR-011 — Sử dụng phiên kết nối CQT
 
 * **Statement:** SYNC sử dụng phiên kết nối CQT do TAXACC quản lý.
 
 * **Condition:** Khi job cần truy cập CQT thông qua phiên kết nối do TAXACC quản lý.
 
-
 * **Action:**
   1. SYNC lấy phiên hợp lệ từ TAXACC thông qua API; không tiếp nhận thông tin xác thực thô.
   2. Nếu phiên hết hạn trong khi job đang chạy, job chuyển sang trạng thái chờ phiên và chỉ tiếp tục khi có phiên hợp lệ.
   3. Việc xác thực, tự đăng nhập và chính sách thử lại đăng nhập thuộc trách nhiệm TAXACC.
   4. INVOIC chỉ hiển thị hướng dẫn dựa trên trạng thái job, không tự xử lý phiên kết nối.
+
 * **Exception:** Nếu phiên CQT hết hạn trong khi job đang chạy, job chuyển sang Chờ phiên và tạm dừng truy cập CQT; chỉ tiếp tục khi TAXACC cung cấp phiên hợp lệ. SYNC không tự đăng nhập hoặc tự xử lý thông tin xác thực. Việc xác thực và đăng nhập lại thuộc TAXACC.
 
----
-
 * **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.
+
 ### 2.11. SYNC-BR-012 — Chính sách thử lại theo nhóm lỗi
 
 * **Statement:** SYNC áp dụng chính sách thử lại theo nhóm lỗi.
 
 * **Condition:** Khi một chunk hoặc pha đồng bộ phát sinh lỗi thuộc nhóm có chính sách retry.
 
-
 * **Action:**
   1. SYNC phân loại lỗi và áp dụng chính sách thử lại tương ứng theo bảng tại mục 8.2.
   2. Lỗi LIMIT (CQT giới hạn truy cập) được xử lý phân biệt với QUOTA_EXCEEDED (hết hạn mức đồng bộ); không áp dụng cùng một chính sách cho hai nhóm lỗi này.
+
 * **Exception:** Với lỗi LIMIT, SYNC chờ theo thời gian CQT trả về rồi mới thực hiện lại theo chính sách. Với lỗi QUOTA_EXCEEDED, SYNC không tự động thử lại. Với lỗi nội bộ xử lý/lưu dữ liệu, SYNC không tự động thử lại mà ghi log và cho phép thử lại thủ công nếu đủ điều kiện. Các lỗi phiên chỉ được thử lại sau khi có phiên hợp lệ.
 
----
-
 * **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.
+
 ### 2.12. SYNC-BR-013 — Phát sự kiện sau khi ghi nhận dữ liệu thành công
 
 * **Statement:** SYNC chỉ phát sự kiện sau khi dữ liệu được ghi nhận thành công.
 
 * **Condition:** Khi dữ liệu đồng bộ đã được ghi nhận thành công và cần thông báo cho module liên quan.
 
-
 * **Action:**
   1. SYNC chỉ phát event sau khi dữ liệu đã commit thành công.
   2. Event mang định danh và metadata cần thiết, không bắt buộc chứa toàn bộ payload.
   3. Module nhận tự quyết định việc đọc lại dữ liệu và tổ chức xử lý tiếp; RISK tự quyết định kiểm tra ngay hay theo lịch riêng.
+
 * **Exception:** Nếu dữ liệu chưa commit thành công, SYNC không phát event. Event chỉ được phát sau commit; module nhận tự quyết định việc đọc lại dữ liệu và xử lý tiếp, do đó SYNC không thay module nhận thực hiện nghiệp vụ phía sau.
 
----
-
 * **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.
+
 ### 2.13. SYNC-BR-014 — Ghi nhận lịch sử và nhật ký đồng bộ
 
 * **Statement:** SYNC ghi nhận lịch sử và nhật ký của quá trình đồng bộ.
 
 * **Condition:** Khi SYNC tiếp nhận, thực thi hoặc kết thúc một yêu cầu đồng bộ.
 
-
 * **Action:**
   1. Mỗi yêu cầu đồng bộ được ghi nhận như một trigger.
   2. Kết quả xử lý được ghi nhận ở cấp chunk và pha; phương thức kích hoạt được ghi nhận là tự động hoặc thủ công.
   3. Nhật ký không lưu mật khẩu hoặc token.
+
 * **Exception:** Nếu log có chứa hoặc có nguy cơ chứa thông tin xác thực, SYNC không ghi mật khẩu hoặc token vào nhật ký. Lỗi xử lý nghiệp vụ vẫn phải được ghi nhận theo mã lỗi, nhóm lỗi, nguyên nhân hiển thị được, thời điểm và số lần thử tại SYNC-BR-017.
 
----
-
 * **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.
+
 ### 2.14. SYNC-BR-015 — Phân quyền sử dụng và quản trị SYNC
 
 * **Statement:** SYNC kiểm soát quyền sử dụng, cấu hình và giám sát theo vai trò.
 
 * **Condition:** Khi người dùng hoặc thành phần hệ thống truy cập chức năng quản trị, giám sát hoặc tra cứu SYNC.
 
-
 * **Action:**
   1. Admin SYNC, Agent và kế toán viên được xem trạng thái, lịch sử và tạo job thông qua module nghiệp vụ.
   2. Chỉ Admin SYNC được cấu hình đồng bộ theo đối tượng và giám sát toàn hệ thống.
   3. Việc phân quyền thực hiện theo ma trận tại mục 8.1.
+
 * **Exception:** Nếu người dùng không có vai trò hoặc phạm vi quyền tương ứng, không cho phép thực hiện chức năng quản trị/cấu hình/giám sát ngoài quyền được cấp. Agent và kế toán viên không được sử dụng chức năng cấu hình đồng bộ theo đối tượng hoặc giám sát toàn hệ thống dành riêng cho Admin SYNC.
 
----
-
 * **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.
+
 ### 2.15. SYNC-BR-016 — Vòng đời và trạng thái job
 
 * **Statement:** SYNC quản lý vòng đời và trạng thái của job, chunk và pha đồng bộ.
 
 * **Condition:** Khi job, chunk hoặc pha đồng bộ được tiếp nhận, thực thi, tạm dừng hoặc kết thúc.
 
-
 * **Action:**
   1. Job, chunk và pha có các trạng thái: Đã tiếp nhận, Đang chạy, Chờ phiên, Chờ thử lại, Hoàn tất, Hoàn tất một phần và Thất bại.
   2. Không kết luận job Hoàn tất khi còn chunk hoặc pha lỗi hoặc chưa xử lý xong.
   3. Job bị gián đoạn có thể tiếp tục chạy; phần dữ liệu chưa xử lý không bị bỏ sót.
+
 * **Exception:** Nếu còn chunk hoặc pha lỗi/chưa hoàn tất, job không được chuyển sang Hoàn tất mà phải phản ánh trạng thái Hoàn tất một phần, Chờ thử lại, Chờ phiên hoặc Thất bại theo kết quả thực tế. Job bị gián đoạn không được đánh dấu hoàn tất khi còn dữ liệu chưa xử lý.
 
----
-
 * **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.
+
 ### 2.16. SYNC-BR-017 — Ghi nhận và phân loại lỗi đồng bộ
 
 * **Statement:** SYNC ghi nhận và phân loại lỗi phát sinh trong quá trình đồng bộ.
 
 * **Condition:** Khi quá trình đồng bộ phát sinh lỗi ở bất kỳ chunk hoặc pha xử lý nào.
 
-
 * **Action:**
   1. Lỗi được ghi nhận theo chunk, gồm mã lỗi, nhóm lỗi, nguyên nhân hiển thị được, thời điểm và số lần thử.
   2. Các nhóm lỗi gồm: lỗi tạm thời (kết nối, timeout, 5xx); CQT trả sai loại dữ liệu; lỗi phiên; giới hạn truy cập (LIMIT); hết hạn mức (QUOTA_EXCEEDED); lỗi xử lý hoặc lưu dữ liệu nội bộ; dữ liệu hóa đơn không hợp lệ (thiếu MST người bán hoặc số hóa đơn).
   3. Lỗi không phân loại được được xếp vào nhóm lỗi nội bộ.
+
 * **Exception:** Nếu lỗi không khớp nhóm lỗi đã định nghĩa, SYNC xếp lỗi vào nhóm lỗi nội bộ. Lỗi LIMIT, QUOTA_EXCEEDED và lỗi phiên phải được phân loại riêng, không gộp thành lỗi tạm thời chung; chính sách xử lý tương ứng thực hiện theo SYNC-BR-012.
 
 ---
-
 
 ## 3. Tài liệu tham chiếu
 
