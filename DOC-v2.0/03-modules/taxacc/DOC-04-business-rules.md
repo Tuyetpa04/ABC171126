@@ -5,8 +5,14 @@
 | 2.0 | 2026-11-08 | BA | Baseline Unified v2.0 |
 
 > **Phân hệ:** `TAXACC` — Kết nối Cơ quan Thuế & Đồng bộ HĐĐT  
-> **Căn cứ tài liệu gốc:** `[mSMI] API Đăng ký, cập nhật tài khoản Thuế.docx`, `mSMI - Tài liệu HDSD...docx` (Mục 10), `mSMI - Tài liệu thiết kế CSDL.docx` (`externalaccounts`, `externalaccountsyncs`).  
-> **Căn cứ mã nguồn thực tế:** `backend/service_crawl_invoices/`, `backend/routes/accounts/`, `backend/models/externalaccount.js`.
+
+## Căn cứ
+
+- mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx
+- Luật Quản lý thuế số 108/2025/QH15.
+- Nghị định số 254/2026/NĐ-CP về hóa đơn điện tử và chứng từ điện tử.
+- Thông tư số 91/2026/TT-BTC hướng dẫn một số nội dung về hóa đơn điện tử, chứng từ điện tử.
+- Quyết định số 1233/QĐ-CT ngày 27/08/2026 về thành phần dữ liệu nghiệp vụ hóa đơn, chứng từ điện tử và phương thức truyền nhận với cơ quan thuế.
 
 ---
 
