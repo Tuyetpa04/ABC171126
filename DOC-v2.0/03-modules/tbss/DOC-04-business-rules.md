@@ -56,8 +56,7 @@ Chưa đủ căn cứ xác định chiều: xử lý theo BR003.
 
 **Source**
 
-*mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx* (Mục 6.16 – Thông báo 04SS); Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026; Quyết định số 1450/QĐ-TCT và các văn bản sửa đổi, bổ sung liên quan.
-
+*mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx* (Mục 6.16 – Thông báo 04SS); Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC.
 ### 2.2. TBSS-BR-002: Xác định Thông báo Mua vào
 
 **Statement**
@@ -87,8 +86,7 @@ MST tài khoản khác MST gửi/lập thông báo.
 
 **Source**
 
-*mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx* (Mục 6.16 – Thông báo 04SS); Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026; Quyết định số 1450/QĐ-TCT và các văn bản sửa đổi, bổ sung liên quan.
-
+*mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx* (Mục 6.16 – Thông báo 04SS); Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC.
 ### 2.3. TBSS-BR-003: Bảo toàn Thông báo chưa xác định chiều
 
 **Statement**
@@ -113,8 +111,7 @@ Khi hóa đơn được đồng bộ bổ sung: xử lý theo BR006.
 
 **Source**
 
-*mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx* (Mục 6.16 – Thông báo 04SS); Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026; Quyết định số 1450/QĐ-TCT và các văn bản sửa đổi, bổ sung liên quan.
-
+*mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx* (Mục 6.16 – Thông báo 04SS).
 ### 2.4. TBSS-BR-004: Giới hạn hiển thị theo Chiều thông báo
 
 **Statement**
@@ -139,8 +136,7 @@ Thông báo chưa xác định chiều: không hiển thị trong hai danh sách
 
 **Source**
 
-*mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx* (Mục 6.16 – Thông báo 04SS); Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026; Quyết định số 1450/QĐ-TCT và các văn bản sửa đổi, bổ sung liên quan.
-
+*mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx* (Mục 6.16 – Thông báo 04SS).
 ### 2.5. TBSS-BR-005: Liên kết hóa đơn khi tiếp nhận Thông báo 04/SS
 
 **Statement**
@@ -171,7 +167,6 @@ Không tìm thấy hóa đơn khớp: giữ dòng, không tạo liên kết.
 **Source**
 
 *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx* (Mục 6.16 – Thông báo 04SS); Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026; Quyết định số 1450/QĐ-TCT và các văn bản sửa đổi, bổ sung liên quan.
-
 ### 2.6. TBSS-BR-006: Bổ sung liên kết khi Hóa đơn mới được đồng bộ
 
 **Statement**
@@ -199,7 +194,6 @@ Quan hệ đã tồn tại: không tạo liên kết trùng.
 **Source**
 
 *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx* (Mục 6.16 – Thông báo 04SS); Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026; Quyết định số 1450/QĐ-TCT và các văn bản sửa đổi, bổ sung liên quan.
-
 ### 2.7. TBSS-BR-007: Quản lý quan hệ liên kết Thông báo – Hóa đơn
 
 **Statement**
@@ -227,8 +221,7 @@ Trường không có trong phiên bản nguồn: không tự tạo hoặc suy di
 
 **Source**
 
-*mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx* (Mục 6.16 – Thông báo 04SS); Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026; Quyết định số 1450/QĐ-TCT và các văn bản sửa đổi, bổ sung liên quan.
-
+*mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx* (Mục 6.16 – Thông báo 04SS); Quyết định số 1233/QĐ-CT ngày 27/08/2026; Quyết định số 1450/QĐ-TCT và các văn bản sửa đổi, bổ sung liên quan.
 ### 2.8. TBSS-BR-008: Diễn giải dữ liệu theo Phiên bản thông điệp
 
 **Statement**
@@ -263,7 +256,6 @@ Giá trị trường chưa được đặc tả: không tự suy diễn ý nghĩ
 **Source**
 
 *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx* (Mục 6.16 – Thông báo 04SS); Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026; Quyết định số 1450/QĐ-TCT và các văn bản sửa đổi, bổ sung liên quan.
-
 ### 2.9. TBSS-BR-009: Hiển thị Trạng thái phản hồi CQT
 
 **Statement**
@@ -287,8 +279,7 @@ Tổ hợp trạng thái chưa có mapping: không tự suy diễn trạng thái
 
 **Source**
 
-*mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx* (Mục 6.16 – Thông báo 04SS); Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026; Quyết định số 1450/QĐ-TCT và các văn bản sửa đổi, bổ sung liên quan.
-
+*mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx* (Mục 6.16 – Thông báo 04SS); Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC.
 ### 2.10. TBSS-BR-010: Tổ chức Danh sách 04/SS theo từng Hóa đơn
 
 **Statement**
@@ -313,8 +304,7 @@ Dòng chưa liên kết: vẫn hiển thị nếu thông báo đã được phâ
 
 **Source**
 
-*mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx* (Mục 6.16 – Thông báo 04SS); Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026; Quyết định số 1450/QĐ-TCT và các văn bản sửa đổi, bổ sung liên quan.
-
+*mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx* (Mục 6.16 – Thông báo 04SS).
 ### 2.11. TBSS-BR-011: Bảo toàn và kết xuất Bản thể hiện theo Phiên bản
 
 **Statement**
@@ -345,7 +335,6 @@ Trường không có trong dữ liệu nguồn: không hiển thị giá trị t
 **Source**
 
 *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx* (Mục 6.16 – Thông báo 04SS); Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026; Quyết định số 1450/QĐ-TCT và các văn bản sửa đổi, bổ sung liên quan.
-
 ### 2.12. TBSS-BR-012: Điều hướng từ Thông báo đến Hóa đơn gốc
 
 **Statement**
@@ -370,4 +359,4 @@ Không điều hướng sang hóa đơn thay thế.
 
 **Source**
 
-*mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx* (Mục 6.16 – Thông báo 04SS); Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026; Quyết định số 1450/QĐ-TCT và các văn bản sửa đổi, bổ sung liên quan.
+*mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx* (Mục 6.16 – Thông báo 04SS).
