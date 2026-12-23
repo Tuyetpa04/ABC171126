@@ -5,8 +5,16 @@
 | 2.0 | 2026-11-08 | BA | Baseline Unified v2.0 |
 
 > **Phân hệ:** `RISK` — Kiểm soát & Cảnh báo Rủi ro Thuế  
-> **Căn cứ tài liệu gốc:** `Tính năng phần mềm quản lý rủi ro hóa đơn mSMI.docx`, `mSMI - Tài liệu HDSD...docx` (Mục 6.13, 6.14), `mSMI - Tài liệu thiết kế CSDL.docx` (`taxcodeclassificationappls`, `taxcodeinfos`, `invoiceraws`), `[mSMI] Document API.docx`.  
-> **Căn cứ mã nguồn thực tế:** `backend/service_risk/`, `backend/routes/invoices/`, `backend/models/taxcodeclassificationappl.js`.
+
+## Căn cứ
+
+- mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx.
+- Luật Quản lý thuế số 108/2025/QH15: căn cứ về quản lý thuế, quản lý tuân thủ, quản lý rủi ro trong quản lý thuế và quản lý, sử dụng hóa đơn điện tử, chứng từ điện tử.
+- Nghị định số 252/2026/NĐ-CP: quy định chi tiết một số điều và biện pháp thi hành Luật Quản lý thuế; liên quan đến quản lý thuế và quản lý rủi ro trong quản lý thuế.
+- Nghị định số 254/2026/NĐ-CP: quy định về hóa đơn điện tử và chứng từ điện tử; là căn cứ về loại hóa đơn, nội dung, thời điểm lập, quản lý, tra cứu và sử dụng thông tin hóa đơn điện tử.
+- Thông tư số 89/2026/TT-BTC: quy định chi tiết một số nội dung của Luật Quản lý thuế và Nghị định số 252/2026/NĐ-CP.
+- Thông tư số 91/2026/TT-BTC: hướng dẫn một số nội dung của Luật Quản lý thuế và Nghị định số 254/2026/NĐ-CP về hóa đơn điện tử, chứng từ điện tử.
+- Thông tư số 94/2026/TT-BTC: quy định về quản lý tuân thủ, quản lý rủi ro trong quản lý thuế.
 
 ---
 
