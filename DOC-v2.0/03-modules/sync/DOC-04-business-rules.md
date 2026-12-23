@@ -152,9 +152,9 @@
   1. **Chia khoảng ngày đồng bộ:**
      1. **Kiểm tra khoảng thời gian:** SYNC xác định chênh lệch giữa ngày kết thúc và ngày bắt đầu theo hai tham số `le` và `ge`:
 
-        [
+        $
         \Delta t = Date(le) - Date(ge)
-        ]
+        $
      2. **Tra cứu trong phạm vi không quá 31 ngày:** Nếu `Δt ≤ 31 ngày`, SYNC gửi một request tra cứu với nguyên giá trị `ge` và `le` của yêu cầu, không chia chunk.
      3. **Chia chunk khi phạm vi vượt quá 31 ngày:** Nếu `Δt > 31 ngày`, SYNC chia khoảng thời gian thành chuỗi chunk liên tiếp, không chồng lấn và không bỏ sót ngày nào: `[ge₁, le₁], [ge₂, le₂], …, [geₙ, leₙ]`. Mỗi chunk có khoảng thời gian tối đa 31 ngày; chunk đầu bắt đầu tại `ge`, chunk cuối kết thúc tại `le`.
      4. **Thực hiện tuần tự và giãn cách request:** SYNC gửi request theo thứ tự thời gian, lần lượt từng chunk. Giữa hai request chunk liên tiếp, SYNC chờ một khoảng ngẫu nhiên từ 1,5 đến 3 giây trước khi gửi request tiếp theo.
