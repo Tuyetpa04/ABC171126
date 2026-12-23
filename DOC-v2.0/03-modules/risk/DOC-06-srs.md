@@ -1,8 +1,8 @@
 # DOC-06 — Đặc tả Yêu cầu Phần mềm Phân hệ Kiểm soát Rủi ro Thuế (RISK)
 
-| Phiên bản | Ngày | Tác giả | Trạng thái |
-|---|---|---|---|
-| 2.0 | 2026-12-23 | BA | Updated theo BRD-RISK, FS-RISK, DOC-04 và DOC-05 |
+| **Phiên bản** | **Ngày**   | **Tác giả** | **Trạng thái** |
+| ------------- | ---------- | ----------- | -------------- |
+| 0.1           | 2026-12-22 | BA          | Draft          |
 
 > **Tiêu chuẩn tham khảo:** ISO/IEC/IEEE 29148:2018 / IEEE 830  
 > **Phân hệ:** `RISK` — Kiểm soát và cảnh báo rủi ro hóa đơn  
