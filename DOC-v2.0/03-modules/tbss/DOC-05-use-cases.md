@@ -5,7 +5,7 @@
 | 2.0 | 2026-11-08 | BA | Baseline Unified v2.0 |
 
 > **Phân hệ:** `TBSS` — Quản lý Thông báo Hóa đơn Sai sót (Mẫu 04/SS-HĐĐT)  
-> **Căn cứ tài liệu gốc:** `mSMI - Tài liệu HDSD...docx` (Mục 6.16), `SMI_Sơ đồ nghiệp vụ.json` (Trang 5), `App hóa đơn vào_ ra SMI.xlsx` (Sheet: Thông báo 04SS).
+> **Căn cứ tài liệu gốc:** `mSMI - Tài liệu HDSD...` (Mục 6.16), `SMI_Sơ đồ nghiệp vụ.json` (Trang 5), `App hóa đơn vào_ ra SMI.xlsx` (Sheet: Thông báo 04SS).
 
 ---
 
@@ -16,7 +16,6 @@
 | **TBSS-UC-001** | Tra cứu & Lọc Danh sách Thông báo 04/SS | Kế toán viên | Must | Tìm kiếm các thông báo 04/SS Mua vào / Bán ra theo số thông báo, khoảng ngày gửi, CQT tiếp nhận. |
 | **TBSS-UC-002** | Xem Bản thể hiện trực quan 04/SS | Kế toán viên | Must | Hiển thị mẫu in chuẩn của tờ Thông báo sai sót 04/SS với đầy đủ các cột chi tiết. |
 | **TBSS-UC-003** | Tải Tệp XML & Bản in 04/SS | Kế toán viên | Should | Tải file XML gốc và file thể hiện của tờ thông báo 04/SS về máy tính. |
-| **TBSS-UC-004** | Đồng bộ Thông báo 04/SS từ CQT | Hệ thống / Kế toán viên | Must | Tự động hoặc chủ động kéo dữ liệu thông báo 04/SS phát sinh trên Cổng Thuế về mSMI. |
 | **TBSS-UC-005** | Truy xuất Liên kết Hóa đơn - 04/SS | Kế toán viên | Must | Từ tờ hóa đơn xem được thông báo 04/SS liên quan, hoặc từ thông báo 04/SS nhảy sang xem tờ hóa đơn gốc. |
 
 ---
@@ -71,26 +70,9 @@
 
 ---
 
-### 2.4. TBSS-UC-004: Đồng bộ Thông báo 04/SS từ CQT
-
-- **Tác nhân:** Hệ thống (tiến trình tự động) hoặc Kế toán viên (kích hoạt thủ công).
-- **Tiền điều kiện:** Đã cấu hình tài khoản CQT thành công.
-
-#### Luồng sự kiện chính (Main Flow):
-1. Khi đến lịch chạy nền hoặc khi người dùng bấm nút "Đồng bộ 04/SS":
-2. Hệ thống gọi API sang Cổng HĐĐT của Tổng cục Thuế với khoảng thời gian được chỉ định.
-3. Cổng Thuế trả về danh sách các thông báo 04/SS phát sinh.
-4. Hệ thống tải toàn văn dữ liệu XML của từng thông báo 04/SS.
-5. Lưu dữ liệu vào bảng `hdtbssrses`.
-6. Thực hiện liên kết tự động tới các hóa đơn gốc trong kho dữ liệu mSMI (`TBSS-UC-005`).
-7. Báo cáo số lượng thông báo 04/SS mới nhận được.
-
----
-
-### 2.5. TBSS-UC-005: Truy xuất Liên kết Hóa đơn - 04/SS
+### 2.4. TBSS-UC-005: Truy xuất Liên kết Hóa đơn - 04/SS
 
 - **Tác nhân:** Kế toán viên (ACT-002).
 - **Mô tả:**
   - Tại màn hình danh sách Hóa đơn mua vào/bán ra: Với những hóa đơn có liên kết 04/SS, xuất hiện icon thông báo sai sót màu cam/đỏ. Bấm vào icon này sẽ mở thẳng bản thể hiện thông báo 04/SS liên quan.
   - Ngược lại, tại bản thể hiện thông báo 04/SS: Bấm vào dòng số hóa đơn sẽ mở màn hình chi tiết tờ hóa đơn gốc tương ứng.
-
