@@ -5,7 +5,7 @@
 | 2.0 | 2026-12-23 | BA | Updated theo BRD-RISK và FS-RISK |
 
 > **Phân hệ:** `RISK` — Kiểm soát & Cảnh báo Rủi ro Thuế  
-> **Căn cứ tài liệu (HDSD):** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.
+> **Căn cứ tài liệu:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.  
 > **Căn cứ pháp lý:** Luật Quản lý thuế số 108/2025/QH15; Nghị định số 123/2020/NĐ-CP; Nghị định số 252/2026/NĐ-CP; Nghị định số 254/2026/NĐ-CP; Thông tư số 89/2026/TT-BTC; Thông tư số 91/2026/TT-BTC; Thông tư số 94/2026/TT-BTC.
 
 ---
