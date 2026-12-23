@@ -169,20 +169,3 @@ Khi một hóa đơn mới được đồng bộ về hệ thống:
 3. Chỉ điều hướng đến hóa đơn gốc được kê khai trong thông báo; không tự tìm hoặc liên kết hóa đơn thay thế cho hóa đơn gốc.
 4. TBSS không xây dựng màn hình chi tiết thông báo riêng; cửa sổ xem bản thể hiện là nơi người dùng xem nội dung thông báo.
 5. Cửa sổ xem không cung cấp thao tác in trực tiếp hoặc tải tệp. Người dùng thực hiện tải bản in và/hoặc XML gốc bằng chức năng riêng tại TBSS-FR-003.
-
----
-
-## 3. Các nội dung ngoài phạm vi TBSS
-
-| Nội dung | Phân hệ chịu trách nhiệm | Ghi chú |
-|---|---|---|
-| Kết nối API với Cơ quan Thuế để lấy thông báo 04/SS | SYNC | Bao gồm tiếp nhận yêu cầu và thực hiện giao tiếp với hệ thống bên ngoài. |
-| Đồng bộ thông báo 04/SS theo lịch hoặc theo yêu cầu | SYNC | Quản lý tiến trình và kết quả đồng bộ; với yêu cầu thủ công, TBSS chuyển yêu cầu và khoảng thời gian sang SYNC. |
-| Tải, phân tích và bóc tách XML nhận từ Cơ quan Thuế | SYNC | Bao gồm xử lý dữ liệu đầu vào của tiến trình đồng bộ. |
-| Lưu dữ liệu thông báo và XML gốc vào kho dữ liệu | SYNC | TBSS khai thác dữ liệu đã được lưu. |
-| Tiếp nhận phản hồi CQT và cập nhật dữ liệu trạng thái nguồn | SYNC | TBSS chỉ sử dụng dữ liệu trạng thái đã được cung cấp để hiển thị theo TBSS-BR-009. |
-| Ghi nhận lịch sử, nhật ký và kết quả các lần đồng bộ | SYNC | Thuộc quản lý tiến trình đồng bộ. |
-| Quản lý tài khoản thuế, token hoặc cấu hình kết nối CQT | TAXACC / SYNC | Không thuộc nghiệp vụ quản lý thông báo của TBSS. |
-| Lập mới và gửi thông báo 04/SS lên CQT | Ngoài phạm vi triển khai | TBSS không thực hiện nghiệp vụ lập/gửi thông báo. |
-| Xác định, tìm kiếm hoặc liên kết hóa đơn thay thế cho hóa đơn gốc từ thông báo 04/SS | Ngoài phạm vi triển khai | TBSS chỉ liên kết hóa đơn được kê khai trong thông báo theo bộ khóa đã xác định. |
-| Thay đổi quy trình nghiệp vụ của CQT | Ngoài phạm vi triển khai | TBSS không can thiệp quy trình xử lý tại CQT. |
