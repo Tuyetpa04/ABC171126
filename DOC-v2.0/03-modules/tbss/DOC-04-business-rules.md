@@ -7,7 +7,6 @@
 > **Phân hệ:** `TBSS` — Quản lý Thông báo Hóa đơn Sai sót (Mẫu 04/SS-HĐĐT)  
 > **Căn cứ tài liệu:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.  
 > **Căn cứ pháp lý:** Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026; Quyết định số 1450/QĐ-TCT và các văn bản sửa đổi, bổ sung liên quan.  
-> **Phạm vi:** Quản lý, phân loại, tra cứu, hiển thị và truy xuất mối liên kết giữa thông báo 04/SS với hóa đơn liên quan. SYNC chịu trách nhiệm kết nối CQT, tiếp nhận và lưu dữ liệu đồng bộ; TBSS xử lý nghiệp vụ phân loại, liên kết và khai thác dữ liệu thông báo đã được cung cấp.
 
 ---
 
