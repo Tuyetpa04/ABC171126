@@ -26,119 +26,99 @@
 
 ### 2.1. TBSS-UC-001 — Tra cứu Danh sách 04/SS theo từng hóa đơn
 
-- **Actor**: -  Kế toán viên (ACT-002).; - **Preconditions**:; -  Người dùng đã đăng nhập; có quyền truy cập dữ liệu của tài khoản thuế; thông báo đã được SYNC cung cấp và TBSS tiếp nhận.
-
+- **Actor**: Kế toán viên (ACT-002).
+- **Preconditions**: Người dùng đã đăng nhập; có quyền truy cập dữ liệu của tài khoản thuế; thông báo đã được SYNC cung cấp và TBSS tiếp nhận.
 - **Main Flow**:
   1. Người dùng chọn menu **Quản lý hóa đơn** → **Thông báo hóa đơn sai sót (04/SS)**.
   2. Người dùng chọn tài khoản thuế và các điều kiện tra cứu cần thiết.
   3. Người dùng chọn **[Tìm kiếm]**.
   4. Hệ thống hiển thị danh sách thông báo 04/SS phù hợp với điều kiện tra cứu.
   5. Người dùng chọn thông báo cần xem.
-
+- **Alternative Flow**:
+  - Người dùng thay đổi điều kiện tra cứu và thực hiện tìm kiếm lại.
 - **Exceptions**:
   - **EX-01:** Chưa có tài khoản thuế → hướng dẫn khai báo tại TAXACC.
   - **EX-02:** Từ ngày lớn hơn Đến ngày → báo lỗi, không truy vấn.
   - **EX-03:** Không có kết quả → hiển thị “Không có dữ liệu”.
   - **EX-04:** Truy vấn lỗi → thông báo lỗi, giữ điều kiện lọc.
-
-- **Alternative Flow**:
-  - Người dùng thay đổi điều kiện tra cứu và thực hiện tìm kiếm lại.
-
-- **Postconditions**: - Danh sách hiển thị theo đúng điều kiện; không thay đổi dữ liệu thông báo.
+- **Postconditions**: Danh sách hiển thị theo đúng điều kiện; không thay đổi dữ liệu thông báo.
 
 ---
 
 ### 2.2. TBSS-UC-002 — Xem Bản thể hiện thông báo 04/SS
 
-- **Actor**: -  Kế toán viên (ACT-002).; - **Preconditions**:; -  Thông báo tồn tại trong danh sách TBSS và người dùng có quyền xem thông báo của tài khoản thuế.
-
+- **Actor**: Kế toán viên (ACT-002).
+- **Preconditions**: Thông báo tồn tại trong danh sách TBSS và người dùng có quyền xem thông báo của tài khoản thuế.
 - **Main Flow**:
   1. Người dùng chọn **[Xem]** tại thông báo cần xem.
   2. Hệ thống hiển thị bản thể hiện thông báo.
   3. Người dùng chọn số hóa đơn trong bảng chi tiết để xem hóa đơn gốc tương ứng.
   4. Hệ thống mở màn hình chi tiết hóa đơn tại INVOIC.
   5. Người dùng đóng màn hình chi tiết hóa đơn hoặc cửa sổ xem thông báo để quay lại màn hình trước đó.
-
 - **Exceptions**:
   - **EX-01:** Không tải/kết xuất được bản thể hiện → thông báo “Không thể tải bản in thông báo”.
-
-- **Postconditions**: - Không thay đổi dữ liệu thông báo hoặc hóa đơn.
+- **Postconditions**: Không thay đổi dữ liệu thông báo hoặc hóa đơn.
 
 ---
 
 ### 2.3. TBSS-UC-003 — Tải bản in/XML thông báo 04/SS
 
-- **Actor**: -  Kế toán viên (ACT-002).; - **Preconditions**:; -  Thông báo tồn tại trong danh sách TBSS; XML gốc/PBan đã được SYNC lưu và cung cấp; người dùng có quyền truy cập thông báo của tài khoản thuế.
-
+- **Actor**: Kế toán viên (ACT-002).
+- **Preconditions**: Thông báo tồn tại trong danh sách TBSS; XML gốc/PBan đã được SYNC lưu và cung cấp; người dùng có quyền truy cập thông báo của tài khoản thuế.
 - **Main Flow**:
   1. Người dùng chọn **[Tải bản in]** hoặc **[Tải XML]** tại thông báo cần tải.
   2. Hệ thống cung cấp tệp theo lựa chọn của người dùng.
   3. Trình duyệt tải tệp về thiết bị của người dùng.
-
 - **Exceptions**:
   - **EX-01:** Không tìm thấy XML gốc hoặc PBan không hợp lệ → thông báo không thể tải dữ liệu.
   - **EX-02:** Kết xuất/tải tệp thất bại → thông báo lỗi và cho phép người dùng thao tác lại.
-
-- **Postconditions**: - Tệp được tải về; dữ liệu thông báo không thay đổi.
+- **Postconditions**: Tệp được tải về; dữ liệu thông báo không thay đổi.
 
 ---
 
 ### 2.4. TBSS-UC-004 — Khởi tạo đồng bộ thủ công thông báo 04/SS
 
-- **Actor**: -  Kế toán viên (ACT-002).; - **Preconditions**:; -  Tài khoản thuế đã được cấu hình kết nối tại TAXACC; người dùng có quyền thao tác với tài khoản được chọn.
-
+- **Actor**: Kế toán viên (ACT-002).
+- **Preconditions**: Tài khoản thuế đã được cấu hình kết nối tại TAXACC; người dùng có quyền thao tác với tài khoản được chọn.
 - **Main Flow**:
   1. Người dùng chọn tài khoản thuế và khoảng thời gian cần đồng bộ.
   2. Người dùng chọn **[Đồng bộ 04/SS]**.
   3. Hệ thống tiếp nhận yêu cầu và thông báo trạng thái xử lý/yêu cầu đã được gửi sang SYNC.
-
+- **Alternative Flow**:
+  - **AF-01:** SYNC phản hồi không có thông báo mới → hiển thị kết quả không có dữ liệu mới.
 - **Exceptions**:
   - **EX-01:** Thiếu tài khoản hoặc khoảng thời gian → yêu cầu người dùng bổ sung.
   - **EX-02:** Từ ngày lớn hơn Đến ngày → báo lỗi, không gửi yêu cầu.
   - **EX-03:** Tài khoản chưa đủ điều kiện kết nối → báo lỗi, không gửi yêu cầu sang CQT.
   - **EX-04:** SYNC/CQT lỗi hoặc timeout → hiển thị trạng thái/lỗi do SYNC phản hồi.
-
-- **Alternative Flow**:
-  - **AF-01:** SYNC phản hồi không có thông báo mới → hiển thị kết quả không có dữ liệu mới.
-
-- **Postconditions**: - Yêu cầu đồng bộ thủ công được gửi sang SYNC. Việc kết nối CQT, tiếp nhận dữ liệu, xử lý trùng và retry thuộc SYNC; TBSS xử lý thông báo được SYNC chuyển sang theo UC-005.
+- **Postconditions**: Yêu cầu đồng bộ thủ công được gửi sang SYNC. Việc kết nối CQT, tiếp nhận dữ liệu, xử lý trùng và retry thuộc SYNC; TBSS xử lý thông báo được SYNC chuyển sang theo UC-005.
 
 ---
 
 ### 2.5. TBSS-UC-005 — Tự động tiếp nhận, phân loại và liên kết thông báo 04/SS
 
-- **Actor**: - SYNC: chuyển thông báo 04/SS mới và dữ liệu liên quan sang TBSS.; - INVOIC: phát sinh sự kiện hóa đơn mới được đồng bộ về.
-
-- **Preconditions**: - SYNC đã lưu thông báo 04/SS, XML gốc và PBan trước khi chuyển dữ liệu sang TBSS.; - Hoặc INVOIC đã lưu hóa đơn mới và phát sinh sự kiện đồng bộ hóa đơn.; - TBSS có thể truy vấn dữ liệu thông báo và hóa đơn cần đối chiếu.
-
+- **Actor**: SYNC: chuyển thông báo 04/SS mới và dữ liệu liên quan sang TBSS.; INVOIC: phát sinh sự kiện hóa đơn mới được đồng bộ về.
+- **Preconditions**: SYNC đã lưu thông báo 04/SS, XML gốc và PBan trước khi chuyển dữ liệu sang TBSS.; Hoặc INVOIC đã lưu hóa đơn mới và phát sinh sự kiện đồng bộ hóa đơn.; TBSS có thể truy vấn dữ liệu thông báo và hóa đơn cần đối chiếu.
 - **Main Flow**:
-
 **Luồng A – Tiếp nhận thông báo mới từ SYNC**
-
   1. SYNC chuyển thông báo 04/SS mới cùng thông tin tài khoản thuế và dữ liệu liên quan sang TBSS.
   2. TBSS tiếp nhận thông báo và xác định chiều theo các quy tắc tại DOC-04.
   3. Với thông báo đã xác định chiều, TBSS đối chiếu từng dòng hóa đơn trong `dshdon` với hóa đơn đã tồn tại tại INVOIC theo bộ khóa liên kết.
   4. TBSS ghi nhận quan hệ liên kết cho từng dòng tìm thấy hóa đơn phù hợp.
   5. Với dòng chưa tìm thấy hóa đơn, TBSS bảo toàn dữ liệu ở trạng thái chưa liên kết để xử lý khi hóa đơn tương ứng được đồng bộ về sau.
-
 **Luồng B – Bổ sung liên kết khi INVOIC có hóa đơn mới**
-
   1. INVOIC phát sinh sự kiện hóa đơn mới được đồng bộ về và cung cấp thông tin hóa đơn cho TBSS.
   2. TBSS sử dụng bộ khóa liên kết của hóa đơn mới để tìm các thông báo 04/SS đã tiếp nhận có chứa hóa đơn đó; phạm vi tìm kiếm bao gồm cả thông báo đã liên kết với hóa đơn khác.
   3. Với thông báo chưa xác định chiều, TBSS kiểm tra điều kiện phân loại theo DOC-04; không tự gán chiều khi chưa đủ căn cứ.
   4. Với thông báo đã xác định chiều phù hợp, TBSS ghi nhận quan hệ liên kết còn thiếu giữa thông báo và hóa đơn mới.
   5. TBSS giữ nguyên các quan hệ liên kết đã tồn tại và không tạo quan hệ trùng.
-
+- **Alternative Flow**:
+  - **AF-01:** Thông báo đã được phân loại → giữ nguyên chiều đã xác định, chỉ tìm và bổ sung các liên kết còn thiếu.
+  - **AF-02:** Một hóa đơn mới khớp với nhiều thông báo → xử lý tất cả thông báo phù hợp.
+  - **AF-03:** Thông báo đã liên kết với hóa đơn khác → vẫn tiếp tục đối chiếu và bổ sung liên kết nếu bộ khóa khớp.
 - **Exceptions**:
   - **EX-01:** Thiếu MST tài khoản hoặc MST gửi/lập 04/SS → bảo toàn thông báo ở trạng thái Chưa xác định chiều; không liên kết khi chưa đủ căn cứ.
   - **EX-02:** Dữ liệu hóa đơn thiếu thành phần bộ khóa hoặc không đọc được → không tạo liên kết cho dữ liệu đó; ghi nhận lỗi xử lý.
   - **EX-03:** Không tìm thấy hóa đơn hoặc thông báo phù hợp → bảo toàn dữ liệu, không tạo quan hệ liên kết.
   - **EX-04:** Một dòng hóa đơn không khớp hoặc phát sinh lỗi → tiếp tục xử lý các dòng độc lập còn lại.
-
-- **Alternative Flow**:
-  - **AF-01:** Thông báo đã được phân loại → giữ nguyên chiều đã xác định, chỉ tìm và bổ sung các liên kết còn thiếu.
-  - **AF-02:** Một hóa đơn mới khớp với nhiều thông báo → xử lý tất cả thông báo phù hợp.
-  - **AF-03:** Thông báo đã liên kết với hóa đơn khác → vẫn tiếp tục đối chiếu và bổ sung liên kết nếu bộ khóa khớp.
-
-- **Postconditions**: - Thông báo được bảo toàn và phân loại theo đủ căn cứ.; - Các quan hệ liên kết phù hợp được ghi nhận; dòng chưa đủ điều kiện liên kết được giữ lại để xử lý sau.; - Không tạo quan hệ liên kết trùng.
-
+- **Postconditions**: Thông báo được bảo toàn và phân loại theo đủ căn cứ.; Các quan hệ liên kết phù hợp được ghi nhận; dòng chưa đủ điều kiện liên kết được giữ lại để xử lý sau.; Không tạo quan hệ liên kết trùng.
