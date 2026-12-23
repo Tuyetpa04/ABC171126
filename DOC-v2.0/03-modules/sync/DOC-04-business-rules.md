@@ -50,6 +50,8 @@
 
 * **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
 
+
+* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.
 ### 2.2. SYNC-BR-002 — Kiểm soát và điều phối job đồng bộ
 
 * **Statement:** SYNC kiểm soát việc tiếp nhận, xếp hàng và điều phối thực thi job đồng bộ, bảo đảm xử lý đúng thứ tự ưu tiên và không thực thi đồng thời nhiều job trên cùng một luồng của một tài khoản.
@@ -93,6 +95,8 @@
 
 * **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
 
+
+* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.
 ### 2.3. SYNC-BR-003 — Ghi nhận và cập nhật dữ liệu hóa đơn
 
 * **Statement:** SYNC ghi nhận và cập nhật dữ liệu hóa đơn theo quy tắc nghiệp vụ thống nhất.
@@ -112,6 +116,8 @@
 
 * **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
 
+
+* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
 ### 2.4. SYNC-BR-004 — Phạm vi dữ liệu của pipeline hóa đơn
 
 * **Statement:** Pipeline đồng bộ hóa đơn gồm ba nhóm dữ liệu: danh sách/tiêu đề hóa đơn, chi tiết dòng hàng hóa/dịch vụ và XML hóa đơn. SYNC thực hiện các pha tương ứng với loại job và phạm vi dữ liệu được yêu cầu.
@@ -152,6 +158,8 @@
 
 * **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
 
+
+* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
 ### 2.5. SYNC-BR-005 — Quản lý tiến trình đồng bộ
 
 * **Statement:** SYNC quản lý tiến trình đồng bộ theo khoảng thời gian, chunk, kết quả xử lý và checkpoint.
@@ -179,6 +187,8 @@
 
 * **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
 
+
+* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.
 ### 2.6. SYNC-BR-006 — Quản lý hạn mức đồng bộ
 
 * **Statement:** SYNC kiểm tra và tính hạn mức đồng bộ theo hóa đơn.
@@ -197,6 +207,8 @@
 
 * **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
 
+
+* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.
 ### 2.7. SYNC-BR-008 — Cấu hình và thực thi lịch đồng bộ tự động
 
 * **Statement:** SYNC quản lý cấu hình lịch đồng bộ tự động theo từng đối tượng dữ liệu. Scheduler sử dụng cấu hình này để xác định thời điểm chạy, phạm vi dữ liệu và các tài khoản/luồng đủ điều kiện tạo job; lịch tự động không được cấu hình riêng theo từng tài khoản CQT.
@@ -244,6 +256,8 @@
 
 * **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
 
+
+* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.
 ### 2.8. SYNC-BR-009 — Chạy bù khi thay đổi cấu hình đồng bộ
 
 * **Statement:** SYNC tạo job bù khi thay đổi cấu hình làm phát sinh dữ liệu cần đồng bộ.
@@ -261,6 +275,8 @@
 
 * **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
 
+
+* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.
 ### 2.9. SYNC-BR-010 — Đồng bộ dữ liệu thông báo 04/SS
 
 * **Statement:** SYNC đồng bộ và lưu trữ dữ liệu thông báo 04/SS theo quy tắc chống trùng.
@@ -279,6 +295,8 @@
 
 * **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
 
+
+* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx* (Mục 6.16 – Thông báo 04SS); Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026; Quyết định số 1450/QĐ-TCT và các văn bản sửa đổi, bổ sung liên quan.
 ### 2.10. SYNC-BR-011 — Sử dụng phiên kết nối CQT
 
 * **Statement:** SYNC sử dụng phiên kết nối CQT do TAXACC quản lý.
@@ -297,6 +315,8 @@
 
 * **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
 
+
+* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.
 ### 2.11. SYNC-BR-012 — Chính sách thử lại theo nhóm lỗi
 
 * **Statement:** SYNC áp dụng chính sách thử lại theo nhóm lỗi.
@@ -313,6 +333,8 @@
 
 * **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
 
+
+* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.
 ### 2.12. SYNC-BR-013 — Phát sự kiện sau khi ghi nhận dữ liệu thành công
 
 * **Statement:** SYNC chỉ phát sự kiện sau khi dữ liệu được ghi nhận thành công.
@@ -330,6 +352,8 @@
 
 * **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
 
+
+* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.
 ### 2.13. SYNC-BR-014 — Ghi nhận lịch sử và nhật ký đồng bộ
 
 * **Statement:** SYNC ghi nhận lịch sử và nhật ký của quá trình đồng bộ.
@@ -347,6 +371,8 @@
 
 * **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
 
+
+* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.
 ### 2.14. SYNC-BR-015 — Phân quyền sử dụng và quản trị SYNC
 
 * **Statement:** SYNC kiểm soát quyền sử dụng, cấu hình và giám sát theo vai trò.
@@ -364,6 +390,8 @@
 
 * **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
 
+
+* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.
 ### 2.15. SYNC-BR-016 — Vòng đời và trạng thái job
 
 * **Statement:** SYNC quản lý vòng đời và trạng thái của job, chunk và pha đồng bộ.
@@ -381,6 +409,8 @@
 
 * **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
 
+
+* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.
 ### 2.16. SYNC-BR-017 — Ghi nhận và phân loại lỗi đồng bộ
 
 * **Statement:** SYNC ghi nhận và phân loại lỗi phát sinh trong quá trình đồng bộ.
@@ -403,3 +433,6 @@
 - `FS-SYNC.md` — Đặc tả chức năng và chính sách xử lý.
 
 * **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
+
+
+* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.
