@@ -53,6 +53,8 @@
 
 * **Nguồn (Source):** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 123/2020/NĐ-CP; Nghị định số 254/2026/NĐ-CP; Thông tư số 78/2021/TT-BTC; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
 
+
+* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
 ### 2.2. INVOIC-BR-002 — Phân luồng hóa đơn theo `type`
 
 * **Phát biểu quy tắc (Statement):** INVOIC sử dụng trường `type` do SYNC cung cấp để phân biệt bốn luồng hóa đơn: `purchase`, `purchase_sco`, `sold`, `sold_sco`.
@@ -70,6 +72,8 @@
 
 * **Nguồn (Source):** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 123/2020/NĐ-CP; Nghị định số 254/2026/NĐ-CP; Thông tư số 78/2021/TT-BTC; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
 
+
+* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
 ### 2.3. INVOIC-BR-003 — Phạm vi dữ liệu theo quyền tài khoản thuế
 
 * **Phát biểu quy tắc (Statement):** Người dùng chỉ được xem và thao tác trên hóa đơn thuộc các tài khoản thuế mà người dùng được quyền quản lý.
@@ -83,6 +87,8 @@
 
 * **Nguồn (Source):** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 123/2020/NĐ-CP; Nghị định số 254/2026/NĐ-CP; Thông tư số 78/2021/TT-BTC; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
 
+
+* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.
 ### 2.4. INVOIC-BR-004 — Điều kiện lọc hợp lệ
 
 * **Phát biểu quy tắc (Statement):** INVOIC chỉ thực hiện truy vấn khi các điều kiện lọc có kiểm tra định dạng đều hợp lệ.
@@ -99,6 +105,8 @@
 
 * **Nguồn (Source):** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 123/2020/NĐ-CP; Nghị định số 254/2026/NĐ-CP; Thông tư số 78/2021/TT-BTC; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
 
+
+* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.
 ### 2.5. INVOIC-BR-005 — Đồng bộ bổ sung theo nhu cầu
 
 * **Phát biểu quy tắc (Statement):** Khi người dùng xem, in hoặc tải hóa đơn thiếu dữ liệu chi tiết hoặc XML cần thiết, INVOIC xác minh tình trạng thiếu và gửi yêu cầu bổ sung tới SYNC. INVOIC không trực tiếp gọi CQT và không thực hiện quá trình đồng bộ.
@@ -115,6 +123,8 @@
 
 * **Nguồn (Source):** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 123/2020/NĐ-CP; Nghị định số 254/2026/NĐ-CP; Thông tư số 78/2021/TT-BTC; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
 
+
+* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC.
 ### 2.6. INVOIC-BR-006 — Quy tắc xem và tải XML
 
 * **Phát biểu quy tắc (Statement):** XML hóa đơn được hiển thị ở chế độ chỉ đọc; INVOIC phân biệt thao tác xem XML và tải XML, đồng thời lựa chọn nguồn XML theo thứ tự ưu tiên được quy định.
@@ -130,6 +140,8 @@
 
 * **Nguồn (Source):** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 123/2020/NĐ-CP; Nghị định số 254/2026/NĐ-CP; Thông tư số 78/2021/TT-BTC; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
 
+
+* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
 ### 2.7. INVOIC-BR-007 — Tải hóa đơn đơn lẻ và hàng loạt
 
 * **Phát biểu quy tắc (Statement):** Người dùng tải hóa đơn dưới dạng XML hoặc PDF. Mỗi lượt tải chỉ xử lý một loại tệp; tải hàng loạt tối đa 100 hóa đơn/lần.
@@ -147,6 +159,8 @@
 
 * **Nguồn (Source):** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 123/2020/NĐ-CP; Nghị định số 254/2026/NĐ-CP; Thông tư số 78/2021/TT-BTC; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
 
+
+* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC.
 ### 2.8. INVOIC-BR-008 — In hóa đơn
 
 * **Phát biểu quy tắc (Statement):** INVOIC hỗ trợ in một hoặc nhiều hóa đơn; bản thể hiện được lựa chọn theo thứ tự nguồn tại BR-016.
@@ -162,6 +176,8 @@
 
 * **Nguồn (Source):** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 123/2020/NĐ-CP; Nghị định số 254/2026/NĐ-CP; Thông tư số 78/2021/TT-BTC; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
 
+
+* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC.
 ### 2.9. INVOIC-BR-009 — Quản lý ngày kê khai (`nkekhai`)
 
 * **Phát biểu quy tắc (Statement):** INVOIC cho phép gán, cập nhật và hủy ngày kê khai trên hóa đơn. Ngày kê khai được xác định qua một trong hai tiêu chí: Ngày cấp mã hoặc Ngày lập.
@@ -178,6 +194,8 @@
 
 * **Nguồn (Source):** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 123/2020/NĐ-CP; Nghị định số 254/2026/NĐ-CP; Thông tư số 78/2021/TT-BTC; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
 
+
+* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC.
 ### 2.10. INVOIC-BR-010 — Cảnh báo khi kê khai hóa đơn bị hủy hoặc thay thế
 
 * **Phát biểu quy tắc (Statement):** Trước khi gán ngày kê khai cho hóa đơn có trạng thái bị hủy hoặc bị thay thế, INVOIC phải cảnh báo rủi ro loại trừ chi phí và yêu cầu người dùng xác nhận.
@@ -191,6 +209,8 @@
 
 * **Nguồn (Source):** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 123/2020/NĐ-CP; Nghị định số 254/2026/NĐ-CP; Thông tư số 78/2021/TT-BTC; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
 
+
+* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC.
 ### 2.11. INVOIC-BR-011 — Tệp đính kèm chứng từ
 
 * **Phát biểu quy tắc (Statement):** INVOIC cho phép đính kèm hồ sơ chứng từ vào hóa đơn với định dạng, dung lượng và số lượng giới hạn; tệp được lưu trữ bảo mật và chỉ người có quyền mới được xem/tải.
@@ -206,6 +226,8 @@
 
 * **Nguồn (Source):** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 123/2020/NĐ-CP; Nghị định số 254/2026/NĐ-CP; Thông tư số 78/2021/TT-BTC; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
 
+
+* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.
 ### 2.12. INVOIC-BR-012 — Ghi chú nội bộ
 
 * **Phát biểu quy tắc (Statement):** Mỗi hóa đơn có tối đa một ghi chú nội bộ do người dùng quản lý, với độ dài không quá 500 ký tự.
@@ -219,6 +241,8 @@
 
 * **Nguồn (Source):** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 123/2020/NĐ-CP; Nghị định số 254/2026/NĐ-CP; Thông tư số 78/2021/TT-BTC; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
 
+
+* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.
 ### 2.13. INVOIC-BR-013 — Quản lý và gán nhãn
 
 * **Phát biểu quy tắc (Statement):** Danh mục nhãn được quản lý dùng chung trong phạm vi tài khoản; một hóa đơn có thể được gán nhiều nhãn.
@@ -234,6 +258,8 @@
 
 * **Nguồn (Source):** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 123/2020/NĐ-CP; Nghị định số 254/2026/NĐ-CP; Thông tư số 78/2021/TT-BTC; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
 
+
+* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.
 ### 2.14. INVOIC-BR-014 — Xóa và đổi tên nhãn
 
 * **Phát biểu quy tắc (Statement):** Việc xóa hoặc đổi tên nhãn phải bảo đảm nhất quán giữa danh mục nhãn và các hóa đơn đang liên kết.
@@ -247,6 +273,8 @@
 
 * **Nguồn (Source):** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 123/2020/NĐ-CP; Nghị định số 254/2026/NĐ-CP; Thông tư số 78/2021/TT-BTC; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
 
+
+* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.
 ### 2.15. INVOIC-BR-015 — Quản lý PDF nhà cung cấp
 
 * **Phát biểu quy tắc (Statement):** Người dùng có thể tải lên nhiều phiên bản PDF nhà cung cấp cho cùng một hóa đơn; phiên bản mới nhất được ưu tiên sử dụng khi hiển thị.
@@ -261,6 +289,8 @@
 
 * **Nguồn (Source):** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 123/2020/NĐ-CP; Nghị định số 254/2026/NĐ-CP; Thông tư số 78/2021/TT-BTC; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
 
+
+* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.
 ### 2.16. INVOIC-BR-016 — Ưu tiên nguồn bản hiển thị hóa đơn
 
 * **Phát biểu quy tắc (Statement):** Khi hiển thị hoặc in hóa đơn, INVOIC chọn nguồn PDF đầu tiên khả dụng theo thứ tự ưu tiên. Nếu không có PDF phù hợp, hiển thị HTML hóa đơn và không tự sinh PDF.
@@ -280,6 +310,8 @@
 
 * **Nguồn (Source):** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 123/2020/NĐ-CP; Nghị định số 254/2026/NĐ-CP; Thông tư số 78/2021/TT-BTC; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
 
+
+* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC.
 ### 2.17. INVOIC-BR-017 — Ẩn/hiện cảnh báo (`hide_status`)
 
 * **Phát biểu quy tắc (Statement):** INVOIC quản lý trạng thái ẩn/hiện cảnh báo thông qua `hide_status`; kết quả kiểm tra và dữ liệu vi phạm do RISK tạo. Thao tác ẩn/hiện không thay đổi dữ liệu đánh giá gốc.
@@ -352,3 +384,6 @@
 | Cảnh báo | Cam |
 
 * **Nguồn (Source):** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 123/2020/NĐ-CP; Nghị định số 254/2026/NĐ-CP; Thông tư số 78/2021/TT-BTC; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
+
+
+* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.
