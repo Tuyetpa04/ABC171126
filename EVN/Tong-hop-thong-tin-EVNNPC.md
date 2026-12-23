@@ -638,3 +638,240 @@ Các câu hỏi và đầu ra nêu trong phần này là hướng phân tích BA
 |---|---|
 | 1.0 | Tổng hợp thông tin dự án và phân tích định hướng BA từ thuyết minh BCKTKT và nội dung trao đổi |
 | 1.1 | Bổ sung phân tích Phụ lục I: nhóm quy trình, điểm cần làm rõ và sản phẩm BA đề xuất |
+
+## 18. Phân tích Phụ lục II – Mô tả yêu cầu người sử dụng nghiệp vụ
+
+> **Phạm vi:** Phần này tổng hợp Phụ lục II theo góc độ Business Analyst (BA). Nội dung gồm nhận diện phạm vi, nhóm tác nhân, luồng nghiệp vụ, điểm cần xác nhận và sản phẩm phân tích đề xuất. Các nhận định/đề xuất BA không thay thế yêu cầu chính thức hoặc quyết định của đơn vị nghiệp vụ.
+
+### 18.1. Vai trò của Phụ lục II trong bộ hồ sơ
+
+Phụ lục II mô tả yêu cầu người sử dụng nghiệp vụ đối với phần mềm. Tài liệu giúp BA hiểu người dùng cần thực hiện những nghiệp vụ gì, các nhóm chức năng phục vụ hoạt động nào và cách các nghiệp vụ liên kết với nhau.
+
+Phụ lục có bốn phần chính:
+
+| Phần | Nội dung | Giá trị sử dụng đối với BA |
+|---|---|---|
+| I | Thiết lập nền tảng và cấu hình giám sát | Xác định dữ liệu nền, người dùng, thiết bị, điểm đo và cấu hình |
+| II | Vận hành thu thập dữ liệu, giám sát và xử lý cảnh báo | Xác định luồng vận hành chính và kết quả hệ thống cần cung cấp |
+| III | Theo dõi sau vận hành, phân tích và khai thác dữ liệu | Xác định tra cứu, báo cáo, tích hợp, Mobile và điều khiển |
+| IV | Mô tả cách thức triển khai chi tiết các luồng nghiệp vụ | Hiểu trình tự phối hợp giữa người dùng, hệ thống và nguồn dữ liệu |
+
+Tài liệu ghi nhận nội dung điều khiển thiết bị tại TBA phân phối được bổ sung với nhóm UC256–UC265; nội dung dự đoán nhiệt độ bằng AI được loại khỏi phạm vi. BA cần dùng đúng phiên bản hồ sơ đã được thống nhất khi lập baseline yêu cầu.
+
+### 18.2. Phân tích Phần I – Thiết lập nền tảng và cấu hình giám sát
+
+Nhóm nghiệp vụ này chuẩn bị điều kiện để hệ thống có thể thu thập và giám sát dữ liệu.
+
+| Nhóm nghiệp vụ | Nội dung cần quản lý | Trọng tâm phân tích BA |
+|---|---|---|
+| Quản trị người dùng | Tài khoản, vai trò, nhân viên, phân hệ | Vai trò, phạm vi dữ liệu, vòng đời tài khoản |
+| Cấu hình cảnh báo dùng chung | Loại cảnh báo, kênh gửi, người nhận | Quy tắc kích hoạt, nhóm nhận và cấu hình theo phạm vi |
+| Đồng bộ danh mục | Dữ liệu từ HRMS, AD, OMS, PMIS và nguồn liên quan | Nguồn dữ liệu chủ, mapping, tần suất và xử lý sai lệch |
+| Quản lý thiết bị thu thập | Thiết bị/kênh thu thập tại TBA 110 kV và TBA phân phối | Quan hệ thiết bị – gateway – TBA – điểm đo |
+| Cấu hình giám sát nhiệt độ | Điểm đo, chu kỳ, ngưỡng và người nhận cảnh báo | Đơn vị đo, phạm vi áp dụng, phiên bản cấu hình |
+| Cấu hình giám sát TBA phân phối | Thông số, thiết bị, ngưỡng, cảnh báo | Chuẩn hóa thông số theo loại thiết bị và TBA |
+| Cấu hình giám sát ắc quy | Thiết bị, nhóm thông số, ngưỡng | Cấu trúc pin/chuỗi, đơn vị và chất lượng dữ liệu |
+
+**Nhận định BA:** dữ liệu nền phải được chuẩn hóa và liên kết nhất quán. Cần phân biệt thiết bị điện, thiết bị thu thập, điểm đo và thông số đo; không nên coi đây là cùng một đối tượng dữ liệu.
+
+Các câu hỏi cần xác nhận:
+- Hệ thống nào là nguồn chính thức cho từng danh mục?
+- Mã TBA, thiết bị và điểm đo được quản lý theo quy tắc nào?
+- Khi thay đổi đơn vị quản lý hoặc thay thế thiết bị, lịch sử được liên kết ra sao?
+- Cấu hình được áp dụng theo cấp toàn hệ thống, đơn vị, TBA, loại thiết bị hay điểm đo?
+- Quy tắc ưu tiên giữa cấu hình cấp cha và cấp chi tiết là gì?
+- Ai được tạo, sửa, phê duyệt và kích hoạt cấu hình?
+
+### 18.3. Phân tích Phần II – Thu thập dữ liệu, giám sát và cảnh báo
+
+Đây là nhóm nghiệp vụ vận hành cốt lõi. Có thể phân rã thành các hoạt động sau:
+
+1. **Tiếp nhận dữ liệu:** nhận dữ liệu từ thiết bị, gateway hoặc hệ thống nguồn.
+2. **Kiểm tra dữ liệu:** kiểm tra cấu trúc, nguồn gửi, timestamp, tính đầy đủ và chất lượng.
+3. **Chuẩn hóa và lưu trữ:** quy đổi/mapping theo danh mục và lưu dữ liệu theo thiết kế.
+4. **Đánh giá trạng thái:** đối chiếu dữ liệu với cấu hình và quy tắc nghiệp vụ đã được phê duyệt.
+5. **Hiển thị:** cập nhật dashboard, danh sách, biểu đồ, sơ đồ hoặc màn hình chi tiết.
+6. **Phát sinh cảnh báo:** tạo bản ghi khi điều kiện cảnh báo được thỏa mãn.
+7. **Gửi thông báo:** chuyển thông tin đến người nhận theo cấu hình.
+8. **Lưu lịch sử và báo cáo:** hỗ trợ tra cứu, đối soát và khai thác dữ liệu.
+
+| Nhóm nghiệp vụ | Nội dung BA cần xác định |
+|---|---|
+| Thu thập nhiệt độ TBA 110 kV | Nguồn dữ liệu, điểm đo, chu kỳ, timestamp, chất lượng và trạng thái kết nối |
+| Thu thập dữ liệu ắc quy | Cấu trúc pin/chuỗi, nhóm thông số, đơn vị, dữ liệu thiếu hoặc bất thường |
+| Thu thập dữ liệu TBA phân phối | Loại TBA/thiết bị, danh mục thông số và nguồn dữ liệu |
+| Theo dõi dữ liệu SCADA/OCC | Phạm vi tín hiệu, nguồn chịu trách nhiệm và quy tắc đồng bộ |
+| Kiểm tra tín hiệu/end-to-end | Giá trị tham chiếu, sai lệch chấp nhận và cách ghi nhận kết quả |
+| Giám sát trực tuyến | Bộ lọc, cách hiển thị, phạm vi dữ liệu theo quyền và độ mới dữ liệu |
+| Cảnh báo/thông báo | Điều kiện phát sinh, mức độ, người nhận, kênh gửi và lịch sử |
+
+**Cần phân biệt rõ các tình huống dữ liệu:**
+- Không có dữ liệu mới.
+- Thiết bị hoặc kênh truyền mất kết nối.
+- Dữ liệu đến muộn hoặc trùng lặp.
+- Dữ liệu sai định dạng/không hợp lệ.
+- Dữ liệu hợp lệ nhưng vượt ngưỡng nghiệp vụ.
+
+Không nên gộp các tình huống này thành một trạng thái “lỗi” duy nhất vì nguyên nhân và cách xử lý có thể khác nhau.
+
+### 18.4. Phân tích Phần III – Khai thác dữ liệu và nghiệp vụ sau vận hành
+
+| Nhóm | Nội dung | Câu hỏi BA trọng tâm |
+|---|---|---|
+| Tra cứu lịch sử | Lịch sử cảnh báo, sự kiện và dữ liệu giám sát | Bộ lọc, phân quyền, thời gian lưu và cách xuất dữ liệu |
+| Báo cáo | Báo cáo thống kê theo thiết bị/TBA/đơn vị/thời gian | Công thức, chỉ tiêu, kỳ chốt số liệu và mẫu báo cáo |
+| Nhật ký | Nhật ký hoạt động, đồng bộ và thao tác | Sự kiện nào phải lưu, ai được xem và thời hạn lưu |
+| API/tích hợp | Chia sẻ dữ liệu giám sát, cảnh báo, lịch sử và báo cáo | Hệ thống nhận, chiều trao đổi, xác thực và giới hạn truy cập |
+| Mobile App | Nhận thông báo và tra cứu trên thiết bị di động | Phạm vi chức năng, quyền và tính nhất quán với Web |
+| Điều khiển TBA phân phối | Nghiệp vụ điều khiển theo phạm vi được duyệt | Ủy quyền, phê duyệt, kiểm soát, phản hồi và lưu vết |
+
+Tài liệu xác định nghiệp vụ điều khiển thiết bị tại TBA phân phối là nội dung được bổ sung. Phạm vi này cần được quản lý riêng, không suy rộng sang TBA 110 kV hoặc các điểm thuộc phạm vi SCADA/OCC nếu hồ sơ không quy định.
+
+### 18.5. Phân tích Phần IV – Luồng nghiệp vụ tổng thể
+
+Có thể nhóm các bước mô tả trong Phần IV thành chuỗi tổng quan:
+
+| Nhóm bước | Nội dung |
+|---|---|
+| B1 | Đăng nhập và kiểm tra quyền |
+| B2 | Đồng bộ, chuẩn hóa dữ liệu danh mục |
+| B3 | Cấu hình thiết bị/kênh thu thập |
+| B4 | Cấu hình giám sát và ngưỡng |
+| B5 | Thu thập dữ liệu định kỳ/theo yêu cầu |
+| B6 | Xác thực, tiếp nhận và xử lý bản tin |
+| B7 | Giám sát qua dashboard, danh sách, sơ đồ và bản đồ |
+| B8 | Xem chi tiết, phân tích và tra cứu |
+| B9 | Phát sinh cảnh báo, gửi thông báo và theo dõi xử lý |
+| B10 | Đối soát, báo cáo và khai thác liên thông |
+
+Chuỗi này là cách nhóm để hỗ trợ BA đọc và mô hình hóa; khi xây BPMN chính thức cần giữ đúng tên bước, điều kiện rẽ nhánh và vai trò trong lưu đồ gốc.
+
+### 18.6. Nhóm tác nhân và trách nhiệm cần mô hình hóa
+
+| Nhóm tác nhân | Trách nhiệm nghiệp vụ cần làm rõ |
+|---|---|
+| Quản trị hệ thống | Quản lý tài khoản, vai trò, danh mục, cấu hình và đồng bộ |
+| Cán bộ quản lý kỹ thuật cấp PC | Theo dõi dữ liệu thuộc phạm vi đơn vị và thực hiện cấu hình được phân quyền |
+| Cán bộ Xí nghiệp Cao thế | Theo dõi dữ liệu TBA 110 kV, nhiệt độ và ắc quy |
+| Cán bộ đội quản lý lưới điện khu vực | Theo dõi TBA phân phối, thông số và cảnh báo |
+| Cán bộ vận hành được ủy quyền | Thực hiện nghiệp vụ thuộc phạm vi được giao |
+| Người phê duyệt | Phê duyệt/từ chối yêu cầu trong trường hợp quy trình yêu cầu |
+| Hệ thống | Đồng bộ, xử lý dữ liệu, đánh giá điều kiện, phát cảnh báo và ghi nhật ký |
+| Thiết bị/gateway/hệ thống nguồn | Cung cấp dữ liệu hoặc phản hồi trạng thái theo interface |
+
+BA cần tách **quyền chức năng** khỏi **phạm vi dữ liệu**. Ví dụ, quyền xem cảnh báo không đồng nghĩa người dùng được xem cảnh báo của mọi đơn vị. Cần lập ma trận vai trò × chức năng × phạm vi tổ chức/TBA × kênh Web/Mobile.
+
+### 18.7. Phân tích chuyên sâu các chủ đề nghiệp vụ
+
+#### A. Đồng bộ và quản lý dữ liệu nền
+
+- Xác định nguồn dữ liệu chủ cho tổ chức, nhân sự, TBA, thiết bị và danh mục liên quan.
+- Quy định xử lý tạo mới, cập nhật, ngừng hiệu lực, trùng mã và thiếu quan hệ tham chiếu.
+- Làm rõ đồng bộ toàn phần/đồng bộ thay đổi, lịch chạy, retry và đồng bộ bù.
+- Ghi nhận lịch sử đồng bộ, số bản ghi thành công/thất bại và nguyên nhân.
+
+#### B. Cấu hình giám sát
+
+- Phân biệt cấu hình kết nối, thiết bị, điểm đo, thông số, chu kỳ, ngưỡng và thông báo.
+- Làm rõ quyền sửa cấu hình và yêu cầu phê duyệt nếu có.
+- Lưu phiên bản, người thay đổi, thời điểm hiệu lực và lý do thay đổi.
+- Xác định cách xử lý khi cấu hình thiếu, sai đơn vị hoặc không tương thích thiết bị.
+- Làm rõ việc thay đổi cấu hình ảnh hưởng thế nào đến việc giải thích dữ liệu/cảnh báo lịch sử.
+
+#### C. Cảnh báo và thông báo
+
+Không đồng nhất các khái niệm:
+
+| Khái niệm | Định nghĩa làm việc cho BA |
+|---|---|
+| Điều kiện cảnh báo | Quy tắc xác định khi nào phát sinh bất thường |
+| Cảnh báo | Bản ghi/sự kiện nghiệp vụ do hệ thống tạo ra |
+| Thông báo | Thông tin được chuyển đến người dùng qua một kênh |
+| Tiếp nhận | Người dùng ghi nhận đã nhận/trông thấy cảnh báo |
+| Xử lý | Hoạt động nghiệp vụ được thực hiện để kiểm tra/khắc phục |
+| Đóng cảnh báo | Kết thúc vòng đời cảnh báo theo quy tắc được thống nhất |
+
+Cần xác nhận trạng thái, vai trò được phép chuyển trạng thái, lý do bắt buộc, cơ chế nhắc lại/gộp cảnh báo và cách liên kết cảnh báo với sự cố. Việc đã gửi hoặc đã nhận thông báo không chứng minh bất thường đã được khắc phục.
+
+#### D. Điều khiển thiết bị tại TBA phân phối
+
+Đây là nghiệp vụ cần phân tích và kiểm soát riêng. BA cần làm rõ:
+- Danh mục thiết bị/điểm điều khiển được phê duyệt thuộc phạm vi.
+- Vai trò được khởi tạo, phê duyệt, theo dõi và tra cứu.
+- Điều kiện cho phép/từ chối theo quy trình vận hành do đơn vị có thẩm quyền ban hành.
+- Trạng thái yêu cầu, kết quả gửi, phản hồi và trạng thái thực tế được xác nhận.
+- Cách xử lý timeout, mất kết nối, phản hồi không rõ ràng hoặc trạng thái không khớp.
+- Yêu cầu lưu vết đầy đủ người thực hiện, người phê duyệt, thời điểm, nội dung và kết quả.
+
+Ở mức mô hình yêu cầu, cần phân biệt: **yêu cầu được tạo → chờ/đã phê duyệt hoặc từ chối → đang xử lý → có kết quả phản hồi → trạng thái thực tế được xác nhận**. Đây là khung phân tích đề xuất; trạng thái và quy tắc chính thức phải theo hồ sơ thiết kế/quy trình được duyệt và xác nhận bởi chuyên gia vận hành. BA không tự đặt logic thao tác thiết bị.
+
+### 18.8. Danh sách vấn đề cần xác nhận
+
+| STT | Chủ đề | Câu hỏi cần xác nhận | Mức độ |
+|---:|---|---|---|
+| 1 | Nguồn dữ liệu | Hệ thống nào là nguồn chuẩn cho từng danh mục? | Cao |
+| 2 | Phân quyền | Phạm vi quyền theo vai trò, đơn vị, TBA hay kết hợp? | Cao |
+| 3 | Đồng bộ | Xử lý lỗi, trùng, thiếu và dữ liệu đến muộn như thế nào? | Cao |
+| 4 | Ngưỡng | Quy tắc kế thừa/ưu tiên cấu hình giữa các cấp là gì? | Cao |
+| 5 | Chất lượng dữ liệu | Định nghĩa dữ liệu hợp lệ, cũ, thiếu và bất thường? | Cao |
+| 6 | Cảnh báo | Cảnh báo, thông báo và sự cố có quan hệ thế nào? | Cao |
+| 7 | Vòng đời cảnh báo | Ai tiếp nhận, phân công, xử lý và đóng? | Cao |
+| 8 | Báo cáo | Công thức, chỉ tiêu, mẫu và kỳ chốt số liệu? | Trung bình |
+| 9 | API | Hệ thống nhận, chiều trao đổi và quyền truy cập? | Cao |
+| 10 | Mobile | Chức năng nào có trên App và khác Web ở điểm nào? | Trung bình |
+| 11 | Điều khiển | Trạng thái, phê duyệt, phản hồi và xử lý ngoại lệ đã được đặc tả đầy đủ chưa? | Rất cao |
+| 12 | Nghiệm thu | Mỗi yêu cầu có tiêu chí và dữ liệu kiểm thử tương ứng chưa? | Cao |
+
+### 18.9. Các điểm cần đối chiếu giữa các phụ lục
+
+1. Đối chiếu tên và mã Use Case được dẫn trong Phụ lục II với danh sách Phụ lục IV; không tự suy luận mã bị thiếu hoặc mã trùng.
+2. Đối chiếu tên vai trò giữa Phụ lục II, ma trận phân quyền và các Use Case để xác định vai trò độc lập hay tên gọi khác nhau.
+3. Đối chiếu phạm vi thiết bị/TBA giữa Phụ lục II, Phụ lục III và Phụ lục IV, đặc biệt với nghiệp vụ điều khiển.
+4. Đối chiếu trường dữ liệu, trạng thái, ngưỡng và công thức báo cáo với Phụ lục V, VII và IX.
+5. Đối chiếu tiêu chí nghiệm thu và bằng chứng kiểm thử với Phụ lục X.
+6. Xác nhận phiên bản Phụ lục II đang dùng là phiên bản baseline, bao gồm các nội dung được bổ sung/loại bỏ trong các lần hiệu chỉnh.
+
+### 18.10. Sản phẩm BA nên xây dựng từ Phụ lục II
+
+| STT | Sản phẩm | Nội dung chính |
+|---:|---|---|
+| 1 | Business Process Inventory | Danh sách nhóm quy trình, mục tiêu, đầu vào/đầu ra |
+| 2 | BPMN/Activity Diagram | Luồng tổng thể, vai trò, điểm quyết định và ngoại lệ |
+| 3 | Actor & Permission Matrix | Vai trò, quyền chức năng và phạm vi dữ liệu |
+| 4 | Functional Requirement List | Yêu cầu chức năng được chuẩn hóa và đánh mã |
+| 5 | Use Case Specification | Tiền điều kiện, kích hoạt, luồng chính, luồng thay thế, hậu điều kiện |
+| 6 | Business Rules Catalog | Quy tắc đồng bộ, cấu hình, cảnh báo, phân quyền và điều khiển |
+| 7 | Data Dictionary | Định nghĩa trường, kiểu dữ liệu, đơn vị, nguồn và quy tắc |
+| 8 | Integration Mapping | Hệ thống nguồn/đích, mapping và chiều trao đổi |
+| 9 | Alert Lifecycle | Trạng thái, vai trò và quy tắc xử lý cảnh báo |
+| 10 | Control Request Lifecycle | Trạng thái yêu cầu, phê duyệt, phản hồi và lưu vết |
+| 11 | RTM | Truy vết yêu cầu – Use Case – chức năng – kiểm thử – nghiệm thu |
+| 12 | UAT Scenarios | Kịch bản theo vai trò, dữ liệu, luồng chính và ngoại lệ |
+
+### 18.11. Thứ tự ưu tiên nghiên cứu
+
+1. **Nắm nghiệp vụ:** đọc Phần I, II và IV; lập process inventory và sơ đồ tổng quan.
+2. **Nắm yêu cầu chức năng:** phân tích từng nhóm nghiệp vụ, actor, đầu vào/đầu ra, luồng thay thế và ngoại lệ.
+3. **Nắm dữ liệu/tích hợp:** đối chiếu danh mục, điểm đo, nguồn dữ liệu và interface.
+4. **Nắm kiểm soát:** phân quyền, cảnh báo, nhật ký và điều khiển.
+5. **Truy vết/nghiệm thu:** đối chiếu Phụ lục III, IV và X để bảo đảm yêu cầu có thể kiểm thử.
+
+### 18.12. Kết luận BA từ Phụ lục II
+
+Phụ lục II cho thấy hệ thống có phạm vi rộng hơn việc thu thập và hiển thị dữ liệu. Các nhóm nghiệp vụ bao gồm quản trị nền tảng, đồng bộ danh mục, cấu hình giám sát, thu thập dữ liệu, giám sát trực tuyến, cảnh báo, báo cáo, tích hợp, Mobile và điều khiển thiết bị trong phạm vi được duyệt.
+
+Ba lớp BA cần nắm xuyên suốt:
+
+- **Đầu vào:** người dùng, danh mục, thiết bị/điểm đo, nguồn dữ liệu và cấu hình.
+- **Xử lý:** đồng bộ, kiểm tra chất lượng, đánh giá điều kiện, phân quyền và quản lý trạng thái.
+- **Đầu ra:** màn hình, cảnh báo/thông báo, báo cáo, API, lịch sử và bằng chứng kiểm soát.
+
+Các câu hỏi và sản phẩm nêu trên là đề xuất phân tích để xác nhận với chủ đầu tư/đơn vị nghiệp vụ; không mặc nhiên là yêu cầu đã được phê duyệt.
+
+## 19. Nhật ký cập nhật
+
+| Phiên bản | Nội dung |
+|---|---|
+| 1.0 | Tổng hợp thông tin dự án và phân tích định hướng BA từ thuyết minh BCKTKT và nội dung trao đổi |
+| 1.1 | Bổ sung phân tích Phụ lục I: nhóm quy trình, điểm cần làm rõ và sản phẩm BA đề xuất |
+| 1.2 | Bổ sung phân tích Phụ lục II: cấu trúc yêu cầu người dùng, nhóm nghiệp vụ, tác nhân, vấn đề cần xác nhận và sản phẩm BA |
