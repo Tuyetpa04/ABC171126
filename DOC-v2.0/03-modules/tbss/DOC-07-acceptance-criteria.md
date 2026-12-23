@@ -1,8 +1,8 @@
 # DOC-07 — Tiêu chí Nghiệm thu Phân hệ Quản lý Thông báo Sai sót (TBSS)
 
-| Phiên bản | Ngày | Tác giả | Trạng thái |
-|---|---|---|---|
-| 2.2 | 2026-12-23 | BA | Draft |
+| **Phiên bản** | **Ngày**   | **Tác giả** | **Trạng thái** |
+| ------------- | ---------- | ----------- | -------------- |
+| 0.1           | 2026-12-22 | BA          | Draft          |
 
 > **Phân hệ:** `TBSS` — Quản lý Thông báo Hóa đơn Sai sót (Mẫu 04/SS-HĐĐT)  
 > **Tài liệu đối chiếu:** FS-TBSS v0.2; DOC-04 Business Rules; DOC-05 Use Cases; DOC-06 SRS.
