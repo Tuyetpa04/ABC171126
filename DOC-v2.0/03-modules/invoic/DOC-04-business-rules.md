@@ -38,8 +38,10 @@
 
 ### 2.1. INVOIC-BR-001 — Khóa định danh hóa đơn
 
-* **Phát biểu quy tắc (Statement):** Mỗi hóa đơn được nhận diện bằng một khóa nghiệp vụ gồm bốn thành phần. INVOIC sử dụng khóa này để xác định đúng bản ghi khi xem, cập nhật dữ liệu hoặc quản lý tệp đính kèm.
-* **Điều kiện áp dụng (Condition):** Khi xác định hóa đơn cần thao tác hoặc cập nhật dữ liệu, thêm/xóa tệp đính kèm.
+* **Statement:** Mỗi hóa đơn được nhận diện bằng một khóa nghiệp vụ gồm bốn thành phần. INVOIC sử dụng khóa này để xác định đúng bản ghi khi xem, cập nhật dữ liệu hoặc quản lý tệp đính kèm.
+
+* **Condition:** Khi xác định hóa đơn cần thao tác hoặc cập nhật dữ liệu, thêm/xóa tệp đính kèm.
+
 * **Action:**
   1. Xác định hóa đơn theo tổ hợp:
      - **MST người bán** (`nbmst`).
@@ -48,13 +50,17 @@
      - **Số hóa đơn** (`shdon`), chuẩn hóa bằng cách loại bỏ các số 0 vô nghĩa ở đầu; ví dụ `00000125` thành `125`.
   2. Trước khi cập nhật thông tin hoặc thêm/xóa tệp đính kèm, xác định bản ghi theo đầy đủ bốn thành phần.
   3. Gắn dữ liệu nghiệp vụ và tệp đính kèm vào đúng bản ghi đã xác định; thao tác cập nhật không làm thay đổi khóa định danh.
-* **Xử lý ngoại lệ (Exception Handling):** Nếu thiếu thành phần bắt buộc, không thực hiện thao tác cần định danh và thông báo dữ liệu không đủ để xác định hóa đơn.
+
+* **Exception:** Nếu thiếu thành phần bắt buộc, không thực hiện thao tác cần định danh và thông báo dữ liệu không đủ để xác định hóa đơn.
 
 * **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
+
 ### 2.2. INVOIC-BR-002 — Phân luồng hóa đơn theo `type`
 
-* **Phát biểu quy tắc (Statement):** INVOIC sử dụng trường `type` do SYNC cung cấp để phân biệt bốn luồng hóa đơn: `purchase`, `purchase_sco`, `sold`, `sold_sco`.
-* **Điều kiện áp dụng (Condition):** Khi hiển thị, lọc hoặc xử lý nghiệp vụ theo chiều và loại hóa đơn.
+* **Statement:** INVOIC sử dụng trường `type` do SYNC cung cấp để phân biệt bốn luồng hóa đơn: `purchase`, `purchase_sco`, `sold`, `sold_sco`.
+
+* **Condition:** Khi hiển thị, lọc hoặc xử lý nghiệp vụ theo chiều và loại hóa đơn.
+
 * **Action:**
   1. Đọc giá trị `type` của hóa đơn từ dữ liệu do SYNC cung cấp.
   2. Ánh xạ các giá trị:
@@ -64,25 +70,33 @@
      - `sold_sco`: hóa đơn bán ra máy tính tiền.
   3. Sử dụng giá trị này nhất quán trong danh sách, bộ lọc và các thao tác thuộc INVOIC.
   4. Không tự suy luận loại hóa đơn máy tính tiền từ ký hiệu hóa đơn hoặc trường `ttxly`; việc nhận diện và gán `type` thuộc trách nhiệm SYNC.
-* **Xử lý ngoại lệ (Exception Handling):** Nếu `type` không có hoặc không thuộc các giá trị được hỗ trợ, không tự gán loại thay thế; xử lý theo cơ chế dữ liệu không hợp lệ và không phân loại nhầm hóa đơn.
+
+* **Exception:** Nếu `type` không có hoặc không thuộc các giá trị được hỗ trợ, không tự gán loại thay thế; xử lý theo cơ chế dữ liệu không hợp lệ và không phân loại nhầm hóa đơn.
 
 * **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
+
 ### 2.3. INVOIC-BR-003 — Phạm vi dữ liệu theo quyền tài khoản thuế
 
-* **Phát biểu quy tắc (Statement):** Người dùng chỉ được xem và thao tác trên hóa đơn thuộc các tài khoản thuế mà người dùng được quyền quản lý.
-* **Điều kiện áp dụng (Condition):** Khi truy cập danh sách, chi tiết hoặc thực hiện chức năng trên hóa đơn.
+* **Statement:** Người dùng chỉ được xem và thao tác trên hóa đơn thuộc các tài khoản thuế mà người dùng được quyền quản lý.
+
+* **Condition:** Khi truy cập danh sách, chi tiết hoặc thực hiện chức năng trên hóa đơn.
+
 * **Action:**
   1. Xác định tài khoản thuế mà người dùng hiện tại được quyền quản lý.
   2. Chỉ truy vấn và hiển thị hóa đơn thuộc phạm vi tài khoản thuế đó.
   3. Với nhân viên, chỉ sử dụng danh sách tài khoản thuế được Admin phân quyền cho nhân viên.
   4. Áp dụng cùng phạm vi quyền khi truy cập chi tiết và thực hiện các thao tác nghiệp vụ trên hóa đơn; không chỉ giới hạn ở màn hình danh sách.
-* **Xử lý ngoại lệ (Exception Handling):** Nếu người dùng truy cập hóa đơn ngoài phạm vi được phân quyền, từ chối truy cập/thao tác.
+
+* **Exception:** Nếu người dùng truy cập hóa đơn ngoài phạm vi được phân quyền, từ chối truy cập/thao tác.
 
 * **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.
+
 ### 2.4. INVOIC-BR-004 — Điều kiện lọc hợp lệ
 
-* **Phát biểu quy tắc (Statement):** INVOIC chỉ thực hiện truy vấn khi các điều kiện lọc có kiểm tra định dạng đều hợp lệ.
-* **Điều kiện áp dụng (Condition):** Khi người dùng nhập hoặc thay đổi điều kiện lọc danh sách hóa đơn.
+* **Statement:** INVOIC chỉ thực hiện truy vấn khi các điều kiện lọc có kiểm tra định dạng đều hợp lệ.
+
+* **Condition:** Khi người dùng nhập hoặc thay đổi điều kiện lọc danh sách hóa đơn.
+
 * **Action:**
   1. Kiểm tra khoảng ngày lập: ngày bắt đầu không được lớn hơn ngày kết thúc.
   2. Kiểm tra số hóa đơn: độ dài không vượt quá 8 ký tự.
@@ -91,13 +105,17 @@
   5. Với bộ lọc nhãn, hỗ trợ điều kiện đặc biệt **Chưa gán nhãn** để lấy hóa đơn chưa có nhãn.
   6. Với bộ lọc Kết quả kiểm tra, hóa đơn đã ẩn cảnh báo được tính là **Hợp lệ**.
   7. Sau khi bộ lọc hợp lệ được áp dụng, làm mới lựa chọn dòng và tổng tiền đã tính trước đó để tránh sử dụng dữ liệu lựa chọn cũ.
-* **Xử lý ngoại lệ (Exception Handling):** Nếu vi phạm một trong các điều kiện ngày, số hóa đơn hoặc MST, thông báo điều kiện không hợp lệ và không thực hiện truy vấn.
+
+* **Exception:** Nếu vi phạm một trong các điều kiện ngày, số hóa đơn hoặc MST, thông báo điều kiện không hợp lệ và không thực hiện truy vấn.
 
 * **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.
+
 ### 2.5. INVOIC-BR-005 — Đồng bộ bổ sung theo nhu cầu
 
-* **Phát biểu quy tắc (Statement):** Khi người dùng xem, in hoặc tải hóa đơn thiếu dữ liệu chi tiết hoặc XML cần thiết, INVOIC xác minh tình trạng thiếu và gửi yêu cầu bổ sung tới SYNC. INVOIC không trực tiếp gọi CQT và không thực hiện quá trình đồng bộ.
-* **Điều kiện áp dụng (Condition):** Khi thao tác xem/in thiếu `detail_id` hoặc danh sách hàng hóa chi tiết; hoặc thao tác xem/tải XML nhưng chưa có XML.
+* **Statement:** Khi người dùng xem, in hoặc tải hóa đơn thiếu dữ liệu chi tiết hoặc XML cần thiết, INVOIC xác minh tình trạng thiếu và gửi yêu cầu bổ sung tới SYNC. INVOIC không trực tiếp gọi CQT và không thực hiện quá trình đồng bộ.
+
+* **Condition:** Khi thao tác xem/in thiếu `detail_id` hoặc danh sách hàng hóa chi tiết; hoặc thao tác xem/tải XML nhưng chưa có XML.
+
 * **Action:**
   1. Kiểm tra dữ liệu của hóa đơn để xác nhận đúng thành phần đang thiếu: `detail_id`, danh sách hàng hóa chi tiết hoặc XML.
   2. Với yêu cầu cần bổ sung dữ liệu từ CQT, kiểm tra trạng thái kết nối CQT dựa trên cảnh báo sớm do TAXACC cung cấp.
@@ -106,13 +124,17 @@
   5. Với xem hóa đơn hoặc in hóa đơn, chỉ mở bản thể hiện/tài liệu in khi SYNC báo hóa đơn được bổ sung thành công.
   6. Yêu cầu bổ sung chi tiết/XML theo nhu cầu không bị chặn bởi hạn mức hóa đơn của luồng đồng bộ thông thường.
   7. INVOIC không tự gọi CQT, không quản lý hàng đợi, retry, checkpoint hoặc cơ chế thực thi job của SYNC.
-* **Xử lý ngoại lệ (Exception Handling):** Nếu trạng thái kết nối không đáp ứng điều kiện hoặc SYNC tiếp nhận/thực hiện không thành công, không mở nội dung cần dữ liệu còn thiếu; thông báo trạng thái/lỗi theo kết quả nhận được.
+
+* **Exception:** Nếu trạng thái kết nối không đáp ứng điều kiện hoặc SYNC tiếp nhận/thực hiện không thành công, không mở nội dung cần dữ liệu còn thiếu; thông báo trạng thái/lỗi theo kết quả nhận được.
 
 * **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC.
+
 ### 2.6. INVOIC-BR-006 — Quy tắc xem và tải XML
 
-* **Phát biểu quy tắc (Statement):** XML hóa đơn được hiển thị ở chế độ chỉ đọc; INVOIC phân biệt thao tác xem XML và tải XML, đồng thời lựa chọn nguồn XML theo thứ tự ưu tiên được quy định.
-* **Điều kiện áp dụng (Condition):** Khi người dùng xem hoặc tải XML của hóa đơn.
+* **Statement:** XML hóa đơn được hiển thị ở chế độ chỉ đọc; INVOIC phân biệt thao tác xem XML và tải XML, đồng thời lựa chọn nguồn XML theo thứ tự ưu tiên được quy định.
+
+* **Condition:** Khi người dùng xem hoặc tải XML của hóa đơn.
+
 * **Action:**
   1. Nhận diện hóa đơn không mã gửi bảng tổng hợp theo điều kiện `!nky` và `hthdon = 2`.
   2. Với trường hợp này, chặn thao tác **Tải XML** ngay tại INVOIC, hiển thị thông báo không có XML riêng và không gửi yêu cầu sang SYNC.
@@ -120,13 +142,17 @@
   4. Nếu có nhiều nguồn XML, ưu tiên XML của CQT cho cả xem và tải.
   5. Nếu chưa có XML cần thiết, áp dụng BR-005 để yêu cầu SYNC bổ sung.
   6. Nếu SYNC trả trạng thái **Không có tệp** do CQT không có XML, hiển thị thông báo không có XML và không tự động gửi yêu cầu thử lại.
-* **Xử lý ngoại lệ (Exception Handling):** Không gửi yêu cầu SYNC đối với hóa đơn BTH thuộc trường hợp không có XML riêng; không cho phép sửa XML ở màn hình xem.
+
+* **Exception:** Không gửi yêu cầu SYNC đối với hóa đơn BTH thuộc trường hợp không có XML riêng; không cho phép sửa XML ở màn hình xem.
 
 * **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
+
 ### 2.7. INVOIC-BR-007 — Tải hóa đơn đơn lẻ và hàng loạt
 
-* **Phát biểu quy tắc (Statement):** Người dùng tải hóa đơn dưới dạng XML hoặc PDF. Mỗi lượt tải chỉ xử lý một loại tệp; tải hàng loạt tối đa 100 hóa đơn/lần.
-* **Điều kiện áp dụng (Condition):** Khi người dùng chọn một hoặc nhiều hóa đơn và yêu cầu tải XML hoặc PDF.
+* **Statement:** Người dùng tải hóa đơn dưới dạng XML hoặc PDF. Mỗi lượt tải chỉ xử lý một loại tệp; tải hàng loạt tối đa 100 hóa đơn/lần.
+
+* **Condition:** Khi người dùng chọn một hoặc nhiều hóa đơn và yêu cầu tải XML hoặc PDF.
+
 * **Action:**
   1. Xác định loại tệp được yêu cầu; một lượt chỉ chọn XML hoặc PDF, không trộn hai loại.
   2. Kiểm tra số lượng hóa đơn được chọn; tối đa 100 hóa đơn/lần.
@@ -136,13 +162,17 @@
   6. Với yêu cầu tải XML, bỏ qua hóa đơn BTH; các hóa đơn này không được tính là tải thành công và không gửi yêu cầu bổ sung XML cho trường hợp không có XML riêng.
   7. Đóng gói các tệp tải được vào ZIP đối với tải hàng loạt. Tên tệp hóa đơn theo cấu trúc: `MST_bán_MST_mua_Ký_hiệu_Số_HĐ`, kèm phần mở rộng tương ứng.
   8. Nếu có hóa đơn chưa tải được, tạo tệp `DanhSachHoaDonChuaTaiDuoc.txt` trong ZIP, liệt kê hóa đơn và lý do chưa tải được.
-* **Xử lý ngoại lệ (Exception Handling):** Nếu vượt quá 100 hóa đơn, từ chối lượt tải và yêu cầu người dùng giảm số lượng. Nếu không có tệp nào tải được, thông báo không có dữ liệu tải xuống; không tạo ZIP rỗng.
+
+* **Exception:** Nếu vượt quá 100 hóa đơn, từ chối lượt tải và yêu cầu người dùng giảm số lượng. Nếu không có tệp nào tải được, thông báo không có dữ liệu tải xuống; không tạo ZIP rỗng.
 
 * **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC.
+
 ### 2.8. INVOIC-BR-008 — In hóa đơn
 
-* **Phát biểu quy tắc (Statement):** INVOIC hỗ trợ in một hoặc nhiều hóa đơn; bản thể hiện được lựa chọn theo thứ tự nguồn tại BR-016.
-* **Điều kiện áp dụng (Condition):** Khi người dùng yêu cầu in một hóa đơn hoặc in hàng loạt.
+* **Statement:** INVOIC hỗ trợ in một hoặc nhiều hóa đơn; bản thể hiện được lựa chọn theo thứ tự nguồn tại BR-016.
+
+* **Condition:** Khi người dùng yêu cầu in một hóa đơn hoặc in hàng loạt.
+
 * **Action:**
   1. Kiểm tra số lượng hóa đơn; tối đa 100 hóa đơn/lần.
   2. Với một hóa đơn, mở tài liệu/bản thể hiện ở tab hoặc cửa sổ mới để người dùng sử dụng lệnh in của trình duyệt.
@@ -150,13 +180,17 @@
   4. Nếu thiếu dữ liệu chi tiết cần cho bản in, gửi yêu cầu bổ sung tới SYNC theo BR-005 trước khi mở tài liệu.
   5. Với in nhiều hóa đơn, xử lý từng hóa đơn và tổng hợp kết quả.
   6. Hóa đơn SYNC báo lỗi hoặc ở trạng thái **Chờ phiên** được bỏ qua; các hóa đơn còn đủ điều kiện tiếp tục xử lý.
-* **Xử lý ngoại lệ (Exception Handling):** Nếu vượt quá 100 hóa đơn, từ chối yêu cầu. Sau khi xử lý, thông báo tổng hợp danh sách hóa đơn không in được và nguyên nhân theo trạng thái nhận từ SYNC.
+
+* **Exception:** Nếu vượt quá 100 hóa đơn, từ chối yêu cầu. Sau khi xử lý, thông báo tổng hợp danh sách hóa đơn không in được và nguyên nhân theo trạng thái nhận từ SYNC.
 
 * **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC.
+
 ### 2.9. INVOIC-BR-009 — Quản lý ngày kê khai (`nkekhai`)
 
-* **Phát biểu quy tắc (Statement):** INVOIC cho phép gán, cập nhật và hủy ngày kê khai trên hóa đơn. Ngày kê khai được xác định qua một trong hai tiêu chí: Ngày cấp mã hoặc Ngày lập.
-* **Điều kiện áp dụng (Condition):** Người dùng chọn một hoặc nhiều hóa đơn và thực hiện gán/cập nhật hoặc hủy ngày kê khai.
+* **Statement:** INVOIC cho phép gán, cập nhật và hủy ngày kê khai trên hóa đơn. Ngày kê khai được xác định qua một trong hai tiêu chí: Ngày cấp mã hoặc Ngày lập.
+
+* **Condition:** Người dùng chọn một hoặc nhiều hóa đơn và thực hiện gán/cập nhật hoặc hủy ngày kê khai.
+
 * **Action:**
   1. Khi gán ngày kê khai, hiển thị hộp thoại cho phép chọn đúng một trong hai tiêu chí: **Ngày cấp mã** hoặc **Ngày lập**.
   2. Nếu hóa đơn không có mã CQT, không cho phép áp dụng tiêu chí **Ngày cấp mã** cho hóa đơn đó.
@@ -165,25 +199,33 @@
   5. Khi người dùng chọn hủy kê khai, yêu cầu xác nhận; sau khi xác nhận, xóa giá trị `nkekhai`.
   6. Việc gán hoặc hủy ngày kê khai không cập nhật hay thay đổi nội dung tờ khai 01/GTGT đã lưu.
   7. Hóa đơn có ngày kê khai rỗng không được đưa vào bảng kê/tờ khai lập mới theo ngày kê khai; hóa đơn vẫn được đưa vào khi lập theo ngày lập hóa đơn.
-* **Xử lý ngoại lệ (Exception Handling):** Nếu người dùng hủy xác nhận, giữ nguyên ngày kê khai hiện tại. Không áp dụng tiêu chí Ngày cấp mã cho hóa đơn không có mã CQT.
+
+* **Exception:** Nếu người dùng hủy xác nhận, giữ nguyên ngày kê khai hiện tại. Không áp dụng tiêu chí Ngày cấp mã cho hóa đơn không có mã CQT.
 
 * **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC.
+
 ### 2.10. INVOIC-BR-010 — Cảnh báo khi kê khai hóa đơn bị hủy hoặc thay thế
 
-* **Phát biểu quy tắc (Statement):** Trước khi gán ngày kê khai cho hóa đơn có trạng thái bị hủy hoặc bị thay thế, INVOIC phải cảnh báo rủi ro loại trừ chi phí và yêu cầu người dùng xác nhận.
-* **Điều kiện áp dụng (Condition):** Người dùng thực hiện gán ngày kê khai cho hóa đơn có trạng thái bị hủy hoặc bị thay thế.
+* **Statement:** Trước khi gán ngày kê khai cho hóa đơn có trạng thái bị hủy hoặc bị thay thế, INVOIC phải cảnh báo rủi ro loại trừ chi phí và yêu cầu người dùng xác nhận.
+
+* **Condition:** Người dùng thực hiện gán ngày kê khai cho hóa đơn có trạng thái bị hủy hoặc bị thay thế.
+
 * **Action:**
   1. Kiểm tra trạng thái nghiệp vụ của hóa đơn trước khi hoàn tất thao tác gán ngày kê khai.
   2. Nếu hóa đơn thuộc trường hợp bị hủy hoặc bị thay thế, hiển thị cảnh báo về rủi ro hóa đơn có thể bị loại trừ chi phí.
   3. Chờ người dùng đang thực hiện thao tác xác nhận.
   4. Chỉ tiếp tục gán ngày kê khai khi người dùng xác nhận.
-* **Xử lý ngoại lệ (Exception Handling):** Nếu người dùng không xác nhận, dừng thao tác và giữ nguyên ngày kê khai hiện tại.
+
+* **Exception:** Nếu người dùng không xác nhận, dừng thao tác và giữ nguyên ngày kê khai hiện tại.
 
 * **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC.
+
 ### 2.11. INVOIC-BR-011 — Tệp đính kèm chứng từ
 
-* **Phát biểu quy tắc (Statement):** INVOIC cho phép đính kèm hồ sơ chứng từ vào hóa đơn với định dạng, dung lượng và số lượng giới hạn; tệp được lưu trữ bảo mật và chỉ người có quyền mới được xem/tải.
-* **Điều kiện áp dụng (Condition):** Người dùng thêm, xem/tải hoặc xóa tệp chứng từ tại màn hình hóa đơn.
+* **Statement:** INVOIC cho phép đính kèm hồ sơ chứng từ vào hóa đơn với định dạng, dung lượng và số lượng giới hạn; tệp được lưu trữ bảo mật và chỉ người có quyền mới được xem/tải.
+
+* **Condition:** Người dùng thêm, xem/tải hoặc xóa tệp chứng từ tại màn hình hóa đơn.
+
 * **Action:**
   1. Chỉ chấp nhận các định dạng: PDF, PNG, JPG/JPEG, DOCX, XLSX.
   2. Giới hạn dung lượng tối đa **5 MB cho mỗi tệp**.
@@ -191,25 +233,33 @@
   4. Chặn tệp thực thi hoặc tệp mã lệnh; không tiếp nhận các tệp không thuộc định dạng được cho phép.
   5. Lưu trữ tệp theo cơ chế mã hóa; chỉ người dùng có quyền truy cập hợp lệ mới được xem hoặc tải tệp.
   6. Tệp chứng từ do người dùng đính kèm được quản lý riêng, không gộp với XML/PDF hóa đơn được nhận từ email.
-* **Xử lý ngoại lệ (Exception Handling):** Từ chối tệp sai định dạng, vượt 5 MB hoặc vượt tổng số 10 tệp; thông báo rõ nguyên nhân và không lưu tệp bị từ chối.
+
+* **Exception:** Từ chối tệp sai định dạng, vượt 5 MB hoặc vượt tổng số 10 tệp; thông báo rõ nguyên nhân và không lưu tệp bị từ chối.
 
 * **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.
+
 ### 2.12. INVOIC-BR-012 — Ghi chú nội bộ
 
-* **Phát biểu quy tắc (Statement):** Mỗi hóa đơn có tối đa một ghi chú nội bộ do người dùng quản lý, với độ dài không quá 500 ký tự.
-* **Điều kiện áp dụng (Condition):** Người dùng thêm, sửa hoặc xóa ghi chú tại hóa đơn.
+* **Statement:** Mỗi hóa đơn có tối đa một ghi chú nội bộ do người dùng quản lý, với độ dài không quá 500 ký tự.
+
+* **Condition:** Người dùng thêm, sửa hoặc xóa ghi chú tại hóa đơn.
+
 * **Action:**
   1. Cho phép nhập một nội dung ghi chú cho mỗi hóa đơn.
   2. Giới hạn nội dung ghi chú tối đa 500 ký tự.
   3. Khi sửa, lưu nội dung mới thay thế ghi chú hiện tại.
   4. Khi người dùng xóa toàn bộ nội dung và lưu, hệ thống gỡ ghi chú khỏi hóa đơn.
-* **Xử lý ngoại lệ (Exception Handling):** Không lưu nội dung vượt quá 500 ký tự; thông báo giới hạn cho người dùng.
+
+* **Exception:** Không lưu nội dung vượt quá 500 ký tự; thông báo giới hạn cho người dùng.
 
 * **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.
+
 ### 2.13. INVOIC-BR-013 — Quản lý và gán nhãn
 
-* **Phát biểu quy tắc (Statement):** Danh mục nhãn được quản lý dùng chung trong phạm vi tài khoản; một hóa đơn có thể được gán nhiều nhãn.
-* **Điều kiện áp dụng (Condition):** Người dùng tạo nhãn hoặc gán/gỡ nhãn trên một hay nhiều hóa đơn.
+* **Statement:** Danh mục nhãn được quản lý dùng chung trong phạm vi tài khoản; một hóa đơn có thể được gán nhiều nhãn.
+
+* **Condition:** Người dùng tạo nhãn hoặc gán/gỡ nhãn trên một hay nhiều hóa đơn.
+
 * **Action:**
   1. Mỗi tài khoản có danh mục nhãn dùng chung cho các hóa đơn thuộc tài khoản đó.
   2. Cho phép một hóa đơn được gán nhiều nhãn.
@@ -217,38 +267,50 @@
   4. Tên nhãn là bắt buộc, không trùng trong cùng tài khoản và tối đa 50 ký tự; nhãn mới có màu mặc định.
   5. Khi gán nhãn hàng loạt, giữ nguyên các nhãn đã có trên từng hóa đơn và chỉ bổ sung các nhãn mới được chọn.
   6. Hỗ trợ lọc hóa đơn theo một hoặc nhiều nhãn; hỗ trợ điều kiện **Chưa gán nhãn** theo BR-004.
-* **Xử lý ngoại lệ (Exception Handling):** Không tạo nhãn nếu tên bị bỏ trống, vượt 50 ký tự hoặc trùng tên trong cùng tài khoản; thông báo lỗi để người dùng điều chỉnh.
+
+* **Exception:** Không tạo nhãn nếu tên bị bỏ trống, vượt 50 ký tự hoặc trùng tên trong cùng tài khoản; thông báo lỗi để người dùng điều chỉnh.
 
 * **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.
+
 ### 2.14. INVOIC-BR-014 — Xóa và đổi tên nhãn
 
-* **Phát biểu quy tắc (Statement):** Việc xóa hoặc đổi tên nhãn phải bảo đảm nhất quán giữa danh mục nhãn và các hóa đơn đang liên kết.
-* **Điều kiện áp dụng (Condition):** Người dùng thực hiện xóa hoặc đổi tên một nhãn trong danh mục.
+* **Statement:** Việc xóa hoặc đổi tên nhãn phải bảo đảm nhất quán giữa danh mục nhãn và các hóa đơn đang liên kết.
+
+* **Condition:** Người dùng thực hiện xóa hoặc đổi tên một nhãn trong danh mục.
+
 * **Action:**
   1. Khi nhãn đang được gán cho hóa đơn, hiển thị cảnh báo và yêu cầu người dùng xác nhận trước khi xóa.
   2. Sau khi xác nhận xóa, gỡ liên kết của nhãn khỏi toàn bộ hóa đơn đang sử dụng nhãn đó và xóa nhãn khỏi danh mục.
   3. Không thay đổi dữ liệu gốc của hóa đơn khi xóa nhãn.
   4. Khi đổi tên nhãn, cập nhật tên mới trên danh mục; các hóa đơn đang gắn nhãn hiển thị tên mới theo cùng nhãn.
-* **Xử lý ngoại lệ (Exception Handling):** Nếu người dùng không xác nhận xóa, giữ nguyên nhãn và các liên kết hiện có.
+
+* **Exception:** Nếu người dùng không xác nhận xóa, giữ nguyên nhãn và các liên kết hiện có.
 
 * **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.
+
 ### 2.15. INVOIC-BR-015 — Quản lý PDF nhà cung cấp
 
-* **Phát biểu quy tắc (Statement):** Người dùng có thể tải lên nhiều phiên bản PDF nhà cung cấp cho cùng một hóa đơn; phiên bản mới nhất được ưu tiên sử dụng khi hiển thị.
-* **Điều kiện áp dụng (Condition):** Người dùng tải lên hoặc xóa PDF nhà cung cấp tại màn hình hóa đơn.
+* **Statement:** Người dùng có thể tải lên nhiều phiên bản PDF nhà cung cấp cho cùng một hóa đơn; phiên bản mới nhất được ưu tiên sử dụng khi hiển thị.
+
+* **Condition:** Người dùng tải lên hoặc xóa PDF nhà cung cấp tại màn hình hóa đơn.
+
 * **Action:**
   1. Mỗi lần tải lên chỉ nhận một tệp PDF, dung lượng tối đa 5 MB.
   2. Mỗi lần tải lên được lưu thành một phiên bản riêng; bản tải lên mới nhất là bản được ưu tiên hiển thị theo BR-016.
   3. PDF nhà cung cấp được tính vào giới hạn tối đa 10 tệp/hóa đơn theo BR-011.
   4. Khi xóa bản mới nhất, sử dụng bản tải lên trước đó làm bản PDF nhà cung cấp hiện hành nếu còn tồn tại.
   5. SYNC không tự lấy, thay thế hoặc ghi đè PDF nhà cung cấp do người dùng tải lên.
-* **Xử lý ngoại lệ (Exception Handling):** Từ chối tải lên nếu tệp không phải PDF, vượt 5 MB hoặc tổng số tệp đã đạt 10; thông báo nguyên nhân.
+
+* **Exception:** Từ chối tải lên nếu tệp không phải PDF, vượt 5 MB hoặc tổng số tệp đã đạt 10; thông báo nguyên nhân.
 
 * **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.
+
 ### 2.16. INVOIC-BR-016 — Ưu tiên nguồn bản hiển thị hóa đơn
 
-* **Phát biểu quy tắc (Statement):** Khi hiển thị hoặc in hóa đơn, INVOIC chọn nguồn PDF đầu tiên khả dụng theo thứ tự ưu tiên. Nếu không có PDF phù hợp, hiển thị HTML hóa đơn và không tự sinh PDF.
-* **Điều kiện áp dụng (Condition):** Khi người dùng xem hoặc in bản thể hiện hóa đơn.
+* **Statement:** Khi hiển thị hoặc in hóa đơn, INVOIC chọn nguồn PDF đầu tiên khả dụng theo thứ tự ưu tiên. Nếu không có PDF phù hợp, hiển thị HTML hóa đơn và không tự sinh PDF.
+
+* **Condition:** Khi người dùng xem hoặc in bản thể hiện hóa đơn.
+
 * **Action:**
   1. Kiểm tra lần lượt các nguồn theo thứ tự:
      - **Ưu tiên 1:** PDF nhà cung cấp do người dùng tải lên, lấy bản mới nhất.
@@ -260,13 +322,17 @@
   3. Khi một nguồn có PDF hợp lệ, sử dụng nguồn đó và không tiếp tục tìm nguồn có mức ưu tiên thấp hơn.
   4. Nếu không có PDF từ các nguồn trên, hiển thị HTML hóa đơn; không tạo PDF thay thế.
   5. Việc tự tra cứu PDF thuộc INVOIC, không thuộc trách nhiệm của SYNC.
-* **Xử lý ngoại lệ (Exception Handling):** Nếu không đáp ứng điều kiện tự tra cứu hoặc tra cứu không có PDF, chuyển sang hiển thị HTML; không tự sinh PDF.
+
+* **Exception:** Nếu không đáp ứng điều kiện tự tra cứu hoặc tra cứu không có PDF, chuyển sang hiển thị HTML; không tự sinh PDF.
 
 * **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC.
+
 ### 2.17. INVOIC-BR-017 — Ẩn/hiện cảnh báo (`hide_status`)
 
-* **Phát biểu quy tắc (Statement):** INVOIC quản lý trạng thái ẩn/hiện cảnh báo thông qua `hide_status`; kết quả kiểm tra và dữ liệu vi phạm do RISK tạo. Thao tác ẩn/hiện không thay đổi dữ liệu đánh giá gốc.
-* **Điều kiện áp dụng (Condition):** Người dùng có quyền thực hiện thao tác ẩn cảnh báo đang hiển thị hoặc hiện lại cảnh báo đã ẩn.
+* **Statement:** INVOIC quản lý trạng thái ẩn/hiện cảnh báo thông qua `hide_status`; kết quả kiểm tra và dữ liệu vi phạm do RISK tạo. Thao tác ẩn/hiện không thay đổi dữ liệu đánh giá gốc.
+
+* **Condition:** Người dùng có quyền thực hiện thao tác ẩn cảnh báo đang hiển thị hoặc hiện lại cảnh báo đã ẩn.
+
 * **Action:**
   1. **Ẩn cảnh báo:**
      - Chỉ cho phép ẩn hóa đơn đang có kết quả **Cảnh báo** và chưa bị ẩn.
@@ -281,7 +347,8 @@
      - Bỏ cờ ẩn để hiển thị lại theo kết quả đánh giá hiện có của RISK: **Cảnh báo** hoặc **Hợp lệ**.
      - Nếu thao tác đánh giá lại gặp lỗi, sử dụng kết quả kiểm tra gần nhất; không tự chuyển kết quả thành **Hợp lệ**.
   5. **Bảo toàn khi đồng bộ:** `hide_status` do INVOIC quản lý và phải được giữ nguyên khi SYNC cập nhật dữ liệu hóa đơn; SYNC không ghi trường này.
-* **Xử lý ngoại lệ (Exception Handling):** Từ chối thao tác nếu người dùng không có quyền hoặc hóa đơn không ở trạng thái phù hợp; giữ nguyên `hide_status` và kết quả đánh giá.
+
+* **Exception:** Từ chối thao tác nếu người dùng không có quyền hoặc hóa đơn không ở trạng thái phù hợp; giữ nguyên `hide_status` và kết quả đánh giá.
 
 ---
 
