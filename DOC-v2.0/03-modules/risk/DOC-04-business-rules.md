@@ -31,8 +31,18 @@
 * **Action / Algorithm**:
   1. Lấy MST người bán từ hóa đơn: `sellerMST = invoice.header.nbmst`.
   2. Tra cứu thông tin người nộp thuế theo MST trong nguồn dữ liệu tình trạng MST.
-  3. Xác định mã tình trạng NNT và nội dung tương ứng theo bảng tại mục 4.2.
-  4. Trả thông tin tình trạng để hiển thị; màu sắc hiển thị áp dụng theo bảng tại mục 4.2.
+  3. Xác định nội dung tình trạng và màu sắc hiển thị theo mã tình trạng NNT:
+     - `00` – Đang hoạt động (đã được cấp GCN đăng ký thuế): màu xanh.
+     - `01` – Ngừng hoạt động và đã đóng MST: màu đỏ.
+     - `02` – Đã chuyển cơ quan thuế quản lý: màu vàng.
+     - `03` – Ngừng hoạt động nhưng chưa hoàn thành thủ tục đóng MST: màu đỏ.
+     - `04` – Đang hoạt động (đã có thông báo MST): màu vàng.
+     - `05` – Tạm ngừng kinh doanh: màu cam.
+     - `06` – Không hoạt động tại địa chỉ đã đăng ký: màu đỏ.
+     - `07` – Đang làm thủ tục phá sản: màu đỏ.
+     - `09` – Đang xác minh tình trạng hoạt động tại địa chỉ đã đăng ký: màu vàng.
+     - `10` – Đang chờ cập nhật thông tin số định danh cá nhân: màu vàng.
+  4. Hiển thị nội dung tình trạng và màu sắc tương ứng; không hiển thị mã tình trạng.
   5. Khi tình trạng MST thay đổi, cập nhật nội dung và màu sắc hiển thị tương ứng.
   6. Không ghi nhận vi phạm, không tạo cảnh báo rủi ro và không làm thay đổi kết quả kiểm tra rủi ro tổng thể chỉ do tình trạng MST thay đổi.
 * **Schema / Fields**: `taxcodeinfos.{mst, name, status_code, status_name}`.
