@@ -52,7 +52,6 @@
   - **EX-02:** Không có tài khoản trong phạm vi → hiển thị danh sách rỗng.
   - **EX-03:** Không lấy được thông tin đồng bộ gần đây từ SYNC → vẫn hiển thị danh sách tài khoản; phần thông tin đồng bộ để trống hoặc hiển thị trạng thái không lấy được dữ liệu, không chặn việc xem danh sách.
 * **Hậu điều kiện**: Danh sách tài khoản được hiển thị theo phạm vi phân quyền, trạng thái ẩn/hiện và thứ tự đã lưu; không có dữ liệu tài khoản bị thay đổi.
-* **Quy tắc nghiệp vụ**: TAXACC-BR-004, BR-005.
 
 ---
 
@@ -88,7 +87,6 @@
   - **EX-06:** Lưu thành công nhưng đăng nhập CQT thất bại → giữ tài khoản và cấu hình đã lưu, cập nhật trạng thái chưa kết nối, hiển thị lỗi và cho phép người dùng đăng nhập lại.
   - **EX-07:** Lưu thành công nhưng thông báo thay đổi cấu hình sang SYNC thất bại → không hoàn tác cấu hình đã lưu; ghi nhận lỗi và thực hiện gửi lại theo cơ chế tích hợp.
 * **Hậu điều kiện**: Thông tin tài khoản và cấu hình 5 luồng được lưu nếu dữ liệu hợp lệ. Việc lưu tài khoản không đồng nghĩa với việc kết nối CQT thành công.
-* **Quy tắc nghiệp vụ**: TAXACC-BR-001, BR-002, BR-003, BR-007, BR-008, BR-009.
 
 ---
 
@@ -120,7 +118,6 @@
   - **EX-01:** Chưa đủ điều kiện thử lại hoặc đang trong thời gian chờ → thông báo điều kiện/thời điểm có thể thử lại; không gửi yêu cầu đến CQT.
   - **EX-02:** CQT từ chối đăng nhập hoặc không trả phiên hợp lệ → ghi nhận lỗi, cập nhật trạng thái liên quan và hiển thị thông báo phù hợp.
 * **Hậu điều kiện**: Nếu đăng nhập thành công, tài khoản có phiên CQT hợp lệ; nếu thất bại, thông tin lỗi được ghi nhận và tài khoản chưa được xác nhận là đã kết nối.
-* **Quy tắc nghiệp vụ**: TAXACC-BR-003, BR-004, BR-007, BR-008.
 
 #### 2.3.2. Ngắt kết nối tài khoản CQT (TAXACC-FR-004)
 
@@ -137,7 +134,6 @@
 * **Exception**:
   - **EX-01:** Không hủy được phiên CQT → hiển thị lỗi, không thông báo đăng xuất thành công.
 * **Hậu điều kiện**: Phiên CQT bị hủy; tự đăng nhập và 5 cờ luồng bị tắt; dữ liệu đã đồng bộ và cấu hình đồng bộ của SYNC được giữ nguyên.
-* **Quy tắc nghiệp vụ**: TAXACC-BR-006.
 
 #### 2.3.3. Bật/tắt tự đăng nhập cho tài khoản CQT (TAXACC-FR-007)
 
@@ -151,7 +147,6 @@
 * **Exception**:
   - **EX-01:** Không tải được trạng thái hoặc lưu thay đổi thất bại → thông báo lỗi; giữ nguyên trạng thái đã lưu trước đó.
 * **Hậu điều kiện**: Chính sách tự đăng nhập được cập nhật riêng cho tài khoản được chọn. Thay đổi này không tự thay đổi 5 cờ cấu hình luồng hoặc cấu hình đồng bộ của SYNC.
-* **Quy tắc nghiệp vụ**: TAXACC-BR-007.
 
 ---
 
@@ -179,7 +174,6 @@
   - **EX-02:** Người dùng thiết lập ẩn toàn bộ tài khoản → báo lỗi, không lưu.
   - **EX-03:** Lưu thất bại → báo lỗi và giữ nguyên cấu hình đã lưu trước đó.
 * **Hậu điều kiện**: Thứ tự và trạng thái hiển thị được cập nhật. Việc ẩn tài khoản chỉ ảnh hưởng danh sách thông thường, không dừng đồng bộ, không loại tài khoản khỏi phạm vi bản quyền hoặc cảnh báo.
-* **Quy tắc nghiệp vụ**: TAXACC-BR-005.
 
 ---
 
@@ -203,7 +197,6 @@
   - **EX-01:** Không có tài khoản CQT trong phạm vi → không hiển thị cảnh báo tài khoản.
   - **EX-02:** Không tải được dữ liệu tài khoản → thông báo lỗi.
 * **Hậu điều kiện**: Người dùng biết tài khoản nào cần kết nối lại hoặc cập nhật mật khẩu; việc xem cảnh báo không tự thay đổi trạng thái kết nối.
-* **Quy tắc nghiệp vụ**: TAXACC-BR-004, BR-005.
 
 ---
 
@@ -236,7 +229,6 @@
   - **EX-03:** Không có kết quả tìm kiếm → hiển thị danh sách rỗng.
   - **EX-04:** Người dùng yêu cầu khai báo khi chưa chọn tài khoản → thông báo yêu cầu chọn ít nhất một tài khoản.
 * **Hậu điều kiện**: Danh sách cấu hình được hiển thị; không có dữ liệu cấu hình bị thay đổi.
-* **Quy tắc nghiệp vụ**: TAXACC-BR-010.
 
 #### 2.6.2. Khai báo/chỉnh sửa cấu hình ngày kê khai (TAXACC-FR-009)
 
@@ -263,7 +255,6 @@
   - **EX-02:** Người dùng không có quyền → từ chối thao tác.
   - **EX-03:** Lưu cấu hình cho nhiều tài khoản thất bại → không lưu một phần; giữ nguyên cấu hình đã lưu trước đó của tất cả tài khoản.
 * **Hậu điều kiện**: Cấu hình được lưu cho các tài khoản đã chọn. Cấu hình chỉ tác động đến hóa đơn đồng bộ về sau; không thay đổi ngày kê khai của hóa đơn đã tồn tại và không thay đổi cờ/ngày bắt đầu của 5 luồng đồng bộ.
-* **Quy tắc nghiệp vụ**: TAXACC-BR-010, BR-011.
 
 ---
 
@@ -296,4 +287,3 @@
   - **EX-02:** Không tìm thấy tài khoản được yêu cầu → trả kết quả không tìm thấy tài khoản.
   - **EX-03:** Gửi thông báo thay đổi cấu hình sang SYNC thất bại → ghi nhận lỗi và thực hiện gửi lại; không hoàn tác cấu hình TAXACC đã lưu.
 * **Hậu điều kiện**: SYNC nhận được dữ liệu cấu hình và phiên CQT (nếu có) để xử lý nghiệp vụ đồng bộ. TAXACC không tạo hoặc điều phối job đồng bộ.
-* **Quy tắc nghiệp vụ**: TAXACC-BR-002, BR-005, BR-008, BR-009, BR-010, BR-011.
