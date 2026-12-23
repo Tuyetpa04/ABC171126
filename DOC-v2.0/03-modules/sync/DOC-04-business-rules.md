@@ -5,7 +5,7 @@
 | 0.1 | 2026-12-08 | BA | Draft — chuẩn hóa cấu trúc từ BRD-SYNC / FS-SYNC |
 
 > **Phân hệ:** `SYNC` — Đồng bộ dữ liệu từ cơ quan thuế  
-> **Căn cứ tài liệu (HDSD):** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.
+> **Căn cứ tài liệu:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.  
 > **Căn cứ pháp lý:** Luật Quản lý thuế số 108/2025/QH15; Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
 
 ---
