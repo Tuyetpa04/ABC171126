@@ -37,7 +37,7 @@
 
 - **Actor**: ACT-001; ACT-003.
 - **Preconditions**: EU đã đăng nhập và có ít nhất một tài khoản thuế được quyền quản lý.
-- **Luồng chính:**
+- **Main Flow**:
   1. Người dùng truy cập chức năng **Quản lý hóa đơn**.
   2. Người dùng chọn chiều hóa đơn và tài khoản thuế cần tra cứu.
   3. Người dùng nhập hoặc chọn các điều kiện tìm kiếm.
@@ -59,7 +59,7 @@
 
 - **Actor**: ACT-001; ACT-003.
 - **Preconditions**: EU đang ở danh sách hóa đơn và có quyền xem hóa đơn thuộc tài khoản thuế tương ứng.
-- **Luồng chính:**
+- **Main Flow**:
   1. Người dùng chọn một hóa đơn trong danh sách.
   2. Người dùng yêu cầu xem chi tiết hóa đơn.
   3. Hệ thống hiển thị màn hình chi tiết và bản thể hiện hóa đơn để người dùng xem.
@@ -77,7 +77,7 @@
 
 - **Actor**: ACT-001; ACT-003.
 - **Preconditions**: EU đang xem chi tiết hóa đơn hoặc đã chọn hóa đơn có quyền truy cập.
-- **Luồng chính:**
+- **Main Flow**:
   1. Người dùng chọn hóa đơn cần xem XML.
   2. Người dùng yêu cầu **Xem XML gốc**.
   3. Hệ thống hiển thị nội dung XML của hóa đơn để người dùng xem.
@@ -92,7 +92,7 @@
 
 - **Actor**: ACT-001; ACT-003.
 - **Preconditions**: EU đã chọn hóa đơn thuộc phạm vi tài khoản thuế được phân quyền.
-- **Luồng chính:**
+- **Main Flow**:
   1. Người dùng chọn một hoặc nhiều hóa đơn cần tải.
   2. Người dùng chọn chức năng **Tải hóa đơn** và loại tệp cần tải.
   3. Người dùng xác nhận yêu cầu tải.
@@ -111,7 +111,7 @@
 
 - **Actor**: ACT-001; ACT-003.
 - **Preconditions**: EU có quyền thao tác trên các hóa đơn được chọn; danh mục nhãn của tài khoản có thể được truy cập.
-- **Luồng chính:**
+- **Main Flow**:
   1. Người dùng chọn một hoặc nhiều hóa đơn cần gán nhãn.
   2. Người dùng chọn chức năng **Gán nhãn**.
   3. Người dùng chọn nhãn cần gán và xác nhận.
@@ -146,7 +146,7 @@
 
 - **Actor**: ACT-001; ACT-003.
 - **Preconditions**: EU có quyền truy cập hóa đơn cần quản lý tệp.
-- **Luồng chính:**
+- **Main Flow**:
   1. Người dùng mở chi tiết hóa đơn và truy cập khu vực **Tài liệu đính kèm**.
   2. Người dùng chọn tệp cần đính kèm.
   3. Hệ thống tiếp nhận tệp hợp lệ và hiển thị trong danh sách tệp đính kèm.
@@ -164,7 +164,7 @@
 
 - **Actor**: ACT-001; ACT-003.
 - **Preconditions**: EU có quyền thao tác trên hóa đơn.
-- **Luồng chính:**
+- **Main Flow**:
   1. Người dùng mở chức năng **Ghi chú** tại hóa đơn.
   2. Hệ thống hiển thị ghi chú hiện có (nếu có).
   3. Người dùng nhập hoặc chỉnh sửa nội dung ghi chú và chọn lưu.
@@ -179,7 +179,7 @@
 
 - **Actor**: ACT-001; ACT-003.
 - **Preconditions**: EU có quyền xem và in các hóa đơn được chọn.
-- **Luồng chính:**
+- **Main Flow**:
   1. Người dùng chọn một hoặc nhiều hóa đơn cần in.
   2. Người dùng chọn chức năng **In**.
   3. Hệ thống mở bản thể hiện của các hóa đơn có thể in.
@@ -196,7 +196,7 @@
 
 - **Actor**: ACT-001; ACT-003.
 - **Preconditions**: EU có quyền quản lý nhãn trong tài khoản thuế tương ứng.
-- **Luồng chính:**
+- **Main Flow**:
   1. Người dùng mở chức năng **Quản lý danh mục nhãn**.
   2. Hệ thống hiển thị danh mục nhãn của tài khoản.
   3. Người dùng chọn tạo mới, đổi tên hoặc xóa nhãn.
@@ -229,7 +229,7 @@
 
 - **Actor**: ACT-001; ACT-003.
 - **Preconditions**: EU có quyền xem hóa đơn; thông tin 04/SS hoặc dữ liệu hóa đơn liên quan đã có trong hệ thống (nếu có).
-- **Luồng chính:**
+- **Main Flow**:
   1. Người dùng truy cập danh sách hóa đơn.
   2. Người dùng chọn xem thông tin liên quan của một hóa đơn.
   3. Hệ thống hiển thị thông tin 04/SS hoặc danh sách hóa đơn liên quan (nếu có).
@@ -245,7 +245,7 @@
 
 - **Actor**: ACT-001; ACT-003 (trong phạm vi tài khoản thuế/MST được phân quyền).
 - **Preconditions**: Tài khoản thuế có phiên CQT hợp lệ; luồng tương ứng đang bật trên TAXACC.
-- **Luồng chính:**
+- **Main Flow**:
   1. Người dùng chọn chức năng **Đồng bộ hóa đơn ngay**.
   2. Người dùng chọn tài khoản thuế, loại hóa đơn, khoảng thời gian và phạm vi dữ liệu cần đồng bộ.
   3. Người dùng xác nhận yêu cầu.
