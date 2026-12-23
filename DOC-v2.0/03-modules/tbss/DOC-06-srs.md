@@ -1,8 +1,8 @@
 # DOC-06 — Đặc tả Yêu cầu Chức năng Phân hệ TBSS
 
-| Phiên bản | Ngày | Tác giả | Trạng thái |
-|---|---|---|---|
-| 2.1 | 2026-12-23 | BA | Draft |
+| **Phiên bản** | **Ngày**   | **Tác giả** | **Trạng thái** |
+| ------------- | ---------- | ----------- | -------------- |
+| 0.1           | 2026-12-22 | BA          | Draft          |
 
 > **Phân hệ:** `TBSS` — Quản lý Thông báo Hóa đơn Sai sót (Mẫu 04/SS-HĐĐT)
 > **Căn cứ tài liệu:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.  
