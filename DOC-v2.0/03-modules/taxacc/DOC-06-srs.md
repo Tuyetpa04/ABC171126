@@ -35,7 +35,6 @@
 ### 2.1. TAXACC-FR-001: Quản lý danh sách tài khoản CQT
 
 - **Mục tiêu:** Cung cấp danh sách tài khoản CQT theo phạm vi phân quyền, giúp người dùng theo dõi thông tin tài khoản, trạng thái kết nối, cấu hình luồng và thông tin đồng bộ gần đây.
-- **Tác nhân:** Admin, Agent, Kế toán viên.
 - **Đầu vào:**
   - Thông tin người dùng và phạm vi tài khoản được phân quyền.
   - Điều kiện lọc, tìm kiếm hoặc phân trang (nếu có).
@@ -63,7 +62,6 @@
 ### 2.2. TAXACC-FR-002: Khai báo và cập nhật tài khoản CQT
 
 - **Mục tiêu:** Cho phép Admin/Agent tạo mới hoặc cập nhật thông tin tài khoản CQT và cấu hình 5 luồng dữ liệu thuộc tài khoản.
-- **Tác nhân:** Admin, Agent.
 - **Đầu vào:**
   - Thao tác được chọn: tạo mới hoặc cập nhật.
   - Username/MST tài khoản CQT.
@@ -98,7 +96,6 @@
 ### 2.3. TAXACC-FR-003: Đăng nhập lại tài khoản CQT
 
 - **Mục tiêu:** Cho phép người dùng chủ động yêu cầu hệ thống đăng nhập lại một tài khoản CQT và cập nhật trạng thái kết nối khi nhận được phiên hợp lệ.
-- **Tác nhân:** Admin, Agent, Kế toán viên; quyền nhập/cập nhật mật khẩu mới chỉ thuộc Admin/Agent.
 - **Đầu vào:**
   - Định danh tài khoản CQT cần đăng nhập lại.
   - Mật khẩu mới (nếu Admin/Agent nhập).
@@ -125,7 +122,6 @@
 ### 2.4. TAXACC-FR-004: Ngắt kết nối tài khoản CQT
 
 - **Mục tiêu:** Ngắt phiên CQT của một tài khoản mà không xóa dữ liệu đã đồng bộ hoặc cấu hình đồng bộ do SYNC quản lý.
-- **Tác nhân:** Admin, Agent.
 - **Đầu vào:**
   - Định danh tài khoản CQT cần đăng xuất.
   - Kết quả xác nhận thao tác của người dùng.
@@ -150,7 +146,6 @@
 ### 2.5. TAXACC-FR-005: Cấu hình hiển thị tài khoản CQT
 
 - **Mục tiêu:** Cho phép Admin/Agent sắp xếp và kiểm soát việc hiển thị tài khoản trong danh sách thông thường.
-- **Tác nhân:** Admin, Agent.
 - **Đầu vào:**
   - Danh sách tài khoản thuộc phạm vi quản lý.
   - Thứ tự hiển thị được nhập cho từng tài khoản.
@@ -175,7 +170,6 @@
 ### 2.6. TAXACC-FR-006: Theo dõi cảnh báo kết nối
 
 - **Mục tiêu:** Giúp người dùng nhận biết tài khoản CQT chưa có phiên kết nối hoặc có mật khẩu hết hạn để thực hiện xử lý.
-- **Tác nhân:** Admin, Agent, Kế toán viên theo phạm vi tài khoản được xem.
 - **Đầu vào:**
   - Phạm vi tài khoản người dùng được phép xem.
   - Thông tin tài khoản, trạng thái mật khẩu và trạng thái phiên đã lưu.
@@ -201,7 +195,6 @@
 ### 2.7. TAXACC-FR-007: Bật/tắt tự đăng nhập cho tài khoản CQT
 
 - **Mục tiêu:** Cho phép Admin/Agent kiểm soát chính sách tự đăng nhập độc lập cho từng tài khoản CQT.
-- **Tác nhân:** Admin, Agent.
 - **Đầu vào:**
   - Định danh tài khoản CQT.
   - Trạng thái tự đăng nhập hiện tại.
@@ -224,7 +217,6 @@
 ### 2.8. TAXACC-FR-008: Xem danh sách cấu hình ngày kê khai
 
 - **Mục tiêu:** Cung cấp danh sách tài khoản thuế và cấu hình ngày kê khai để người dùng tìm kiếm, xem trước và chọn tài khoản cần khai báo/cập nhật.
-- **Tác nhân:** Admin đơn vị, Agent.
 - **Đầu vào:**
   - Phạm vi tài khoản thuế người dùng được phép quản lý.
   - Điều kiện tìm kiếm theo MST, tên công ty hoặc tên cấu hình.
@@ -251,7 +243,6 @@
 ### 2.9. TAXACC-FR-009: Khai báo và cập nhật cấu hình ngày kê khai
 
 - **Mục tiêu:** Cho phép người dùng thiết lập hoặc thay đổi cách xác định ngày kê khai tự động cho hóa đơn của một hoặc nhiều tài khoản thuế.
-- **Tác nhân:** Admin đơn vị, Agent.
 - **Đầu vào:**
   - Một hoặc nhiều tài khoản được chọn từ FR-008.
   - Cờ “Tự động thêm ngày kê khai”.
