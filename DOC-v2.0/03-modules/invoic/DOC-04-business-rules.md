@@ -7,7 +7,6 @@
 > **Phân hệ:** `INVOIC` — Quản lý Hóa đơn Mua vào / Bán ra  
 > **Căn cứ tài liệu:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.  
 > **Căn cứ pháp lý:** Luật Quản lý thuế số 108/2025/QH15; Nghị định số 123/2020/NĐ-CP; Nghị định số 254/2026/NĐ-CP; Thông tư số 78/2021/TT-BTC; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
-> **Phạm vi trách nhiệm:** INVOIC quản lý hiển thị và thao tác nghiệp vụ trên hóa đơn; kiểm tra điều kiện, gọi SYNC và tiếp nhận kết quả. INVOIC không tự gọi CQT, không thực thi cơ chế đồng bộ của SYNC và không thực hiện đánh giá rủi ro của RISK.
 
 ---
 
