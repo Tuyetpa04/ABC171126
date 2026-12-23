@@ -49,6 +49,8 @@ Quá trình xác thực thông tin tài khoản thuế trên Cổng Dịch vụ 
 
 ---
 
+* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
+
 ### 2.2. TAXACC-BR-002: Mã hóa Mật khẩu Tài khoản Thuế (AES-256-CBC)
 * **Statement**: Mật khẩu tài khoản Thuế của người dùng là thông tin nhạy cảm cấp độ tối mật, bắt buộc phải được mã hóa trước khi ghi vào CSDL và tuyệt đối không bao giờ xuất hiện ở dạng plain text trong nhật ký hệ thống.
 * **Condition**: Kích hoạt khi người dùng tạo mới tài khoản thuế (`POST /external-accounts`) hoặc cập nhật mật khẩu (`PUT /external-accounts/:id`).
@@ -62,6 +64,8 @@ Quá trình xác thực thông tin tài khoản thuế trên Cổng Dịch vụ 
      - Sau khi nhận Token hoặc gặp lỗi, lập tức xóa biến plain text khỏi bộ nhớ RAM để chống rò rỉ (Garbage Collection).
   5. Cấm tuyệt đối việc in log mật khẩu (`console.log`, log file, Winston logger) ở bất kỳ tầng nào.
 * **Schema / Fields**: `externalaccounts.password` (chuỗi hex/base64 mã hóa), `externalaccounts.iv`.
+
+* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
 
 
 ### 2.3. TAXACC-BR-003: Điều kiện đăng nhập và kết nối CQT
@@ -79,6 +83,8 @@ Quá trình xác thực thông tin tài khoản thuế trên Cổng Dịch vụ 
   - Không đủ điều kiện thử lại: không gửi yêu cầu đăng nhập đến CQT; trả kết quả không có phiên và trạng thái phù hợp.
   - Đăng nhập thất bại sau khi lưu tài khoản: không hoàn tác tài khoản/cấu hình đã lưu.
 
+* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
+
 ### 2.4. TAXACC-BR-004: Xác định trạng thái tài khoản CQT
 * **Statement**: Trạng thái kết nối hiển thị của tài khoản CQT được suy ra từ dữ liệu tài khoản và phiên đã lưu, theo thứ tự ưu tiên cố định.
 * **Condition**: Áp dụng khi hiển thị danh sách tài khoản, cảnh báo kết nối, cập nhật kết quả đăng nhập hoặc cung cấp thông tin tài khoản cho module nội bộ.
@@ -92,6 +98,8 @@ Quá trình xác thực thông tin tài khoản thuế trên Cổng Dịch vụ 
   - Không tải được dữ liệu tài khoản: thông báo lỗi tải dữ liệu; không tự suy diễn trạng thái.
   - Không có token hoặc phiên không còn hợp lệ: không hiển thị trạng thái Đã kết nối.
 
+* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
+
 ### 2.5. TAXACC-BR-005: Phạm vi ảnh hưởng của cấu hình ẩn/hiện tài khoản
 * **Statement**: Cấu hình ẩn/hiện và thứ tự tài khoản chỉ điều khiển việc trình bày danh sách tài khoản thông thường, không thay đổi trạng thái tài khoản hoặc phạm vi xử lý nghiệp vụ.
 * **Condition**: Áp dụng khi Admin/Agent cấu hình thứ tự và trạng thái hiển thị tài khoản.
@@ -104,6 +112,8 @@ Quá trình xác thực thông tin tài khoản thuế trên Cổng Dịch vụ 
 * **Exception**:
   - Có dòng chưa có số thứ tự hoặc thao tác làm ẩn toàn bộ tài khoản: từ chối lưu.
   - Người dùng không xác nhận thao tác ẩn: không lưu thay đổi.
+
+* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
 
 ### 2.6. TAXACC-BR-006: Ngắt kết nối tài khoản CQT
 * **Statement**: Đăng xuất CQT là thao tác ngắt phiên kết nối của một tài khoản CQT, không phải đăng xuất người dùng khỏi mSMI và không xóa dữ liệu đã đồng bộ.
@@ -119,6 +129,8 @@ Quá trình xác thực thông tin tài khoản thuế trên Cổng Dịch vụ 
   - Người dùng hủy xác nhận: không thay đổi dữ liệu.
   - Không hủy được phiên CQT: thông báo lỗi, không thông báo đăng xuất thành công.
   - Job SYNC đang chạy khi phiên bị hủy: xử lý trạng thái chờ phiên theo quy tắc vòng đời job của SYNC; TAXACC không tự tạo hoặc điều phối job.
+
+* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
 
 ### 2.7. TAXACC-BR-007: Chính sách tự đăng nhập và thử lại
 * **Statement**: TAXACC chỉ tự động đăng nhập CQT khi chính sách tự đăng nhập toàn hệ thống được bật và yêu cầu đăng nhập đáp ứng điều kiện thử lại tương ứng với loại lỗi gần nhất.
@@ -136,6 +148,8 @@ Quá trình xác thực thông tin tài khoản thuế trên Cổng Dịch vụ 
   - Sai username/mật khẩu hoặc tài khoản bị khóa: không tự động thử lại.
   - Lỗi CQT/CAPTCHA: chỉ thử lại trong giới hạn và thời gian chờ của nhóm lỗi tương ứng; không tự lặp vô hạn.
 
+* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
+
 ### 2.8. TAXACC-BR-008: Quản lý và bảo vệ thông tin xác thực CQT
 * **Statement**: Thông tin xác thực CQT phải được bảo vệ trong toàn bộ vòng đời lưu trữ và sử dụng; không được hiển thị lại cho người dùng, trả về qua API hoặc ghi vào nhật ký.
 * **Condition**: Áp dụng khi tạo mới/cập nhật tài khoản, đăng nhập lại và khi TAXACC cung cấp dữ liệu tài khoản hoặc phiên cho module nội bộ.
@@ -149,6 +163,8 @@ Quá trình xác thực thông tin tài khoản thuế trên Cổng Dịch vụ 
   - Không thể mã hóa hoặc lưu thông tin xác thực: từ chối hoàn tất thao tác lưu và thông báo lỗi.
   - Yêu cầu API đòi hỏi trả mật khẩu/thông tin xác thực thô: từ chối cung cấp dữ liệu đó.
 
+* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
+
 ### 2.9. TAXACC-BR-009: Điều kiện thông báo thay đổi cấu hình luồng cho SYNC
 * **Statement**: TAXACC có trách nhiệm thông báo SYNC khi thay đổi cấu hình tài khoản làm mở rộng phạm vi dữ liệu cần đồng bộ; TAXACC không tạo hoặc điều phối job đồng bộ.
 * **Condition**: Áp dụng sau khi FR-002 lưu thành công một trong các thay đổi cấu hình luồng thuộc diện thông báo.
@@ -161,6 +177,8 @@ Quá trình xác thực thông tin tài khoản thuế trên Cổng Dịch vụ 
 * **Exception**:
   - Gửi thông báo sang SYNC thất bại: không hoàn tác cấu hình TAXACC đã lưu; ghi nhận lỗi và thực hiện gửi lại cho đến khi thông báo được tiếp nhận.
   - Lưu cấu hình thất bại: không gửi thông báo thay đổi sang SYNC.
+
+* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
 
 ### 2.10. TAXACC-BR-010: Quản lý cấu hình ngày kê khai
 * **Statement**: Cấu hình ngày kê khai được quản lý theo tài khoản thuế và gồm cờ tự động thêm ngày kê khai, tên cấu hình và bảng căn cứ ngày kê khai theo từng tổ hợp loại hóa đơn, trạng thái có mã/không mã và chiều mua vào/bán ra.
@@ -179,6 +197,8 @@ Quá trình xác thực thông tin tài khoản thuế trên Cổng Dịch vụ 
   - Người dùng hủy xác nhận ghi đè hoặc đóng form trước khi lưu: không thay đổi cấu hình đã lưu.
   - Lưu cho nhiều tài khoản không thành công: không để xảy ra trạng thái chỉ một phần tài khoản được cập nhật.
 
+* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
+
 ### 2.11. TAXACC-BR-011: Xác định ngày kê khai tự động cho hóa đơn
 * **Statement**: Hệ thống chỉ tự động gán ngày kê khai cho hóa đơn đồng bộ về sau thời điểm lưu cấu hình khi cấu hình tương ứng bật “Tự động thêm ngày kê khai”; căn cứ ngày được xác định theo đúng tổ hợp loại hóa đơn, có mã/không mã và chiều mua vào/bán ra.
 * **Condition**: Áp dụng khi hóa đơn mới được đồng bộ về và xử lý theo cấu hình ngày kê khai đang có hiệu lực của tài khoản thuế.
@@ -194,3 +214,5 @@ Quá trình xác thực thông tin tài khoản thuế trên Cổng Dịch vụ 
 
 
 ---
+
+* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
