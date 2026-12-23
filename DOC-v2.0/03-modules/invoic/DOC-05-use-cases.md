@@ -290,17 +290,3 @@
 - **Quy tắc nghiệp vụ:** INVOIC-BR-003; các điều kiện khởi tạo và theo dõi job được thực hiện theo INVOIC-FR-013 và hợp đồng tích hợp với TAXACC/SYNC.
 - **Chức năng:** INVOIC-FR-013.
 
----
-
-## 3. Tài liệu tham chiếu
-
-| Tài liệu | Vai trò |
-|---|---|
-| BRD-INVOIC v0.2 | Nguồn yêu cầu nghiệp vụ, danh sách 13 UC và 13 FR. |
-| FS-INVOIC v0.2 | Nguồn đặc tả luồng chính, luồng thay thế, ngoại lệ và hành vi hệ thống cho FR-001 đến FR-013. |
-| DOC-04 — Quy tắc nghiệp vụ INVOIC | Quy tắc BR-001 đến BR-017 được các ca sử dụng tham chiếu. |
-| BRD/FS-SYNC | Cơ chế thực thi đồng bộ và trạng thái job; INVOIC chỉ gửi yêu cầu và hiển thị kết quả. |
-| BRD/FS-TAXACC | Tài khoản thuế, phiên CQT, trạng thái kết nối, cấu hình luồng và ngày bắt đầu. |
-| BRD/FS-RISK | Kết quả đánh giá rủi ro; INVOIC chỉ hiển thị và quản lý trạng thái ẩn cảnh báo. |
-| BRD/FS-TBSS | Thông báo sai sót 04/SS; INVOIC chỉ liên kết/hiển thị thông tin. |
-| BRD/FS-REPORT | Bảng kê và tờ khai 01/GTGT; INVOIC quản lý ngày kê khai, không sửa tờ khai đã lưu. |
