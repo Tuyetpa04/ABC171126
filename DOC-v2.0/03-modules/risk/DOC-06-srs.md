@@ -6,7 +6,7 @@
 
 > **Tiêu chuẩn tham khảo:** ISO/IEC/IEEE 29148:2018 / IEEE 830  
 > **Phân hệ:** `RISK` — Kiểm soát và cảnh báo rủi ro hóa đơn  
-> **Căn cứ tài liệu (HDSD):** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.
+> **Căn cứ tài liệu:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.  
 > **Căn cứ pháp lý:** Luật Quản lý thuế số 108/2025/QH15; Nghị định số 123/2020/NĐ-CP; Nghị định số 252/2026/NĐ-CP; Nghị định số 254/2026/NĐ-CP; Thông tư số 89/2026/TT-BTC; Thông tư số 91/2026/TT-BTC; Thông tư số 94/2026/TT-BTC.
 
 ---
