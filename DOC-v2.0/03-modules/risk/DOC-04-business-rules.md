@@ -36,7 +36,8 @@
 
 * **Condition:** Khi cần tra cứu tình trạng MST người bán để hiển thị trên màn Tra cứu MST/CCCD hoặc chi tiết hóa đơn; áp dụng với cả hóa đơn đã tồn tại và hóa đơn đồng bộ sau thời điểm trạng thái MST thay đổi.
 
-* **Action:** 1. Lấy MST người bán từ hóa đơn: `sellerMST = invoice.header.nbmst`.
+* **Action:**
+  1. Lấy MST người bán từ hóa đơn: `sellerMST = invoice.header.nbmst`.
   2. Tra cứu thông tin người nộp thuế theo MST trong nguồn dữ liệu tình trạng MST.
   3. Xác định nội dung tình trạng và màu sắc hiển thị theo mã tình trạng NNT:
      - `00` – Đang hoạt động (đã được cấp GCN đăng ký thuế): màu xanh.
@@ -62,7 +63,8 @@
 
 * **Condition:** Khi kiểm tra hóa đơn mua vào hoặc khi danh sách doanh nghiệp rủi ro cao được cập nhật.
 
-* **Action:** 1. Lấy MST người bán: `sellerMST = invoice.header.nbmst`.
+* **Action:**
+  1. Lấy MST người bán: `sellerMST = invoice.header.nbmst`.
   2. Xác định phiên bản danh sách doanh nghiệp rủi ro cao và thời điểm hiệu lực tương ứng.
   3. Đối chiếu MST người bán với danh sách có hiệu lực tại ngày lập hóa đơn (`invoiceDate`).
   4. Nếu MST người bán thuộc danh sách có hiệu lực tại ngày lập hóa đơn, ghi nhận vi phạm và nội dung cảnh báo: "Doanh nghiệp thuộc danh mục rủi ro cao 1.500 DN của Tổng cục Thuế".
@@ -79,7 +81,8 @@
 
 * **Condition:** Khi dữ liệu trạng thái nghiệp vụ của hóa đơn được cập nhật và giá trị trạng thái mới khác giá trị đã lưu trước đó.
 
-* **Action:** 1. Đọc mã trạng thái nghiệp vụ hóa đơn từ dữ liệu hóa đơn đã được SYNC đồng bộ.
+* **Action:**
+  1. Đọc mã trạng thái nghiệp vụ hóa đơn từ dữ liệu hóa đơn đã được SYNC đồng bộ.
   2. So sánh trạng thái mới với trạng thái đã lưu. Nếu là lần lưu/đồng bộ đầu tiên hoặc trạng thái không thay đổi, không ghi nhận vi phạm trạng thái.
   3. Xử lý mã trạng thái theo bảng:
      - `1` – Hóa đơn mới: không phát sinh vi phạm.
@@ -101,7 +104,8 @@
 
 * **Condition:** Khi có ngày lập hóa đơn và dữ liệu mốc thời gian pháp lý của người bán để đối chiếu.
 
-* **Action:** 1. Lấy ngày lập hóa đơn: `invoiceDate = invoice.header.tdlap`.
+* **Action:**
+  1. Lấy ngày lập hóa đơn: `invoiceDate = invoice.header.tdlap`.
   2. Lấy thông tin mốc thời gian của người bán từ dữ liệu MST:
      - `establishedDate`: ngày thành lập doanh nghiệp.
      - `suspendFrom`: ngày bắt đầu tạm ngừng kinh doanh.
@@ -122,7 +126,8 @@
 
 * **Condition:** Khi hóa đơn có dữ liệu XML và đủ thông tin cần thiết để thực hiện từng bước kiểm tra.
 
-* **Action:** 1. **Kiểm tra cấu trúc XML**: kiểm tra cây thẻ và cú pháp XML. Nếu thiếu cây thẻ hoặc XML sai định dạng cú pháp, ghi nhận 01 vi phạm độc lập với nội dung "Lỗi XML".
+* **Action:**
+  1. **Kiểm tra cấu trúc XML**: kiểm tra cây thẻ và cú pháp XML. Nếu thiếu cây thẻ hoặc XML sai định dạng cú pháp, ghi nhận 01 vi phạm độc lập với nội dung "Lỗi XML".
   2. **Kiểm tra tính toàn vẹn dữ liệu**: kiểm tra dữ liệu nội dung hóa đơn sau khi ký theo thông tin chữ ký số. Nếu dữ liệu không khớp, ghi nhận vi phạm với nội dung "Dữ liệu hóa đơn đã bị can thiệp, chỉnh sửa trái phép sau khi ký số".
   3. **Kiểm tra hiệu lực chứng thư số**:
      - Trích xuất `validFrom`, `validTo` và thời điểm ký `signingTime` từ dữ liệu chữ ký số.
@@ -139,7 +144,8 @@
 
 * **Condition:** Khi hóa đơn có thông tin tên, địa chỉ cần đối chiếu và có dữ liệu tham chiếu tương ứng.
 
-* **Action:** 1. Lấy dữ liệu trên hóa đơn:
+* **Action:**
+  1. Lấy dữ liệu trên hóa đơn:
      - Người bán: tên và địa chỉ người bán.
      - Người mua: tên và địa chỉ người mua.
   2. Lấy dữ liệu tham chiếu:
@@ -165,7 +171,8 @@
 
 * **Condition:** Khi hóa đơn có đủ ngày lập và ngày ký để đối chiếu.
 
-* **Action:** 1. Lấy ngày lập hóa đơn và ngày ký hóa đơn từ dữ liệu hóa đơn.
+* **Action:**
+  1. Lấy ngày lập hóa đơn và ngày ký hóa đơn từ dữ liệu hóa đơn.
   2. So sánh hai giá trị theo ngày:
      - Nếu ngày ký trùng ngày lập: tiêu chí hợp lệ, không phát sinh cảnh báo.
      - Nếu ngày ký khác ngày lập: ghi nhận cảnh báo "Ngày ký hóa đơn không trùng ngày lập" và tính là 01 vi phạm.
@@ -180,7 +187,8 @@
 
 * **Condition:** Khi tiếp nhận hóa đơn để kiểm tra rủi ro.
 
-* **Action:** 1. Xác định chiều hóa đơn và loại hóa đơn từ dữ liệu hóa đơn.
+* **Action:**
+  1. Xác định chiều hóa đơn và loại hóa đơn từ dữ liệu hóa đơn.
   2. Chỉ đưa hóa đơn mua vào thuộc loại thông thường hoặc MTT vào phạm vi kiểm tra RISK.
   3. Không thực hiện các tiêu chí kiểm tra rủi ro đối với hóa đơn bán ra.
   4. Với các tiêu chí kiểm tra thông tin doanh nghiệp phát hành hóa đơn, sử dụng MST người bán.
@@ -195,7 +203,8 @@
 
 * **Condition:** Sau khi hoàn tất các tiêu chí có thể thực hiện hoặc khi kết quả của một tiêu chí được cập nhật sau retry.
 
-* **Action:** 1. Tổng hợp kết quả hiện tại của sáu nhóm tiêu chí rủi ro.
+* **Action:**
+  1. Tổng hợp kết quả hiện tại của sáu nhóm tiêu chí rủi ro.
   2. Nếu có ít nhất một vi phạm, kết quả tổng thể là **Cảnh báo**.
   3. Nếu có thiếu dữ liệu bắt buộc ảnh hưởng đến khả năng kết luận theo RISK-BR-010, kết quả tổng thể là **Cảnh báo**.
   4. Nếu không có vi phạm và không có thiếu dữ liệu ảnh hưởng đến kết luận, xác định có cảnh báo thông tin nào được quy định là ảnh hưởng đến kết quả tổng thể hay không. Nếu có, kết quả là **Cảnh báo**; nếu không, kết quả là **Hợp lệ**.
@@ -212,7 +221,8 @@
 
 * **Condition:** Khi một tiêu chí không có đủ dữ liệu đầu vào hoặc dữ liệu đối chiếu để thực hiện.
 
-* **Action:** 1. **Thiếu file XML**:
+* **Action:**
+  1. **Thiếu file XML**:
      - Với hóa đơn thuộc trường hợp phải có XML, ghi nhận lý do thiếu dữ liệu “Thiếu file XML” và kết quả tổng thể **Cảnh báo**.
      - Với hóa đơn gửi bảng tổng hợp (BTH), ghi nhận cảnh báo thông tin “Hóa đơn gửi bảng tổng hợp không có XML”; không ghi nhận vi phạm hoặc thiếu dữ liệu và không tự chuyển kết quả tổng thể sang **Cảnh báo** chỉ vì trường hợp này.
   2. **Hóa đơn thông thường thiếu dữ liệu kiểm chứng**: ghi nhận lý do cụ thể tương ứng với tiêu chí không đủ dữ liệu; tiếp tục kiểm tra các tiêu chí khác có đủ dữ liệu.
@@ -230,7 +240,8 @@
 
 * **Condition:** Khi nhận sự kiện hóa đơn mua vào đồng bộ thành công hoặc đến lịch kiểm tra định kỳ.
 
-* **Action:** 1. Tiếp nhận sự kiện từ SYNC khi hóa đơn được đồng bộ hoặc dữ liệu hóa đơn được cập nhật thành công; đồng thời thực hiện kiểm tra theo lịch định kỳ của hệ thống.
+* **Action:**
+  1. Tiếp nhận sự kiện từ SYNC khi hóa đơn được đồng bộ hoặc dữ liệu hóa đơn được cập nhật thành công; đồng thời thực hiện kiểm tra theo lịch định kỳ của hệ thống.
   2. Xác định các tiêu chí cần kiểm tra theo dữ liệu hóa đơn hiện có.
   3. Nếu tiêu chí thiếu dữ liệu, ghi nhận lý do tương ứng và tiếp tục kiểm tra các tiêu chí khác có đủ dữ liệu theo RISK-BR-010.
   4. Nếu việc thực hiện kiểm tra hoặc truy vấn nguồn dữ liệu thất bại, đưa tác vụ vào cơ chế retry.
@@ -247,7 +258,8 @@
 
 * **Condition:** Khi người dùng thực hiện tra cứu nhiều MST/CMND/CCCD bằng file Excel.
 
-* **Action:** 1. Đọc các giá trị trong phạm vi cột và dòng dữ liệu được chọn trong file Excel.
+* **Action:**
+  1. Đọc các giá trị trong phạm vi cột và dòng dữ liệu được chọn trong file Excel.
   2. Bỏ qua các dòng trống và loại bỏ giá trị trùng trước khi gửi yêu cầu tra cứu.
   3. Nếu file hoặc phạm vi dữ liệu được chọn không có giá trị để tra cứu, thông báo “Không tìm thấy dữ liệu” và không thực hiện tra cứu.
   4. Giá trị có dữ liệu nhưng sai định dạng vẫn được gửi đi tra cứu; không tự loại bỏ chỉ vì sai định dạng.
@@ -264,7 +276,8 @@
 
 * **Condition:** Khi người dùng ẩn cảnh báo của hóa đơn hoặc khi hóa đơn đang ở trạng thái ẩn được kiểm tra/cập nhật lại.
 
-* **Action:** 1. Khi người dùng ẩn cảnh báo, lưu trạng thái ẩn của hóa đơn.
+* **Action:**
+  1. Khi người dùng ẩn cảnh báo, lưu trạng thái ẩn của hóa đơn.
   2. Tiếp tục thực hiện kiểm tra rủi ro khi hóa đơn được đồng bộ mới hoặc cập nhật dữ liệu theo các quy định tương ứng.
   3. Khi phát sinh cảnh báo mới hoặc nội dung cảnh báo thay đổi, cập nhật nội dung cảnh báo lưu trong hệ thống theo kết quả mới nhất.
   4. Giữ nguyên trạng thái “Ẩn cảnh báo”; không tự động bỏ ẩn chỉ vì có cảnh báo mới hoặc cảnh báo thay đổi.
