@@ -130,74 +130,44 @@
 
 ### 2.5. TBSS-FR-005 — Phân loại và liên kết thông báo 04/SS mới
 
-**Mô tả:** TBSS tiếp nhận thông báo 04/SS do SYNC chuyển sang theo cơ chế tự động hoặc sau đồng bộ thủ công; phân loại chiều và tìm/liên kết các hóa đơn đã tồn tại trong hệ thống.
+**Mô tả:** TBSS tiếp nhận thông báo 04/SS do SYNC chuyển sang và thực hiện phân loại chiều, tìm kiếm/liên kết với các hóa đơn đã tồn tại.
 
-**Kích hoạt:** SYNC chuyển thông báo 04/SS mới sang TBSS.
+**Kích hoạt:** SYNC chuyển thông báo 04/SS mới sang TBSS theo cơ chế tự động hoặc sau đồng bộ thủ công.
 
-**Đầu vào:**
-- Thông báo 04/SS và danh sách hóa đơn trong `dshdon` do SYNC chuyển.
-- MST tài khoản thuế.
-- MST gửi/lập 04/SS.
-- Dữ liệu hóa đơn hiện có trong INVOIC.
+**Đầu vào:** Thông báo 04/SS do SYNC chuyển; dữ liệu tài khoản thuế và dữ liệu hóa đơn hiện có tại INVOIC.
 
 **Xử lý:**
-1. Tiếp nhận thông báo do SYNC chuyển sang. XML gốc/PBan và việc chống trùng thông báo do SYNC đảm nhiệm.
-2. So sánh MST tài khoản với MST gửi/lập 04/SS:
-   - Trùng MST: phân loại Bán ra.
-   - Khác MST: kiểm tra hóa đơn mua vào khớp bộ khóa; có ít nhất một hóa đơn mua vào khớp thì phân loại Mua vào, nếu không thì để Chưa xác định chiều.
-3. Với thông báo đã xác định chiều, tìm hóa đơn đã tồn tại theo bộ khóa: MST người bán trên hóa đơn, ký hiệu mẫu hóa đơn, ký hiệu hóa đơn và số hóa đơn. Việc tìm/liên kết áp dụng cho cả thông báo Bán ra và Mua vào.
-4. Ghi nhận liên kết với hóa đơn khớp. Hóa đơn chưa khớp vẫn được giữ trong dữ liệu thông báo để có thể xử lý khi hóa đơn được đồng bộ về sau.
+1. Tiếp nhận thông báo 04/SS do SYNC chuyển sang.
+2. Thực hiện phân loại chiều thông báo theo quy tắc tại DOC-04.
+3. Với thông báo đủ điều kiện phân loại, tìm và ghi nhận quan hệ liên kết với các hóa đơn đã tồn tại theo quy tắc và bộ khóa tại DOC-04.
+4. Giữ dữ liệu thông báo/dòng hóa đơn chưa liên kết để có thể xử lý khi dữ liệu hóa đơn tương ứng được đồng bộ về sau.
 
-**Đầu ra:**
-- Thông báo được phân loại Bán ra, Mua vào hoặc Chưa xác định chiều.
-- Quan hệ liên kết với các hóa đơn đã tồn tại và khớp bộ khóa.
-- Dữ liệu thông báo/dòng hóa đơn chưa liên kết được bảo toàn.
+**Đầu ra:** Thông báo được phân loại theo kết quả xử lý; các quan hệ liên kết tìm được được ghi nhận để TBSS và INVOIC truy xuất.
 
 **Ngoại lệ:**
-- Thiếu MST tài khoản hoặc MST gửi/lập: giữ thông báo ở trạng thái Chưa xác định chiều và chưa liên kết theo chiều.
-- Dữ liệu thông báo/hóa đơn thiếu trường khóa hoặc không đọc được: không phân loại/liên kết dữ liệu đó; ghi nhận lỗi, không ảnh hưởng thông báo khác.
-- Không tìm thấy hóa đơn khớp: giữ thông báo/dòng hóa đơn, không tạo liên kết.
-
-**Luồng thay thế:**
-- Thông báo đã được phân loại: giữ nguyên chiều đã xác định và tiếp tục tìm/liên kết hóa đơn còn thiếu, không phân loại lại.
-- Thông báo có nhiều hóa đơn: xử lý từng hóa đơn độc lập; lỗi một hóa đơn không làm dừng xử lý các hóa đơn còn lại.
+- Dữ liệu đầu vào không đủ để phân loại hoặc đối chiếu: không tạo kết quả phân loại/liên kết khi chưa đủ căn cứ.
+- Không tìm thấy hóa đơn tương ứng: không tạo liên kết; giữ dữ liệu thông báo/dòng hóa đơn.
 
 ### 2.6. TBSS-FR-006 — Liên kết thông báo 04/SS với hóa đơn mới
 
-**Mô tả:** Khi hóa đơn mới được đồng bộ về, TBSS dùng bộ khóa của hóa đơn để tìm các thông báo 04/SS đã tồn tại, phân loại nếu cần và ghi nhận/bổ sung liên kết phù hợp.
+**Mô tả:** Khi hóa đơn mới được đồng bộ về, TBSS tìm các thông báo 04/SS đã tiếp nhận có chứa hóa đơn đó và ghi nhận/bổ sung quan hệ liên kết phù hợp.
 
-**Kích hoạt:** INVOIC/hệ thống phát sinh sự kiện hóa đơn mới được đồng bộ về và lưu thành công.
+**Kích hoạt:** INVOIC phát sinh sự kiện hóa đơn mới được đồng bộ và lưu thành công.
 
-**Đầu vào:**
-- Dữ liệu hóa đơn mới và bộ khóa liên kết.
-- Các thông báo 04/SS đã được TBSS tiếp nhận.
-- MST tài khoản, MST gửi/lập 04/SS và loại hóa đơn khi cần phân loại.
+**Đầu vào:** Dữ liệu hóa đơn mới; các thông báo 04/SS đã được TBSS tiếp nhận.
 
 **Xử lý:**
-1. Tiếp nhận sự kiện hóa đơn mới được đồng bộ về.
-2. Dùng bộ khóa của hóa đơn mới để tìm các thông báo 04/SS đã tồn tại có chứa hóa đơn đó; không chỉ tìm thông báo chưa có liên kết.
-3. Với thông báo chưa được phân loại, thực hiện phân loại theo cách xử lý tại FR-005. Chỉ phân loại Mua vào khi hóa đơn khớp là hóa đơn mua vào (`type` là `purchase` hoặc `purchase_sco`).
-4. Nếu thông báo đã xác định chiều phù hợp, ghi nhận/bổ sung liên kết giữa hóa đơn mới và thông báo; áp dụng cả khi thông báo đã liên kết với hóa đơn khác.
-5. Không tạo quan hệ trùng. Nếu không tìm thấy thông báo phù hợp hoặc thông báo chưa đủ điều kiện xác định chiều thì không tạo liên kết; bảo toàn dữ liệu.
+1. Tiếp nhận sự kiện hóa đơn mới từ INVOIC.
+2. Tìm các thông báo 04/SS đã tồn tại có dòng hóa đơn tương ứng với hóa đơn mới.
+3. Với thông báo chưa được phân loại, thực hiện phân loại theo DOC-04 khi dữ liệu đầu vào đã đủ căn cứ.
+4. Ghi nhận/bổ sung quan hệ liên kết khi thông báo và hóa đơn đáp ứng điều kiện liên kết tại DOC-04.
+5. Không tạo quan hệ liên kết trùng; giữ nguyên dữ liệu nếu chưa đủ điều kiện liên kết.
 
 **Đầu ra:** Các quan hệ liên kết phù hợp được ghi nhận để TBSS và INVOIC truy xuất.
 
 **Ngoại lệ:**
-- Hóa đơn mới thiếu trường khóa hoặc dữ liệu không đọc được: không tìm kiếm/liên kết; ghi nhận lỗi.
-- Không tìm thấy thông báo khớp: không phát sinh liên kết.
-- Thiếu dữ liệu để phân loại/liên kết hoặc thông báo chưa xác định được chiều: giữ nguyên trạng thái, không tạo liên kết không đủ căn cứ.
+- Dữ liệu hóa đơn mới không đủ để đối chiếu: không tạo liên kết.
+- Không tìm thấy thông báo tương ứng: không phát sinh liên kết.
+- Thông báo chưa đủ điều kiện phân loại/liên kết: giữ nguyên dữ liệu, không tạo quan hệ khi chưa đủ căn cứ.
 
-**Luồng thay thế:**
-- Một hóa đơn mới được tham chiếu trong nhiều thông báo: tìm và xử lý tất cả thông báo phù hợp.
-- Thông báo đã được phân loại: giữ nguyên chiều, không phân loại lại.
-- Thông báo đã có liên kết với hóa đơn khác: vẫn bổ sung liên kết với hóa đơn mới nếu bộ khóa khớp và quan hệ chưa tồn tại.
 
----
-
-## 3. Giới hạn phạm vi chức năng
-
-Các nội dung sau không được đặc tả thành FR của TBSS vì thuộc phân hệ hoặc tài liệu khác:
-- Kết nối/gọi API CQT, quản lý token/phiên kết nối, nhận dữ liệu CQT, lưu XML/PBan và chống trùng thông báo: SYNC/TAXACC.
-- Hiển thị biểu tượng cảnh báo và màn hình xem 04/SS tại chi tiết hóa đơn: FS INVOIC.
-- Quy tắc phân loại, điều kiện xác định chiều, bộ khóa và nguyên tắc quản lý quan hệ: DOC-04 Business Rules.
-- Các tương tác của người dùng để tra cứu, xem, tải và khởi tạo đồng bộ: DOC-05 Use Cases; DOC-06 chỉ đặc tả hành vi chức năng hệ thống đáp ứng các tương tác/sự kiện đó.
