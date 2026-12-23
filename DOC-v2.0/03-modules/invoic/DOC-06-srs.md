@@ -35,8 +35,7 @@
 
 - **Mục tiêu:** Hiển thị danh sách hóa đơn theo tài khoản thuế, chiều mua vào/bán ra và loại hóa đơn; hỗ trợ tìm kiếm kết hợp nhiều điều kiện để xác định hóa đơn cần xử lý.
 - **Đầu vào:**
-  - Tài khoản thuế và chiều hóa đơn: Mua vào / Bán ra.
-  - Loại hóa đơn: Thường / Máy tính tiền; hệ thống sử dụng `type` do SYNC cung cấp, gồm `purchase`, `sold`, `purchase_sco`, `sold_sco`.
+  - Tài khoản thuế và loại/chiều hóa đơn (`type`): `purchase` (mua vào – hóa đơn thường), `sold` (bán ra – hóa đơn thường), `purchase_sco` (mua vào – hóa đơn máy tính tiền), `sold_sco` (bán ra – hóa đơn máy tính tiền).
   - Khoảng ngày lập hóa đơn (`tdlap`): Từ ngày – Đến ngày hoặc mốc thời gian có sẵn.
   - **Khoảng ngày ký số (`nky`):** Từ ngày – Đến ngày hoặc mốc thời gian có sẵn.
   - Thông tin người bán/người mua: MST và tên đối tác; mua vào sử dụng `nbmst`/`nbten`, bán ra sử dụng `nmmst`/`nmten`.
@@ -47,8 +46,8 @@
   - Nhãn hóa đơn: một/nhiều nhãn hoặc điều kiện đặc biệt Chưa gán nhãn.
   - Tham số phân trang, sắp xếp và cấu hình cột hiển thị.
 - **Xử lý:**
-  1. Hệ thống xác định tài khoản thuế, chiều và loại hóa đơn được chọn; chỉ truy xuất dữ liệu thuộc phạm vi tài khoản người dùng có quyền quản lý.
-  2. Hệ thống sử dụng trường `type` do SYNC cung cấp để phân luồng hóa đơn thường và hóa đơn máy tính tiền. INVOIC không tự suy luận loại hóa đơn từ ký hiệu hóa đơn hoặc `ttxly`.
+  1. Hệ thống xác định tài khoản thuế và giá trị `type` được chọn; mỗi giá trị `type` đồng thời xác định chiều hóa đơn (mua vào/bán ra) và loại hóa đơn (thường/máy tính tiền). Chỉ truy xuất dữ liệu thuộc phạm vi tài khoản người dùng có quyền quản lý.
+  2. Hệ thống sử dụng trực tiếp trường `type` do SYNC cung cấp để phân loại và truy vấn; INVOIC không tách chiều và loại hóa đơn thành hai điều kiện độc lập, cũng không tự suy luận `type` từ ký hiệu hóa đơn hoặc `ttxly`.
   3. Hệ thống kết hợp các điều kiện tìm kiếm do người dùng nhập/chọn. Các điều kiện không được nhập được xem là không giới hạn kết quả theo điều kiện đó.
   4. Kiểm tra tính hợp lệ của điều kiện trước khi truy vấn:
      - Từ ngày không được lớn hơn Đến ngày đối với khoảng ngày lập và khoảng ngày ký.
