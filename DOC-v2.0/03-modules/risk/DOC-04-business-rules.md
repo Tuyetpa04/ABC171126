@@ -55,6 +55,8 @@
 
 * **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 123/2020/NĐ-CP; Nghị định số 252/2026/NĐ-CP; Nghị định số 254/2026/NĐ-CP; Thông tư số 89/2026/TT-BTC; Thông tư số 91/2026/TT-BTC; Thông tư số 94/2026/TT-BTC.
 
+
+* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 252/2026/NĐ-CP; Thông tư số 89/2026/TT-BTC; Thông tư số 94/2026/TT-BTC.
 ### 2.2. RISK-BR-002: Đối chiếu danh sách 1.500 doanh nghiệp rủi ro cao
 
 * **Statement**: RISK đối chiếu MST người bán trên hóa đơn mua vào với danh sách doanh nghiệp rủi ro cao về hóa đơn do CQT công bố.
@@ -71,6 +73,8 @@
 
 * **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 123/2020/NĐ-CP; Nghị định số 252/2026/NĐ-CP; Nghị định số 254/2026/NĐ-CP; Thông tư số 89/2026/TT-BTC; Thông tư số 91/2026/TT-BTC; Thông tư số 94/2026/TT-BTC.
 
+
+* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 252/2026/NĐ-CP; Thông tư số 94/2026/TT-BTC.
 ### 2.3. RISK-BR-003: Kiểm tra trạng thái nghiệp vụ hóa đơn
 
 * **Statement**: RISK xử lý trạng thái nghiệp vụ hóa đơn khi trạng thái thay đổi; việc ghi nhận/lưu/đồng bộ lần đầu không tự phát sinh vi phạm theo tiêu chí này.
@@ -92,6 +96,8 @@
 
 * **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 123/2020/NĐ-CP; Nghị định số 252/2026/NĐ-CP; Nghị định số 254/2026/NĐ-CP; Thông tư số 89/2026/TT-BTC; Thông tư số 91/2026/TT-BTC; Thông tư số 94/2026/TT-BTC.
 
+
+* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC.
 ### 2.4. RISK-BR-004: Bất thường mốc thời gian lập hóa đơn
 
 * **Statement**: RISK ghi nhận vi phạm khi ngày lập hóa đơn nằm trước ngày thành lập doanh nghiệp, trong thời gian tạm ngừng kinh doanh hoặc sau ngày đóng MST của người bán.
@@ -112,6 +118,8 @@
 
 * **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 123/2020/NĐ-CP; Nghị định số 252/2026/NĐ-CP; Nghị định số 254/2026/NĐ-CP; Thông tư số 89/2026/TT-BTC; Thông tư số 91/2026/TT-BTC; Thông tư số 94/2026/TT-BTC.
 
+
+* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 252/2026/NĐ-CP; Thông tư số 89/2026/TT-BTC; Thông tư số 94/2026/TT-BTC.
 ### 2.5. RISK-BR-005: Kiểm tra XML và chữ ký số
 
 * **Statement**: RISK kiểm tra cấu trúc XML, tính toàn vẹn dữ liệu XML sau khi ký và hiệu lực chứng thư số tại thời điểm ký.
@@ -128,6 +136,8 @@
 
 * **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 123/2020/NĐ-CP; Nghị định số 252/2026/NĐ-CP; Nghị định số 254/2026/NĐ-CP; Thông tư số 89/2026/TT-BTC; Thông tư số 91/2026/TT-BTC; Thông tư số 94/2026/TT-BTC.
 
+
+* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026; Quyết định số 1450/QĐ-TCT và các văn bản sửa đổi, bổ sung liên quan.
 ### 2.6. RISK-BR-006: Đối chiếu tên và địa chỉ người bán/người mua
 
 * **Statement**: RISK đối chiếu tên và địa chỉ của người bán, người mua trên hóa đơn với nguồn thông tin đăng ký tương ứng để xác định sai lệch.
@@ -153,6 +163,8 @@
 
 * **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 123/2020/NĐ-CP; Nghị định số 252/2026/NĐ-CP; Nghị định số 254/2026/NĐ-CP; Thông tư số 89/2026/TT-BTC; Thông tư số 91/2026/TT-BTC; Thông tư số 94/2026/TT-BTC.
 
+
+* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 252/2026/NĐ-CP; Thông tư số 89/2026/TT-BTC; Thông tư số 94/2026/TT-BTC.
 ### 2.7. RISK-BR-007: Đối chiếu ngày ký với ngày lập hóa đơn
 
 * **Statement**: Ngày ký hóa đơn phải trùng với ngày lập hóa đơn; trường hợp khác nhau là vi phạm theo tiêu chí này.
@@ -167,6 +179,8 @@
 
 * **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 123/2020/NĐ-CP; Nghị định số 252/2026/NĐ-CP; Nghị định số 254/2026/NĐ-CP; Thông tư số 89/2026/TT-BTC; Thông tư số 91/2026/TT-BTC; Thông tư số 94/2026/TT-BTC.
 
+
+* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC.
 ### 2.8. RISK-BR-008: Phạm vi kiểm tra rủi ro
 
 * **Statement**: RISK chỉ kiểm tra rủi ro đối với hóa đơn mua vào, bao gồm hóa đơn điện tử thông thường và hóa đơn khởi tạo từ máy tính tiền (MTT); không kiểm tra hóa đơn bán ra.
@@ -180,6 +194,8 @@
 
 * **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 123/2020/NĐ-CP; Nghị định số 252/2026/NĐ-CP; Nghị định số 254/2026/NĐ-CP; Thông tư số 89/2026/TT-BTC; Thông tư số 91/2026/TT-BTC; Thông tư số 94/2026/TT-BTC.
 
+
+* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 252/2026/NĐ-CP; Nghị định số 254/2026/NĐ-CP; Thông tư số 89/2026/TT-BTC; Thông tư số 91/2026/TT-BTC; Thông tư số 94/2026/TT-BTC.
 ### 2.9. RISK-BR-009: Tổng hợp kết quả kiểm tra rủi ro
 
 * **Statement**: Kết quả tổng thể là **Cảnh báo** khi có vi phạm hoặc thiếu dữ liệu bắt buộc ảnh hưởng đến khả năng kết luận; là **Hợp lệ** khi không có các yếu tố này và không có cảnh báo thông tin ảnh hưởng đến kết quả tổng thể.
@@ -195,6 +211,8 @@
 
 * **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 123/2020/NĐ-CP; Nghị định số 252/2026/NĐ-CP; Nghị định số 254/2026/NĐ-CP; Thông tư số 89/2026/TT-BTC; Thông tư số 91/2026/TT-BTC; Thông tư số 94/2026/TT-BTC.
 
+
+* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 252/2026/NĐ-CP; Thông tư số 89/2026/TT-BTC; Thông tư số 94/2026/TT-BTC.
 ### 2.10. RISK-BR-010: Xử lý thiếu dữ liệu và ngoại lệ kiểm tra
 
 * **Statement**: RISK xử lý thiếu dữ liệu theo loại hóa đơn và loại thông tin bị thiếu; chỉ bỏ qua bước kiểm tra phụ thuộc trực tiếp vào dữ liệu thiếu và tiếp tục các bước độc lập còn đủ dữ liệu.
@@ -211,6 +229,8 @@
 
 * **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 123/2020/NĐ-CP; Nghị định số 252/2026/NĐ-CP; Nghị định số 254/2026/NĐ-CP; Thông tư số 89/2026/TT-BTC; Thông tư số 91/2026/TT-BTC; Thông tư số 94/2026/TT-BTC.
 
+
+* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 252/2026/NĐ-CP; Nghị định số 254/2026/NĐ-CP; Thông tư số 89/2026/TT-BTC; Thông tư số 91/2026/TT-BTC; Thông tư số 94/2026/TT-BTC.
 ### 2.11. RISK-BR-011: Kích hoạt và kiểm tra lại rủi ro
 
 * **Statement**: RISK thực hiện kiểm tra khi hóa đơn mua vào đồng bộ thành công hoặc theo lịch kiểm tra định kỳ; thực hiện retry khi kiểm tra hoặc truy vấn nguồn dữ liệu thất bại.
@@ -226,6 +246,8 @@
 
 * **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 123/2020/NĐ-CP; Nghị định số 252/2026/NĐ-CP; Nghị định số 254/2026/NĐ-CP; Thông tư số 89/2026/TT-BTC; Thông tư số 91/2026/TT-BTC; Thông tư số 94/2026/TT-BTC.
 
+
+* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.
 ### 2.12. RISK-BR-012: Tra cứu hàng loạt bằng Excel
 
 * **Statement**: Khi tra cứu nhiều MST/CMND/CCCD bằng Excel, hệ thống chuẩn hóa danh sách giá trị đầu vào theo quy tắc bỏ dòng trống và loại giá trị trùng; kết quả xuất ra phải phản ánh đầy đủ danh sách kết quả đang hiển thị.
@@ -241,6 +263,8 @@
 
 * **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 123/2020/NĐ-CP; Nghị định số 252/2026/NĐ-CP; Nghị định số 254/2026/NĐ-CP; Thông tư số 89/2026/TT-BTC; Thông tư số 91/2026/TT-BTC; Thông tư số 94/2026/TT-BTC.
 
+
+* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.
 ### 2.13. RISK-BR-013: Trạng thái ẩn cảnh báo
 
 * **Statement**: Trạng thái “Ẩn cảnh báo” chỉ ảnh hưởng đến hiển thị cảnh báo, không ảnh hưởng đến việc thực hiện kiểm tra rủi ro hoặc kết quả kiểm tra.
@@ -254,3 +278,6 @@
 * **Exception**: Không áp dụng trạng thái ẩn như một điều kiện loại trừ hóa đơn khỏi quá trình kiểm tra.
 
 * **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 123/2020/NĐ-CP; Nghị định số 252/2026/NĐ-CP; Nghị định số 254/2026/NĐ-CP; Thông tư số 89/2026/TT-BTC; Thông tư số 91/2026/TT-BTC; Thông tư số 94/2026/TT-BTC.
+
+
+* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.
