@@ -12,7 +12,7 @@
 
 ## 1. Danh sách Ca sử dụng (Use Cases Register)
 
-| UC ID | Tên Use Case | Tác nhân chính | Mức ưu tiên | Trace (BR / FR) |
+| UC ID | Tên Use Case | người dùng chính | Mức ưu tiên | Trace (BR / FR) |
 |:---:|---|---|:---:|---|
 | **INVOIC-UC-001** | Tra cứu và lọc danh sách hóa đơn | ACT-001; ACT-003 | Must | INVOIC-BR-001, BR-002, BR-003, BR-004; INVOIC-FR-001 |
 | **INVOIC-UC-002** | Xem chi tiết bản thể hiện hóa đơn | ACT-001; ACT-003 | Must | INVOIC-BR-001, BR-003, BR-005, BR-015, BR-016; INVOIC-FR-002 |
@@ -37,10 +37,10 @@
 - **Tác nhân:** ACT-001; ACT-003.
 - **Tiền điều kiện:** EU đã đăng nhập và có ít nhất một tài khoản thuế được quyền quản lý.
 - **Luồng chính:**
-  1. Tác nhân truy cập chức năng **Quản lý hóa đơn**.
-  2. Tác nhân chọn chiều hóa đơn và tài khoản thuế cần tra cứu.
-  3. Tác nhân nhập hoặc chọn các điều kiện tìm kiếm.
-  4. Tác nhân thực hiện tìm kiếm.
+  1. người dùng truy cập chức năng **Quản lý hóa đơn**.
+  2. người dùng chọn chiều hóa đơn và tài khoản thuế cần tra cứu.
+  3. người dùng nhập hoặc chọn các điều kiện tìm kiếm.
+  4. người dùng thực hiện tìm kiếm.
   5. Hệ thống hiển thị danh sách hóa đơn phù hợp với điều kiện đã chọn.
 - **Luồng thay thế:**
   - **AF-01 — Bỏ tìm kiếm:** EU chọn **Bỏ tìm kiếm**; hệ thống xóa điều kiện lọc và trở về danh sách mặc định.
@@ -61,9 +61,9 @@
 - **Tác nhân:** ACT-001; ACT-003.
 - **Tiền điều kiện:** EU đang ở danh sách hóa đơn và có quyền xem hóa đơn thuộc tài khoản thuế tương ứng.
 - **Luồng chính:**
-  1. Tác nhân chọn một hóa đơn trong danh sách.
-  2. Tác nhân yêu cầu xem chi tiết hóa đơn.
-  3. Hệ thống hiển thị màn hình chi tiết và bản thể hiện hóa đơn để tác nhân xem.
+  1. người dùng chọn một hóa đơn trong danh sách.
+  2. người dùng yêu cầu xem chi tiết hóa đơn.
+  3. Hệ thống hiển thị màn hình chi tiết và bản thể hiện hóa đơn để người dùng xem.
 - **Luồng thay thế:**
   - **AF-01 — Tra cứu trạng thái trên CQT:** EU chọn chức năng tra cứu, nhập CAPTCHA và xác nhận; hệ thống thực hiện thao tác tra cứu theo chức năng được đặc tả tại FR-002.
   - **AF-02 — In kết quả kiểm tra:** EU chọn **In kết quả kiểm tra**; hệ thống xuất bản in kết quả kiểm tra.
@@ -81,9 +81,9 @@
 - **Tác nhân:** ACT-001; ACT-003.
 - **Tiền điều kiện:** EU đang xem chi tiết hóa đơn hoặc đã chọn hóa đơn có quyền truy cập.
 - **Luồng chính:**
-  1. Tác nhân chọn hóa đơn cần xem XML.
-  2. Tác nhân yêu cầu **Xem XML gốc**.
-  3. Hệ thống hiển thị nội dung XML của hóa đơn để tác nhân xem.
+  1. người dùng chọn hóa đơn cần xem XML.
+  2. người dùng yêu cầu **Xem XML gốc**.
+  3. Hệ thống hiển thị nội dung XML của hóa đơn để người dùng xem.
 - **Luồng thay thế:**
   - **AF-01 — Thiếu XML:** INVOIC xác nhận dữ liệu thực sự thiếu, kiểm tra trạng thái kết nối CQT theo thông tin cảnh báo sớm của TAXACC và gửi yêu cầu bổ sung tới SYNC theo BR-005. Khi SYNC báo thành công, hệ thống mở XML.
 - **Luồng ngoại lệ:**
@@ -98,9 +98,9 @@
 - **Tác nhân:** ACT-001; ACT-003.
 - **Tiền điều kiện:** EU đã chọn hóa đơn thuộc phạm vi tài khoản thuế được phân quyền.
 - **Luồng chính:**
-  1. Tác nhân chọn một hoặc nhiều hóa đơn cần tải.
-  2. Tác nhân chọn chức năng **Tải hóa đơn** và loại tệp cần tải.
-  3. Tác nhân xác nhận yêu cầu tải.
+  1. người dùng chọn một hoặc nhiều hóa đơn cần tải.
+  2. người dùng chọn chức năng **Tải hóa đơn** và loại tệp cần tải.
+  3. người dùng xác nhận yêu cầu tải.
   4. Hệ thống cung cấp tệp hóa đơn tải được và thông báo kết quả đối với các hóa đơn đã chọn.
 - **Luồng thay thế:**
   - **AF-01 — Tải đơn lẻ:** EU chọn một hóa đơn; hệ thống tải trực tiếp tệp tương ứng nếu dữ liệu đã sẵn sàng.
@@ -119,9 +119,9 @@
 - **Tác nhân:** ACT-001; ACT-003.
 - **Tiền điều kiện:** EU có quyền thao tác trên các hóa đơn được chọn; danh mục nhãn của tài khoản có thể được truy cập.
 - **Luồng chính:**
-  1. Tác nhân chọn một hoặc nhiều hóa đơn cần gán nhãn.
-  2. Tác nhân chọn chức năng **Gán nhãn**.
-  3. Tác nhân chọn nhãn cần gán và xác nhận.
+  1. người dùng chọn một hoặc nhiều hóa đơn cần gán nhãn.
+  2. người dùng chọn chức năng **Gán nhãn**.
+  3. người dùng chọn nhãn cần gán và xác nhận.
   4. Hệ thống cập nhật và hiển thị nhãn trên các hóa đơn đã chọn.
 - **Luồng thay thế:**
   - **AF-01 — Gỡ nhãn:** EU bỏ chọn nhãn cần gỡ và xác nhận; hệ thống cập nhật liên kết nhãn tương ứng.
@@ -138,9 +138,9 @@
 - **Tác nhân:** ACT-001; ACT-003.
 - **Tiền điều kiện:** EU có quyền thao tác trên hóa đơn được chọn.
 - **Luồng chính — Gán ngày kê khai:**
-  1. Tác nhân chọn một hoặc nhiều hóa đơn cần gán ngày kê khai.
-  2. Tác nhân chọn chức năng **Gán ngày kê khai**.
-  3. Tác nhân chọn tiêu chí ngày kê khai và xác nhận thao tác.
+  1. người dùng chọn một hoặc nhiều hóa đơn cần gán ngày kê khai.
+  2. người dùng chọn chức năng **Gán ngày kê khai**.
+  3. người dùng chọn tiêu chí ngày kê khai và xác nhận thao tác.
   4. Hệ thống cập nhật ngày kê khai cho các hóa đơn đủ điều kiện.
 - **Luồng thay thế:**
   - **AF-01 — Cập nhật ngày kê khai:** EU thực hiện lại thao tác gán và chọn tiêu chí/ngày mới; hệ thống cập nhật giá trị `nkekhai`.
@@ -158,10 +158,10 @@
 - **Tác nhân:** ACT-001; ACT-003.
 - **Tiền điều kiện:** EU có quyền truy cập hóa đơn cần quản lý tệp.
 - **Luồng chính:**
-  1. Tác nhân mở chi tiết hóa đơn và truy cập khu vực **Tài liệu đính kèm**.
-  2. Tác nhân chọn tệp cần đính kèm.
+  1. người dùng mở chi tiết hóa đơn và truy cập khu vực **Tài liệu đính kèm**.
+  2. người dùng chọn tệp cần đính kèm.
   3. Hệ thống tiếp nhận tệp hợp lệ và hiển thị trong danh sách tệp đính kèm.
-  4. Tác nhân có thể chọn xem, tải xuống hoặc xóa tệp.
+  4. người dùng có thể chọn xem, tải xuống hoặc xóa tệp.
 - **Luồng thay thế:**
   - **AF-01 — Tải PDF nhà cung cấp:** EU tải lên một tệp PDF NCC cho hóa đơn; tệp được quản lý theo BR-015, tính vào giới hạn 10 tệp và bản mới nhất được ưu tiên hiển thị.
   - **AF-02 — Xóa PDF NCC mới nhất:** Khi xóa bản mới nhất, hệ thống sử dụng bản tải lên trước đó nếu còn.
@@ -178,9 +178,9 @@
 - **Tác nhân:** ACT-001; ACT-003.
 - **Tiền điều kiện:** EU có quyền thao tác trên hóa đơn.
 - **Luồng chính:**
-  1. Tác nhân mở chức năng **Ghi chú** tại hóa đơn.
+  1. người dùng mở chức năng **Ghi chú** tại hóa đơn.
   2. Hệ thống hiển thị ghi chú hiện có (nếu có).
-  3. Tác nhân nhập hoặc chỉnh sửa nội dung ghi chú và chọn lưu.
+  3. người dùng nhập hoặc chỉnh sửa nội dung ghi chú và chọn lưu.
   4. Hệ thống lưu và hiển thị ghi chú của hóa đơn.
 - **Luồng thay thế:**
   - **AF-01 — Xóa ghi chú:** EU xóa trắng nội dung và lưu; hệ thống gỡ ghi chú khỏi hóa đơn.
@@ -195,10 +195,10 @@
 - **Tác nhân:** ACT-001; ACT-003.
 - **Tiền điều kiện:** EU có quyền xem và in các hóa đơn được chọn.
 - **Luồng chính:**
-  1. Tác nhân chọn một hoặc nhiều hóa đơn cần in.
-  2. Tác nhân chọn chức năng **In**.
+  1. người dùng chọn một hoặc nhiều hóa đơn cần in.
+  2. người dùng chọn chức năng **In**.
   3. Hệ thống mở bản thể hiện của các hóa đơn có thể in.
-  4. Tác nhân thực hiện thao tác in.
+  4. người dùng thực hiện thao tác in.
 - **Luồng thay thế:**
   - **AF-01 — In một hóa đơn:** Mở bản thể hiện của hóa đơn ở tab/cửa sổ mới.
   - **AF-02 — In nhiều hóa đơn:** Tiếp tục xử lý các hóa đơn còn đủ điều kiện; tổng hợp các hóa đơn không in được.
@@ -214,9 +214,9 @@
 - **Tác nhân:** ACT-001; ACT-003.
 - **Tiền điều kiện:** EU có quyền quản lý nhãn trong tài khoản thuế tương ứng.
 - **Luồng chính:**
-  1. Tác nhân mở chức năng **Quản lý danh mục nhãn**.
+  1. người dùng mở chức năng **Quản lý danh mục nhãn**.
   2. Hệ thống hiển thị danh mục nhãn của tài khoản.
-  3. Tác nhân chọn tạo mới, đổi tên hoặc xóa nhãn.
+  3. người dùng chọn tạo mới, đổi tên hoặc xóa nhãn.
   4. Hệ thống cập nhật danh mục nhãn theo thao tác được xác nhận.
 - **Luồng thay thế:**
   - **AF-01 — Hủy xóa:** EU không xác nhận; hệ thống giữ nguyên nhãn và các liên kết hiện có.
@@ -231,8 +231,8 @@
 - **Tác nhân:** ACT-001; ACT-003.
 - **Tiền điều kiện:** EU có quyền thao tác trên hóa đơn; hóa đơn đang có kết quả kiểm tra **Cảnh báo** hoặc đã được ẩn.
 - **Luồng chính — Ẩn cảnh báo:**
-  1. Tác nhân chọn một hoặc nhiều hóa đơn đang có cảnh báo.
-  2. Tác nhân chọn chức năng **Ẩn cảnh báo** và xác nhận khi hệ thống yêu cầu.
+  1. người dùng chọn một hoặc nhiều hóa đơn đang có cảnh báo.
+  2. người dùng chọn chức năng **Ẩn cảnh báo** và xác nhận khi hệ thống yêu cầu.
   3. Hệ thống cập nhật trạng thái hiển thị cảnh báo của các hóa đơn được chọn.
 - **Luồng thay thế:**
   - **AF-01 — Ẩn một hóa đơn từ chi tiết:** EU chọn **Ẩn cảnh báo** tại màn hình chi tiết; hệ thống thực hiện ngay, không yêu cầu xác nhận.
@@ -251,8 +251,8 @@
 - **Tác nhân:** ACT-001; ACT-003.
 - **Tiền điều kiện:** EU có quyền xem hóa đơn; thông tin 04/SS hoặc dữ liệu hóa đơn liên quan đã có trong hệ thống (nếu có).
 - **Luồng chính:**
-  1. Tác nhân truy cập danh sách hóa đơn.
-  2. Tác nhân chọn xem thông tin liên quan của một hóa đơn.
+  1. người dùng truy cập danh sách hóa đơn.
+  2. người dùng chọn xem thông tin liên quan của một hóa đơn.
   3. Hệ thống hiển thị thông tin 04/SS hoặc danh sách hóa đơn liên quan (nếu có).
 - **Luồng thay thế:**
   - **AF-01 — Xem 04/SS của hóa đơn đã bị hủy:** EU mở thông tin liên quan; hệ thống vẫn hiển thị thông báo 04/SS gắn với hóa đơn đã bị hủy nếu dữ liệu có sẵn.
@@ -269,10 +269,10 @@
 - **Tác nhân:** ACT-001; ACT-003 (trong phạm vi tài khoản thuế/MST được phân quyền).
 - **Tiền điều kiện:** Tài khoản thuế có phiên CQT hợp lệ; luồng tương ứng đang bật trên TAXACC.
 - **Luồng chính:**
-  1. Tác nhân chọn chức năng **Đồng bộ hóa đơn ngay**.
-  2. Tác nhân chọn tài khoản thuế, loại hóa đơn, khoảng thời gian và phạm vi dữ liệu cần đồng bộ.
-  3. Tác nhân xác nhận yêu cầu.
-  4. Hệ thống tiếp nhận yêu cầu và hiển thị trạng thái, kết quả đồng bộ để tác nhân theo dõi.
+  1. người dùng chọn chức năng **Đồng bộ hóa đơn ngay**.
+  2. người dùng chọn tài khoản thuế, loại hóa đơn, khoảng thời gian và phạm vi dữ liệu cần đồng bộ.
+  3. người dùng xác nhận yêu cầu.
+  4. Hệ thống tiếp nhận yêu cầu và hiển thị trạng thái, kết quả đồng bộ để người dùng theo dõi.
 - **Luồng thay thế:**
   - **AF-01 — Đóng hộp thoại khi job đang chạy:** Job tiếp tục chạy; EU có thể theo dõi tại Lịch sử đồng bộ.
   - **AF-02 — Chọn nhiều loại hóa đơn:** INVOIC gửi một yêu cầu riêng cho từng loại hóa đơn.
