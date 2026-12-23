@@ -51,9 +51,6 @@
   3. Gắn dữ liệu nghiệp vụ và tệp đính kèm vào đúng bản ghi đã xác định; thao tác cập nhật không làm thay đổi khóa định danh.
 * **Xử lý ngoại lệ (Exception Handling):** Nếu thiếu thành phần bắt buộc, không thực hiện thao tác cần định danh và thông báo dữ liệu không đủ để xác định hóa đơn.
 
-* **Nguồn (Source):** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 123/2020/NĐ-CP; Nghị định số 254/2026/NĐ-CP; Thông tư số 78/2021/TT-BTC; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
-
-
 * **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
 ### 2.2. INVOIC-BR-002 — Phân luồng hóa đơn theo `type`
 
@@ -70,9 +67,6 @@
   4. Không tự suy luận loại hóa đơn máy tính tiền từ ký hiệu hóa đơn hoặc trường `ttxly`; việc nhận diện và gán `type` thuộc trách nhiệm SYNC.
 * **Xử lý ngoại lệ (Exception Handling):** Nếu `type` không có hoặc không thuộc các giá trị được hỗ trợ, không tự gán loại thay thế; xử lý theo cơ chế dữ liệu không hợp lệ và không phân loại nhầm hóa đơn.
 
-* **Nguồn (Source):** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 123/2020/NĐ-CP; Nghị định số 254/2026/NĐ-CP; Thông tư số 78/2021/TT-BTC; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
-
-
 * **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
 ### 2.3. INVOIC-BR-003 — Phạm vi dữ liệu theo quyền tài khoản thuế
 
@@ -84,9 +78,6 @@
   3. Với nhân viên, chỉ sử dụng danh sách tài khoản thuế được Admin phân quyền cho nhân viên.
   4. Áp dụng cùng phạm vi quyền khi truy cập chi tiết và thực hiện các thao tác nghiệp vụ trên hóa đơn; không chỉ giới hạn ở màn hình danh sách.
 * **Xử lý ngoại lệ (Exception Handling):** Nếu người dùng truy cập hóa đơn ngoài phạm vi được phân quyền, từ chối truy cập/thao tác.
-
-* **Nguồn (Source):** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 123/2020/NĐ-CP; Nghị định số 254/2026/NĐ-CP; Thông tư số 78/2021/TT-BTC; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
-
 
 * **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.
 ### 2.4. INVOIC-BR-004 — Điều kiện lọc hợp lệ
@@ -103,9 +94,6 @@
   7. Sau khi bộ lọc hợp lệ được áp dụng, làm mới lựa chọn dòng và tổng tiền đã tính trước đó để tránh sử dụng dữ liệu lựa chọn cũ.
 * **Xử lý ngoại lệ (Exception Handling):** Nếu vi phạm một trong các điều kiện ngày, số hóa đơn hoặc MST, thông báo điều kiện không hợp lệ và không thực hiện truy vấn.
 
-* **Nguồn (Source):** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 123/2020/NĐ-CP; Nghị định số 254/2026/NĐ-CP; Thông tư số 78/2021/TT-BTC; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
-
-
 * **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.
 ### 2.5. INVOIC-BR-005 — Đồng bộ bổ sung theo nhu cầu
 
@@ -121,9 +109,6 @@
   7. INVOIC không tự gọi CQT, không quản lý hàng đợi, retry, checkpoint hoặc cơ chế thực thi job của SYNC.
 * **Xử lý ngoại lệ (Exception Handling):** Nếu trạng thái kết nối không đáp ứng điều kiện hoặc SYNC tiếp nhận/thực hiện không thành công, không mở nội dung cần dữ liệu còn thiếu; thông báo trạng thái/lỗi theo kết quả nhận được.
 
-* **Nguồn (Source):** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 123/2020/NĐ-CP; Nghị định số 254/2026/NĐ-CP; Thông tư số 78/2021/TT-BTC; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
-
-
 * **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC.
 ### 2.6. INVOIC-BR-006 — Quy tắc xem và tải XML
 
@@ -137,9 +122,6 @@
   5. Nếu chưa có XML cần thiết, áp dụng BR-005 để yêu cầu SYNC bổ sung.
   6. Nếu SYNC trả trạng thái **Không có tệp** do CQT không có XML, hiển thị thông báo không có XML và không tự động gửi yêu cầu thử lại.
 * **Xử lý ngoại lệ (Exception Handling):** Không gửi yêu cầu SYNC đối với hóa đơn BTH thuộc trường hợp không có XML riêng; không cho phép sửa XML ở màn hình xem.
-
-* **Nguồn (Source):** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 123/2020/NĐ-CP; Nghị định số 254/2026/NĐ-CP; Thông tư số 78/2021/TT-BTC; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
-
 
 * **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
 ### 2.7. INVOIC-BR-007 — Tải hóa đơn đơn lẻ và hàng loạt
@@ -157,9 +139,6 @@
   8. Nếu có hóa đơn chưa tải được, tạo tệp `DanhSachHoaDonChuaTaiDuoc.txt` trong ZIP, liệt kê hóa đơn và lý do chưa tải được.
 * **Xử lý ngoại lệ (Exception Handling):** Nếu vượt quá 100 hóa đơn, từ chối lượt tải và yêu cầu người dùng giảm số lượng. Nếu không có tệp nào tải được, thông báo không có dữ liệu tải xuống; không tạo ZIP rỗng.
 
-* **Nguồn (Source):** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 123/2020/NĐ-CP; Nghị định số 254/2026/NĐ-CP; Thông tư số 78/2021/TT-BTC; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
-
-
 * **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC.
 ### 2.8. INVOIC-BR-008 — In hóa đơn
 
@@ -173,9 +152,6 @@
   5. Với in nhiều hóa đơn, xử lý từng hóa đơn và tổng hợp kết quả.
   6. Hóa đơn SYNC báo lỗi hoặc ở trạng thái **Chờ phiên** được bỏ qua; các hóa đơn còn đủ điều kiện tiếp tục xử lý.
 * **Xử lý ngoại lệ (Exception Handling):** Nếu vượt quá 100 hóa đơn, từ chối yêu cầu. Sau khi xử lý, thông báo tổng hợp danh sách hóa đơn không in được và nguyên nhân theo trạng thái nhận từ SYNC.
-
-* **Nguồn (Source):** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 123/2020/NĐ-CP; Nghị định số 254/2026/NĐ-CP; Thông tư số 78/2021/TT-BTC; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
-
 
 * **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC.
 ### 2.9. INVOIC-BR-009 — Quản lý ngày kê khai (`nkekhai`)
@@ -192,9 +168,6 @@
   7. Hóa đơn có ngày kê khai rỗng không được đưa vào bảng kê/tờ khai lập mới theo ngày kê khai; hóa đơn vẫn được đưa vào khi lập theo ngày lập hóa đơn.
 * **Xử lý ngoại lệ (Exception Handling):** Nếu người dùng hủy xác nhận, giữ nguyên ngày kê khai hiện tại. Không áp dụng tiêu chí Ngày cấp mã cho hóa đơn không có mã CQT.
 
-* **Nguồn (Source):** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 123/2020/NĐ-CP; Nghị định số 254/2026/NĐ-CP; Thông tư số 78/2021/TT-BTC; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
-
-
 * **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC.
 ### 2.10. INVOIC-BR-010 — Cảnh báo khi kê khai hóa đơn bị hủy hoặc thay thế
 
@@ -206,9 +179,6 @@
   3. Chờ người dùng đang thực hiện thao tác xác nhận.
   4. Chỉ tiếp tục gán ngày kê khai khi người dùng xác nhận.
 * **Xử lý ngoại lệ (Exception Handling):** Nếu người dùng không xác nhận, dừng thao tác và giữ nguyên ngày kê khai hiện tại.
-
-* **Nguồn (Source):** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 123/2020/NĐ-CP; Nghị định số 254/2026/NĐ-CP; Thông tư số 78/2021/TT-BTC; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
-
 
 * **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC.
 ### 2.11. INVOIC-BR-011 — Tệp đính kèm chứng từ
@@ -224,9 +194,6 @@
   6. Tệp chứng từ do người dùng đính kèm được quản lý riêng, không gộp với XML/PDF hóa đơn được nhận từ email.
 * **Xử lý ngoại lệ (Exception Handling):** Từ chối tệp sai định dạng, vượt 5 MB hoặc vượt tổng số 10 tệp; thông báo rõ nguyên nhân và không lưu tệp bị từ chối.
 
-* **Nguồn (Source):** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 123/2020/NĐ-CP; Nghị định số 254/2026/NĐ-CP; Thông tư số 78/2021/TT-BTC; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
-
-
 * **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.
 ### 2.12. INVOIC-BR-012 — Ghi chú nội bộ
 
@@ -238,9 +205,6 @@
   3. Khi sửa, lưu nội dung mới thay thế ghi chú hiện tại.
   4. Khi người dùng xóa toàn bộ nội dung và lưu, hệ thống gỡ ghi chú khỏi hóa đơn.
 * **Xử lý ngoại lệ (Exception Handling):** Không lưu nội dung vượt quá 500 ký tự; thông báo giới hạn cho người dùng.
-
-* **Nguồn (Source):** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 123/2020/NĐ-CP; Nghị định số 254/2026/NĐ-CP; Thông tư số 78/2021/TT-BTC; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
-
 
 * **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.
 ### 2.13. INVOIC-BR-013 — Quản lý và gán nhãn
@@ -256,9 +220,6 @@
   6. Hỗ trợ lọc hóa đơn theo một hoặc nhiều nhãn; hỗ trợ điều kiện **Chưa gán nhãn** theo BR-004.
 * **Xử lý ngoại lệ (Exception Handling):** Không tạo nhãn nếu tên bị bỏ trống, vượt 50 ký tự hoặc trùng tên trong cùng tài khoản; thông báo lỗi để người dùng điều chỉnh.
 
-* **Nguồn (Source):** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 123/2020/NĐ-CP; Nghị định số 254/2026/NĐ-CP; Thông tư số 78/2021/TT-BTC; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
-
-
 * **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.
 ### 2.14. INVOIC-BR-014 — Xóa và đổi tên nhãn
 
@@ -270,9 +231,6 @@
   3. Không thay đổi dữ liệu gốc của hóa đơn khi xóa nhãn.
   4. Khi đổi tên nhãn, cập nhật tên mới trên danh mục; các hóa đơn đang gắn nhãn hiển thị tên mới theo cùng nhãn.
 * **Xử lý ngoại lệ (Exception Handling):** Nếu người dùng không xác nhận xóa, giữ nguyên nhãn và các liên kết hiện có.
-
-* **Nguồn (Source):** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 123/2020/NĐ-CP; Nghị định số 254/2026/NĐ-CP; Thông tư số 78/2021/TT-BTC; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
-
 
 * **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.
 ### 2.15. INVOIC-BR-015 — Quản lý PDF nhà cung cấp
@@ -286,9 +244,6 @@
   4. Khi xóa bản mới nhất, sử dụng bản tải lên trước đó làm bản PDF nhà cung cấp hiện hành nếu còn tồn tại.
   5. SYNC không tự lấy, thay thế hoặc ghi đè PDF nhà cung cấp do người dùng tải lên.
 * **Xử lý ngoại lệ (Exception Handling):** Từ chối tải lên nếu tệp không phải PDF, vượt 5 MB hoặc tổng số tệp đã đạt 10; thông báo nguyên nhân.
-
-* **Nguồn (Source):** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 123/2020/NĐ-CP; Nghị định số 254/2026/NĐ-CP; Thông tư số 78/2021/TT-BTC; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
-
 
 * **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.
 ### 2.16. INVOIC-BR-016 — Ưu tiên nguồn bản hiển thị hóa đơn
@@ -307,9 +262,6 @@
   4. Nếu không có PDF từ các nguồn trên, hiển thị HTML hóa đơn; không tạo PDF thay thế.
   5. Việc tự tra cứu PDF thuộc INVOIC, không thuộc trách nhiệm của SYNC.
 * **Xử lý ngoại lệ (Exception Handling):** Nếu không đáp ứng điều kiện tự tra cứu hoặc tra cứu không có PDF, chuyển sang hiển thị HTML; không tự sinh PDF.
-
-* **Nguồn (Source):** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 123/2020/NĐ-CP; Nghị định số 254/2026/NĐ-CP; Thông tư số 78/2021/TT-BTC; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
-
 
 * **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC.
 ### 2.17. INVOIC-BR-017 — Ẩn/hiện cảnh báo (`hide_status`)
@@ -382,8 +334,5 @@
 |---|---|
 | Hợp lệ | Xanh lá |
 | Cảnh báo | Cam |
-
-* **Nguồn (Source):** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 123/2020/NĐ-CP; Nghị định số 254/2026/NĐ-CP; Thông tư số 78/2021/TT-BTC; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
-
 
 * **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.
