@@ -14,19 +14,19 @@
 
 | **ID** | **Tên Quy tắc** | **Mô tả Tóm tắt Rule** | **Loại Rule** | **Mức ưu tiên** | **Trace (UC / FR)** |
 |:---:|---|---|:---:|:---:|:---:|
-| **RISK-BR-001** | Trạng thái pháp lý người bán | Tra cứu và hiển thị tình trạng người nộp thuế của người bán; thay đổi trạng thái chỉ làm thay đổi thông tin hiển thị, không ghi nhận vi phạm và không ảnh hưởng kết quả rủi ro tổng thể. | Lookup / Display | Must | RISK-UC-001<br>RISK-FR-002 |
-| **RISK-BR-002** | Đối chiếu danh sách 1.500 doanh nghiệp rủi ro cao | Đối chiếu MST người bán với danh sách doanh nghiệp rủi ro cao của CQT theo thời điểm hiệu lực của danh sách tại ngày lập hóa đơn. | Validation / Match | Must | RISK-UC-001<br>RISK-FR-004 |
-| **RISK-BR-003** | Kiểm tra trạng thái nghiệp vụ hóa đơn | Chỉ xử lý khi trạng thái nghiệp vụ hóa đơn thay đổi; mã 4, 5 tạo cảnh báo thông tin, mã 6 tạo cảnh báo và một vi phạm. | Event / State | Must | RISK-UC-001<br>RISK-FR-005 |
-| **RISK-BR-004** | Bất thường mốc thời gian lập hóa đơn | Đối chiếu ngày lập hóa đơn với ngày thành lập, thời gian tạm ngừng kinh doanh và ngày đóng MST của người bán để xác định vi phạm. | Temporal / Audit | Must | RISK-UC-001<br>RISK-FR-003 |
-| **RISK-BR-005** | Kiểm tra XML và chữ ký số | Kiểm tra cấu trúc XML, tính toàn vẹn dữ liệu sau ký và hiệu lực chứng thư số tại thời điểm ký. | Security / Crypto | Must | RISK-UC-001<br>RISK-FR-006 |
-| **RISK-BR-006** | Đối chiếu tên và địa chỉ người bán/người mua | So khớp riêng tên và địa chỉ của từng bên với nguồn dữ liệu đối chiếu tương ứng; độ tương đồng dưới 95% là vi phạm. | Text Match | Must | RISK-UC-001<br>RISK-FR-006 |
-| **RISK-BR-007** | Đối chiếu ngày ký với ngày lập hóa đơn | Ngày ký khác ngày lập hóa đơn thì ghi nhận cảnh báo và một vi phạm. | Temporal / Validation | Must | RISK-UC-001<br>RISK-FR-007 |
-| **RISK-BR-008** | Phạm vi kiểm tra rủi ro | Chỉ kiểm tra hóa đơn mua vào, gồm hóa đơn thông thường và hóa đơn MTT; không kiểm tra hóa đơn bán ra. | Scope | Must | RISK-UC-001<br>RISK-FR-001 |
-| **RISK-BR-009** | Tổng hợp kết quả kiểm tra rủi ro | Xác định kết quả tổng thể Cảnh báo/Hợp lệ dựa trên vi phạm, thiếu dữ liệu ảnh hưởng kết luận và cảnh báo thông tin ảnh hưởng kết quả. | Aggregation | Must | RISK-UC-001<br>RISK-FR-008 |
-| **RISK-BR-010** | Xử lý thiếu dữ liệu và ngoại lệ kiểm tra | Phân biệt trường hợp thiếu XML, thiếu dữ liệu kiểm chứng, hóa đơn MTT thiếu thông tin và hóa đơn BTH thiếu ngày ký để xác định bước kiểm tra được bỏ qua và kết quả tương ứng. | Exception / Data | Must | RISK-UC-001<br>RISK-FR-003<br>RISK-FR-006<br>RISK-FR-007<br>RISK-FR-008 |
-| **RISK-BR-011** | Kích hoạt và kiểm tra lại rủi ro | Thực hiện kiểm tra khi hóa đơn mua vào đồng bộ thành công hoặc đến lịch định kỳ; retry khi kiểm tra/truy vấn thất bại và đánh giá lại kết quả sau khi retry thành công. | Event / Retry | Must | RISK-UC-001<br>RISK-FR-001 |
-| **RISK-BR-012** | Tra cứu hàng loạt bằng Excel | Quy định xử lý dòng trống, giá trị trùng, dữ liệu tra cứu không có hoặc không tìm thấy và xuất kết quả tra cứu. | Lookup / Data | Must | RISK-UC-002<br>RISK-FR-009 |
-| **RISK-BR-013** | Trạng thái ẩn cảnh báo | Trạng thái ẩn chỉ ảnh hưởng hiển thị; không dừng kiểm tra và không tự động bỏ ẩn khi cảnh báo thay đổi. | Display / State | Must | RISK-UC-001<br>RISK-FR-001<br>RISK-FR-008 |
+| **RISK-BR-001** | Trạng thái pháp lý người bán | Tra cứu và hiển thị tình trạng người nộp thuế của người bán; thay đổi trạng thái chỉ làm thay đổi thông tin hiển thị, không ghi nhận vi phạm và không ảnh hưởng kết quả rủi ro tổng thể. | Lookup / Display | Must | RISK-UC-001; RISK-FR-002 |
+| **RISK-BR-002** | Đối chiếu danh sách 1.500 doanh nghiệp rủi ro cao | Đối chiếu MST người bán với danh sách doanh nghiệp rủi ro cao của CQT theo thời điểm hiệu lực của danh sách tại ngày lập hóa đơn. | Validation / Match | Must | RISK-UC-001; RISK-FR-004 |
+| **RISK-BR-003** | Kiểm tra trạng thái nghiệp vụ hóa đơn | Chỉ xử lý khi trạng thái nghiệp vụ hóa đơn thay đổi; mã 4, 5 tạo cảnh báo thông tin, mã 6 tạo cảnh báo và một vi phạm. | Event / State | Must | RISK-UC-001; RISK-FR-005 |
+| **RISK-BR-004** | Bất thường mốc thời gian lập hóa đơn | Đối chiếu ngày lập hóa đơn với ngày thành lập, thời gian tạm ngừng kinh doanh và ngày đóng MST của người bán để xác định vi phạm. | Temporal / Audit | Must | RISK-UC-001; RISK-FR-003 |
+| **RISK-BR-005** | Kiểm tra XML và chữ ký số | Kiểm tra cấu trúc XML, tính toàn vẹn dữ liệu sau ký và hiệu lực chứng thư số tại thời điểm ký. | Security / Crypto | Must | RISK-UC-001; RISK-FR-006 |
+| **RISK-BR-006** | Đối chiếu tên và địa chỉ người bán/người mua | So khớp riêng tên và địa chỉ của từng bên với nguồn dữ liệu đối chiếu tương ứng; độ tương đồng dưới 95% là vi phạm. | Text Match | Must | RISK-UC-001; RISK-FR-006 |
+| **RISK-BR-007** | Đối chiếu ngày ký với ngày lập hóa đơn | Ngày ký khác ngày lập hóa đơn thì ghi nhận cảnh báo và một vi phạm. | Temporal / Validation | Must | RISK-UC-001; RISK-FR-007 |
+| **RISK-BR-008** | Phạm vi kiểm tra rủi ro | Chỉ kiểm tra hóa đơn mua vào, gồm hóa đơn thông thường và hóa đơn MTT; không kiểm tra hóa đơn bán ra. | Scope | Must | RISK-UC-001; RISK-FR-001 |
+| **RISK-BR-009** | Tổng hợp kết quả kiểm tra rủi ro | Xác định kết quả tổng thể Cảnh báo/Hợp lệ dựa trên vi phạm, thiếu dữ liệu ảnh hưởng kết luận và cảnh báo thông tin ảnh hưởng kết quả. | Aggregation | Must | RISK-UC-001; RISK-FR-008 |
+| **RISK-BR-010** | Xử lý thiếu dữ liệu và ngoại lệ kiểm tra | Phân biệt trường hợp thiếu XML, thiếu dữ liệu kiểm chứng, hóa đơn MTT thiếu thông tin và hóa đơn BTH thiếu ngày ký để xác định bước kiểm tra được bỏ qua và kết quả tương ứng. | Exception / Data | Must | RISK-UC-001; RISK-FR-003; RISK-FR-006 đến FR-008 |
+| **RISK-BR-011** | Kích hoạt và kiểm tra lại rủi ro | Thực hiện kiểm tra khi hóa đơn mua vào đồng bộ thành công hoặc đến lịch định kỳ; retry khi kiểm tra/truy vấn thất bại và đánh giá lại kết quả sau khi retry thành công. | Event / Retry | Must | RISK-UC-001; RISK-FR-001 |
+| **RISK-BR-012** | Tra cứu hàng loạt bằng Excel | Quy định xử lý dòng trống, giá trị trùng, dữ liệu tra cứu không có hoặc không tìm thấy và xuất kết quả tra cứu. | Lookup / Data | Must | RISK-UC-002; RISK-FR-009 |
+| **RISK-BR-013** | Trạng thái ẩn cảnh báo | Trạng thái ẩn chỉ ảnh hưởng hiển thị; không dừng kiểm tra và không tự động bỏ ẩn khi cảnh báo thay đổi. | Display / State | Must | RISK-UC-001; RISK-FR-001; RISK-FR-008 |
 
 ## 2. Chi tiết Quy tắc Nghiệp vụ (Detailed Business Rules Specification)
 
