@@ -51,10 +51,10 @@
   6. Hiển thị thông tin tài khoản, trạng thái, 5 cờ luồng, ngày bắt đầu và các thao tác người dùng được phép thực hiện.
 
   - **Ràng buộc:**
-  - Tài khoản ẩn không xuất hiện trong danh sách thông thường nhưng vẫn thuộc phạm vi đồng bộ, bản quyền và cảnh báo.
-  - Không gọi CQT để kiểm tra phiên theo thời gian thực chỉ nhằm hiển thị danh sách.
-  - Nếu không lấy được thông tin gần đây từ SYNC, vẫn hiển thị danh sách tài khoản; phần thông tin đồng bộ được để trống hoặc thể hiện không lấy được dữ liệu.
-  - Tuân thủ TAXACC-BR-004 và TAXACC-BR-005.
+    - Tài khoản ẩn không xuất hiện trong danh sách thông thường nhưng vẫn thuộc phạm vi đồng bộ, bản quyền và cảnh báo.
+    - Không gọi CQT để kiểm tra phiên theo thời gian thực chỉ nhằm hiển thị danh sách.
+    - Nếu không lấy được thông tin gần đây từ SYNC, vẫn hiển thị danh sách tài khoản; phần thông tin đồng bộ được để trống hoặc thể hiện không lấy được dữ liệu.
+    - Tuân thủ TAXACC-BR-004 và TAXACC-BR-005.
 - **Đầu ra:**
   - Danh sách tài khoản CQT theo phạm vi phân quyền, trạng thái ẩn/hiện và thứ tự đã lưu.
   - Trạng thái kết nối, cấu hình 5 luồng và thông tin đồng bộ gần đây (nếu lấy được từ SYNC).
@@ -83,12 +83,12 @@
   9. Trả kết quả lưu và kết quả đăng nhập; làm mới danh sách tài khoản.
 
   - **Ràng buộc:**
-  - Lưu tài khoản thành công không đồng nghĩa với đăng nhập CQT thành công.
-  - Nếu lưu thành công nhưng đăng nhập thất bại, giữ tài khoản và cấu hình đã lưu; trạng thái tài khoản là Chưa kết nối và cho phép đăng nhập lại.
-  - Không đăng nhập lại khi chỉ cập nhật cấu hình, không đổi mật khẩu và tài khoản đang có token hợp lệ.
-  - Thông báo SYNC chỉ phát sinh khi: bật một luồng trước đó đang tắt; lùi ngày bắt đầu của một luồng đang bật; hoặc tạo mới tài khoản có ít nhất một luồng bật.
-  - Nếu gửi thông báo thất bại, không hoàn tác cấu hình đã lưu; ghi nhận lỗi và thực hiện gửi lại.
-  - Tuân thủ TAXACC-BR-001, BR-002, BR-003, BR-007, BR-008 và BR-009.
+    - Lưu tài khoản thành công không đồng nghĩa với đăng nhập CQT thành công.
+    - Nếu lưu thành công nhưng đăng nhập thất bại, giữ tài khoản và cấu hình đã lưu; trạng thái tài khoản là Chưa kết nối và cho phép đăng nhập lại.
+    - Không đăng nhập lại khi chỉ cập nhật cấu hình, không đổi mật khẩu và tài khoản đang có token hợp lệ.
+    - Thông báo SYNC chỉ phát sinh khi: bật một luồng trước đó đang tắt; lùi ngày bắt đầu của một luồng đang bật; hoặc tạo mới tài khoản có ít nhất một luồng bật.
+    - Nếu gửi thông báo thất bại, không hoàn tác cấu hình đã lưu; ghi nhận lỗi và thực hiện gửi lại.
+    - Tuân thủ TAXACC-BR-001, BR-002, BR-003, BR-007, BR-008 và BR-009.
 - **Đầu ra:**
   - Bản ghi tài khoản mới hoặc thông tin tài khoản đã cập nhật.
   - Cấu hình mới nhất của 5 luồng, gồm cờ bật/tắt và ngày bắt đầu.
@@ -114,9 +114,9 @@
   7. Khi đăng nhập thất bại, ghi nhận lỗi và cập nhật trạng thái tài khoản tương ứng.
 
   - **Ràng buộc:**
-  - Không hiển thị mật khẩu đã lưu.
-  - Không tự động thử lại đối với sai username/mật khẩu hoặc tài khoản bị khóa; trường hợp sai mật khẩu chỉ được thử lại sau khi thông tin mật khẩu được cập nhật.
-  - Tuân thủ TAXACC-BR-001, BR-003, BR-004, BR-007 và BR-008.
+    - Không hiển thị mật khẩu đã lưu.
+    - Không tự động thử lại đối với sai username/mật khẩu hoặc tài khoản bị khóa; trường hợp sai mật khẩu chỉ được thử lại sau khi thông tin mật khẩu được cập nhật.
+    - Tuân thủ TAXACC-BR-001, BR-003, BR-004, BR-007 và BR-008.
 - **Đầu ra:**
   - Kết quả đăng nhập: thành công kèm phiên hợp lệ, hoặc thất bại/không đủ điều kiện kèm trạng thái và thông tin lỗi phù hợp.
   - Trạng thái kết nối tài khoản được cập nhật.
@@ -138,10 +138,10 @@
   6. Cập nhật trạng thái tài khoản và thông tin cảnh báo liên quan.
 
   - **Ràng buộc:**
-  - Hủy xác nhận thì không thay đổi dữ liệu.
-  - Không xóa dữ liệu hóa đơn đã đồng bộ hoặc cấu hình đồng bộ do SYNC quản lý.
-  - Nếu job SYNC đang chạy khi phiên bị hủy, việc xử lý job tuân theo quy tắc vòng đời job của SYNC; TAXACC không tự điều phối job.
-  - Tuân thủ TAXACC-BR-006.
+    - Hủy xác nhận thì không thay đổi dữ liệu.
+    - Không xóa dữ liệu hóa đơn đã đồng bộ hoặc cấu hình đồng bộ do SYNC quản lý.
+    - Nếu job SYNC đang chạy khi phiên bị hủy, việc xử lý job tuân theo quy tắc vòng đời job của SYNC; TAXACC không tự điều phối job.
+    - Tuân thủ TAXACC-BR-006.
 - **Đầu ra:**
   - Kết quả ngắt kết nối.
   - Trạng thái phiên, cờ tự đăng nhập và 5 cờ luồng sau thao tác.
@@ -165,9 +165,9 @@
   6. Làm mới danh sách tài khoản theo cấu hình vừa lưu.
 
   - **Ràng buộc:**
-  - Từ chối lưu nếu có tài khoản chưa có số thứ tự hoặc nếu thao tác làm ẩn toàn bộ tài khoản.
-  - Tài khoản ẩn vẫn được xem xét trong phạm vi đồng bộ, bản quyền và cảnh báo kết nối.
-  - Tuân thủ TAXACC-BR-005.
+    - Từ chối lưu nếu có tài khoản chưa có số thứ tự hoặc nếu thao tác làm ẩn toàn bộ tài khoản.
+    - Tài khoản ẩn vẫn được xem xét trong phạm vi đồng bộ, bản quyền và cảnh báo kết nối.
+    - Tuân thủ TAXACC-BR-005.
 - **Đầu ra:**
   - Thứ tự hiển thị và trạng thái ẩn/hiện mới của các tài khoản.
   - Thông báo kết quả lưu hoặc lỗi kiểm tra/lưu.
@@ -189,10 +189,10 @@
   6. Làm mới cảnh báo sau khi trạng thái tài khoản thay đổi.
 
   - **Ràng buộc:**
-  - Cảnh báo được xác định từ dữ liệu tài khoản/trạng thái đã lưu; không yêu cầu gọi CQT theo thời gian thực chỉ để dựng cảnh báo.
-  - Tài khoản ẩn vẫn xuất hiện trong phạm vi cảnh báo.
-  - Việc xem cảnh báo không tự thay đổi trạng thái kết nối.
-  - Tuân thủ TAXACC-BR-004 và BR-005.
+    - Cảnh báo được xác định từ dữ liệu tài khoản/trạng thái đã lưu; không yêu cầu gọi CQT theo thời gian thực chỉ để dựng cảnh báo.
+    - Tài khoản ẩn vẫn xuất hiện trong phạm vi cảnh báo.
+    - Việc xem cảnh báo không tự thay đổi trạng thái kết nối.
+    - Tuân thủ TAXACC-BR-004 và BR-005.
 - **Đầu ra:**
   - Số lượng và danh sách tài khoản chưa có phiên hợp lệ.
   - Danh sách tài khoản có mật khẩu hết hạn.
@@ -213,10 +213,10 @@
   4. Trả kết quả lưu và cập nhật trạng thái hiển thị.
 
   - **Ràng buộc:**
-  - Chính sách được quản lý riêng theo từng tài khoản, không phải một cờ bật/tắt dùng chung toàn hệ thống.
-  - Thay đổi tự đăng nhập không tự thay đổi 5 cờ cấu hình luồng hoặc cấu hình đồng bộ của SYNC.
-  - Khi đăng xuất CQT theo FR-004, tự đăng nhập của tài khoản bị tắt.
-  - Tuân thủ TAXACC-BR-007.
+    - Chính sách được quản lý riêng theo từng tài khoản, không phải một cờ bật/tắt dùng chung toàn hệ thống.
+    - Thay đổi tự đăng nhập không tự thay đổi 5 cờ cấu hình luồng hoặc cấu hình đồng bộ của SYNC.
+    - Khi đăng xuất CQT theo FR-004, tự đăng nhập của tài khoản bị tắt.
+    - Tuân thủ TAXACC-BR-007.
 - **Đầu ra:**
   - Trạng thái tự đăng nhập mới của tài khoản.
   - Thông báo lưu thành công hoặc lỗi; nếu lưu thất bại, trạng thái đã lưu trước đó được giữ nguyên.
@@ -240,9 +240,9 @@
   7. Chuyển sang FR-009 khi người dùng yêu cầu khai báo/cập nhật cấu hình cho các tài khoản đã chọn.
 
   - **Ràng buộc:**
-  - Chỉ người dùng có quyền mới được truy cập chức năng.
-  - Xem trước không làm thay đổi dữ liệu.
-  - Tuân thủ TAXACC-BR-010.
+    - Chỉ người dùng có quyền mới được truy cập chức năng.
+    - Xem trước không làm thay đổi dữ liệu.
+    - Tuân thủ TAXACC-BR-010.
 - **Đầu ra:**
   - Danh sách tài khoản và thông tin cấu hình ngày kê khai theo phạm vi, điều kiện tìm kiếm và sắp xếp.
   - Thông tin cấu hình ở chế độ xem trước.
@@ -269,8 +269,8 @@
   8. Khi người dùng bỏ chọn “Tự động thêm ngày kê khai”, vẫn lưu cấu hình; các hóa đơn đồng bộ về sau không được tự động gán ngày kê khai.
 
   - **Ràng buộc:**
-  - Tên cấu hình bắt buộc và không được trùng.
-  - Giá trị mặc định theo tổ hợp:
+    - Tên cấu hình bắt buộc và không được trùng.
+    - Giá trị mặc định theo tổ hợp:
   
     | Có mã | Chiều | Ngày kê khai theo mặc định |
     |:---:|---|---|
@@ -278,10 +278,10 @@
     | Có | Bán ra | Ngày cấp mã |
     | Không | Mua vào | Ngày ký |
     | Không | Bán ra | Ngày lập |
-  - Hủy xác nhận hoặc đóng form trước khi lưu thì không thay đổi cấu hình đã lưu.
-  - Cấu hình chỉ tác động đến hóa đơn đồng bộ về sau; không thay đổi ngày kê khai của hóa đơn đã tồn tại.
-  - Lưu cấu hình ngày kê khai không thay đổi cờ/ngày bắt đầu của 5 luồng và không phát sinh thông báo hoặc job đồng bộ SYNC.
-  - Tuân thủ TAXACC-BR-010 và BR-011.
+    - Hủy xác nhận hoặc đóng form trước khi lưu thì không thay đổi cấu hình đã lưu.
+    - Cấu hình chỉ tác động đến hóa đơn đồng bộ về sau; không thay đổi ngày kê khai của hóa đơn đã tồn tại.
+    - Lưu cấu hình ngày kê khai không thay đổi cờ/ngày bắt đầu của 5 luồng và không phát sinh thông báo hoặc job đồng bộ SYNC.
+    - Tuân thủ TAXACC-BR-010 và BR-011.
 - **Đầu ra:**
   - Cấu hình ngày kê khai được lưu cho tất cả tài khoản đã chọn.
   - Trạng thái tự động thêm ngày kê khai và bảng căn cứ mới.
@@ -307,11 +307,11 @@
   8. Trả phiên hợp lệ nếu đăng nhập thành công; nếu không thành công hoặc không đủ điều kiện, trả kết quả không có phiên kèm trạng thái phù hợp.
 
   - **Ràng buộc:**
-  - Không trả mật khẩu hoặc thông tin xác thực thô cho SYNC.
-  - Việc lấy thông tin tài khoản/cấu hình 5 luồng không phụ thuộc vào việc tài khoản có phiên CQT hợp lệ hay không.
-  - Chỉ tự động đăng nhập khi chính sách tự đăng nhập của chính tài khoản được bật và đáp ứng điều kiện thử lại.
-  - TAXACC chỉ cung cấp dữ liệu và phiên; không tạo, xếp hàng hoặc điều phối job đồng bộ.
-  - Tuân thủ TAXACC-BR-003, BR-004, BR-005, BR-007 và BR-008.
+    - Không trả mật khẩu hoặc thông tin xác thực thô cho SYNC.
+    - Việc lấy thông tin tài khoản/cấu hình 5 luồng không phụ thuộc vào việc tài khoản có phiên CQT hợp lệ hay không.
+    - Chỉ tự động đăng nhập khi chính sách tự đăng nhập của chính tài khoản được bật và đáp ứng điều kiện thử lại.
+    - TAXACC chỉ cung cấp dữ liệu và phiên; không tạo, xếp hàng hoặc điều phối job đồng bộ.
+    - Tuân thủ TAXACC-BR-003, BR-004, BR-005, BR-007 và BR-008.
 - **Đầu ra:**
   - Thông tin tài khoản, trạng thái kết nối và cấu hình 5 luồng theo phạm vi yêu cầu.
   - Phiên CQT hợp lệ hoặc kết quả không có phiên kèm trạng thái tương ứng.
@@ -337,11 +337,11 @@
   6. Không phát sinh thông báo yêu cầu đồng bộ bù đối với thay đổi không mở rộng phạm vi dữ liệu, chẳng hạn chỉ đổi mật khẩu hoặc thông tin không ảnh hưởng cấu hình luồng.
 
   - **Ràng buộc:**
-  - Không gửi thông báo nếu thao tác lưu tài khoản/cấu hình thất bại.
-  - Gửi thông báo thất bại không làm hoàn tác cấu hình TAXACC đã lưu.
-  - TAXACC không tạo hoặc điều phối job; việc kiểm tra trùng, xếp hàng và tạo job thuộc SYNC.
-  - Việc tắt luồng do đăng xuất CQT theo FR-004 không phát sinh yêu cầu đồng bộ bù.
-  - Tuân thủ TAXACC-BR-009.
+    - Không gửi thông báo nếu thao tác lưu tài khoản/cấu hình thất bại.
+    - Gửi thông báo thất bại không làm hoàn tác cấu hình TAXACC đã lưu.
+    - TAXACC không tạo hoặc điều phối job; việc kiểm tra trùng, xếp hàng và tạo job thuộc SYNC.
+    - Việc tắt luồng do đăng xuất CQT theo FR-004 không phát sinh yêu cầu đồng bộ bù.
+    - Tuân thủ TAXACC-BR-009.
 - **Đầu ra:**
   - Thông báo thay đổi cấu hình luồng được gửi sang SYNC, kèm thông tin tài khoản và cấu hình liên quan.
   - Kết quả tiếp nhận thông báo hoặc thông tin lỗi phục vụ ghi nhận và gửi lại.
