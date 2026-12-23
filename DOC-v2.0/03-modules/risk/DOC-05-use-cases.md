@@ -24,7 +24,7 @@
 ### 2.1. RISK-UC-001 — Kiểm tra và ghi nhận kết quả rủi ro hóa đơn
 
 - **Actor**: SYNC (hệ thống phát sự kiện đồng bộ/cập nhật hóa đơn); RISK (hệ thống tiếp nhận sự kiện, kích hoạt và thực hiện kiểm tra).
-- **Preconditions**: Hóa đơn đã được ghi nhận trong hệ thống.; Dữ liệu hóa đơn và dữ liệu đối chiếu sẵn có được cung cấp cho các tiêu chí tương ứng.
+- **Preconditions**: Hóa đơn đã được ghi nhận trong hệ thống; Dữ liệu hóa đơn và dữ liệu đối chiếu sẵn có được cung cấp cho các tiêu chí tương ứng.
 - **Main Flow**:
   1. RISK tiếp nhận sự kiện từ SYNC hoặc xác định đến kỳ kiểm tra định kỳ.
   2. RISK xác định hóa đơn thuộc phạm vi kiểm tra theo RISK-BR-008: chỉ kiểm tra hóa đơn mua vào, gồm hóa đơn thông thường và hóa đơn MTT; không kiểm tra hóa đơn bán ra.
@@ -48,7 +48,7 @@
   - **EX-03 — Hóa đơn MTT thiếu chữ ký số, ngày ký hoặc thông tin người mua:** RISK bỏ qua các bước phụ thuộc trực tiếp vào dữ liệu bị thiếu, tiếp tục các bước độc lập còn đủ dữ liệu.
   - **EX-04 — Hóa đơn gửi bảng tổng hợp thiếu ngày ký:** RISK bỏ qua đối chiếu ngày ký với ngày lập; riêng việc thiếu ngày ký không tự làm kết quả tổng thể thành Cảnh báo.
   - **EX-05 — Truy vấn hoặc kiểm tra thất bại:** RISK ghi nhận lỗi và đưa tác vụ vào cơ chế retry; không kết luận tiêu chí hợp lệ chỉ vì lần xử lý thất bại. Khi retry thành công, RISK cập nhật kết quả tiêu chí và đánh giá lại kết quả tổng thể.
-- **Postconditions**: Kết quả tổng thể của hóa đơn được lưu là **Cảnh báo** hoặc **Hợp lệ**.; Danh sách vi phạm, lý do thiếu dữ liệu và cảnh báo thông tin được lưu riêng biệt.; Thông tin tình trạng MST được lưu để hiển thị, không tham gia tổng hợp vi phạm rủi ro.; Kết quả kiểm tra được lưu để các chức năng liên quan sử dụng.
+- **Postconditions**: Kết quả tổng thể của hóa đơn được lưu là **Cảnh báo** hoặc **Hợp lệ**; Danh sách vi phạm, lý do thiếu dữ liệu và cảnh báo thông tin được lưu riêng biệt; Thông tin tình trạng MST được lưu để hiển thị, không tham gia tổng hợp vi phạm rủi ro; Kết quả kiểm tra được lưu để các chức năng liên quan sử dụng.
 
 ---
 
@@ -72,4 +72,4 @@
   - **EX-03 — Giá trị sai định dạng:** Giá trị có dữ liệu nhưng sai định dạng vẫn được gửi tra cứu; nếu không tìm thấy thông tin thì hiển thị “Không tìm thấy thông tin”.
   - **EX-04 — Lỗi kỹ thuật ở một số mã trong lượt tra cứu nhiều mã:** Hệ thống tiếp tục tra cứu các mã còn lại; lỗi ở một mã không làm dừng toàn bộ lượt tra cứu.
   - **EX-05 — Không có dòng kết quả để xuất:** Hệ thống thông báo “Không tìm thấy dữ liệu” và không tải file.
-- **Postconditions**: Kết quả tra cứu được hiển thị trên màn hình.; File Excel xuất ra phản ánh toàn bộ các dòng kết quả đang hiển thị.; Việc tra cứu và xuất Excel không làm thay đổi kết quả kiểm tra rủi ro của hóa đơn.
+- **Postconditions**: Kết quả tra cứu được hiển thị trên màn hình; File Excel xuất ra phản ánh toàn bộ các dòng kết quả đang hiển thị; Việc tra cứu và xuất Excel không làm thay đổi kết quả kiểm tra rủi ro của hóa đơn.
