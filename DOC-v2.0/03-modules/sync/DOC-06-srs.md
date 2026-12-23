@@ -1,8 +1,8 @@
 # DOC-06 — Đặc tả Yêu cầu Phần mềm Phân hệ Đồng bộ Dữ liệu (SYNC)
 
-| Phiên bản | Ngày | Tác giả | Trạng thái |
-|:---:|:---:|:---:|:---:|
-| 0.1 | 2026-12-08 | BA | Draft — chuẩn hóa cấu trúc từ BRD-SYNC / FS-SYNC |
+| **Phiên bản** | **Ngày**   | **Tác giả** | **Trạng thái** |
+| ------------- | ---------- | ----------- | -------------- |
+| 0.1           | 2026-12-22 | BA          | Draft          |
 
 > **Tiêu chuẩn tham khảo:** ISO/IEC/IEEE 29148:2018 / IEEE 830  
 > **Phân hệ:** `SYNC` — Đồng bộ dữ liệu từ cơ quan thuế  
