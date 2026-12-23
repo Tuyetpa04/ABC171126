@@ -361,10 +361,3 @@
 * **Exception:** Nếu lỗi không khớp nhóm lỗi đã định nghĩa, SYNC xếp lỗi vào nhóm lỗi nội bộ. Lỗi LIMIT, QUOTA_EXCEEDED và lỗi phiên phải được phân loại riêng, không gộp thành lỗi tạm thời chung; chính sách xử lý tương ứng thực hiện theo SYNC-BR-012.
 
 ---
-
-## 3. Tài liệu tham chiếu
-
-- `BRD-SYNC.md` — Phạm vi, UC–FR và quy tắc nghiệp vụ.
-- `FS-SYNC.md` — Đặc tả chức năng và chính sách xử lý.
-
-* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.
