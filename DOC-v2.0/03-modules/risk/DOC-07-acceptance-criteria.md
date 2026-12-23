@@ -2,7 +2,7 @@
 
 | Phiên bản | Ngày | Tác giả | Trạng thái |
 |-----------|------|---------|------------|
-| 2.0 | 2026-11-08 | BA | Baseline Unified v2.0 |
+| 2.0 | 2026-12-23 | BA | Updated theo DOC-06 RISK |
 
 > **Tiêu chuẩn tham khảo:** Gherkin BDD (Given / When / Then)  
 > **Phân hệ:** `RISK` — Kiểm soát & Cảnh báo Rủi ro Thuế
