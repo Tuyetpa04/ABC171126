@@ -296,16 +296,3 @@
   10. Nếu job chuyển sang Chờ phiên, hệ thống hướng dẫn người dùng đăng nhập lại CQT qua TAXACC và thực hiện lại thao tác theo trạng thái job.
   11. Đồng bộ thủ công không làm thay đổi `last_sync_date`. Nếu SYNC trả `QUOTA_EXCEEDED`, áp dụng cho phạm vi Danh sách (hóa đơn mới); hệ thống thông báo và giữ phần dữ liệu đã tải.
 - **Đầu ra:** Mã job và trạng thái/tiến độ/kết quả do SYNC trả về; hoặc thông báo lý do từ chối. Dữ liệu danh sách được làm mới sau khi SYNC ghi nhận dữ liệu.
-
----
-
-## 3. Yêu cầu Phi chức năng
-
-| Mã NFR | Nhóm | Yêu cầu | FR áp dụng |
-|:---:|---|---|---|
-| NFR-01 | Hiệu năng | Tra cứu/lọc và hiển thị danh sách phải đáp ứng thao tác trên tập dữ liệu hóa đơn lớn; thao tác tải/in hàng loạt hỗ trợ tối đa 100 hóa đơn/lần. | FR-001, FR-004, FR-009 |
-| NFR-02 | Độ tin cậy | Không làm mất hoặc ghi đè dữ liệu do INVOIC quản lý (ngày kê khai, nhãn, ghi chú, tệp đính kèm, PDF NCC, `hide_status`) khi SYNC cập nhật dữ liệu nguồn. Kết quả thao tác hàng loạt phải thể hiện được trạng thái từng hóa đơn. | FR-004 đến FR-011 |
-| NFR-03 | Nhất quán | Chiều/loại hóa đơn sử dụng theo `type` do SYNC cung cấp; ngày kê khai và dữ liệu phục vụ bảng kê/tờ khai phải nhất quán với REPORT theo quy tắc đã thống nhất. | FR-001, FR-006 |
-| NFR-04 | Bảo mật | Phân quyền truy cập theo tài khoản thuế; tệp đính kèm được lưu trữ mã hóa, chặn tệp thực thi/mã lệnh; chỉ người có quyền mới được xem/tải dữ liệu và tệp. | FR-001 đến FR-013 |
-| NFR-05 | Khả năng sử dụng | Tên chức năng và thao tác chính nhất quán; thông báo lỗi/cảnh báo phải nêu rõ trạng thái hoặc nguyên nhân do module tích hợp trả về và hướng xử lý phù hợp. | FR-001 đến FR-013 |
-| NFR-06 | Tương thích | Hỗ trợ trình duyệt Chrome và Firefox; chức năng in sử dụng khả năng in của trình duyệt. | FR-001 đến FR-013 |
