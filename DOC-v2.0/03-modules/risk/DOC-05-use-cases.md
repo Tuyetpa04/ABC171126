@@ -33,15 +33,15 @@
   1. RISK tiếp nhận sự kiện từ SYNC hoặc xác định đến kỳ kiểm tra định kỳ.
   2. RISK xác định hóa đơn thuộc phạm vi kiểm tra theo RISK-BR-008: chỉ kiểm tra hóa đơn mua vào, gồm hóa đơn thông thường và hóa đơn MTT; không kiểm tra hóa đơn bán ra.
   3. RISK kích hoạt các chức năng kiểm tra tương ứng:
-     - **RISK-FR-001**: Tra cứu tình trạng pháp lý MST người bán và lưu thông tin tình trạng để hiển thị. Kết quả FR-001 không tạo vi phạm và không tham gia tổng hợp kết quả rủi ro.
-     - **RISK-FR-002**: Đối chiếu ngày lập hóa đơn với ngày thành lập, thời gian tạm ngừng kinh doanh và ngày đóng MST của người bán.
-     - **RISK-FR-003**: Đối chiếu MST người bán với danh sách 1.500 doanh nghiệp rủi ro, căn cứ danh sách có hiệu lực tại ngày lập hóa đơn.
-     - **RISK-FR-004**: Xử lý trạng thái nghiệp vụ hóa đơn khi trạng thái thay đổi.
-     - **RISK-FR-005**: Kiểm tra XML, tính toàn vẹn dữ liệu sau ký, hiệu lực chứng thư số và mức độ tương đồng tên/địa chỉ người bán, người mua.
-     - **RISK-FR-006**: Đối chiếu ngày ký với ngày lập hóa đơn.
+     - Tra cứu tình trạng pháp lý MST người bán và lưu thông tin tình trạng để hiển thị. Thông tin này không tạo vi phạm và không tham gia tổng hợp kết quả rủi ro.
+     - Đối chiếu ngày lập hóa đơn với ngày thành lập, thời gian tạm ngừng kinh doanh và ngày đóng MST của người bán.
+     - Đối chiếu MST người bán với danh sách 1.500 doanh nghiệp rủi ro, căn cứ danh sách có hiệu lực tại ngày lập hóa đơn.
+     - Xử lý trạng thái nghiệp vụ hóa đơn khi trạng thái thay đổi.
+     - Kiểm tra XML, tính toàn vẹn dữ liệu sau ký, hiệu lực chứng thư số và mức độ tương đồng tên/địa chỉ người bán, người mua.
+     - Đối chiếu ngày ký với ngày lập hóa đơn.
   4. Với mỗi tiêu chí, RISK ghi nhận kết quả, vi phạm, lý do thiếu dữ liệu hoặc cảnh báo thông tin tương ứng; tiếp tục các bước kiểm tra độc lập còn đủ dữ liệu.
-  5. RISK-FR-007 tổng hợp kết quả của **05 tiêu chí đánh giá rủi ro RISK-FR-002 đến RISK-FR-006**, xác định trạng thái tổng thể **Cảnh báo** hoặc **Hợp lệ** theo quy tắc nghiệp vụ. Thông tin tình trạng MST do FR-001 tra cứu không tham gia bước tổng hợp này.
-  6. RISK lưu kết quả tổng thể và các thông tin chi tiết đi kèm để các chức năng liên quan sử dụng.
+  5. Hệ thống tổng hợp kết quả của **05 tiêu chí đánh giá rủi ro** gồm đối chiếu mốc thời gian pháp lý, danh sách doanh nghiệp rủi ro cao, trạng thái nghiệp vụ hóa đơn, XML/chữ ký số/thông tin người mua-người bán và ngày ký; xác định trạng thái tổng thể **Cảnh báo** hoặc **Hợp lệ** theo quy tắc nghiệp vụ. Thông tin tình trạng MST chỉ phục vụ hiển thị, không tham gia bước tổng hợp này.
+  6. Hệ thống lưu kết quả tổng thể và các thông tin chi tiết đi kèm để các chức năng liên quan sử dụng.
 * **Alternate Path**:
   - **AF-01 — Hóa đơn có cảnh báo thông tin nhưng không có vi phạm:** RISK lưu cảnh báo thông tin riêng biệt; cảnh báo thông tin không tự làm thay đổi kết quả tổng thể.
   - **AF-02 — Hóa đơn đang ở trạng thái Ẩn cảnh báo:** RISK vẫn thực hiện kiểm tra hoặc kiểm tra lại và cập nhật nội dung kết quả; trạng thái ẩn được giữ nguyên, không tự động bỏ ẩn.
