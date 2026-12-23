@@ -45,7 +45,6 @@
   2. Cấu hình luồng và ngày bắt đầu do TAXACC sở hữu; module nghiệp vụ đọc thông tin này thông qua TAXACC.
   3. SYNC chỉ kiểm tra các điều kiện thuộc phạm vi kỹ thuật như pipeline được hỗ trợ, cấu trúc tham số, yêu cầu trùng lặp và khóa job; không thực hiện lại việc kiểm tra điều kiện nghiệp vụ.
 * **Exception:** Nếu pipeline/flow không được hỗ trợ, hoặc tham số bắt buộc bị thiếu/sai kiểu, SYNC từ chối yêu cầu và trả mã lỗi/nêu tham số lỗi. SYNC không từ chối thay module nghiệp vụ dựa trên các điều kiện nghiệp vụ thuộc trách nhiệm của module gọi.
-* **Source:** `BRD-SYNC.md`; `FS-SYNC.md`.
 
 ---
 
@@ -90,7 +89,6 @@
   - **Job thủ công hoặc tải chi tiết/tải bổ sung khi luồng đang bận:** Không bị bỏ lượt chỉ vì luồng đang có job chạy hoặc đang chờ; job được giữ trong hàng đợi để thực thi khi luồng đủ điều kiện.
   - **Thực thi đồng thời:** Job khác thuộc cùng luồng không được thực thi đồng thời với job đang chạy; phải chờ đến khi luồng đủ điều kiện tiếp nhận lượt thực thi tiếp theo.
 
-* **Source:** `BRD-SYNC.md`; `FS-SYNC.md`.
 ---
 
 * **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
@@ -109,7 +107,6 @@
 
 * **Exception:** Nếu hóa đơn thiếu MST người bán hoặc số hóa đơn, SYNC từ chối riêng hóa đơn đó và ghi log lỗi, không dừng toàn bộ chunk. Nếu dữ liệu nguồn không đủ căn cứ xác định hóa đơn liên quan, SYNC không tự suy đoán quan hệ nhưng vẫn tiếp tục ghi nhận dữ liệu hóa đơn hợp lệ khác. Nếu hóa đơn liên quan chưa tồn tại, SYNC lưu thông tin định danh/quan hệ có được để đối chiếu sau. Nếu hóa đơn mới không có dữ liệu của trường ngày được chọn làm căn cứ trong cấu hình, SYNC không tự thay bằng trường ngày còn lại và không tự suy đoán ngày kê khai. Nếu hóa đơn đã tồn tại nhưng ngày kê khai đang trống, SYNC giữ nguyên trạng thái trống, không tự gán hoặc khôi phục ngày kê khai khi đồng bộ lại.
 
-* **Source:** `BRD-SYNC.md`; `FS-SYNC.md`.
 
 ---
 
@@ -150,7 +147,6 @@
   - Nếu yêu cầu tải bổ sung chứa khóa hóa đơn không xác định được bản ghi tương ứng, SYNC ghi nhận kết quả cho hóa đơn đó và không tự thay bằng hóa đơn khác.
   - Nếu CQT không cung cấp XML cho hóa đơn được yêu cầu tải bổ sung, SYNC ghi nhận kết quả không có XML; không ghi nhận là tải XML thành công.
 
-* **Source:** `BRD-SYNC.md`; `FS-SYNC.md`.
 
 ---
 
@@ -178,7 +174,6 @@
 
 * **Exception:** Nếu một chunk lỗi nhưng lỗi không thuộc trường hợp buộc dừng job, SYNC ghi nhận lỗi và tiếp tục các chunk tiếp theo; chunk lỗi vẫn được giữ là chưa hoàn tất và checkpoint không được vượt qua chunk đó. Nếu lỗi thuộc trường hợp phải dừng job theo SYNC-BR-012, SYNC dừng chuỗi request và ghi nhận trạng thái job tương ứng. Nếu job bị gián đoạn, SYNC giữ kết quả các chunk đã hoàn tất và tiếp tục phần chưa xử lý theo tiến trình đã lưu. Nếu khoảng thời gian không hợp lệ hoặc `ge` lớn hơn `le`, SYNC không thực hiện request và ghi nhận lỗi tham số.
 
-* **Source:** `BRD-SYNC.md`; `FS-SYNC.md`; xác nhận của Dev về jitter delay 1,5–3 giây.
 
 ---
 
@@ -197,7 +192,6 @@
   3. Khi hết hạn mức (QUOTA_EXCEEDED), SYNC dừng phần dữ liệu chưa tải và giữ phần đã tải thành công.
   4. SYNC không tự động thử lại phần bị dừng do hết hạn mức; lượt đồng bộ tiếp theo tiếp tục khi có thêm hạn mức.
 * **Exception:** Khi CQT trả QUOTA_EXCEEDED, SYNC dừng phần dữ liệu chưa tải, giữ dữ liệu đã tải thành công và không tự động thử lại. Phần còn lại chỉ được tiếp tục ở lượt đồng bộ sau khi có thêm hạn mức.
-* **Source:** `BRD-SYNC.md`; `FS-SYNC.md`.
 
 ---
 
@@ -245,7 +239,6 @@
   - Nếu cấu hình được thêm hoặc sửa nhưng chưa lưu thành công, Scheduler tiếp tục sử dụng cấu hình đã lưu trước đó; không áp dụng các giá trị chưa được lưu.
   - Nếu job hóa đơn thất bại hoàn toàn, Scheduler không kích hoạt job 04/SS tự động theo kết quả của job hóa đơn đó.
 
-* **Source:** `BRD-SYNC.md`; `FS-SYNC.md`.
 
 ---
 
@@ -263,7 +256,6 @@
   2. Các trường hợp thay đổi được nêu gồm bật đồng bộ hoặc lùi ngày bắt đầu về trước mốc đã xử lý.
   3. SYNC tạo job bù theo phạm vi và điều kiện đã xác định; không tự thay đổi cấu hình do TAXACC sở hữu.
 * **Exception:** Nếu TAXACC không xác nhận thay đổi cấu hình thuộc trường hợp cần bù, SYNC không tự tạo job bù và không tự thay đổi cấu hình. Khi thay đổi được xác nhận nhưng không phát sinh khoảng dữ liệu cần đồng bộ bù, không tạo job bù.
-* **Source:** `BRD-SYNC.md`; `FS-SYNC.md`.
 
 ---
 
@@ -282,7 +274,6 @@
   3. SYNC không thực hiện liên kết hóa đơn dựa trên khóa MST bán, mẫu số hóa đơn, ký hiệu hóa đơn và số hóa đơn.
   4. Khi đồng bộ lại, SYNC chống trùng thông báo theo khóa MST + mã thông báo và cập nhật trạng thái CQT nếu có thay đổi.
 * **Exception:** Nếu job hóa đơn thất bại hoàn toàn, điều kiện kích hoạt tự động 04/SS sau job hóa đơn không được đáp ứng nên SYNC không tạo job 04/SS tự động. Nếu thông báo đã tồn tại theo khóa MST + mã thông báo, SYNC không tạo bản ghi trùng mà cập nhật trạng thái CQT khi có thay đổi.
-* **Source:** `BRD-SYNC.md`; `FS-SYNC.md`.
 
 ---
 
@@ -301,7 +292,6 @@
   3. Việc xác thực, tự đăng nhập và chính sách thử lại đăng nhập thuộc trách nhiệm TAXACC.
   4. INVOIC chỉ hiển thị hướng dẫn dựa trên trạng thái job, không tự xử lý phiên kết nối.
 * **Exception:** Nếu phiên CQT hết hạn trong khi job đang chạy, job chuyển sang Chờ phiên và tạm dừng truy cập CQT; chỉ tiếp tục khi TAXACC cung cấp phiên hợp lệ. SYNC không tự đăng nhập hoặc tự xử lý thông tin xác thực. Việc xác thực và đăng nhập lại thuộc TAXACC.
-* **Source:** `BRD-SYNC.md`; `FS-SYNC.md`.
 
 ---
 
@@ -318,7 +308,6 @@
   1. SYNC phân loại lỗi và áp dụng chính sách thử lại tương ứng theo bảng tại mục 8.2.
   2. Lỗi LIMIT (CQT giới hạn truy cập) được xử lý phân biệt với QUOTA_EXCEEDED (hết hạn mức đồng bộ); không áp dụng cùng một chính sách cho hai nhóm lỗi này.
 * **Exception:** Với lỗi LIMIT, SYNC chờ theo thời gian CQT trả về rồi mới thực hiện lại theo chính sách. Với lỗi QUOTA_EXCEEDED, SYNC không tự động thử lại. Với lỗi nội bộ xử lý/lưu dữ liệu, SYNC không tự động thử lại mà ghi log và cho phép thử lại thủ công nếu đủ điều kiện. Các lỗi phiên chỉ được thử lại sau khi có phiên hợp lệ.
-* **Source:** `BRD-SYNC.md`; `FS-SYNC.md`.
 
 ---
 
@@ -336,7 +325,6 @@
   2. Event mang định danh và metadata cần thiết, không bắt buộc chứa toàn bộ payload.
   3. Module nhận tự quyết định việc đọc lại dữ liệu và tổ chức xử lý tiếp; RISK tự quyết định kiểm tra ngay hay theo lịch riêng.
 * **Exception:** Nếu dữ liệu chưa commit thành công, SYNC không phát event. Event chỉ được phát sau commit; module nhận tự quyết định việc đọc lại dữ liệu và xử lý tiếp, do đó SYNC không thay module nhận thực hiện nghiệp vụ phía sau.
-* **Source:** `BRD-SYNC.md`; `FS-SYNC.md`.
 
 ---
 
@@ -354,7 +342,6 @@
   2. Kết quả xử lý được ghi nhận ở cấp chunk và pha; phương thức kích hoạt được ghi nhận là tự động hoặc thủ công.
   3. Nhật ký không lưu mật khẩu hoặc token.
 * **Exception:** Nếu log có chứa hoặc có nguy cơ chứa thông tin xác thực, SYNC không ghi mật khẩu hoặc token vào nhật ký. Lỗi xử lý nghiệp vụ vẫn phải được ghi nhận theo mã lỗi, nhóm lỗi, nguyên nhân hiển thị được, thời điểm và số lần thử tại SYNC-BR-017.
-* **Source:** `BRD-SYNC.md`; `FS-SYNC.md`.
 
 ---
 
@@ -372,7 +359,6 @@
   2. Chỉ Admin SYNC được cấu hình đồng bộ theo đối tượng và giám sát toàn hệ thống.
   3. Việc phân quyền thực hiện theo ma trận tại mục 8.1.
 * **Exception:** Nếu người dùng không có vai trò hoặc phạm vi quyền tương ứng, không cho phép thực hiện chức năng quản trị/cấu hình/giám sát ngoài quyền được cấp. Agent và kế toán viên không được sử dụng chức năng cấu hình đồng bộ theo đối tượng hoặc giám sát toàn hệ thống dành riêng cho Admin SYNC.
-* **Source:** `BRD-SYNC.md`; `FS-SYNC.md`.
 
 ---
 
@@ -390,7 +376,6 @@
   2. Không kết luận job Hoàn tất khi còn chunk hoặc pha lỗi hoặc chưa xử lý xong.
   3. Job bị gián đoạn có thể tiếp tục chạy; phần dữ liệu chưa xử lý không bị bỏ sót.
 * **Exception:** Nếu còn chunk hoặc pha lỗi/chưa hoàn tất, job không được chuyển sang Hoàn tất mà phải phản ánh trạng thái Hoàn tất một phần, Chờ thử lại, Chờ phiên hoặc Thất bại theo kết quả thực tế. Job bị gián đoạn không được đánh dấu hoàn tất khi còn dữ liệu chưa xử lý.
-* **Source:** `BRD-SYNC.md`; `FS-SYNC.md`.
 
 ---
 
@@ -408,7 +393,6 @@
   2. Các nhóm lỗi gồm: lỗi tạm thời (kết nối, timeout, 5xx); CQT trả sai loại dữ liệu; lỗi phiên; giới hạn truy cập (LIMIT); hết hạn mức (QUOTA_EXCEEDED); lỗi xử lý hoặc lưu dữ liệu nội bộ; dữ liệu hóa đơn không hợp lệ (thiếu MST người bán hoặc số hóa đơn).
   3. Lỗi không phân loại được được xếp vào nhóm lỗi nội bộ.
 * **Exception:** Nếu lỗi không khớp nhóm lỗi đã định nghĩa, SYNC xếp lỗi vào nhóm lỗi nội bộ. Lỗi LIMIT, QUOTA_EXCEEDED và lỗi phiên phải được phân loại riêng, không gộp thành lỗi tạm thời chung; chính sách xử lý tương ứng thực hiện theo SYNC-BR-012.
-* **Source:** `BRD-SYNC.md`; `FS-SYNC.md`.
 
 ---
 
