@@ -19,8 +19,8 @@
 | **TBSS-AC-002** | Xem bản thể hiện và điều hướng đến hóa đơn gốc | TBSS-UC-002 | TBSS-FR-002 |
 | **TBSS-AC-003** | Khởi tạo đồng bộ thủ công 04/SS qua SYNC | TBSS-UC-004 | TBSS-FR-004 |
 | **TBSS-AC-004** | Tải bản in/XML thông báo 04/SS | TBSS-UC-003 | TBSS-FR-003 |
-| **TBSS-AC-005** | Phân loại và liên kết khi tiếp nhận thông báo 04/SS | — | TBSS-FR-005 |
-| **TBSS-AC-006** | Bổ sung liên kết khi hóa đơn mới được đồng bộ | — | TBSS-FR-006 |
+| **TBSS-AC-005** | Phân loại và liên kết khi tiếp nhận thông báo 04/SS | TBSS-UC-005 | TBSS-FR-005 |
+| **TBSS-AC-006** | Bổ sung liên kết khi hóa đơn mới được đồng bộ | TBSS-UC-005 | TBSS-FR-006 |
 
 ---
 
