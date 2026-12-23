@@ -14,19 +14,19 @@
 
 | UC ID | Tên Use Case | Tác nhân chính | Mức ưu tiên | Trace (BR / FR) |
 |:---:|---|---|:---:|---|
-| **INVOIC-UC-001** | Tra cứu và lọc danh sách hóa đơn | ACT-001 — Kế toán viên; ACT-003 — Đại lý / Kế toán Dịch vụ | Must | INVOIC-BR-001, BR-002, BR-003, BR-004; INVOIC-FR-001 |
-| **INVOIC-UC-002** | Xem chi tiết bản thể hiện hóa đơn | ACT-001 — Kế toán viên; ACT-003 — Đại lý / Kế toán Dịch vụ | Must | INVOIC-BR-001, BR-003, BR-005, BR-015, BR-016; INVOIC-FR-002 |
-| **INVOIC-UC-003** | Xem XML gốc | ACT-001 — Kế toán viên; ACT-003 — Đại lý / Kế toán Dịch vụ | Must | INVOIC-BR-001, BR-003, BR-005, BR-006; INVOIC-FR-003 |
-| **INVOIC-UC-004** | Tải hóa đơn đơn lẻ và hàng loạt | ACT-001 — Kế toán viên; ACT-003 — Đại lý / Kế toán Dịch vụ | Must | INVOIC-BR-001, BR-003, BR-005, BR-006, BR-007, BR-011, BR-015; INVOIC-FR-004 |
-| **INVOIC-UC-005** | Gán nhãn hóa đơn | ACT-001 — Kế toán viên; ACT-003 — Đại lý / Kế toán Dịch vụ | Should | INVOIC-BR-003, BR-013; INVOIC-FR-005 |
-| **INVOIC-UC-006** | Gán / Hủy ngày kê khai | ACT-001 — Kế toán viên; ACT-003 — Đại lý / Kế toán Dịch vụ | Must | INVOIC-BR-003, BR-009, BR-010; INVOIC-FR-006 |
-| **INVOIC-UC-007** | Quản lý tệp đính kèm chứng từ | ACT-001 — Kế toán viên; ACT-003 — Đại lý / Kế toán Dịch vụ | Could | INVOIC-BR-001, BR-003, BR-011, BR-015; INVOIC-FR-007 |
-| **INVOIC-UC-008** | Ghi chú nội bộ | ACT-001 — Kế toán viên; ACT-003 — Đại lý / Kế toán Dịch vụ | Could | INVOIC-BR-003, BR-012; INVOIC-FR-008 |
-| **INVOIC-UC-009** | In một hoặc nhiều hóa đơn | ACT-001 — Kế toán viên; ACT-003 — Đại lý / Kế toán Dịch vụ | Must | INVOIC-BR-001, BR-003, BR-005, BR-008, BR-016; INVOIC-FR-009 |
-| **INVOIC-UC-010** | Quản lý danh mục nhãn | ACT-001 — Kế toán viên; ACT-003 — Đại lý / Kế toán Dịch vụ | Should | INVOIC-BR-003, BR-013, BR-014; INVOIC-FR-010 |
-| **INVOIC-UC-011** | Ẩn / Hiện cảnh báo | ACT-001 — Kế toán viên; ACT-003 — Đại lý / Kế toán Dịch vụ | Should | INVOIC-BR-003, BR-017; INVOIC-FR-011 |
-| **INVOIC-UC-012** | Xem thông tin liên quan của hóa đơn | ACT-001 — Kế toán viên; ACT-003 — Đại lý / Kế toán Dịch vụ | Should | INVOIC-BR-001, BR-003; INVOIC-FR-012 |
-| **INVOIC-UC-013** | Đồng bộ hóa đơn ngay | ACT-001 — Kế toán viên; ACT-003 — Đại lý / Kế toán Dịch vụ | Must | INVOIC-BR-003; INVOIC-FR-013 |
+| **INVOIC-UC-001** | Tra cứu và lọc danh sách hóa đơn | ACT-001; ACT-003 | Must | INVOIC-BR-001, BR-002, BR-003, BR-004; INVOIC-FR-001 |
+| **INVOIC-UC-002** | Xem chi tiết bản thể hiện hóa đơn | ACT-001; ACT-003 | Must | INVOIC-BR-001, BR-003, BR-005, BR-015, BR-016; INVOIC-FR-002 |
+| **INVOIC-UC-003** | Xem XML gốc | ACT-001; ACT-003 | Must | INVOIC-BR-001, BR-003, BR-005, BR-006; INVOIC-FR-003 |
+| **INVOIC-UC-004** | Tải hóa đơn đơn lẻ và hàng loạt | ACT-001; ACT-003 | Must | INVOIC-BR-001, BR-003, BR-005, BR-006, BR-007, BR-011, BR-015; INVOIC-FR-004 |
+| **INVOIC-UC-005** | Gán nhãn hóa đơn | ACT-001; ACT-003 | Should | INVOIC-BR-003, BR-013; INVOIC-FR-005 |
+| **INVOIC-UC-006** | Gán / Hủy ngày kê khai | ACT-001; ACT-003 | Must | INVOIC-BR-003, BR-009, BR-010; INVOIC-FR-006 |
+| **INVOIC-UC-007** | Quản lý tệp đính kèm chứng từ | ACT-001; ACT-003 | Could | INVOIC-BR-001, BR-003, BR-011, BR-015; INVOIC-FR-007 |
+| **INVOIC-UC-008** | Ghi chú nội bộ | ACT-001; ACT-003 | Could | INVOIC-BR-003, BR-012; INVOIC-FR-008 |
+| **INVOIC-UC-009** | In một hoặc nhiều hóa đơn | ACT-001; ACT-003 | Must | INVOIC-BR-001, BR-003, BR-005, BR-008, BR-016; INVOIC-FR-009 |
+| **INVOIC-UC-010** | Quản lý danh mục nhãn | ACT-001; ACT-003 | Should | INVOIC-BR-003, BR-013, BR-014; INVOIC-FR-010 |
+| **INVOIC-UC-011** | Ẩn / Hiện cảnh báo | ACT-001; ACT-003 | Should | INVOIC-BR-003, BR-017; INVOIC-FR-011 |
+| **INVOIC-UC-012** | Xem thông tin liên quan của hóa đơn | ACT-001; ACT-003 | Should | INVOIC-BR-001, BR-003; INVOIC-FR-012 |
+| **INVOIC-UC-013** | Đồng bộ hóa đơn ngay | ACT-001; ACT-003 | Must | INVOIC-BR-003; INVOIC-FR-013 |
 
 ---
 
@@ -34,7 +34,7 @@
 
 ### 2.1. INVOIC-UC-001 — Tra cứu và lọc danh sách hóa đơn
 
-- **Tác nhân:** ACT-001 — Kế toán viên; ACT-003 — Đại lý / Kế toán Dịch vụ.
+- **Tác nhân:** ACT-001; ACT-003.
 - **Tiền điều kiện:** EU đã đăng nhập và có ít nhất một tài khoản thuế được quyền quản lý.
 - **Luồng chính:**
   1. EU truy cập **Quản lý hóa đơn**.
@@ -60,7 +60,7 @@
 
 ### 2.2. INVOIC-UC-002 — Xem chi tiết bản thể hiện hóa đơn
 
-- **Tác nhân:** ACT-001 — Kế toán viên; ACT-003 — Đại lý / Kế toán Dịch vụ.
+- **Tác nhân:** ACT-001; ACT-003.
 - **Tiền điều kiện:** EU đang ở danh sách hóa đơn và có quyền xem hóa đơn thuộc tài khoản thuế tương ứng.
 - **Luồng chính:**
   1. EU chọn một hóa đơn và nhấn **Xem**.
@@ -84,7 +84,7 @@
 
 ### 2.3. INVOIC-UC-003 — Xem XML gốc
 
-- **Tác nhân:** ACT-001 — Kế toán viên; ACT-003 — Đại lý / Kế toán Dịch vụ.
+- **Tác nhân:** ACT-001; ACT-003.
 - **Tiền điều kiện:** EU đang xem chi tiết hóa đơn hoặc đã chọn hóa đơn có quyền truy cập.
 - **Luồng chính:**
   1. EU chọn chức năng **Xem XML gốc**.
@@ -102,7 +102,7 @@
 
 ### 2.4. INVOIC-UC-004 — Tải hóa đơn đơn lẻ và hàng loạt
 
-- **Tác nhân:** ACT-001 — Kế toán viên; ACT-003 — Đại lý / Kế toán Dịch vụ.
+- **Tác nhân:** ACT-001; ACT-003.
 - **Tiền điều kiện:** EU đã chọn hóa đơn thuộc phạm vi tài khoản thuế được phân quyền.
 - **Luồng chính:**
   1. EU lọc danh sách và chọn một hoặc nhiều hóa đơn cần tải.
@@ -127,7 +127,7 @@
 
 ### 2.5. INVOIC-UC-005 — Gán nhãn hóa đơn
 
-- **Tác nhân:** ACT-001 — Kế toán viên; ACT-003 — Đại lý / Kế toán Dịch vụ.
+- **Tác nhân:** ACT-001; ACT-003.
 - **Tiền điều kiện:** EU có quyền thao tác trên các hóa đơn được chọn; danh mục nhãn của tài khoản có thể được truy cập.
 - **Luồng chính:**
   1. EU chọn một hoặc nhiều hóa đơn trên danh sách.
@@ -148,7 +148,7 @@
 
 ### 2.6. INVOIC-UC-006 — Gán / Hủy ngày kê khai
 
-- **Tác nhân:** ACT-001 — Kế toán viên; ACT-003 — Đại lý / Kế toán Dịch vụ.
+- **Tác nhân:** ACT-001; ACT-003.
 - **Tiền điều kiện:** EU có quyền thao tác trên hóa đơn được chọn.
 - **Luồng chính — Gán ngày kê khai:**
   1. EU chọn một hoặc nhiều hóa đơn và chọn **Gán ngày kê khai**.
@@ -170,7 +170,7 @@
 
 ### 2.7. INVOIC-UC-007 — Quản lý tệp đính kèm chứng từ
 
-- **Tác nhân:** ACT-001 — Kế toán viên; ACT-003 — Đại lý / Kế toán Dịch vụ.
+- **Tác nhân:** ACT-001; ACT-003.
 - **Tiền điều kiện:** EU có quyền truy cập hóa đơn cần quản lý tệp.
 - **Luồng chính:**
   1. EU mở chi tiết hóa đơn và truy cập khu vực **Tài liệu đính kèm**.
@@ -191,7 +191,7 @@
 
 ### 2.8. INVOIC-UC-008 — Ghi chú nội bộ
 
-- **Tác nhân:** ACT-001 — Kế toán viên; ACT-003 — Đại lý / Kế toán Dịch vụ.
+- **Tác nhân:** ACT-001; ACT-003.
 - **Tiền điều kiện:** EU có quyền thao tác trên hóa đơn.
 - **Luồng chính:**
   1. EU chọn chức năng **Ghi chú** tại hóa đơn.
@@ -208,7 +208,7 @@
 
 ### 2.9. INVOIC-UC-009 — In một hoặc nhiều hóa đơn
 
-- **Tác nhân:** ACT-001 — Kế toán viên; ACT-003 — Đại lý / Kế toán Dịch vụ.
+- **Tác nhân:** ACT-001; ACT-003.
 - **Tiền điều kiện:** EU có quyền xem và in các hóa đơn được chọn.
 - **Luồng chính:**
   1. EU chọn một hoặc nhiều hóa đơn và chọn **In**.
@@ -229,7 +229,7 @@
 
 ### 2.10. INVOIC-UC-010 — Quản lý danh mục nhãn
 
-- **Tác nhân:** ACT-001 — Kế toán viên; ACT-003 — Đại lý / Kế toán Dịch vụ.
+- **Tác nhân:** ACT-001; ACT-003.
 - **Tiền điều kiện:** EU có quyền quản lý nhãn trong tài khoản thuế tương ứng.
 - **Luồng chính:**
   1. EU mở chức năng **Quản lý danh mục nhãn**.
@@ -248,7 +248,7 @@
 
 ### 2.11. INVOIC-UC-011 — Ẩn / Hiện cảnh báo
 
-- **Tác nhân:** ACT-001 — Kế toán viên; ACT-003 — Đại lý / Kế toán Dịch vụ.
+- **Tác nhân:** ACT-001; ACT-003.
 - **Tiền điều kiện:** EU có quyền thao tác trên hóa đơn; hóa đơn đang có kết quả kiểm tra **Cảnh báo** hoặc đã được ẩn.
 - **Luồng chính — Ẩn nhiều hóa đơn:**
   1. EU chọn chức năng **Ẩn cảnh báo** tại danh sách.
@@ -271,7 +271,7 @@
 
 ### 2.12. INVOIC-UC-012 — Xem thông tin liên quan của hóa đơn
 
-- **Tác nhân:** ACT-001 — Kế toán viên; ACT-003 — Đại lý / Kế toán Dịch vụ.
+- **Tác nhân:** ACT-001; ACT-003.
 - **Tiền điều kiện:** EU có quyền xem hóa đơn; thông tin 04/SS hoặc dữ liệu hóa đơn liên quan đã có trong hệ thống (nếu có).
 - **Luồng chính:**
   1. EU truy cập danh sách hóa đơn.
@@ -291,7 +291,7 @@
 
 ### 2.13. INVOIC-UC-013 — Đồng bộ hóa đơn ngay
 
-- **Tác nhân:** ACT-001 — Kế toán viên; ACT-003 — Đại lý / Kế toán Dịch vụ (trong phạm vi tài khoản thuế/MST được phân quyền).
+- **Tác nhân:** ACT-001; ACT-003 (trong phạm vi tài khoản thuế/MST được phân quyền).
 - **Tiền điều kiện:** Tài khoản thuế có phiên CQT hợp lệ; luồng tương ứng đang bật trên TAXACC.
 - **Luồng chính:**
   1. ACT-001 hoặc ACT-003 chọn **Đồng bộ hóa đơn ngay** tại danh sách hóa đơn.
