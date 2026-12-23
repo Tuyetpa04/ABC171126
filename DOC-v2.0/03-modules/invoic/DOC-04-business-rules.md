@@ -14,41 +14,32 @@
 
 | ID | Tên Quy tắc | Mô tả Tóm tắt Rule | Loại Rule | Mức ưu tiên | Trace (UC / FR) |
 |:---:|---|---|:---:|:---:|:---:|
-| **INVOIC-BR-001** | Khóa định danh Hóa đơn & Chống trùng lặp | Định danh duy nhất bằng tổ hợp 4 tiêu chí nghiệp vụ: Mã số thuế người bán, Ký hiệu mẫu số, Ký hiệu hóa đơn, Số hóa đơn. Áp dụng cơ chế hợp nhất bảo toàn nguyên vẹn dữ liệu kế toán khi đồng bộ lại. | Validation / Integrity | Must | INVOIC-UC-001<br>INVOIC-FR-001 |
+| **INVOIC-BR-001** | Khóa định danh Hóa đơn | Xác định duy nhất hóa đơn bằng tổ hợp 4 tiêu chí nghiệp vụ; sử dụng khóa này để nhận diện đúng hóa đơn khi xem, cập nhật dữ liệu và quản lý tệp đính kèm, tránh thao tác nhầm bản ghi. | Validation / Integrity | Must | INVOIC-UC-001<br>INVOIC-FR-001 |
 | **INVOIC-BR-002** | Phân loại Chiều Hóa đơn & Máy tính tiền | Phân định rạch ròi 4 luồng dữ liệu độc lập: Hóa đơn Mua vào, Hóa đơn Bán ra, Hóa đơn Mua vào máy tính tiền, Hóa đơn Bán ra máy tính tiền. | Validation / Security | Must | INVOIC-UC-001<br>INVOIC-FR-001 |
-| **INVOIC-BR-003** | Quy tắc Kê khai Thuế & Khóa kỳ Báo cáo | Khi gán ngày kê khai, hóa đơn được chốt vào kỳ tính thuế (tháng/quý) và tính vào Tờ khai 01/GTGT. Khi hủy kê khai, hóa đơn tự động rút khỏi bảng kê, đảm bảo tính chuẩn xác cho số liệu thuế. | Calculation / State | Must | INVOIC-UC-006<br>INVOIC-FR-005 |
-| **INVOIC-BR-004** | Đóng gói Tải hàng loạt & Truy xuất Đa tầng | Giới hạn tối đa 100 hóa đơn/lần tải nén ZIP; áp dụng quy trình 5 bước tìm nạp bản thể hiện PDF để đảm bảo kế toán luôn tải đủ cả tệp XML gốc và tệp PDF thể hiện. | Processing / Output | Must | INVOIC-UC-004<br>INVOIC-FR-003 |
-| **INVOIC-BR-005** | Quyền Ẩn Cảnh báo & Lưu vết Kiểm toán | Kế toán viên có quyền ẩn cảnh báo rủi ro sau khi đã xác minh thực tế; hệ thống bắt buộc lưu vết trạng thái rủi ro ban đầu để phục vụ thanh tra, kiểm toán thuế. | Authorization / Audit | Should | INVOIC-UC-001<br>INVOIC-FR-006 |
+| **INVOIC-BR-003** | Quản lý Ngày kê khai Hóa đơn | Cho phép gán, cập nhật hoặc hủy ngày kê khai; trạng thái kê khai của hóa đơn được xác định theo giá trị ngày kê khai đã lưu. | State / Validation | Must | INVOIC-UC-006<br>INVOIC-FR-005 |
+| **INVOIC-BR-004** | Tải hàng loạt & Đóng gói ZIP | Giới hạn tối đa 100 hóa đơn mỗi lần tải hàng loạt; đóng gói các tệp được yêu cầu vào ZIP theo quy tắc đặt tên thống nhất và thông báo các tệp không thể tải. | Processing / Output | Must | INVOIC-UC-004<br>INVOIC-FR-003 |
+| **INVOIC-BR-005** | Ẩn/Hiện Cảnh báo Hóa đơn & Lưu vết | Người dùng có quyền phù hợp được ẩn hoặc hiện cảnh báo trên hóa đơn; hệ thống phải bảo toàn trạng thái cảnh báo do RISK xác định và lưu vết thao tác của người dùng. | Authorization / Audit | Should | INVOIC-UC-001<br>INVOIC-FR-006 |
 | **INVOIC-BR-006** | Giới hạn & Kiểm soát Tệp Đính kèm Chứng từ | Cho phép đính kèm hồ sơ chứng từ (PDF, PNG, JPG, DOCX, XLSX dung lượng $\le$ 10MB); áp dụng tiêu chuẩn mã hóa lưu trữ an toàn để bảo mật số liệu tài chính doanh nghiệp. | Security / Storage | Should | INVOIC-UC-007<br>INVOIC-FR-006 |
-| **INVOIC-BR-007** | Đồng bộ Chi tiết theo Nhu cầu Tức thời | Vận hành đồng bộ 2 giai đoạn (Tổng quan $\rightarrow$ Chi tiết); khi người dùng mở xem hoặc tải hóa đơn chưa hoàn tất chi tiết, hệ thống tự động ưu tiên xử lý ngay lập tức trong vòng 5 giây. | Optimization / Queue | Must | INVOIC-UC-004<br>INVOIC-FR-003 |
+
 | **INVOIC-BR-008** | Quản lý & Gán Nhãn Phân loại Chi phí | Cho phép doanh nghiệp tự định nghĩa danh mục nhãn màu và gán nhiều nhãn cho hóa đơn phục vụ phân loại hạch toán chi phí nội bộ và trích xuất báo cáo quản trị. | Classification / Metadata | Should | INVOIC-UC-005<br>INVOIC-FR-004 |
 
 ---
 
 ## 2. Chi tiết Quy tắc Nghiệp vụ (Detailed Business Rules Specification)
 
-### 2.1. INVOIC-BR-001 — Khóa định danh Hóa đơn & Chống trùng lặp (Unique Key & Deduplication)
-* **Phát biểu quy tắc (Statement):** Mỗi hóa đơn điện tử trong phạm vi một đơn vị/tài khoản doanh nghiệp phải là duy nhất. Tuyệt đối không tạo bản ghi nhân bản khi hệ thống đồng bộ định kỳ từ Cơ quan Thuế hoặc khi tiếp nhận tệp từ nhiều nguồn hộp thư điện tử khác nhau.
-* **Điều kiện áp dụng (Condition):** Kích hoạt khi phát sinh lệnh đồng bộ dữ liệu từ Cổng Thuế (đồng bộ tổng quan hoặc cào chi tiết), bóc tách tệp XML từ Hộp thư tự động (`MAILBX`), hoặc khi người dùng tra cứu trực tiếp từ Cổng Tổng cục Thuế (`KIEMTRAHD`).
+### 2.1. INVOIC-BR-001 — Khóa định danh Hóa đơn (Invoice Identity Key)
+* **Phát biểu quy tắc (Statement):** Mỗi hóa đơn trong phạm vi một đơn vị/tài khoản doanh nghiệp được nhận diện bằng một khóa nghiệp vụ thống nhất. Hệ thống phải sử dụng khóa này để xác định đúng bản ghi hóa đơn khi người dùng xem, cập nhật dữ liệu hoặc quản lý tệp đính kèm; không tạo hoặc thao tác nhầm trên một hóa đơn khác có cùng thông tin định danh.
+* **Điều kiện áp dụng (Condition):** Khi hệ thống xác định hóa đơn cần thao tác hoặc khi người dùng thực hiện cập nhật thông tin, thêm/xóa tệp đính kèm cho hóa đơn.
 * **Hành động & Quy trình xử lý nghiệp vụ (Business Workflow):**
-  1. **Tổ hợp định danh duy nhất (Unique Business Key):**
-     Một tờ hóa đơn được định danh độc bản dựa trên sự kết hợp của 4 thông tin nghiệp vụ:
+  1. **Tổ hợp định danh duy nhất (Unique Business Key):** Một hóa đơn được xác định bằng tổ hợp 4 thông tin:
      * **Mã số thuế bên bán** (`nbmst`): Mã số thuế của người xuất hóa đơn.
      * **Ký hiệu mẫu số hóa đơn** (`khmshdon`): Ví dụ `1` (Hóa đơn GTGT), `2` (Hóa đơn bán hàng).
      * **Ký hiệu hóa đơn** (`khhdon`): Ví dụ `C24TAV`, `1C24MAA`.
-     * **Số hóa đơn** (`shdon`): Chuẩn hóa dưới dạng số tự nhiên (loại bỏ các số 0 vô nghĩa ở đầu, ví dụ `00000125` $\rightarrow$ `125`).
-  2. **Cơ chế Hợp nhất & Bảo toàn Dữ liệu (Data Merge & Preservation):**
-     * **Trường hợp Hóa đơn đã tồn tại trong hệ thống:**
-       * Cập nhật thông tin nghiệp vụ mới nhất từ Cơ quan Thuế (như ngày ký duyệt, trạng thái hóa đơn mới: Bị hủy, Bị thay thế, Bị điều chỉnh).
-       * Cập nhật danh sách dòng hàng hóa chi tiết nếu bản ghi trước đó mới chỉ có thông tin tổng quan.
-       * Cập nhật các liên kết tệp tài liệu: File PDF gốc, File XML dữ liệu, File bản in HTML.
-       * **Bảo toàn nguyên vẹn 100% dữ liệu kế toán đã can thiệp:** Giữ nguyên Ngày kê khai thuế, Ghi chú nghiệp vụ nội bộ, Nhãn phân loại chi phí, và Trạng thái ẩn cảnh báo rủi ro do người dùng đã thao tác.
-     * **Trường hợp Hóa đơn mới:**
-       * Khởi tạo hóa đơn vào kho dữ liệu của đơn vị.
-       * Thiết lập trạng thái kê khai mặc định là: **Chưa kê khai**.
-       * Tự động đưa hóa đơn vào quy trình rà soát rủi ro thuế (đối soát trạng thái người bán, kiểm tra danh sách doanh nghiệp rủi ro cao).
+     * **Số hóa đơn** (`shdon`): Chuẩn hóa dưới dạng số tự nhiên, loại bỏ các số 0 vô nghĩa ở đầu; ví dụ `00000125` được chuẩn hóa thành `125`.
+  2. **Sử dụng khóa định danh khi thao tác:** Trước khi cập nhật dữ liệu hóa đơn hoặc thêm/xóa tệp đính kèm, hệ thống xác định bản ghi theo đầy đủ tổ hợp 4 tiêu chí trên và thực hiện thao tác trên đúng hóa đơn đó.
+  3. **Bảo toàn liên kết dữ liệu:** Tệp đính kèm và dữ liệu nghiệp vụ được cập nhật phải gắn với đúng bản ghi hóa đơn đã được xác định; việc cập nhật không làm thay đổi khóa định danh của hóa đơn.
 * **Xử lý ngoại lệ (Exception Handling):**
-  - Nếu hóa đơn đầu vào bị thiếu một trong các thông tin định danh bắt buộc (thiếu MST người bán hoặc thiếu số hóa đơn), hệ thống từ chối tiếp nhận và ghi nhận nhật ký lỗi đồng bộ để kế toán viên kiểm tra lại nguồn cấp dữ liệu.
+  - Nếu thiếu một trong các thành phần bắt buộc của khóa định danh, hệ thống không thực hiện thao tác cần định danh và thông báo dữ liệu không đủ để xác định hóa đơn.
 * **Căn cứ pháp lý & Nguồn:**
   - Điều 10 Nghị định 123/2020/NĐ-CP (Quy định về ký hiệu mẫu số, ký hiệu hóa đơn và số hóa đơn).
   - Tài liệu thiết kế CSDL mSMI (Bảng hóa đơn `invoiceraws`).
@@ -61,7 +52,7 @@
   2. Hóa đơn Bán ra thông thường (`sold`)
   3. Hóa đơn Mua vào khởi tạo từ máy tính tiền (`purchase_sco`)
   4. Hóa đơn Bán ra khởi tạo từ máy tính tiền (`sold_sco`)
-* **Điều kiện áp dụng (Condition):** Khi đồng bộ tự động từ các phân hệ riêng biệt của Cổng Thuế hoặc khi người dùng tải tệp XML lên hệ thống.
+* **Điều kiện áp dụng (Condition):** Khi hệ thống phân loại hóa đơn để quản lý, hiển thị và tra cứu theo chiều hóa đơn và loại hóa đơn.
 * **Hành động & Quy trình xử lý nghiệp vụ (Business Workflow):**
   1. **Quy tắc phân định Chiều Hóa đơn (Mua vào / Bán ra):**
      * Nếu **Mã số thuế bên bán** trùng khớp với Mã số thuế của đơn vị đang quản lý: Tự động phân loại luồng **Hóa đơn Bán ra**.
@@ -77,68 +68,65 @@
 
 ---
 
-### 2.3. INVOIC-BR-003 — Quy tắc Kê khai Thuế & Khóa kỳ Báo cáo (`nkekhai`)
-* **Phát biểu quy tắc (Statement):** Một tờ hóa đơn chỉ được phân bổ vào Bảng kê mua vào/bán ra và Tờ khai thuế GTGT Mẫu 01/GTGT khi đã được kế toán viên xác nhận Ngày kê khai thuế hợp lệ.
-* **Điều kiện áp dụng (Condition):** Kế toán viên chọn một hoặc nhiều hóa đơn trên danh sách và thực hiện chức năng "Gán ngày kê khai" hoặc "Hủy ngày kê khai".
+### 2.3. INVOIC-BR-003 — Quản lý Ngày kê khai Hóa đơn (`nkekhai`)
+* **Phát biểu quy tắc (Statement):** Ngày kê khai là thông tin do kế toán viên quản lý trên từng hóa đơn, dùng để xác định hóa đơn đã được kê khai hay chưa. Hệ thống phải hỗ trợ gán, cập nhật và hủy ngày kê khai.
+* **Điều kiện áp dụng (Condition):** Kế toán viên chọn một hoặc nhiều hóa đơn và thực hiện chức năng "Gán ngày kê khai", cập nhật ngày đã gán hoặc "Hủy ngày kê khai".
 * **Hành động & Quy trình xử lý nghiệp vụ (Business Workflow):**
-  1. **Nghiệp vụ Gán Ngày Kê khai:**
-     * Kế toán viên chọn ngày kê khai (ví dụ ngày `31/03/2026`).
-     * Hệ thống tự động xác định kỳ tính thuế tương ứng:
-       * Theo Tháng (ví dụ: Tháng 03/2026) nếu doanh nghiệp kê khai theo tháng.
-       * Theo Quý (ví dụ: Quý 1/2026) nếu doanh nghiệp kê khai theo quý.
-     * Trạng thái hóa đơn chuyển thành: **Đã kê khai** (hiển thị kèm nhãn kỳ tính thuế cụ thể trên giao diện).
-     * Số liệu tiền hàng, tiền thuế và thuế suất của hóa đơn tự động được cộng dồn vào các chỉ tiêu tương ứng trên Bảng kê và Tờ khai 01/GTGT của kỳ đó.
-  2. **Nghiệp vụ Hủy Ngày Kê khai:**
-     * Kế toán viên thực hiện chức năng "Hủy kê khai" đối với hóa đơn đã chọn.
-     * Trạng thái hóa đơn chuyển về: **Chưa kê khai**.
-     * Hóa đơn lập tức bị loại bỏ khỏi Bảng kê và Tờ khai 01/GTGT của kỳ tính thuế đã gán trước đó, đảm bảo không làm sai lệch nghĩa vụ thuế GTGT phải nộp hoặc số thuế còn được khấu trừ chuyển kỳ sau.
+  1. **Gán ngày kê khai:**
+     * Kế toán viên chọn ngày kê khai cho hóa đơn (ví dụ: `31/03/2026`).
+     * Hệ thống lưu ngày được chọn vào trường `nkekhai` của hóa đơn.
+     * Khi trường `nkekhai` có giá trị, hóa đơn được xác định là **Đã kê khai**; giao diện hiển thị ngày kê khai tương ứng.
+  2. **Cập nhật ngày kê khai:**
+     * Kế toán viên có thể thay đổi ngày kê khai đã gán.
+     * Hệ thống cập nhật giá trị `nkekhai` theo ngày mới được chọn; trạng thái kê khai vẫn là **Đã kê khai**.
+  3. **Hủy ngày kê khai:**
+     * Kế toán viên thực hiện chức năng "Hủy ngày kê khai".
+     * Hệ thống xóa giá trị `nkekhai`; hóa đơn chuyển về trạng thái **Chưa kê khai**.
 * **Xử lý ngoại lệ (Exception Handling):**
-  - Nếu hóa đơn có trạng thái trên Cơ quan Thuế là "Đã bị hủy" hoặc "Bị thay thế", hệ thống bắt buộc hiển thị hộp thoại cảnh báo rủi ro loại trừ chi phí và yêu cầu kế toán trưởng xác nhận trước khi cho phép gán ngày kê khai.
-* **Căn cứ pháp lý & Nguồn:**
-  - Luật Quản lý Thuế số 38/2019/QH14, Thông tư 80/2021/TT-BTC (Hướng dẫn lập tờ khai thuế GTGT Mẫu 01/GTGT).
+  - Nếu hóa đơn có trạng thái thuế bất thường như đã bị hủy hoặc bị thay thế, hệ thống hiển thị cảnh báo trước khi người dùng xác nhận gán hoặc cập nhật ngày kê khai.
+* **Nguồn tham chiếu:**
+  - Luật Quản lý Thuế số 38/2019/QH14; Thông tư 80/2021/TT-BTC.
 
 ---
 
-### 2.4. INVOIC-BR-004 — Đóng gói Tải hàng loạt & Truy xuất Đa tầng (Batch Download ZIP)
-* **Phát biểu quy tắc (Statement):** Khi kế toán viên yêu cầu tải hàng loạt hóa đơn, hệ thống hỗ trợ gom tối đa 100 hóa đơn/lần vào một tệp nén ZIP duy nhất; áp dụng quy trình 5 bước tìm nạp bản thể hiện để tối đa hóa tỷ lệ tải thành công cả tệp XML gốc và tệp PDF thể hiện.
-* **Điều kiện áp dụng (Condition):** Kế toán viên chọn các hóa đơn trên danh sách và bấm chọn "Tải nhiều XML", "Tải nhiều PDF" hoặc "Tải tệp ZIP tổng hợp".
+### 2.4. INVOIC-BR-004 — Tải hàng loạt & Đóng gói ZIP (Batch Download ZIP)
+* **Phát biểu quy tắc (Statement):** Khi kế toán viên yêu cầu tải hàng loạt hóa đơn, hệ thống hỗ trợ gom tối đa 100 hóa đơn trong một lần tải nén ZIP. Quy tắc này điều chỉnh việc lựa chọn hóa đơn, đóng gói tệp tải xuống và thông báo kết quả tải.
+* **Điều kiện áp dụng (Condition):** Kế toán viên chọn các hóa đơn trên danh sách và chọn "Tải nhiều XML", "Tải nhiều PDF" hoặc "Tải tệp ZIP tổng hợp".
 * **Hành động & Quy trình xử lý nghiệp vụ (Business Workflow):**
   1. **Giới hạn số lượng:**
      * Mỗi lần tải hàng loạt cho phép chọn tối đa **100 hóa đơn**.
-     * Trường hợp danh sách chọn vượt quá 100 hóa đơn, hệ thống thông báo yêu cầu người dùng thu hẹp bộ lọc hoặc tải thành nhiều đợt để đảm bảo tốc độ đường truyền và tính toàn vẹn của tệp nén.
-  2. **Quy chuẩn đặt tên tệp hóa đơn bên trong file ZIP:**
-     * Định dạng chuẩn: `[MST_Người_Bán]_[MST_Người_Mua]_[Ký_Hiệu]_[Số_Hóa_Đơn].[Định_Dạng]`
-     * Giúp kế toán dễ dàng sắp xếp, tìm kiếm chứng từ theo từng nhà cung cấp và từng số hóa đơn.
-  3. **Quy trình 5 bước tìm nạp Bản thể hiện PDF:**
-     * *Bước 1 (Kho nhà cung cấp giải pháp):* Kiểm tra tệp PDF gốc lưu trữ từ nhà cung cấp giải pháp HĐĐT đã đồng bộ về.
-     * *Bước 2 (Hộp thư điện tử):* Nếu bước 1 chưa có, kiểm tra tệp PDF đính kèm bóc tách từ email nhận hóa đơn của doanh nghiệp.
-     * *Bước 3 (Kho lưu trữ đám mây hệ thống):* Kiểm tra bản thể hiện PDF đã được hệ thống lưu trữ tại phân vùng dữ liệu đơn vị.
-     * *Bước 4 (Hồ sơ chứng từ đính kèm):* Tìm kiếm tệp bản thể hiện PDF do người dùng tải lên bổ sung thủ công.
-     * *Bước 5 (Tạo tức thời từ dữ liệu chuẩn):* Nếu cả 4 bước trên đều không tìm thấy tệp sẵn có nhưng hóa đơn đã có dữ liệu dòng hàng chi tiết từ Cơ quan Thuế, hệ thống tự động chuyển đổi bản thể hiện chuẩn sang tệp PDF tương đương để đưa vào file nén.
-  4. **Xử lý khi thiếu tệp:**
-     * Nếu một số hóa đơn chưa tải được file chi tiết do Cổng Thuế chưa phản hồi, hệ thống vẫn nén toàn bộ các hóa đơn đã có sẵn.
-     * Tự động tạo tệp văn bản `DanhSachHoaDonChuaTaiDuoc.txt` đặt tại thư mục gốc của file ZIP, liệt kê rõ số hóa đơn, ngày lập và lý do chưa tải được để kế toán tiện theo dõi và tải bù sau.
+     * Nếu số hóa đơn được chọn vượt quá 100, hệ thống thông báo và yêu cầu người dùng thu hẹp lựa chọn hoặc chia thành nhiều lần tải.
+  2. **Quy tắc đóng gói và đặt tên tệp:**
+     * Hệ thống đóng gói các tệp tương ứng với loại tải mà người dùng đã chọn vào một tệp ZIP.
+     * Tên tệp hóa đơn bên trong ZIP theo định dạng: `[MST_Người_Bán]_[MST_Người_Mua]_[Ký_Hiệu]_[Số_Hóa_Đơn].[Định_Dạng]`.
+     * Quy tắc đặt tên giúp kế toán nhận diện và sắp xếp tệp theo thông tin hóa đơn.
+  3. **Thông báo kết quả tải:**
+     * Nếu có hóa đơn không có sẵn tệp thuộc loại được yêu cầu tải, hệ thống vẫn đóng gói các tệp tải được.
+     * Hệ thống tạo tệp `DanhSachHoaDonChuaTaiDuoc.txt` trong ZIP, liệt kê hóa đơn chưa tải được và lý do tương ứng để người dùng theo dõi.
+* **Xử lý ngoại lệ (Exception Handling):**
+  - Nếu không có hóa đơn nào có tệp phù hợp để tải, hệ thống thông báo không có dữ liệu tải xuống thay vì tạo ZIP rỗng.
 * **Nguồn tham chiếu:**
   - `App hóa đơn vào_ ra SMI.xlsx` (Sheet Hóa đơn), Hướng dẫn sử dụng phần mềm quản lý hóa đơn mSMI.
 
 ---
 
-### 2.5. INVOIC-BR-005 — Quyền Ẩn Cảnh báo & Lưu vết Kiểm toán (`hide_status`)
-* **Phát biểu quy tắc (Statement):** Kế toán viên phụ trách có quyền ẩn cảnh báo rủi ro đối với những hóa đơn đã được đơn vị kiểm tra, xác minh chứng từ thực tế hợp lệ; hệ thống bắt buộc lưu vết trạng thái rủi ro ban đầu để phục vụ công tác thanh tra, kiểm toán thuế sau này.
-* **Điều kiện áp dụng (Condition):** Kế toán viên mở xem chi tiết hóa đơn có cảnh báo rủi ro (cảnh báo vàng/đỏ) và thực hiện thao tác "Ẩn cảnh báo".
+### 2.5. INVOIC-BR-005 — Ẩn/Hiện Cảnh báo Hóa đơn & Lưu vết (`hide_status`)
+* **Phát biểu quy tắc (Statement):** INVOIC cho phép người dùng có quyền phù hợp ẩn hoặc hiện cảnh báo rủi ro trên hóa đơn. Thao tác này chỉ thay đổi trạng thái hiển thị cảnh báo, không thay đổi kết quả kiểm tra, mức độ rủi ro hoặc dữ liệu cảnh báo gốc do RISK xác định.
+* **Điều kiện áp dụng (Condition):** Người dùng mở hóa đơn đang có cảnh báo và thực hiện thao tác "Ẩn cảnh báo" hoặc "Hiện cảnh báo".
 * **Hành động & Quy trình xử lý nghiệp vụ (Business Workflow):**
-  1. **Quy tắc phân quyền thao tác:**
-     * Chỉ người dùng sở hữu tài khoản quản lý đơn vị hoặc nhân viên được cấp quyền quản lý hóa đơn của MST đó mới được thực hiện chức năng này.
-  2. **Quy trình Chuyển đổi Trạng thái Cảnh báo:**
-     * **Khi kế toán chọn "Ẩn cảnh báo":**
-       * Hệ thống lưu trữ trạng thái rủi ro hiện tại (ví dụ: *"Người bán tạm ngừng kinh doanh"*, *"Hóa đơn có rủi ro cao theo danh sách 1.500 DN"*) vào mục lịch sử cảnh báo gốc.
-       * Chuyển trạng thái hiển thị của hóa đơn trên danh sách làm việc thành: **Hợp lệ (Đã xác minh)**.
-       * Hóa đơn được đưa ra khỏi danh sách cần xử lý gấp trên màn hình Giám sát Rủi ro Thuế.
-     * **Khi kế toán chọn "Bỏ ẩn cảnh báo":**
-       * Hệ thống khôi phục nguyên trạng mức độ cảnh báo rủi ro ban đầu từ dữ liệu lịch sử gốc.
-       * Hóa đơn xuất hiện trở lại trên danh sách theo dõi rủi ro để tiếp tục kiểm tra, xử lý.
-  3. **Lưu vết phục vụ kiểm toán:**
-     * Mọi thao tác ẩn/bỏ ẩn đều được ghi lại ngày giờ, tên người thực hiện và lý do xác minh để phục vụ việc giải trình số liệu khi cơ quan thuế quyết toán.
+  1. **Phân quyền thao tác:**
+     * Chỉ người dùng sở hữu tài khoản quản lý đơn vị hoặc nhân viên được cấp quyền quản lý hóa đơn của MST đó mới được thực hiện thao tác ẩn/hiện cảnh báo.
+  2. **Ẩn cảnh báo:**
+     * Khi người dùng chọn "Ẩn cảnh báo", hệ thống cập nhật trạng thái ẩn của cảnh báo trên hóa đơn.
+     * Cảnh báo không còn hiển thị trong danh sách cảnh báo đang cần người dùng theo dõi; thông tin và mức độ cảnh báo gốc vẫn được bảo toàn.
+  3. **Hiện lại cảnh báo:**
+     * Khi người dùng chọn "Hiện cảnh báo", hệ thống bỏ trạng thái ẩn.
+     * Cảnh báo được hiển thị lại theo trạng thái và mức độ do RISK cung cấp; hệ thống không tự tính toán hoặc thay đổi kết quả đánh giá rủi ro.
+  4. **Lưu vết thao tác:**
+     * Hệ thống ghi nhận thời điểm thao tác, người thực hiện và lý do ẩn/hiện (nếu được yêu cầu).
+     * Lịch sử thao tác được lưu để phục vụ tra cứu và kiểm tra sau này.
+* **Xử lý ngoại lệ (Exception Handling):**
+  - Nếu người dùng không có quyền phù hợp, hệ thống từ chối thao tác và giữ nguyên trạng thái hiển thị cảnh báo.
 * **Nguồn tham chiếu:**
   - `Tính năng phần mềm quản lý rủi ro hóa đơn mSMI.docx`, `App hóa đơn vào_ ra SMI.xlsx`.
 
@@ -163,27 +151,7 @@
 
 ---
 
-### 2.7. INVOIC-BR-007 — Đồng bộ Chi tiết theo Nhu cầu Tức thời (`priority`)
-* **Phát biểu quy tắc (Statement):** Hệ thống triển khai quy trình đồng bộ hóa đơn 2 giai đoạn để tối ưu hiệu năng và tránh bị Cổng Thuế chặn truy cập: Giai đoạn 1 đồng bộ thông tin tiêu đề hóa đơn, Giai đoạn 2 đồng bộ chi tiết danh mục hàng hóa. Khi kế toán viên phát sinh nhu cầu xem hoặc tải một hóa đơn chưa hoàn tất chi tiết, hệ thống tự động ưu tiên xử lý tức thì trong vòng 5 giây.
-* **Điều kiện áp dụng (Condition):** Khi kế toán viên bấm mở xem chi tiết một hóa đơn, xem bản in, hoặc bấm tải tệp mà hóa đơn đó chưa có sẵn danh sách dòng hàng hóa chi tiết.
-* **Hành động & Quy trình xử lý nghiệp vụ (Business Workflow):**
-  1. **Giai đoạn 1 (Đồng bộ danh sách tổng quan):**
-     * Trong các phiên quét tự động định kỳ, hệ thống ưu tiên quét nhanh toàn bộ tiêu đề hóa đơn để kế toán nắm được số lượng, tổng tiền và ngày lập mới nhất từ Cơ quan Thuế.
-  2. **Giai đoạn 2 (Đồng bộ chi tiết tự động):**
-     * Các hóa đơn được đưa vào hàng đợi nền để robot tự động tải lần lượt tệp chi tiết từng dòng hàng.
-  3. **Cơ chế Ưu tiên Tức thời theo Nhu cầu Người dùng:**
-     * Khi người dùng nhấp chuột vào một hóa đơn cụ thể trên màn hình làm việc, hệ thống nhận diện đây là hóa đơn đang có nhu cầu xử lý gấp.
-     * Hóa đơn này lập tức được đưa lên vị trí ưu tiên cao nhất trong hàng đợi xử lý.
-     * Robot đồng bộ ưu tiên kết nối tới Cơ quan Thuế để lấy đầy đủ chi tiết dòng hàng trong vòng không quá **5 giây**.
-     * Màn hình tự động cập nhật hiển thị đầy đủ bảng hàng hóa mà người dùng không cần phải tải lại trang.
-* **Xử lý ngoại lệ (Exception Handling):**
-  - Nếu Cổng Thuế bị nghẽn bất thường dẫn đến gián đoạn kết nối, hệ thống ghi nhận trạng thái chờ xử lý lại và cho phép kế toán viên nhập mã tra cứu hóa đơn để tải trực tiếp từ cổng của nhà cung cấp giải pháp HĐĐT tương ứng.
-* **Nguồn tham chiếu:**
-  - Hướng dẫn vận hành hệ thống mSMI, `ADR-004: Tách Hàng Đợi Đồng Bộ Header Và Detail Hóa Đơn`.
-
----
-
-### 2.8. INVOIC-BR-008 — Quản lý & Gán Nhãn Phân loại Chi phí (`tags`)
+### 2.7. INVOIC-BR-008 — Quản lý & Gán Nhãn Phân loại Chi phí (`tags`)
 * **Phát biểu quy tắc (Statement):** Doanh nghiệp có quyền tự thiết lập danh mục nhãn màu phân loại nội bộ và gắn đồng thời nhiều nhãn cho một tờ hóa đơn nhằm phục vụ phân nhóm chi phí hạch toán (chi phí dự án, nguyên vật liệu, tài sản cố định, chi phí tiếp khách) và phục vụ trích xuất báo cáo quản trị chuyên sâu.
 * **Điều kiện áp dụng (Condition):** Kế toán viên quản lý danh mục nhãn (thêm mới, đổi tên, chọn màu, xóa nhãn) hoặc thực hiện gán/gỡ nhãn cho một hoặc nhiều hóa đơn trên màn hình làm việc.
 * **Hành động & Quy trình xử lý nghiệp vụ (Business Workflow):**
