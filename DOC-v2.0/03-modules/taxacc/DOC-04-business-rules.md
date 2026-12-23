@@ -1,7 +1,7 @@
 # DOC-04 — Quy tắc Nghiệp vụ Phân hệ Kết nối Cơ quan Thuế (TAXACC)
 
+| Phiên bản | Ngày | Tác giả | Trạng thái |
 | --------- | ---------- | -------- | ---------- |
-| ------ | --------------- | ---------------------- | ------------- | --------------- | ------------------- |
 | 2.0 | 2026-11-08 | BA | Baseline Unified v2.0 |
 
 > **Phân hệ:** `TAXACC` — Kết nối Cơ quan Thuế & Đồng bộ HĐĐT  
