@@ -6,7 +6,16 @@
 
 > **Tiêu chuẩn tham khảo:** ISO/IEC/IEEE 29148:2018 / IEEE 830  
 > **Phân hệ:** `RISK` — Kiểm soát và cảnh báo rủi ro hóa đơn  
-> **Tài liệu căn cứ:** `BRD-RISK.md`, `FS-RISK.md`, `DOC-04-business-rules.md`, `DOC-05-use-cases.md`.
+
+## Căn cứ
+
+- mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx.
+- Luật Quản lý thuế số 108/2025/QH15: căn cứ về quản lý thuế, quản lý tuân thủ, quản lý rủi ro trong quản lý thuế và quản lý, sử dụng hóa đơn điện tử, chứng từ điện tử.
+- Nghị định số 252/2026/NĐ-CP: quy định chi tiết một số điều và biện pháp thi hành Luật Quản lý thuế; liên quan đến quản lý thuế và quản lý rủi ro trong quản lý thuế.
+- Nghị định số 254/2026/NĐ-CP: quy định về hóa đơn điện tử và chứng từ điện tử; là căn cứ về loại hóa đơn, nội dung, thời điểm lập, quản lý, tra cứu và sử dụng thông tin hóa đơn điện tử.
+- Thông tư số 89/2026/TT-BTC: quy định chi tiết một số nội dung của Luật Quản lý thuế và Nghị định số 252/2026/NĐ-CP.
+- Thông tư số 91/2026/TT-BTC: hướng dẫn một số nội dung của Luật Quản lý thuế và Nghị định số 254/2026/NĐ-CP về hóa đơn điện tử, chứng từ điện tử.
+- Thông tư số 94/2026/TT-BTC: quy định về quản lý tuân thủ, quản lý rủi ro trong quản lý thuế.
 
 ---
 
