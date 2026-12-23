@@ -14,7 +14,7 @@
 ## 1. Danh sách Ca sử dụng (Use Cases Register)
 
 | **UC ID** | **Tên** | **Actor chính** | **Priority** | **Trace (BR/FR)** |
-|:---:|---|---|:---:|---|
+| --------- | ------- | --------------- | ------------ | ----------------- |
 | **INVOIC-UC-001** | Tra cứu và lọc danh sách hóa đơn | ACT-001; ACT-003 | Must | INVOIC-BR-001, BR-002, BR-003, BR-004; INVOIC-FR-001 |
 | **INVOIC-UC-002** | Xem chi tiết bản thể hiện hóa đơn | ACT-001; ACT-003 | Must | INVOIC-BR-001, BR-003, BR-005, BR-015, BR-016; INVOIC-FR-002 |
 | **INVOIC-UC-003** | Xem XML gốc | ACT-001; ACT-003 | Must | INVOIC-BR-001, BR-003, BR-005, BR-006; INVOIC-FR-003 |
