@@ -1,8 +1,8 @@
 # DOC-05 — Ca sử dụng Phân hệ Kết nối Cơ quan Thuế (TAXACC)
 
-| Phiên bản | Ngày | Tác giả | Trạng thái |
-|-----------|------|---------|------------|
-| 2.0 | 2026-12-22 | BA | Draft |
+| **Phiên bản** | **Ngày**   | **Tác giả** | **Trạng thái** |
+| ------------- | ---------- | ----------- | -------------- |
+| 0.1           | 2026-12-22 | BA          | Draft          |
 
 > **Phân hệ:** `TAXACC` — Kết nối Cơ quan Thuế
 > **Căn cứ tài liệu:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.  
