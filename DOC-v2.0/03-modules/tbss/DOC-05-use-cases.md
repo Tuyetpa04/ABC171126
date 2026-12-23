@@ -97,15 +97,17 @@
 
 ### 2.5. TBSS-UC-005 — Tự động tiếp nhận, phân loại và liên kết thông báo 04/SS
 
-- **Actor**: SYNC: chuyển thông báo 04/SS mới và dữ liệu liên quan sang TBSS.; INVOIC: phát sinh sự kiện hóa đơn mới được đồng bộ về.
-- **Preconditions**: SYNC đã lưu thông báo 04/SS, XML gốc và PBan trước khi chuyển dữ liệu sang TBSS.; Hoặc INVOIC đã lưu hóa đơn mới và phát sinh sự kiện đồng bộ hóa đơn.; TBSS có thể truy vấn dữ liệu thông báo và hóa đơn cần đối chiếu.
+- **Actor**: SYNC: chuyển thông báo 04/SS mới và dữ liệu liên quan sang TBSS; INVOIC: phát sinh sự kiện hóa đơn mới được đồng bộ về.
+- **Preconditions**: SYNC đã lưu thông báo 04/SS, XML gốc và PBan trước khi chuyển dữ liệu sang TBSS; Hoặc INVOIC đã lưu hóa đơn mới và phát sinh sự kiện đồng bộ hóa đơn; TBSS có thể truy vấn dữ liệu thông báo và hóa đơn cần đối chiếu.
 - **Main Flow**:
+
 **Luồng A – Tiếp nhận thông báo mới từ SYNC**
   1. SYNC chuyển thông báo 04/SS mới cùng thông tin tài khoản thuế và dữ liệu liên quan sang TBSS.
   2. TBSS tiếp nhận thông báo và xác định chiều theo các quy tắc tại DOC-04.
   3. Với thông báo đã xác định chiều, TBSS đối chiếu từng dòng hóa đơn trong `dshdon` với hóa đơn đã tồn tại tại INVOIC theo bộ khóa liên kết.
   4. TBSS ghi nhận quan hệ liên kết cho từng dòng tìm thấy hóa đơn phù hợp.
   5. Với dòng chưa tìm thấy hóa đơn, TBSS bảo toàn dữ liệu ở trạng thái chưa liên kết để xử lý khi hóa đơn tương ứng được đồng bộ về sau.
+
 **Luồng B – Bổ sung liên kết khi INVOIC có hóa đơn mới**
   1. INVOIC phát sinh sự kiện hóa đơn mới được đồng bộ về và cung cấp thông tin hóa đơn cho TBSS.
   2. TBSS sử dụng bộ khóa liên kết của hóa đơn mới để tìm các thông báo 04/SS đã tiếp nhận có chứa hóa đơn đó; phạm vi tìm kiếm bao gồm cả thông báo đã liên kết với hóa đơn khác.
@@ -121,4 +123,4 @@
   - **EX-02:** Dữ liệu hóa đơn thiếu thành phần bộ khóa hoặc không đọc được → không tạo liên kết cho dữ liệu đó; ghi nhận lỗi xử lý.
   - **EX-03:** Không tìm thấy hóa đơn hoặc thông báo phù hợp → bảo toàn dữ liệu, không tạo quan hệ liên kết.
   - **EX-04:** Một dòng hóa đơn không khớp hoặc phát sinh lỗi → tiếp tục xử lý các dòng độc lập còn lại.
-- **Postconditions**: Thông báo được bảo toàn và phân loại theo đủ căn cứ.; Các quan hệ liên kết phù hợp được ghi nhận; dòng chưa đủ điều kiện liên kết được giữ lại để xử lý sau.; Không tạo quan hệ liên kết trùng.
+- **Postconditions**: Thông báo được bảo toàn và phân loại theo đủ căn cứ; Các quan hệ liên kết phù hợp được ghi nhận; dòng chưa đủ điều kiện liên kết được giữ lại để xử lý sau; Không tạo quan hệ liên kết trùng.
