@@ -1,7 +1,7 @@
 # DOC-04 — Quy tắc Nghiệp vụ Phân hệ Kiểm soát Rủi ro Thuế (RISK)
 
+| Phiên bản | Ngày | Tác giả | Trạng thái |
 | --------- | ---------- | -------- | ---------- |
-| ------ | --------------- | ---------------------- | ------------- | --------------- | ------------------- |
 | 2.0 | 2026-11-08 | BA | Baseline Unified v2.0 |
 
 > **Phân hệ:** `RISK` — Kiểm soát & Cảnh báo Rủi ro Thuế  
