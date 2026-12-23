@@ -1,8 +1,8 @@
 # DOC-07 — Tiêu chí Nghiệm thu Phân hệ Kiểm soát Rủi ro Thuế (RISK)
 
-| Phiên bản | Ngày | Tác giả | Trạng thái |
-|-----------|------|---------|------------|
-| 2.0 | 2026-12-23 | BA | Updated theo DOC-06 RISK |
+| **Phiên bản** | **Ngày**   | **Tác giả** | **Trạng thái** |
+| ------------- | ---------- | ----------- | -------------- |
+| 0.1           | 2026-12-22 | BA          | Draft          |
 
 > **Tiêu chuẩn tham khảo:** Gherkin BDD (Given / When / Then)  
 > **Phân hệ:** `RISK` — Kiểm soát & Cảnh báo Rủi ro Thuế
