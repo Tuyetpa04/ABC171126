@@ -67,7 +67,6 @@ Quá trình xác thực thông tin tài khoản thuế trên Cổng Dịch vụ 
 
 * **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
 
-
 ### 2.3. TAXACC-BR-003: Điều kiện đăng nhập và kết nối CQT
 * **Statement**: Tài khoản TAXACC chỉ được xác định là đã kết nối khi hệ thống nhận được phiên CQT hợp lệ. Việc lưu thông tin tài khoản hoặc cấu hình luồng không đồng nghĩa với đăng nhập CQT thành công.
 * **Condition**: Áp dụng khi tạo mới tài khoản, cập nhật mật khẩu, tài khoản chưa có phiên hợp lệ, người dùng yêu cầu đăng nhập lại hoặc SYNC yêu cầu TAXACC cung cấp phiên.
