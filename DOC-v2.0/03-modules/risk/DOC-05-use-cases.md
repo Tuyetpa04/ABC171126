@@ -58,7 +58,6 @@
   - Danh sách vi phạm, lý do thiếu dữ liệu và cảnh báo thông tin được lưu riêng biệt.
   - Thông tin tình trạng MST được lưu để hiển thị, không tham gia tổng hợp vi phạm rủi ro.
   - Kết quả kiểm tra được lưu để các chức năng liên quan sử dụng.
-* **Business Rules / Functional Requirements**: RISK-BR-001 đến RISK-BR-011, RISK-BR-013; RISK-FR-002 đến RISK-FR-008, RISK-FR-001.
 
 ---
 
@@ -87,4 +86,3 @@
   - Kết quả tra cứu được hiển thị trên màn hình.
   - File Excel xuất ra phản ánh toàn bộ các dòng kết quả đang hiển thị.
   - Việc tra cứu và xuất Excel không làm thay đổi kết quả kiểm tra rủi ro của hóa đơn.
-* **Business Rules / Functional Requirements**: RISK-BR-012; RISK-FR-009.
