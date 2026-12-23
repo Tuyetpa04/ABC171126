@@ -1,8 +1,8 @@
 # DOC-05 — Ca sử dụng Phân hệ Kiểm soát Rủi ro Thuế (RISK)
 
-| Phiên bản | Ngày | Tác giả | Trạng thái |
-|-----------|------|---------|------------|
-| 2.0 | 2026-12-23 | BA | Updated theo BRD-RISK và FS-RISK |
+| **Phiên bản** | **Ngày**   | **Tác giả** | **Trạng thái** |
+| ------------- | ---------- | ----------- | -------------- |
+| 0.1           | 2026-12-22 | BA          | Draft          |
 
 > **Phân hệ:** `RISK` — Kiểm soát & Cảnh báo Rủi ro Thuế  
 > **Căn cứ tài liệu:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.  
