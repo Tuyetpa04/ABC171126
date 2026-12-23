@@ -5,7 +5,6 @@
 | 2.0 | 2026-11-08 | BA | Baseline Unified v2.0 |
 
 > **Phân hệ:** `INVOIC` — Quản lý Hóa đơn Mua vào / Bán ra  
-> **Căn cứ:** BRD-INVOIC v0.2; HDSD phần mềm quản lý hóa đơn mSMI; tài liệu thiết kế CSDL mSMI; App hóa đơn vào/ra SMI; tài liệu API liên quan.  
 > **Phạm vi trách nhiệm:** INVOIC quản lý hiển thị và thao tác nghiệp vụ trên hóa đơn; kiểm tra điều kiện, gọi SYNC và tiếp nhận kết quả. INVOIC không tự gọi CQT, không thực thi cơ chế đồng bộ của SYNC và không thực hiện đánh giá rủi ro của RISK.
 
 ## Căn cứ
