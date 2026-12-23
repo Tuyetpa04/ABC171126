@@ -14,21 +14,37 @@
 
 | FR ID | Tên yêu cầu | Mô tả | Mức ưu tiên | Truy xuất (UC / BR) |
 |:---:|---|---|:---:|---|
-| **RISK-FR-001** | Kiểm tra tình trạng pháp lý MST người bán | Tra cứu tình trạng MST người bán của hóa đơn mua vào, lưu nội dung và màu sắc tình trạng để hiển thị. Không ghi nhận vi phạm và không tham gia tổng hợp kết quả rủi ro. | Must | RISK-UC-001; RISK-BR-001 |
-| **RISK-FR-002** | Kiểm tra ngày lập hóa đơn với thời gian hoạt động của MST người bán | Đối chiếu ngày lập hóa đơn với ngày thành lập, thời gian tạm ngừng kinh doanh và ngày đóng MST của người bán; ghi nhận vi phạm hoặc lý do thiếu dữ liệu. | Must | RISK-UC-001; RISK-BR-004, RISK-BR-010 |
-| **RISK-FR-003** | Kiểm tra MST người bán thuộc danh sách doanh nghiệp rủi ro | Đối chiếu MST người bán với danh sách 1.500 doanh nghiệp rủi ro do CQT công bố, căn cứ thời điểm hiệu lực tại ngày lập hóa đơn. | Must | RISK-UC-001; RISK-BR-002 |
-| **RISK-FR-004** | Kiểm tra trạng thái nghiệp vụ hóa đơn | Xử lý thay đổi trạng thái nghiệp vụ hóa đơn; mã 4, 5 ghi nhận cảnh báo thông tin, mã 6 ghi nhận một vi phạm. | Must | RISK-UC-001; RISK-BR-003 |
-| **RISK-FR-005** | Kiểm tra XML, chữ ký số và thông tin người bán/người mua | Kiểm tra sự hiện diện, cấu trúc XML, tính toàn vẹn dữ liệu sau ký, hiệu lực chứng thư số và độ tương đồng tên/địa chỉ người bán, người mua. | Must | RISK-UC-001; RISK-BR-005, RISK-BR-006, RISK-BR-010 |
-| **RISK-FR-006** | Kiểm tra ngày ký so với ngày lập hóa đơn | Đối chiếu ngày ký với ngày lập hóa đơn; ngày khác nhau được ghi nhận là một vi phạm. | Must | RISK-UC-001; RISK-BR-007, RISK-BR-010 |
-| **RISK-FR-007** | Tổng hợp và lưu kết quả kiểm tra rủi ro | Tổng hợp kết quả của năm nhóm tiêu chí RISK-FR-002 đến RISK-FR-006, xác định Cảnh báo/Hợp lệ và lưu kết quả chi tiết. | Must | RISK-UC-001; RISK-BR-009, RISK-BR-010, RISK-BR-013 |
-| **RISK-FR-008** | Tra cứu một mã hoặc nhiều mã | Cho phép tra cứu một hoặc nhiều MST/CMND/CCCD, hiển thị kết quả và xuất Excel. | Must | RISK-UC-002; RISK-BR-012 |
-| **RISK-FR-009** | Tiếp nhận sự kiện và kích hoạt kiểm tra rủi ro | Tiếp nhận sự kiện hóa đơn đồng bộ/cập nhật thành công từ SYNC và kích hoạt các tiêu chí kiểm tra tương ứng. | Must | RISK-UC-001; RISK-BR-008, RISK-BR-011, RISK-BR-013 |
+| **RISK-FR-002** | Kiểm tra tình trạng pháp lý MST người bán | Tra cứu tình trạng MST người bán của hóa đơn mua vào, lưu nội dung và màu sắc tình trạng để hiển thị. Không ghi nhận vi phạm và không tham gia tổng hợp kết quả rủi ro. | Must | RISK-UC-001; RISK-BR-001 |
+| **RISK-FR-003** | Kiểm tra ngày lập hóa đơn với thời gian hoạt động của MST người bán | Đối chiếu ngày lập hóa đơn với ngày thành lập, thời gian tạm ngừng kinh doanh và ngày đóng MST của người bán; ghi nhận vi phạm hoặc lý do thiếu dữ liệu. | Must | RISK-UC-001; RISK-BR-004, RISK-BR-010 |
+| **RISK-FR-004** | Kiểm tra MST người bán thuộc danh sách doanh nghiệp rủi ro | Đối chiếu MST người bán với danh sách 1.500 doanh nghiệp rủi ro do CQT công bố, căn cứ thời điểm hiệu lực tại ngày lập hóa đơn. | Must | RISK-UC-001; RISK-BR-002 |
+| **RISK-FR-005** | Kiểm tra trạng thái nghiệp vụ hóa đơn | Xử lý thay đổi trạng thái nghiệp vụ hóa đơn; mã 4, 5 ghi nhận cảnh báo thông tin, mã 6 ghi nhận một vi phạm. | Must | RISK-UC-001; RISK-BR-003 |
+| **RISK-FR-006** | Kiểm tra XML, chữ ký số và thông tin người bán/người mua | Kiểm tra sự hiện diện, cấu trúc XML, tính toàn vẹn dữ liệu sau ký, hiệu lực chứng thư số và độ tương đồng tên/địa chỉ người bán, người mua. | Must | RISK-UC-001; RISK-BR-005, RISK-BR-006, RISK-BR-010 |
+| **RISK-FR-007** | Kiểm tra ngày ký so với ngày lập hóa đơn | Đối chiếu ngày ký với ngày lập hóa đơn; ngày khác nhau được ghi nhận là một vi phạm. | Must | RISK-UC-001; RISK-BR-007, RISK-BR-010 |
+| **RISK-FR-008** | Tổng hợp và lưu kết quả kiểm tra rủi ro | Tổng hợp kết quả của năm nhóm tiêu chí RISK-FR-003 đến RISK-FR-007, xác định Cảnh báo/Hợp lệ và lưu kết quả chi tiết. | Must | RISK-UC-001; RISK-BR-009, RISK-BR-010, RISK-BR-013 |
+| **RISK-FR-009** | Tra cứu một mã hoặc nhiều mã | Cho phép tra cứu một hoặc nhiều MST/CMND/CCCD, hiển thị kết quả và xuất Excel. | Must | RISK-UC-002; RISK-BR-012 |
+| **RISK-FR-001** | Tiếp nhận sự kiện và kích hoạt kiểm tra rủi ro | Tiếp nhận sự kiện hóa đơn đồng bộ/cập nhật thành công từ SYNC và kích hoạt các tiêu chí kiểm tra tương ứng. | Must | RISK-UC-001; RISK-BR-008, RISK-BR-011, RISK-BR-013 |
 
 ---
 
 ## 2. Đặc tả Chi tiết Yêu cầu Chức năng
 
-### 2.1. RISK-FR-001: Kiểm tra tình trạng pháp lý MST người bán
+### 2.1. RISK-FR-001: Tiếp nhận sự kiện và kích hoạt kiểm tra rủi ro
+
+- **Mục tiêu:** Kích hoạt kiểm tra rủi ro phù hợp khi hóa đơn được đồng bộ hoặc cập nhật thành công.
+- **Đầu vào:** Sự kiện từ SYNC gồm thông tin nhận diện hóa đơn và loại sự kiện; dữ liệu hóa đơn hiện tại.
+- **Xử lý:**
+  1. Tiếp nhận sự kiện do SYNC gửi đến khi hóa đơn được đồng bộ thành công hoặc dữ liệu hóa đơn được cập nhật thành công.
+  2. Kiểm tra sự kiện đã được tiếp nhận và xử lý trước đó hay chưa. Nếu sự kiện đã xử lý, không kích hoạt lượt kiểm tra mới và không tạo kết quả trùng.
+  3. Truy xuất dữ liệu hóa đơn hiện tại; xác định phạm vi xử lý theo loại sự kiện và dữ liệu hóa đơn.
+  4. Chỉ kích hoạt kiểm tra rủi ro đối với hóa đơn mua vào; không kích hoạt kiểm tra đối với hóa đơn bán ra.
+  5. Với hóa đơn mới, kích hoạt tra cứu tình trạng MST và các nhóm tiêu chí đánh giá rủi ro tương ứng. Với hóa đơn được cập nhật, xác định các tiêu chí chịu ảnh hưởng bởi nội dung thay đổi và kích hoạt lại các tiêu chí tương ứng.
+  6. Hóa đơn đang ở trạng thái “Ẩn cảnh báo” vẫn được kiểm tra hoặc kiểm tra lại. Nếu cảnh báo mới phát sinh hoặc nội dung cảnh báo thay đổi, cập nhật nội dung cảnh báo nhưng giữ nguyên trạng thái ẩn.
+  7. Chuyển kết quả của RISK-FR-003 đến RISK-FR-007 sang RISK-FR-008 để tổng hợp và lưu kết quả; lưu thông tin tình trạng MST riêng để hiển thị.
+  8. Ghi nhận trạng thái xử lý sự kiện.
+  9. Nếu dữ liệu hóa đơn cập nhật chưa đầy đủ, ghi nhận lý do thiếu dữ liệu và tiếp tục các tiêu chí độc lập có đủ dữ liệu.
+- **Đầu ra:** Trạng thái tiếp nhận/xử lý sự kiện; các kết quả tiêu chí được cập nhật và kết quả tổng thể sau khi tổng hợp (nếu có).
+
+### 2.2. RISK-FR-002: Kiểm tra tình trạng pháp lý MST người bán
 
 - **Mục tiêu:** Cung cấp tình trạng pháp lý mới nhất của người bán để hiển thị.
 - **Đầu vào:** MST người bán (`header.nbmst`) của hóa đơn mua vào.
@@ -54,7 +70,7 @@
   7. Không ghi nhận vi phạm, không tạo cảnh báo rủi ro và không đưa kết quả tình trạng MST vào tổng hợp kết quả rủi ro.
 - **Đầu ra:** Thông tin tình trạng NNT, nội dung và màu sắc hiển thị; trạng thái “Không tìm thấy thông tin” nếu không tra cứu được.
 
-### 2.2. RISK-FR-002: Kiểm tra ngày lập hóa đơn với thời gian hoạt động của MST người bán
+### 2.3. RISK-FR-003: Kiểm tra ngày lập hóa đơn với thời gian hoạt động của MST người bán
 
 - **Mục tiêu:** Phát hiện hóa đơn có ngày lập nằm ngoài thời gian hoạt động hợp lệ của doanh nghiệp người bán.
 - **Đầu vào:** Ngày lập hóa đơn (`invoiceDate`); ngày thành lập (`establishedDate`), thời gian tạm ngừng (`suspendFrom`, `suspendTo`) và ngày đóng MST (`closedDate`) của người bán.
@@ -68,7 +84,7 @@
   4. Nếu thiếu dữ liệu cần thiết để đối chiếu, ghi nhận lý do thiếu dữ liệu cụ thể; không kết luận tiêu chí hợp lệ chỉ vì thiếu dữ liệu.
 - **Đầu ra:** Kết quả tiêu chí; danh sách nội dung vi phạm hoặc lý do thiếu dữ liệu (nếu có).
 
-### 2.3. RISK-FR-003: Kiểm tra MST người bán thuộc danh sách doanh nghiệp rủi ro
+### 2.4. RISK-FR-004: Kiểm tra MST người bán thuộc danh sách doanh nghiệp rủi ro
 
 - **Mục tiêu:** Xác định người bán có thuộc danh sách doanh nghiệp rủi ro cao do CQT công bố tại thời điểm lập hóa đơn hay không.
 - **Đầu vào:** MST người bán; ngày lập hóa đơn; danh sách doanh nghiệp rủi ro và thời điểm hiệu lực của danh sách.
@@ -82,7 +98,7 @@
   7. Lưu thông tin căn cứ danh sách dùng để đối chiếu nếu dữ liệu nguồn có cung cấp. Cảnh báo không chặn thao tác gán hóa đơn vào kỳ kê khai.
 - **Đầu ra:** Kết quả đối chiếu; nội dung vi phạm và thông tin căn cứ danh sách (nếu có).
 
-### 2.4. RISK-FR-004: Kiểm tra trạng thái nghiệp vụ hóa đơn
+### 2.5. RISK-FR-005: Kiểm tra trạng thái nghiệp vụ hóa đơn
 
 - **Mục tiêu:** Ghi nhận cảnh báo hoặc vi phạm khi trạng thái nghiệp vụ hóa đơn thay đổi theo quy định.
 - **Đầu vào:** Mã trạng thái nghiệp vụ hóa đơn (`tthai`) hiện tại và trạng thái đã lưu trước đó.
@@ -102,7 +118,7 @@
   5. Việc nhận diện và lưu liên kết giữa hóa đơn gốc với hóa đơn điều chỉnh/thay thế là xử lý quan hệ hóa đơn riêng; không coi việc có liên kết là vi phạm.
 - **Đầu ra:** Kết quả xử lý trạng thái; cảnh báo thông tin hoặc vi phạm tương ứng (nếu có).
 
-### 2.5. RISK-FR-005: Kiểm tra XML, chữ ký số và thông tin người bán/người mua
+### 2.6. RISK-FR-006: Kiểm tra XML, chữ ký số và thông tin người bán/người mua
 
 - **Mục tiêu:** Kiểm tra tính đầy đủ và nhất quán của XML, chữ ký số và thông tin chủ thể trên hóa đơn.
 - **Đầu vào:** Loại hóa đơn; file XML; dữ liệu chữ ký số (DigestValue, signingTime, validFrom, validTo); tên và địa chỉ người bán/người mua; dữ liệu đối chiếu tương ứng.
@@ -128,7 +144,7 @@
      - Việc thiếu các thông tin trên không tự động làm kết quả tổng thể thành Cảnh báo; tiếp tục các kiểm tra độc lập còn đủ dữ liệu.
 - **Đầu ra:** Kết quả từng nội dung kiểm tra; danh sách vi phạm, cảnh báo thông tin và lý do thiếu dữ liệu (nếu có).
 
-### 2.6. RISK-FR-006: Kiểm tra ngày ký so với ngày lập hóa đơn
+### 2.7. RISK-FR-007: Kiểm tra ngày ký so với ngày lập hóa đơn
 
 - **Mục tiêu:** Phát hiện hóa đơn có ngày ký khác ngày lập.
 - **Đầu vào:** Ngày lập hóa đơn và ngày ký hóa đơn.
@@ -140,12 +156,12 @@
   5. Với hóa đơn BTH thiếu ngày ký, bỏ qua bước đối chiếu; riêng việc thiếu ngày ký trong trường hợp này không tự làm kết quả tổng thể thành Cảnh báo.
 - **Đầu ra:** Kết quả đối chiếu; cảnh báo và 01 vi phạm nếu ngày ký khác ngày lập.
 
-### 2.7. RISK-FR-007: Tổng hợp và lưu kết quả kiểm tra rủi ro
+### 2.8. RISK-FR-008: Tổng hợp và lưu kết quả kiểm tra rủi ro
 
 - **Mục tiêu:** Xác định và lưu kết quả kiểm tra rủi ro tổng thể của hóa đơn.
-- **Đầu vào:** Kết quả của năm nhóm tiêu chí RISK-FR-002 đến RISK-FR-006; danh sách vi phạm; lý do thiếu dữ liệu; cảnh báo thông tin.
+- **Đầu vào:** Kết quả của năm nhóm tiêu chí RISK-FR-003 đến RISK-FR-007; danh sách vi phạm; lý do thiếu dữ liệu; cảnh báo thông tin.
 - **Xử lý:**
-  1. Tổng hợp kết quả hiện tại của năm nhóm tiêu chí đánh giá rủi ro RISK-FR-002 đến RISK-FR-006. Không đưa kết quả tra cứu tình trạng MST của RISK-FR-001 vào phép tổng hợp.
+  1. Tổng hợp kết quả hiện tại của năm nhóm tiêu chí đánh giá rủi ro RISK-FR-003 đến RISK-FR-007. Không đưa kết quả tra cứu tình trạng MST của RISK-FR-002 vào phép tổng hợp.
   2. Nếu có ít nhất một vi phạm, xác định kết quả tổng thể là **Cảnh báo**.
   3. Nếu có thiếu dữ liệu bắt buộc ảnh hưởng đến khả năng kết luận theo RISK-BR-010, xác định kết quả tổng thể là **Cảnh báo**.
   4. Nếu không có vi phạm và không có thiếu dữ liệu ảnh hưởng đến kết luận, xác định ảnh hưởng của cảnh báo thông tin theo quy tắc nghiệp vụ. Cảnh báo thông tin không được mặc định làm phát sinh vi phạm hoặc chuyển kết quả sang Cảnh báo; cảnh báo mã trạng thái 4, 5 và cảnh báo BTH không có XML không tự làm thay đổi kết quả tổng thể.
@@ -155,7 +171,7 @@
   8. Trạng thái “Ẩn cảnh báo” chỉ ảnh hưởng hiển thị; không dừng kiểm tra, không thay đổi kết quả và không tự động bỏ ẩn khi nội dung cảnh báo mới phát sinh hoặc thay đổi.
 - **Đầu ra:** Kết quả tổng thể **Cảnh báo** hoặc **Hợp lệ**; danh sách vi phạm, lý do thiếu dữ liệu và cảnh báo thông tin được lưu riêng.
 
-### 2.8. RISK-FR-008: Tra cứu một mã hoặc nhiều mã
+### 2.9. RISK-FR-009: Tra cứu một mã hoặc nhiều mã
 
 - **Mục tiêu:** Cho phép người dùng tra cứu thông tin MST hoặc CMND/CCCD và xuất kết quả.
 - **Đầu vào:** Một MST/CMND/CCCD hoặc file Excel; số thứ tự cột chứa mã và dòng bắt đầu.
@@ -170,19 +186,3 @@
   8. Khi người dùng chọn xuất Excel, xuất toàn bộ dòng kết quả đang hiển thị, bao gồm dòng không tìm thấy thông tin, giữ nguyên nội dung và thứ tự. Nếu không có dòng kết quả, thông báo “Không tìm thấy dữ liệu” và không tải file.
   9. Từ danh sách hóa đơn, chức năng Kiểm tra tình trạng DN mở màn hình tình trạng của các MST người mua/người bán có trong danh sách đang hiển thị.
 - **Đầu ra:** Danh sách kết quả tra cứu trên màn hình; file Excel chứa toàn bộ dòng kết quả đang hiển thị khi xuất thành công.
-
-### 2.9. RISK-FR-009: Tiếp nhận sự kiện và kích hoạt kiểm tra rủi ro
-
-- **Mục tiêu:** Kích hoạt kiểm tra rủi ro phù hợp khi hóa đơn được đồng bộ hoặc cập nhật thành công.
-- **Đầu vào:** Sự kiện từ SYNC gồm thông tin nhận diện hóa đơn và loại sự kiện; dữ liệu hóa đơn hiện tại.
-- **Xử lý:**
-  1. Tiếp nhận sự kiện do SYNC gửi đến khi hóa đơn được đồng bộ thành công hoặc dữ liệu hóa đơn được cập nhật thành công.
-  2. Kiểm tra sự kiện đã được tiếp nhận và xử lý trước đó hay chưa. Nếu sự kiện đã xử lý, không kích hoạt lượt kiểm tra mới và không tạo kết quả trùng.
-  3. Truy xuất dữ liệu hóa đơn hiện tại; xác định phạm vi xử lý theo loại sự kiện và dữ liệu hóa đơn.
-  4. Chỉ kích hoạt kiểm tra rủi ro đối với hóa đơn mua vào; không kích hoạt kiểm tra đối với hóa đơn bán ra.
-  5. Với hóa đơn mới, kích hoạt tra cứu tình trạng MST và các nhóm tiêu chí đánh giá rủi ro tương ứng. Với hóa đơn được cập nhật, xác định các tiêu chí chịu ảnh hưởng bởi nội dung thay đổi và kích hoạt lại các tiêu chí tương ứng.
-  6. Hóa đơn đang ở trạng thái “Ẩn cảnh báo” vẫn được kiểm tra hoặc kiểm tra lại. Nếu cảnh báo mới phát sinh hoặc nội dung cảnh báo thay đổi, cập nhật nội dung cảnh báo nhưng giữ nguyên trạng thái ẩn.
-  7. Chuyển kết quả của RISK-FR-002 đến RISK-FR-006 sang RISK-FR-007 để tổng hợp và lưu kết quả; lưu thông tin tình trạng MST riêng để hiển thị.
-  8. Ghi nhận trạng thái xử lý sự kiện.
-  9. Nếu dữ liệu hóa đơn cập nhật chưa đầy đủ, ghi nhận lý do thiếu dữ liệu và tiếp tục các tiêu chí độc lập có đủ dữ liệu.
-- **Đầu ra:** Trạng thái tiếp nhận/xử lý sự kiện; các kết quả tiêu chí được cập nhật và kết quả tổng thể sau khi tổng hợp (nếu có).
