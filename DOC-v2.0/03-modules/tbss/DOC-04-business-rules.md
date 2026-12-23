@@ -7,6 +7,14 @@
 > **Phân hệ:** `TBSS` — Quản lý Thông báo Hóa đơn Sai sót (Mẫu 04/SS-HĐĐT)  
 > **Phạm vi:** Quản lý, phân loại, tra cứu, hiển thị và truy xuất mối liên kết giữa thông báo 04/SS với hóa đơn liên quan. SYNC chịu trách nhiệm kết nối CQT, tiếp nhận và lưu dữ liệu đồng bộ; TBSS xử lý nghiệp vụ phân loại, liên kết và khai thác dữ liệu thông báo đã được cung cấp.
 
+## Căn cứ
+
+- mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx (Mục 6.16 – Thông báo 04SS).
+- Nghị định số 254/2026/NĐ-CP về hóa đơn điện tử và chứng từ điện tử.
+- Thông tư số 91/2026/TT-BTC: hướng dẫn nghiệp vụ và Mẫu 04/SS-HĐĐT tại Phụ lục III.
+- Quyết định số 1233/QĐ-CT ngày 27/08/2026: căn cứ kỹ thuật về thành phần dữ liệu nghiệp vụ và phương thức truyền nhận với cơ quan thuế, bao gồm các phiên bản thông điệp được áp dụng.
+- Quyết định số 1450/QĐ-TCT và các văn bản sửa đổi, bổ sung liên quan: căn cứ đối chiếu cấu trúc dữ liệu phiên bản 2.0.0.
+
 ---
 
 ## 1. Danh mục Quy tắc Nghiệp vụ
