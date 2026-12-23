@@ -5,7 +5,6 @@
 | 2.0 | 2026-11-08 | BA | Baseline Unified v2.0 |
 
 > **Phân hệ:** `INVOIC` — Quản lý Hóa đơn Mua vào / Bán ra  
-> **Căn cứ:** BRD-INVOIC v0.2 và FS-INVOIC v0.2.  
 
 
 ## Căn cứ
