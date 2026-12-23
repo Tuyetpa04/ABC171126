@@ -1,8 +1,8 @@
 # DOC-07 — Tiêu chí Nghiệm thu Phân hệ Quản lý Hóa đơn (INVOIC)
 
-| Phiên bản | Ngày | Tác giả | Trạng thái |
-|:---:|:---:|:---:|:---:|
-| 2.0 | 2026-12-23 | BA | Baseline Unified v2.0 |
+| **Phiên bản** | **Ngày**   | **Tác giả** | **Trạng thái** |
+| ------------- | ---------- | ----------- | -------------- |
+| 0.1           | 2026-12-22 | BA          | Draft          |
 
 > **Tiêu chuẩn:** Gherkin BDD (Given / When / Then)  
 > **Phân hệ:** `INVOIC` — Quản lý Hóa đơn Mua vào / Bán ra
