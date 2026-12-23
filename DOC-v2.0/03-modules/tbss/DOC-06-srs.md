@@ -1,23 +1,24 @@
-# DOC-06 — Đặc tả Yêu cầu Phần mềm Phân hệ Quản lý Thông báo Sai sót (TBSS)
+# DOC-06 — Đặc tả Yêu cầu Chức năng Phân hệ TBSS
 
 | Phiên bản | Ngày | Tác giả | Trạng thái |
-|-----------|------|---------|------------|
+|---|---|---|---|
 | 2.1 | 2026-12-23 | BA | Draft |
 
 > **Phân hệ:** `TBSS` — Quản lý Thông báo Hóa đơn Sai sót (Mẫu 04/SS-HĐĐT)
+> **Tài liệu đối chiếu:** FS-TBSS v0.2; DOC-04 Business Rules; DOC-05 Use Cases.
 
 ---
 
-## 1. Danh sách Yêu cầu chức năng
+## 1. Danh sách yêu cầu chức năng
 
-| Mã FR | Tên chức năng | Mô tả tóm tắt | Ưu tiên | Truy xuất UC / BR |
-|:---:|---|---|:---:|---|
-| **TBSS-FR-001** | Tra cứu danh sách 04/SS theo từng hóa đơn | Cung cấp màn hình tra cứu theo tài khoản thuế, chiều, nhóm phiên bản và điều kiện lọc; mỗi dòng kết quả tương ứng một hóa đơn trong `dshdon`. | Must | TBSS-UC-001; TBSS-BR-001, 003, 004, 008, 009, 010 |
-| **TBSS-FR-002** | Hiển thị bản thể hiện thông báo 04/SS | Hiển thị bản thể hiện theo đúng cấu trúc và phiên bản XML; hỗ trợ mở hóa đơn gốc từ số hóa đơn trong bảng chi tiết. | Must | TBSS-UC-002; TBSS-BR-008, 009, 011, 012 |
-| **TBSS-FR-003** | Tải bản in/XML thông báo 04/SS | Cung cấp bản in được kết xuất theo phiên bản XML hoặc XML gốc đã lưu. | Should | TBSS-UC-003; TBSS-BR-011 |
-| **TBSS-FR-004** | Khởi tạo đồng bộ thủ công thông báo 04/SS | Tiếp nhận lựa chọn tài khoản/khoảng thời gian và gửi yêu cầu đồng bộ sang SYNC; TBSS không trực tiếp kết nối CQT. | Must | TBSS-UC-004 |
-| **TBSS-FR-005** | Tiếp nhận, phân loại và liên kết thông báo 04/SS | Khi nhận thông báo từ SYNC, phân loại chiều và tìm/liên kết các hóa đơn đã tồn tại theo bộ khóa. | Must | TBSS-BR-001, 002, 003, 005, 006, 007 |
-| **TBSS-FR-006** | Bổ sung liên kết khi hóa đơn mới được đồng bộ | Khi INVOIC có hóa đơn mới, tìm các thông báo đã tồn tại, phân loại nếu đủ điều kiện và tạo/bổ sung quan hệ liên kết phù hợp. | Must | TBSS-BR-002, 003, 006, 007 |
+| Mã FR | Tên chức năng | Mô tả | Ưu tiên | Truy xuất UC |
+|---|---|---|:---:|---|
+| **TBSS-FR-001** | Tra cứu danh sách 04/SS theo từng hóa đơn | Tra cứu theo tài khoản thuế, chiều Mua vào/Bán ra, nhóm phiên bản và điều kiện lọc; mỗi dòng kết quả tương ứng một hóa đơn trong `dshdon`. | Must | TBSS-UC-001 |
+| **TBSS-FR-002** | Xem bản thể hiện thông báo 04/SS | Hiển thị bản thể hiện theo phiên bản XML; cho phép mở hóa đơn gốc tại INVOIC từ số hóa đơn trong bảng chi tiết. | Must | TBSS-UC-002 |
+| **TBSS-FR-003** | Tải bản in/XML thông báo 04/SS | Tải bản in được kết xuất theo phiên bản XML hoặc XML gốc do SYNC lưu. | Should | TBSS-UC-003 |
+| **TBSS-FR-004** | Khởi tạo đồng bộ thủ công thông báo 04/SS | Tiếp nhận tài khoản và khoảng thời gian do người dùng chọn, gửi yêu cầu đồng bộ sang SYNC. | Must | TBSS-UC-004 |
+| **TBSS-FR-005** | Phân loại và liên kết thông báo 04/SS mới | Tiếp nhận thông báo từ SYNC, phân loại chiều và liên kết các hóa đơn đã tồn tại khi tìm thấy theo bộ khóa. | Must | Sự kiện từ SYNC |
+| **TBSS-FR-006** | Liên kết thông báo 04/SS với hóa đơn mới | Khi hóa đơn mới được đồng bộ về, tìm thông báo đã tồn tại và ghi nhận/bổ sung liên kết phù hợp. | Must | Sự kiện từ INVOIC |
 
 ---
 
@@ -25,174 +26,178 @@
 
 ### 2.1. TBSS-FR-001 — Tra cứu danh sách 04/SS theo từng hóa đơn
 
-**Mô tả:** Cung cấp danh sách thông báo 04/SS theo tài khoản thuế, chiều Mua vào/Bán ra, nhóm phiên bản và điều kiện tra cứu. Mỗi dòng kết quả đại diện cho một hóa đơn được kê khai trong `dshdon`; một thông báo có nhiều hóa đơn tạo nhiều dòng.
+**Mô tả:** Tra cứu danh sách 04/SS theo tài khoản thuế, chiều Mua vào/Bán ra, ngày thông báo và nhóm phiên bản. Mỗi dòng kết quả tương ứng một hóa đơn trong `dshdon`; một thông báo có nhiều hóa đơn được hiển thị thành nhiều dòng.
 
-**Kích hoạt:** Người dùng mở màn hình Thông báo hóa đơn sai sót (04/SS) hoặc thay đổi điều kiện tra cứu.
+**Kích hoạt:** Người dùng mở màn hình Quản lý hóa đơn → Thông báo hóa đơn sai sót (04/SS).
 
 **Đầu vào:**
 - Tài khoản thuế.
-- Chiều thông báo: Bán ra/Mua vào.
+- Chiều hóa đơn: Mua vào/Bán ra.
 - Nhóm phiên bản XML.
-- Khoảng ngày thông báo, kết quả xử lý và các điều kiện hóa đơn: ký hiệu, số hóa đơn, lý do, MST/tên người bán hoặc người mua.
-- Trường đặc thù theo phiên bản: Tính chất đối với PBan 2.0.0; Loại thông báo đối với PBan 2.1.0/2.1.1.
+- Ngày thông báo.
+- Các điều kiện lọc theo dữ liệu hóa đơn và thông báo được thể hiện trên màn hình.
 
 **Xử lý:**
-1. Chỉ truy xuất dữ liệu thuộc tài khoản thuế người dùng được phép truy cập.
-2. Phân nhóm theo PBan XML, không dựa vào ngày lập hoặc ngày đồng bộ:
-   - Tab **04/SS mới – Từ ngày 01/06/2025**: PBan 2.1.0 và 2.1.1.
-   - Tab **04/SS cũ – Trước ngày 01/06/2025**: PBan trước 2.1.0.
-   - Mặc định chọn tab mới và chiều Bán ra.
-3. Áp dụng điều kiện lọc trên dữ liệu thông báo hoặc từng dòng hóa đơn tương ứng.
-4. Trả về mỗi hóa đơn trong `dshdon` thành một dòng; thông tin cấp thông báo được lặp lại trên các dòng hóa đơn thuộc cùng thông báo.
-5. Chỉ hiển thị thông báo đã xác định chiều trong danh sách Mua vào/Bán ra. Thông báo chưa xác định chiều được bảo toàn nhưng không xuất hiện trong hai danh sách.
+1. Nạp các tài khoản thuế mà người dùng được phép truy cập.
+2. Hiển thị hai tab tra cứu:
+   - **04/SS mới – Từ ngày 01/06/2025:** chỉ gồm PBan 2.1.0 và 2.1.1; mặc định chọn tab này.
+   - **04/SS cũ – Trước ngày 01/06/2025:** gồm PBan 2.0.0.
+3. Mặc định chọn chiều Bán ra; cho phép người dùng chuyển sang Mua vào.
+4. Hiển thị bộ lọc và cột danh sách theo tab phiên bản đang chọn:
+   - Các bộ lọc/cột chung: tài khoản thuế, loại hóa đơn, ngày thông báo, kết quả, ký hiệu, số hóa đơn, ngày hóa đơn, lý do, MST và tên người bán/mua.
+   - Với PBan 2.0.0: hiển thị bộ lọc/cột Tính chất theo TCTBao/TChat.
+   - Với PBan 2.1.0/2.1.1: hiển thị bộ lọc/cột Loại thông báo theo XML `Loai`, gồm Thông báo/Giải trình.
+5. Khi người dùng nhập điều kiện và chọn **[Tìm kiếm]**, truy vấn các hóa đơn trong `dshdon` theo điều kiện, chiều và phiên bản đang chọn.
+6. Trả mỗi hóa đơn phù hợp thành một dòng; thông tin cấp thông báo được hiển thị trên các dòng hóa đơn tương ứng.
 
-**Đầu ra:**
-- Danh sách kết quả theo điều kiện, có phân trang.
-- Trường dữ liệu cấp thông báo và cấp hóa đơn tương ứng.
-- Thông báo không có dữ liệu hoặc lỗi truy vấn khi phát sinh.
+**Đầu ra:** Danh sách kết quả theo điều kiện tra cứu, hiển thị theo từng hóa đơn và có phân trang.
 
-**Ngoại lệ/kiểm soát:**
-- Chưa có tài khoản thuế: hướng dẫn người dùng khai báo tại TAXACC.
-- Từ ngày lớn hơn Đến ngày: báo lỗi và không truy vấn.
+**Ngoại lệ:**
+- Chưa có tài khoản thuế: hướng dẫn khai báo tại TAXACC.
+- Từ ngày lớn hơn Đến ngày: báo lỗi, không truy vấn.
 - Không có kết quả: hiển thị “Không có dữ liệu”.
-- Lỗi truy vấn: thông báo lỗi và giữ điều kiện lọc.
+- Truy vấn lỗi: thông báo lỗi và giữ điều kiện lọc.
 
-### 2.2. TBSS-FR-002 — Hiển thị bản thể hiện thông báo 04/SS
+### 2.2. TBSS-FR-002 — Xem bản thể hiện thông báo 04/SS
 
-**Mô tả:** Hiển thị bản thể hiện của thông báo theo đúng phiên bản XML nguồn; số hóa đơn trong bảng chi tiết cho phép điều hướng đến hóa đơn gốc tương ứng tại INVOIC.
+**Mô tả:** Cho phép người dùng mở và xem bản thể hiện thông báo theo đúng phiên bản XML. Số hóa đơn trong bảng chi tiết là liên kết mở hóa đơn gốc tương ứng tại INVOIC. Cửa sổ xem không thực hiện in trực tiếp hoặc tải tệp.
 
-**Kích hoạt:** Người dùng chọn **[Xem]** tại một thông báo trong danh sách.
+**Kích hoạt:** Người dùng chọn **[Xem]** tại một dòng thông báo trên danh sách.
 
-**Đầu vào:** Định danh thông báo và quyền truy cập của người dùng.
+**Đầu vào:** Thông báo 04/SS được chọn.
 
 **Xử lý:**
-1. Truy xuất XML/PBan đã được SYNC lưu.
-2. Xác định phiên bản thông điệp và diễn giải các chỉ tiêu theo cấu trúc tương ứng.
-3. Kết xuất và hiển thị bản thể hiện gồm thông tin chung, danh sách hóa đơn và các chỉ tiêu thuộc phiên bản.
-4. Hiển thị số hóa đơn trong bảng chi tiết dưới dạng liên kết đến hóa đơn gốc tương ứng tại INVOIC.
-5. Kiểm tra quyền truy cập đối với thông báo và hóa đơn đích.
+1. Mở cửa sổ xem thông báo.
+2. Hiển thị bản thể hiện theo PBan của XML nguồn.
+3. Hiển thị số hóa đơn trong bảng chi tiết dưới dạng liên kết.
+4. Khi người dùng nhấn số hóa đơn, mở màn hình chi tiết hóa đơn gốc tương ứng tại INVOIC.
+5. Cho phép người dùng đóng màn hình chi tiết hóa đơn để quay lại cửa sổ xem thông báo hoặc đóng cửa sổ xem để quay lại danh sách.
 
-**Đầu ra:** Bản thể hiện thông báo; thao tác điều hướng mở đúng hóa đơn gốc tại INVOIC.
+**Đầu ra:** Bản thể hiện thông báo theo phiên bản XML và khả năng điều hướng đến hóa đơn gốc tương ứng.
 
-**Ngoại lệ:** Không tìm thấy XML/PBan hoặc không thể kết xuất: thông báo lỗi, không hiển thị bản thể hiện sai lệch.
+**Ngoại lệ:** Không tải/kết xuất được bản thể hiện: thông báo “Không thể tải bản in thông báo”.
 
-**Giới hạn:** Chức năng chỉ phục vụ xem; không in trực tiếp hoặc tải tệp. Tải tệp thuộc FR-003.
+**Giới hạn:** Cửa sổ xem chỉ phục vụ xem; thao tác tải bản in/XML thuộc TBSS-FR-003.
 
 ### 2.3. TBSS-FR-003 — Tải bản in/XML thông báo 04/SS
 
-**Mô tả:** Cho phép tải bản in được kết xuất theo phiên bản XML hoặc tải XML gốc do SYNC lưu.
+**Mô tả:** Cho phép người dùng tải bản in hoặc XML gốc của thông báo 04/SS từ danh sách.
 
-**Kích hoạt:** Người dùng chọn **[Tải bản in]** hoặc **[Tải XML]** tại thông báo.
+**Kích hoạt:** Người dùng chọn **[Tải bản in]** hoặc **[Tải XML]** tại dòng thông báo.
 
-**Đầu vào:** Định danh thông báo, loại tệp cần tải và quyền truy cập.
+**Đầu vào:** Thông báo được chọn và loại tệp cần tải.
 
 **Xử lý:**
-1. Kiểm tra quyền truy cập thông báo.
-2. Xác định PBan của thông báo.
-3. Nếu chọn bản in, kết xuất tệp theo đúng phiên bản XML; nếu chọn XML, cung cấp nguyên bản XML do SYNC lưu.
-4. Trả tệp cho trình duyệt tải xuống.
+1. Xác định PBan của thông báo.
+2. Nếu chọn tải bản in, kết xuất tệp theo đúng phiên bản XML.
+3. Nếu chọn tải XML, cung cấp XML gốc đã được SYNC lưu.
+4. Trả tệp để trình duyệt tải về thiết bị người dùng.
 
-**Đầu ra:** Tệp bản in hoặc XML gốc thuộc đúng thông báo/tài khoản thuế.
+**Đầu ra:** Tệp bản in hoặc XML gốc của thông báo được chọn.
 
-**Ngoại lệ:** Không tìm thấy XML/PBan không hợp lệ hoặc kết xuất/tải tệp thất bại: thông báo lỗi; cho phép người dùng thao tác lại.
+**Ngoại lệ:**
+- Không tìm thấy XML gốc hoặc PBan không hợp lệ: thông báo không thể tải dữ liệu.
+- Kết xuất/tải tệp thất bại: thông báo lỗi và cho phép người dùng thao tác lại.
 
 ### 2.4. TBSS-FR-004 — Khởi tạo đồng bộ thủ công thông báo 04/SS
 
-**Mô tả:** Tiếp nhận yêu cầu đồng bộ thủ công do người dùng khởi tạo tại TBSS và chuyển yêu cầu sang SYNC.
+**Mô tả:** Người dùng khởi tạo yêu cầu đồng bộ thủ công tại TBSS. TBSS gửi yêu cầu gồm tài khoản thuế và khoảng thời gian sang SYNC; SYNC thực hiện kết nối CQT.
 
-**Kích hoạt:** Người dùng chọn **[Đồng bộ 04/SS]**.
+**Kích hoạt:** Người dùng chọn **[Đồng bộ 04/SS]** tại màn hình danh sách TBSS.
 
-**Đầu vào:** Tài khoản thuế, ngày bắt đầu, ngày kết thúc và thông tin người dùng thực hiện.
+**Đầu vào:**
+- Tài khoản thuế.
+- Từ ngày – Đến ngày.
 
 **Xử lý:**
-1. Kiểm tra người dùng có quyền thao tác với tài khoản thuế được chọn.
-2. Kiểm tra tài khoản và khoảng thời gian; ngày bắt đầu không được lớn hơn ngày kết thúc.
-3. Gửi yêu cầu gồm tài khoản thuế và khoảng thời gian sang SYNC.
-4. Tiếp nhận trạng thái/kết quả phản hồi từ SYNC và hiển thị cho người dùng.
-5. Nếu SYNC cung cấp số lượng thông báo mới, hiển thị số lượng đó.
+1. Người dùng chọn tài khoản thuế và khoảng thời gian.
+2. Kiểm tra dữ liệu nhập: tài khoản và khoảng thời gian phải được cung cấp; Từ ngày không lớn hơn Đến ngày.
+3. Kiểm tra điều kiện tài khoản theo thông tin tài khoản thuế được lưu tại TAXACC.
+4. Nếu hợp lệ, gửi yêu cầu cùng tài khoản và khoảng thời gian sang SYNC.
+5. Tiếp nhận và hiển thị trạng thái/kết quả do SYNC phản hồi; hiển thị số lượng thông báo mới nếu SYNC cung cấp.
 
-**Đầu ra:** Trạng thái tiếp nhận/gửi yêu cầu, kết quả hoặc lỗi do SYNC phản hồi.
+**Đầu ra:** Trạng thái gửi yêu cầu, trạng thái/kết quả xử lý hoặc lỗi do SYNC phản hồi.
 
 **Ngoại lệ:**
-- Thiếu tài khoản hoặc khoảng thời gian: yêu cầu bổ sung.
-- Khoảng thời gian không hợp lệ: báo lỗi, không gửi yêu cầu.
-- Tài khoản không đủ điều kiện: thông báo và không gửi yêu cầu.
+- Thiếu tài khoản/khoảng thời gian: yêu cầu bổ sung.
+- Từ ngày lớn hơn Đến ngày: báo lỗi, không gửi yêu cầu.
+- Tài khoản chưa đủ điều kiện kết nối: báo lỗi, không gửi yêu cầu.
 - SYNC/CQT lỗi hoặc timeout: hiển thị trạng thái/lỗi do SYNC phản hồi.
 
-**Giới hạn trách nhiệm:** TBSS không trực tiếp gọi API CQT, quản lý phiên/token, tiếp nhận dữ liệu CQT, xử lý trùng hoặc retry kết nối. Các xử lý này thuộc SYNC.
+**Luồng thay thế:** SYNC phản hồi không có thông báo mới: hiển thị kết quả không có dữ liệu mới.
 
-### 2.5. TBSS-FR-005 — Tiếp nhận, phân loại và liên kết thông báo 04/SS
+**Giới hạn trách nhiệm:** TBSS không trực tiếp gọi API CQT, quản lý phiên/token hoặc thực hiện retry kết nối. Việc kết nối CQT, tiếp nhận dữ liệu, lưu XML/PBan và xử lý trùng thuộc SYNC.
 
-**Mô tả:** Khi SYNC chuyển thông báo 04/SS mới sang TBSS, hệ thống tự động xác định chiều thông báo và tìm/liên kết các hóa đơn đã tồn tại.
+### 2.5. TBSS-FR-005 — Phân loại và liên kết thông báo 04/SS mới
 
-**Kích hoạt:** SYNC chuyển thông báo 04/SS mới sang TBSS, theo cơ chế tự động hoặc sau yêu cầu đồng bộ thủ công.
+**Mô tả:** TBSS tiếp nhận thông báo 04/SS do SYNC chuyển sang theo cơ chế tự động hoặc sau đồng bộ thủ công; phân loại chiều và tìm/liên kết các hóa đơn đã tồn tại trong hệ thống.
+
+**Kích hoạt:** SYNC chuyển thông báo 04/SS mới sang TBSS.
 
 **Đầu vào:**
-- Dữ liệu thông báo 04/SS và danh sách hóa đơn trong `dshdon`.
+- Thông báo 04/SS và danh sách hóa đơn trong `dshdon` do SYNC chuyển.
 - MST tài khoản thuế.
 - MST gửi/lập 04/SS.
-- Dữ liệu hóa đơn hiện có tại INVOIC.
+- Dữ liệu hóa đơn hiện có trong INVOIC.
 
 **Xử lý:**
-1. Tiếp nhận dữ liệu thông báo do SYNC chuyển sang; việc lưu XML gốc/PBan và chống trùng thông báo thuộc SYNC.
-2. So sánh MST tài khoản thuế với MST gửi/lập 04/SS:
-   - Trùng MST: phân loại **Bán ra**.
-   - Khác MST: chỉ phân loại **Mua vào** khi tìm thấy ít nhất một hóa đơn mua vào khớp bộ khóa.
-   - Không tìm thấy hóa đơn mua vào khớp hoặc thiếu dữ liệu định danh: giữ trạng thái **Chưa xác định chiều**.
-3. Với thông báo đã xác định chiều, tìm các hóa đơn đã tồn tại theo bộ khóa gồm MST người bán trên hóa đơn, ký hiệu mẫu hóa đơn, ký hiệu hóa đơn và số hóa đơn.
-4. Ghi nhận quan hệ liên kết cho từng hóa đơn khớp. Hóa đơn chưa khớp được giữ ở trạng thái chưa liên kết để xử lý khi hóa đơn được đồng bộ về sau.
-5. Xử lý từng dòng hóa đơn độc lập; lỗi một dòng không làm dừng xử lý các dòng còn lại.
+1. Tiếp nhận thông báo do SYNC chuyển sang. XML gốc/PBan và việc chống trùng thông báo do SYNC đảm nhiệm.
+2. So sánh MST tài khoản với MST gửi/lập 04/SS:
+   - Trùng MST: phân loại Bán ra.
+   - Khác MST: kiểm tra hóa đơn mua vào khớp bộ khóa; có ít nhất một hóa đơn mua vào khớp thì phân loại Mua vào, nếu không thì để Chưa xác định chiều.
+3. Với thông báo đã xác định chiều, tìm hóa đơn đã tồn tại theo bộ khóa: MST người bán trên hóa đơn, ký hiệu mẫu hóa đơn, ký hiệu hóa đơn và số hóa đơn. Việc tìm/liên kết áp dụng cho cả thông báo Bán ra và Mua vào.
+4. Ghi nhận liên kết với hóa đơn khớp. Hóa đơn chưa khớp vẫn được giữ trong dữ liệu thông báo để có thể xử lý khi hóa đơn được đồng bộ về sau.
 
 **Đầu ra:**
-- Chiều thông báo: Bán ra, Mua vào hoặc Chưa xác định chiều.
-- Các quan hệ liên kết thông báo–hóa đơn được ghi nhận.
-- Dữ liệu thông báo chưa liên kết được bảo toàn để xử lý tiếp khi có dữ liệu phù hợp.
+- Thông báo được phân loại Bán ra, Mua vào hoặc Chưa xác định chiều.
+- Quan hệ liên kết với các hóa đơn đã tồn tại và khớp bộ khóa.
+- Dữ liệu thông báo/dòng hóa đơn chưa liên kết được bảo toàn.
 
-**Ngoại lệ/kiểm soát:**
-- Thiếu MST tài khoản hoặc MST gửi/lập: giữ Chưa xác định chiều, không liên kết theo chiều.
-- Thiếu trường khóa hoặc dữ liệu không đọc được: không phân loại/liên kết dữ liệu đó; ghi nhận lỗi.
-- Không tìm thấy hóa đơn khớp: không tạo liên kết, không xóa thông báo/dòng hóa đơn.
-- Thông báo đã xác định chiều: giữ nguyên chiều, không phân loại lại khi tiếp nhận xử lý tiếp.
+**Ngoại lệ:**
+- Thiếu MST tài khoản hoặc MST gửi/lập: giữ thông báo ở trạng thái Chưa xác định chiều và chưa liên kết theo chiều.
+- Dữ liệu thông báo/hóa đơn thiếu trường khóa hoặc không đọc được: không phân loại/liên kết dữ liệu đó; ghi nhận lỗi, không ảnh hưởng thông báo khác.
+- Không tìm thấy hóa đơn khớp: giữ thông báo/dòng hóa đơn, không tạo liên kết.
 
-### 2.6. TBSS-FR-006 — Bổ sung liên kết khi hóa đơn mới được đồng bộ
+**Luồng thay thế:**
+- Thông báo đã được phân loại: giữ nguyên chiều đã xác định và tiếp tục tìm/liên kết hóa đơn còn thiếu, không phân loại lại.
+- Thông báo có nhiều hóa đơn: xử lý từng hóa đơn độc lập; lỗi một hóa đơn không làm dừng xử lý các hóa đơn còn lại.
 
-**Mô tả:** Khi hóa đơn mới được lưu tại INVOIC, TBSS tìm các thông báo 04/SS đã tiếp nhận có chứa hóa đơn đó; phân loại thông báo chưa xác định chiều nếu đủ căn cứ và tạo/bổ sung quan hệ liên kết phù hợp.
+### 2.6. TBSS-FR-006 — Liên kết thông báo 04/SS với hóa đơn mới
 
-**Kích hoạt:** INVOIC phát sinh sự kiện hóa đơn mới được đồng bộ và lưu thành công.
+**Mô tả:** Khi hóa đơn mới được đồng bộ về, TBSS dùng bộ khóa của hóa đơn để tìm các thông báo 04/SS đã tồn tại, phân loại nếu cần và ghi nhận/bổ sung liên kết phù hợp.
+
+**Kích hoạt:** INVOIC/hệ thống phát sinh sự kiện hóa đơn mới được đồng bộ về và lưu thành công.
 
 **Đầu vào:**
-- Dữ liệu hóa đơn mới, gồm bộ khóa liên kết.
-- Danh sách thông báo 04/SS đã được TBSS tiếp nhận.
-- MST tài khoản thuế, MST gửi/lập 04/SS và loại hóa đơn khi cần phân loại.
+- Dữ liệu hóa đơn mới và bộ khóa liên kết.
+- Các thông báo 04/SS đã được TBSS tiếp nhận.
+- MST tài khoản, MST gửi/lập 04/SS và loại hóa đơn khi cần phân loại.
 
 **Xử lý:**
-1. Tiếp nhận sự kiện hóa đơn mới từ INVOIC.
-2. Dùng bộ khóa gồm MST người bán trên hóa đơn, ký hiệu mẫu hóa đơn, ký hiệu hóa đơn và số hóa đơn để tìm các thông báo 04/SS đã tồn tại có chứa hóa đơn đó; không chỉ tìm thông báo chưa có liên kết.
-3. Với thông báo chưa xác định chiều, thực hiện phân loại theo FR-005. Chỉ phân loại Mua vào khi hóa đơn khớp là hóa đơn mua vào (type là `purchase` hoặc `purchase_sco`).
-4. Nếu thông báo đã xác định chiều phù hợp và bộ khóa khớp, ghi nhận/bổ sung quan hệ liên kết nếu quan hệ đó chưa tồn tại.
-5. Thông báo đã có liên kết với hóa đơn khác vẫn được bổ sung liên kết mới nếu có căn cứ khớp.
-6. Xử lý từng thông báo/quan hệ độc lập; không tạo quan hệ trùng.
+1. Tiếp nhận sự kiện hóa đơn mới được đồng bộ về.
+2. Dùng bộ khóa của hóa đơn mới để tìm các thông báo 04/SS đã tồn tại có chứa hóa đơn đó; không chỉ tìm thông báo chưa có liên kết.
+3. Với thông báo chưa được phân loại, thực hiện phân loại theo cách xử lý tại FR-005. Chỉ phân loại Mua vào khi hóa đơn khớp là hóa đơn mua vào (`type` là `purchase` hoặc `purchase_sco`).
+4. Nếu thông báo đã xác định chiều phù hợp, ghi nhận/bổ sung liên kết giữa hóa đơn mới và thông báo; áp dụng cả khi thông báo đã liên kết với hóa đơn khác.
+5. Không tạo quan hệ trùng. Nếu không tìm thấy thông báo phù hợp hoặc thông báo chưa đủ điều kiện xác định chiều thì không tạo liên kết; bảo toàn dữ liệu.
 
-**Đầu ra:** Các quan hệ liên kết phù hợp được ghi nhận và cung cấp cho INVOIC truy xuất.
+**Đầu ra:** Các quan hệ liên kết phù hợp được ghi nhận để TBSS và INVOIC truy xuất.
 
-**Ngoại lệ/kiểm soát:**
-- Hóa đơn thiếu trường khóa hoặc dữ liệu không đọc được: không tìm kiếm/liên kết; ghi nhận lỗi.
+**Ngoại lệ:**
+- Hóa đơn mới thiếu trường khóa hoặc dữ liệu không đọc được: không tìm kiếm/liên kết; ghi nhận lỗi.
 - Không tìm thấy thông báo khớp: không phát sinh liên kết.
-- Thông báo chưa đủ căn cứ xác định chiều: bảo toàn trạng thái, không tạo liên kết.
-- Thông báo đã xác định chiều: giữ nguyên chiều, không phân loại lại.
-- Một hóa đơn khớp nhiều thông báo: xử lý tất cả thông báo phù hợp.
+- Thiếu dữ liệu để phân loại/liên kết hoặc thông báo chưa xác định được chiều: giữ nguyên trạng thái, không tạo liên kết không đủ căn cứ.
+
+**Luồng thay thế:**
+- Một hóa đơn mới được tham chiếu trong nhiều thông báo: tìm và xử lý tất cả thông báo phù hợp.
+- Thông báo đã được phân loại: giữ nguyên chiều, không phân loại lại.
+- Thông báo đã có liên kết với hóa đơn khác: vẫn bổ sung liên kết với hóa đơn mới nếu bộ khóa khớp và quan hệ chưa tồn tại.
 
 ---
 
-## 3. Yêu cầu phi chức năng
+## 3. Giới hạn phạm vi chức năng
 
-| Mã NFR | Nhóm | Yêu cầu | FR áp dụng |
-|---|---|---|---|
-| NFR-01 | Hiệu năng | Truy vấn danh sách có phân trang, không tải toàn bộ dữ liệu; chỉ tiêu thời gian đáp ứng cần được xác định khi thiết kế/kiểm thử. | FR-001 |
-| NFR-02 | Hiệu năng | Đối chiếu bộ khóa có chỉ mục; xử lý liên kết không làm chậm tiến trình đồng bộ hóa đơn. | FR-005, FR-006 |
-| NFR-03 | Độ tin cậy | Không tạo quan hệ liên kết trùng; lỗi một thông báo/dòng hóa đơn không làm mất hoặc dừng xử lý dữ liệu khác. | FR-005, FR-006 |
-| NFR-04 | Toàn vẹn dữ liệu | XML gốc/PBan được SYNC bảo toàn; bản thể hiện nhất quán với phiên bản XML nguồn; thông báo chưa xác định chiều/chưa liên kết không bị loại bỏ. | FR-002, FR-003, FR-005, FR-006 |
-| NFR-05 | Bảo mật | Người dùng chỉ truy cập thông báo và hóa đơn thuộc tài khoản được phân quyền, kể cả khi truy cập trực tiếp URL. | FR-001, FR-002, FR-003 |
-| NFR-06 | Giám sát | Ghi nhận kết quả yêu cầu đồng bộ và log tiếp nhận/liên kết, gồm tài khoản, số lượng xử lý, lỗi và lý do lỗi; không ghi token/mật khẩu. | FR-004, FR-005, FR-006 |
-| NFR-07 | Khả dụng | SYNC chịu trách nhiệm kết nối CQT và retry; TBSS tiếp nhận trạng thái/kết quả từ SYNC. | FR-004 |
-| NFR-08 | Khả năng sử dụng | Thông báo lỗi/validation rõ nguyên nhân; giao diện nhất quán với quy ước chung của hệ thống. | FR-001…FR-004 |
+Các nội dung sau không được đặc tả thành FR của TBSS vì thuộc phân hệ hoặc tài liệu khác:
+- Kết nối/gọi API CQT, quản lý token/phiên kết nối, nhận dữ liệu CQT, lưu XML/PBan và chống trùng thông báo: SYNC/TAXACC.
+- Hiển thị biểu tượng cảnh báo và màn hình xem 04/SS tại chi tiết hóa đơn: FS INVOIC.
+- Quy tắc phân loại, điều kiện xác định chiều, bộ khóa và nguyên tắc quản lý quan hệ: DOC-04 Business Rules.
+- Các tương tác của người dùng để tra cứu, xem, tải và khởi tạo đồng bộ: DOC-05 Use Cases; DOC-06 chỉ đặc tả hành vi chức năng hệ thống đáp ứng các tương tác/sự kiện đó.
