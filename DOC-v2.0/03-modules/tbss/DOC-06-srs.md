@@ -5,14 +5,8 @@
 | 2.1 | 2026-12-23 | BA | Draft |
 
 > **Phân hệ:** `TBSS` — Quản lý Thông báo Hóa đơn Sai sót (Mẫu 04/SS-HĐĐT)
-
-## Căn cứ
-
-- mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx (Mục 6.16 – Thông báo 04SS).
-- Nghị định số 254/2026/NĐ-CP về hóa đơn điện tử và chứng từ điện tử.
-- Thông tư số 91/2026/TT-BTC: hướng dẫn nghiệp vụ và Mẫu 04/SS-HĐĐT tại Phụ lục III.
-- Quyết định số 1233/QĐ-CT ngày 27/08/2026: căn cứ kỹ thuật về thành phần dữ liệu nghiệp vụ và phương thức truyền nhận với cơ quan thuế, bao gồm các phiên bản thông điệp được áp dụng.
-- Quyết định số 1450/QĐ-TCT và các văn bản sửa đổi, bổ sung liên quan: căn cứ đối chiếu cấu trúc dữ liệu phiên bản 2.0.0.
+> **Căn cứ tài liệu (HDSD):** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.
+> **Căn cứ pháp lý:** Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026; Quyết định số 1450/QĐ-TCT và các văn bản sửa đổi, bổ sung liên quan.
 
 ---
 
