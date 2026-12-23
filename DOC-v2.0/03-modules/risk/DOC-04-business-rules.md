@@ -5,17 +5,8 @@
 | 2.0 | 2026-11-08 | BA | Baseline Unified v2.0 |
 
 > **Phân hệ:** `RISK` — Kiểm soát & Cảnh báo Rủi ro Thuế  
-
-## Căn cứ
-
-- mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx.
-- Nghị định số 123/2020/NĐ-CP (ngày 19/10/2020) quy định về hóa đơn, chứng từ; là căn cứ liên quan đến hóa đơn điện tử thông thường và hóa đơn khởi tạo từ máy tính tiền.
-- Luật Quản lý thuế số 108/2025/QH15: căn cứ về quản lý thuế, quản lý tuân thủ, quản lý rủi ro trong quản lý thuế và quản lý, sử dụng hóa đơn điện tử, chứng từ điện tử.
-- Nghị định số 252/2026/NĐ-CP: quy định chi tiết một số điều và biện pháp thi hành Luật Quản lý thuế; liên quan đến quản lý thuế và quản lý rủi ro trong quản lý thuế.
-- Nghị định số 254/2026/NĐ-CP: quy định về hóa đơn điện tử và chứng từ điện tử; là căn cứ về loại hóa đơn, nội dung, thời điểm lập, quản lý, tra cứu và sử dụng thông tin hóa đơn điện tử.
-- Thông tư số 89/2026/TT-BTC: quy định chi tiết một số nội dung của Luật Quản lý thuế và Nghị định số 252/2026/NĐ-CP.
-- Thông tư số 91/2026/TT-BTC: hướng dẫn một số nội dung của Luật Quản lý thuế và Nghị định số 254/2026/NĐ-CP về hóa đơn điện tử, chứng từ điện tử.
-- Thông tư số 94/2026/TT-BTC: quy định về quản lý tuân thủ, quản lý rủi ro trong quản lý thuế.
+> **Căn cứ tài liệu (HDSD):** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.
+> **Căn cứ pháp lý:** Luật Quản lý thuế số 108/2025/QH15; Nghị định số 123/2020/NĐ-CP; Nghị định số 252/2026/NĐ-CP; Nghị định số 254/2026/NĐ-CP; Thông tư số 89/2026/TT-BTC; Thông tư số 91/2026/TT-BTC; Thông tư số 94/2026/TT-BTC.
 
 ---
 
