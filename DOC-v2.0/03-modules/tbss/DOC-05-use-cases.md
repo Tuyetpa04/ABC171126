@@ -25,8 +25,10 @@
 
 ### 2.1. TBSS-UC-001: Tra cứu Danh sách 04/SS theo từng hóa đơn
 
-- **Tác nhân:** Kế toán viên (ACT-002).
-- **Tiền điều kiện:** Người dùng đã đăng nhập; có quyền truy cập dữ liệu của tài khoản thuế; thông báo đã được SYNC cung cấp và TBSS tiếp nhận.
+#### Tác nhân
+ Kế toán viên (ACT-002).
+#### Tiền điều kiện
+ Người dùng đã đăng nhập; có quyền truy cập dữ liệu của tài khoản thuế; thông báo đã được SYNC cung cấp và TBSS tiếp nhận.
 
 #### Luồng sự kiện chính (Main Flow):
 1. Người dùng chọn menu **Quản lý hóa đơn** → **Thông báo hóa đơn sai sót (04/SS)**.
@@ -59,8 +61,10 @@
 
 ### 2.2. TBSS-UC-002: Xem Bản thể hiện thông báo 04/SS
 
-- **Tác nhân:** Kế toán viên (ACT-002).
-- **Tiền điều kiện:** Thông báo tồn tại trong danh sách TBSS và người dùng có quyền xem thông báo của tài khoản thuế.
+#### Tác nhân
+ Kế toán viên (ACT-002).
+#### Tiền điều kiện
+ Thông báo tồn tại trong danh sách TBSS và người dùng có quyền xem thông báo của tài khoản thuế.
 
 #### Luồng sự kiện chính (Main Flow):
 1. Người dùng chọn thao tác **[Xem]** tại một dòng thông báo.
@@ -82,8 +86,10 @@
 
 ### 2.3. TBSS-UC-003: Tải bản in/XML thông báo 04/SS
 
-- **Tác nhân:** Kế toán viên (ACT-002).
-- **Tiền điều kiện:** Thông báo tồn tại trong danh sách TBSS; XML gốc/PBan đã được SYNC lưu và cung cấp; người dùng có quyền truy cập thông báo của tài khoản thuế.
+#### Tác nhân
+ Kế toán viên (ACT-002).
+#### Tiền điều kiện
+ Thông báo tồn tại trong danh sách TBSS; XML gốc/PBan đã được SYNC lưu và cung cấp; người dùng có quyền truy cập thông báo của tài khoản thuế.
 
 #### Luồng sự kiện chính (Main Flow):
 1. Người dùng chọn **[Tải bản in]** hoặc **[Tải XML]** tại dòng thông báo.
@@ -102,8 +108,10 @@
 
 ### 2.4. TBSS-UC-004: Khởi tạo đồng bộ thủ công thông báo 04/SS
 
-- **Tác nhân:** Kế toán viên (ACT-002).
-- **Tiền điều kiện:** Tài khoản thuế đã được cấu hình kết nối tại TAXACC; người dùng có quyền thao tác với tài khoản được chọn.
+#### Tác nhân
+ Kế toán viên (ACT-002).
+#### Tiền điều kiện
+ Tài khoản thuế đã được cấu hình kết nối tại TAXACC; người dùng có quyền thao tác với tài khoản được chọn.
 
 #### Luồng sự kiện chính (Main Flow):
 1. Người dùng chọn tài khoản thuế và khoảng thời gian cần đồng bộ.
@@ -131,8 +139,10 @@
 
 ### 2.5. TBSS-UC-005: Quản lý liên kết và truy xuất thông báo 04/SS – hóa đơn
 
-- **Tác nhân:** Hệ thống; Kế toán viên (ACT-002) đối với thao tác truy xuất.
-- **Tiền điều kiện:** SYNC đã lưu và chuyển thông báo 04/SS sang TBSS, hoặc hóa đơn mới đã được lưu tại INVOIC; dữ liệu cần thiết để đối chiếu có sẵn.
+#### Tác nhân
+ Hệ thống; Kế toán viên (ACT-002) đối với thao tác truy xuất.
+#### Tiền điều kiện
+ SYNC đã lưu và chuyển thông báo 04/SS sang TBSS, hoặc hóa đơn mới đã được lưu tại INVOIC; dữ liệu cần thiết để đối chiếu có sẵn.
 
 #### Luồng sự kiện chính (Main Flow):
 
