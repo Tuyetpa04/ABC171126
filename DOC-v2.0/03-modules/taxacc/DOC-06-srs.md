@@ -8,6 +8,14 @@
 > **Phân hệ:** `TAXACC` — Kết nối Cơ quan Thuế  
 > **Tài liệu liên quan:** DOC-04 — Business Rules; DOC-05 — Use Cases; FS-TAXACC.
 
+## Căn cứ
+
+- mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx.
+- Luật Quản lý thuế số 108/2025/QH15.
+- Nghị định số 254/2026/NĐ-CP về hóa đơn điện tử và chứng từ điện tử.
+- Thông tư số 91/2026/TT-BTC hướng dẫn một số nội dung về hóa đơn điện tử, chứng từ điện tử.
+- Quyết định số 1233/QĐ-CT ngày 27/08/2026 về thành phần dữ liệu nghiệp vụ hóa đơn, chứng từ điện tử và phương thức truyền nhận với cơ quan thuế.
+
 ---
 
 ## 1. Yêu cầu Chức năng (Functional Requirements Register)
