@@ -15,16 +15,16 @@
 | **ID** | **Tên Quy tắc** | **Mô tả Tóm tắt Rule** | **Loại Rule** | **Mức ưu tiên** | **Trace (UC / FR)** |
 |:---:|---|---|:---:|:---:|:---:|
 | **TAXACC-BR-001** | Bảng Mã lỗi Đăng nhập CQT | Quá trình xác thực với Cổng HĐĐT Tổng cục Thuế bắt buộc phân loại phản hồi theo bảng mã lỗi chuẩn (`00` đến `07`) để hiển thị thông báo chính xác cho người dùng. | Validation | Must | TAXACC-UC-002<br>TAXACC-FR-002 |
-| **TAXACC-BR-002** | Mã hóa Mật khẩu Tài khoản Thuế | Mật khẩu tài khoản Thuế của doanh nghiệp bắt buộc phải được mã hóa đối xứng AES-256-CBC trước khi lưu vào CSDL; chỉ giải mã trong RAM khi gửi request đăng nhập sang CQT. | Security / Crypto | Must |  |
+| **TAXACC-BR-002** | Mã hóa Mật khẩu Tài khoản Thuế | Mật khẩu tài khoản Thuế của doanh nghiệp bắt buộc phải được mã hóa đối xứng AES-256-CBC trước khi lưu vào CSDL; chỉ giải mã trong RAM khi gửi request đăng nhập sang CQT. | Security / Crypto | Must | TAXACC-UC-002, UC-003, UC-007<br>TAXACC-FR-002, FR-003, FR-010 |
 | **TAXACC-BR-003** | Điều kiện đăng nhập và kết nối CQT | Chỉ xác định kết nối thành công khi CQT trả về phiên hợp lệ; việc đăng nhập phải sử dụng thông tin xác thực đã lưu hoặc mật khẩu mới được người có quyền cung cấp, đồng thời tuân thủ điều kiện thử lại. | Authentication | Must | TAXACC-UC-007<br>TAXACC-FR-010 |
 | **TAXACC-BR-004** | Xác định trạng thái tài khoản CQT | Trạng thái tài khoản được xác định từ tình trạng mật khẩu và thông tin phiên đã lưu theo thứ tự ưu tiên: Mật khẩu hết hạn, Đã kết nối, Chưa kết nối; không kiểm tra phiên CQT thời gian thực khi tải danh sách hoặc cảnh báo. | State / Validation | Must | TAXACC-UC-001, TAXACC-UC-005<br>TAXACC-FR-001, TAXACC-FR-006 |
 | **TAXACC-BR-005** | Phạm vi ảnh hưởng của cấu hình ẩn/hiện tài khoản | Cấu hình ẩn/hiện và thứ tự chỉ điều khiển cách hiển thị danh sách thông thường; tài khoản ẩn vẫn thuộc phạm vi đồng bộ, tính bản quyền và cảnh báo kết nối. | Display / Scope | Must | TAXACC-UC-004<br>TAXACC-FR-005 |
 | **TAXACC-BR-006** | Ngắt kết nối tài khoản CQT | Khi Admin/Agent xác nhận đăng xuất CQT, hệ thống hủy phiên CQT, tắt tự đăng nhập và cả 5 cờ luồng của tài khoản; dữ liệu đã đồng bộ và cấu hình đồng bộ do SYNC quản lý được giữ nguyên. | Account Lifecycle | Must | TAXACC-UC-003<br>TAXACC-FR-004 |
 | **TAXACC-BR-007** | Chính sách tự đăng nhập và thử lại | Việc tự đăng nhập phụ thuộc chính sách toàn hệ thống và điều kiện thử lại theo nhóm lỗi; phải tôn trọng Retry-After, không tự động thử lại khi sai thông tin đăng nhập hoặc tài khoản bị khóa. | Authentication / Retry | Must | TAXACC-UC-003<br>TAXACC-FR-007 |
-| **TAXACC-BR-008** | Quản lý và bảo vệ thông tin xác thực CQT | Thông tin xác thực được lưu trữ an toàn, không hiển thị lại hoặc trả qua API; chỉ được sử dụng nội bộ cho yêu cầu đăng nhập CQT và không được ghi vào nhật ký. | Security | Must |  |
+| **TAXACC-BR-008** | Quản lý và bảo vệ thông tin xác thực CQT | Thông tin xác thực được lưu trữ an toàn, không hiển thị lại hoặc trả qua API; chỉ được sử dụng nội bộ cho yêu cầu đăng nhập CQT và không được ghi vào nhật ký. | Security | Must | TAXACC-UC-002, UC-003, UC-007<br>TAXACC-FR-002, FR-003, FR-010 |
 | **TAXACC-BR-009** | Điều kiện thông báo thay đổi cấu hình luồng cho SYNC | TAXACC thông báo SYNC khi thêm tài khoản có luồng bật, bật một luồng đang tắt hoặc lùi ngày bắt đầu của luồng đang bật; thay đổi không mở rộng phạm vi dữ liệu không phát sinh yêu cầu đồng bộ bù. | Integration | Must | TAXACC-UC-002<br>TAXACC-FR-011 |
 | **TAXACC-BR-010** | Quản lý cấu hình ngày kê khai | Cấu hình ngày kê khai gồm cờ tự động thêm, tên cấu hình và căn cứ ngày kê khai theo từng tổ hợp loại hóa đơn, trạng thái có mã/không mã và chiều mua vào/bán ra; một lần lưu áp dụng cho toàn bộ tài khoản được chọn. | Configuration | Must | TAXACC-UC-006<br>TAXACC-FR-008 |
-| **TAXACC-BR-011** | Xác định ngày kê khai tự động cho hóa đơn | Khi cấu hình bật tự động thêm ngày kê khai, hóa đơn đồng bộ về sau thời điểm lưu được gán ngày kê khai theo căn cứ đã cấu hình cho đúng tổ hợp; cấu hình không làm thay đổi ngày kê khai của hóa đơn đã tồn tại. | Data Processing | Must |  |
+| **TAXACC-BR-011** | Xác định ngày kê khai tự động cho hóa đơn | Khi cấu hình bật tự động thêm ngày kê khai, hóa đơn đồng bộ về sau thời điểm lưu được gán ngày kê khai theo căn cứ đã cấu hình cho đúng tổ hợp; cấu hình không làm thay đổi ngày kê khai của hóa đơn đã tồn tại. | Data Processing | Must | TAXACC-UC-006<br>TAXACC-FR-009 |
 
 ---
 
@@ -52,7 +52,8 @@ Quá trình xác thực thông tin tài khoản thuế trên Cổng Dịch vụ 
 
 * **Condition:** Kích hoạt khi người dùng tạo mới tài khoản thuế (`POST /external-accounts`) hoặc cập nhật mật khẩu (`PUT /external-accounts/:id`).
 
-* **Action:** 1. Sinh ngẫu nhiên Vector khởi tạo `iv` (16 bytes) cho mỗi lần mã hóa.
+* **Action:**
+  1. Sinh ngẫu nhiên Vector khởi tạo `iv` (16 bytes) cho mỗi lần mã hóa.
   2. Áp dụng thuật toán mã hóa đối xứng `AES-256-CBC` kết hợp với khóa bí mật ứng dụng (`APP_SECRET_KEY`) cấu hình trong biến môi trường máy chủ.
   3. Lưu chuỗi mật mã hóa (`encryptedPassword`) và chuỗi `iv` vào bảng `externalaccounts`.
   4. Khi Worker cào hóa đơn cần gửi yêu cầu đăng nhập sang CQT:
@@ -70,7 +71,8 @@ Quá trình xác thực thông tin tài khoản thuế trên Cổng Dịch vụ 
 
 * **Condition:** Áp dụng khi tạo mới tài khoản, cập nhật mật khẩu, tài khoản chưa có phiên hợp lệ, người dùng yêu cầu đăng nhập lại hoặc SYNC yêu cầu TAXACC cung cấp phiên.
 
-* **Action:** 1. Khi tạo mới tài khoản, đổi mật khẩu hoặc tài khoản chưa có token, TAXACC thực hiện đăng nhập Cổng HĐĐT bằng thông tin xác thực tương ứng.
+* **Action:**
+  1. Khi tạo mới tài khoản, đổi mật khẩu hoặc tài khoản chưa có token, TAXACC thực hiện đăng nhập Cổng HĐĐT bằng thông tin xác thực tương ứng.
   2. Khi người dùng đăng nhập lại, mặc định sử dụng mật khẩu đã lưu. Admin/Agent có thể nhập mật khẩu mới; Kế toán viên không có quyền cập nhật mật khẩu.
   3. TAXACC xử lý CAPTCHA tự động phía server; người dùng không phải nhập CAPTCHA trên form đăng nhập lại.
   4. Chỉ ghi nhận đăng nhập thành công khi nhận được phiên CQT hợp lệ. Khi thành công, lưu/cập nhật phiên và cung cấp phiên cho SYNC qua TAXACC-FR-010.
@@ -89,7 +91,8 @@ Quá trình xác thực thông tin tài khoản thuế trên Cổng Dịch vụ 
 
 * **Condition:** Áp dụng khi hiển thị danh sách tài khoản, cảnh báo kết nối, cập nhật kết quả đăng nhập hoặc cung cấp thông tin tài khoản cho module nội bộ.
 
-* **Action:** 1. Nếu thông tin tài khoản cho biết mật khẩu đã hết hạn, xác định trạng thái là **Mật khẩu hết hạn**.
+* **Action:**
+  1. Nếu thông tin tài khoản cho biết mật khẩu đã hết hạn, xác định trạng thái là **Mật khẩu hết hạn**.
   2. Nếu mật khẩu chưa hết hạn và tài khoản có phiên/token CQT hợp lệ, xác định trạng thái là **Đã kết nối**.
   3. Nếu không thuộc hai trường hợp trên, xác định trạng thái là **Chưa kết nối**.
   4. Cập nhật trạng thái khi thông tin mật khẩu hoặc phiên thay đổi sau thao tác đăng nhập, đăng nhập lại hoặc đăng xuất.
@@ -106,7 +109,8 @@ Quá trình xác thực thông tin tài khoản thuế trên Cổng Dịch vụ 
 
 * **Condition:** Áp dụng khi Admin/Agent cấu hình thứ tự và trạng thái hiển thị tài khoản.
 
-* **Action:** 1. Lưu thứ tự hiển thị cho các tài khoản trong phạm vi quản lý; mọi tài khoản phải có số thứ tự.
+* **Action:**
+  1. Lưu thứ tự hiển thị cho các tài khoản trong phạm vi quản lý; mọi tài khoản phải có số thứ tự.
   2. Khi lưu cấu hình ẩn/hiện, bảo đảm còn ít nhất một tài khoản ở trạng thái hiển thị.
   3. Trước khi lưu thao tác ẩn tài khoản, hiển thị xác nhận nêu rõ tài khoản ẩn vẫn được đồng bộ nếu đủ điều kiện, vẫn tính bản quyền và vẫn thuộc phạm vi cảnh báo kết nối.
   4. Danh sách thông thường loại tài khoản ẩn và sắp xếp các tài khoản còn hiển thị theo thứ tự đã lưu.
@@ -123,7 +127,8 @@ Quá trình xác thực thông tin tài khoản thuế trên Cổng Dịch vụ 
 
 * **Condition:** Admin/Agent yêu cầu đăng xuất CQT đối với tài khoản thuộc phạm vi quản lý.
 
-* **Action:** 1. Hiển thị hộp thoại xác nhận, nêu rõ thao tác sẽ hủy phiên CQT, tắt tự đăng nhập và tắt cả 5 cờ đồng bộ của tài khoản.
+* **Action:**
+  1. Hiển thị hộp thoại xác nhận, nêu rõ thao tác sẽ hủy phiên CQT, tắt tự đăng nhập và tắt cả 5 cờ đồng bộ của tài khoản.
   2. Chỉ thực hiện khi người dùng xác nhận.
   3. Hủy phiên/token CQT của tài khoản.
   4. Tắt cờ tự đăng nhập của tài khoản và toàn bộ 5 cờ luồng: bán ra, bán ra MTT, mua vào, mua vào MTT và TNCN.
@@ -142,7 +147,8 @@ Quá trình xác thực thông tin tài khoản thuế trên Cổng Dịch vụ 
 
 * **Condition:** Áp dụng khi tạo/cập nhật tài khoản cần đăng nhập, khi người dùng yêu cầu đăng nhập lại và khi SYNC yêu cầu TAXACC cung cấp phiên nhưng tài khoản chưa có phiên hợp lệ.
 
-* **Action:** 1. Chỉ Admin được bật hoặc tắt chính sách tự đăng nhập toàn hệ thống.
+* **Action:**
+  1. Chỉ Admin được bật hoặc tắt chính sách tự đăng nhập toàn hệ thống.
   2. Khi chính sách tắt, TAXACC không tự gửi yêu cầu đăng nhập CQT; tài khoản không có phiên được xác định là Chưa kết nối.
   3. Khi chính sách bật, kiểm tra kết quả đăng nhập thất bại gần nhất và điều kiện thử lại của nhóm lỗi trước khi gửi yêu cầu mới.
   4. Tôn trọng thời điểm Retry-After được ghi nhận; không gửi yêu cầu đăng nhập khi vẫn còn thời gian chờ.
@@ -162,7 +168,8 @@ Quá trình xác thực thông tin tài khoản thuế trên Cổng Dịch vụ 
 
 * **Condition:** Áp dụng khi tạo mới/cập nhật tài khoản, đăng nhập lại và khi TAXACC cung cấp dữ liệu tài khoản hoặc phiên cho module nội bộ.
 
-* **Action:** 1. Khi tạo mới hoặc cập nhật mật khẩu, mã hóa mật khẩu trước khi lưu theo thuật toán và cách quản lý khóa được quy định tại TAXACC-BR-002.
+* **Action:**
+  1. Khi tạo mới hoặc cập nhật mật khẩu, mã hóa mật khẩu trước khi lưu theo thuật toán và cách quản lý khóa được quy định tại TAXACC-BR-002.
   2. Khi sửa tài khoản, không trả mật khẩu đã lưu về giao diện; trường mật khẩu chỉ được nhập khi người có quyền cần thay đổi mật khẩu.
   3. Khi đăng nhập CQT, chỉ giải mã và sử dụng mật khẩu trong xử lý nội bộ phía server; không trả mật khẩu hoặc thông tin xác thực thô cho SYNC hay module nghiệp vụ.
   4. Khi trả dữ liệu tài khoản qua API, chỉ cung cấp định danh, trạng thái, cấu hình luồng và phiên hợp lệ theo đúng phạm vi API; không bao gồm mật khẩu.
@@ -179,7 +186,8 @@ Quá trình xác thực thông tin tài khoản thuế trên Cổng Dịch vụ 
 
 * **Condition:** Áp dụng sau khi FR-002 lưu thành công một trong các thay đổi cấu hình luồng thuộc diện thông báo.
 
-* **Action:** 1. Phát sinh thông báo khi: (a) bật một luồng trước đó đang tắt; (b) lùi ngày bắt đầu của một luồng đang bật; hoặc (c) thêm mới tài khoản có ít nhất một luồng bật.
+* **Action:**
+  1. Phát sinh thông báo khi: (a) bật một luồng trước đó đang tắt; (b) lùi ngày bắt đầu của một luồng đang bật; hoặc (c) thêm mới tài khoản có ít nhất một luồng bật.
   2. Thông báo phải nhận diện được tài khoản và luồng liên quan, cờ bật/tắt cùng ngày bắt đầu cần thiết để SYNC xác định phạm vi thay đổi.
   3. Chỉ gửi thông báo sau khi cấu hình mới đã được lưu thành công.
   4. Với thay đổi không mở rộng phạm vi dữ liệu, ví dụ chỉ đổi mật khẩu hoặc chỉ thay đổi thông tin không ảnh hưởng luồng, không phát sinh yêu cầu đồng bộ bù.
@@ -196,7 +204,8 @@ Quá trình xác thực thông tin tài khoản thuế trên Cổng Dịch vụ 
 
 * **Condition:** Áp dụng khi người dùng có quyền xem danh sách, khai báo hoặc chỉnh sửa cấu hình ngày kê khai cho một hoặc nhiều tài khoản.
 
-* **Action:** 1. Danh sách cấu hình chỉ hiển thị tài khoản trong phạm vi quản lý của người dùng; tài khoản chưa khai báo hiển thị tên cấu hình trống.
+* **Action:**
+  1. Danh sách cấu hình chỉ hiển thị tài khoản trong phạm vi quản lý của người dùng; tài khoản chưa khai báo hiển thị tên cấu hình trống.
   2. Cho phép chọn một hoặc nhiều tài khoản để khai báo/chỉnh sửa. Khi chọn nhiều tài khoản, một lần lưu áp dụng cùng tên cấu hình, cờ tự động thêm và bảng căn cứ cho tất cả tài khoản được chọn.
   3. Bảng căn cứ có một dòng cho mỗi tổ hợp loại hóa đơn, có mã/không mã và chiều mua vào/bán ra; trường “Ngày kê khai theo” nhận một trong các giá trị: Ngày lập, Ngày cấp mã hoặc Ngày ký.
   4. Giá trị mặc định theo tài liệu chức năng: có mã–mua vào: Ngày lập; có mã–bán ra: Ngày cấp mã; không mã–mua vào: Ngày ký; không mã–bán ra: Ngày lập.
@@ -217,7 +226,8 @@ Quá trình xác thực thông tin tài khoản thuế trên Cổng Dịch vụ 
 
 * **Condition:** Áp dụng khi hóa đơn mới được đồng bộ về và xử lý theo cấu hình ngày kê khai đang có hiệu lực của tài khoản thuế.
 
-* **Action:** 1. Kiểm tra cờ “Tự động thêm ngày kê khai” của cấu hình đang áp dụng cho tài khoản.
+* **Action:**
+  1. Kiểm tra cờ “Tự động thêm ngày kê khai” của cấu hình đang áp dụng cho tài khoản.
   2. Nếu cờ tắt, không tự động gán ngày kê khai cho hóa đơn.
   3. Nếu cờ bật, xác định dòng cấu hình theo loại hóa đơn, trạng thái có mã/không mã và chiều mua vào/bán ra.
   4. Lấy giá trị ngày theo căn cứ đã cấu hình: Ngày lập, Ngày cấp mã hoặc Ngày ký; áp dụng cho hóa đơn mới được đồng bộ về sau thời điểm lưu cấu hình.
