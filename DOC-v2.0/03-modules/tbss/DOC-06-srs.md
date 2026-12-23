@@ -11,14 +11,14 @@
 
 ## 1. Danh sách yêu cầu chức năng
 
-| Mã FR | Tên chức năng | Mô tả | Ưu tiên | Truy xuất UC |
+| Mã FR | Tên chức năng | Mô tả | Ưu tiên | Truy xuất UC / BR |
 |---|---|---|:---:|---|
-| **TBSS-FR-001** | Tra cứu danh sách 04/SS theo từng hóa đơn | Tra cứu theo tài khoản thuế, chiều Mua vào/Bán ra, nhóm phiên bản và điều kiện lọc; mỗi dòng kết quả tương ứng một hóa đơn trong `dshdon`. | Must | TBSS-UC-001 |
-| **TBSS-FR-002** | Xem bản thể hiện thông báo 04/SS | Hiển thị bản thể hiện theo phiên bản XML; cho phép mở hóa đơn gốc tại INVOIC từ số hóa đơn trong bảng chi tiết. | Must | TBSS-UC-002 |
-| **TBSS-FR-003** | Tải bản in/XML thông báo 04/SS | Tải bản in được kết xuất theo phiên bản XML hoặc XML gốc do SYNC lưu. | Should | TBSS-UC-003 |
+| **TBSS-FR-001** | Tra cứu danh sách 04/SS theo từng hóa đơn | Tra cứu theo tài khoản thuế, chiều Mua vào/Bán ra, nhóm phiên bản và điều kiện lọc; mỗi dòng kết quả tương ứng một hóa đơn trong `dshdon`. | Must | TBSS-UC-001; TBSS-BR-001, TBSS-BR-003, TBSS-BR-004, TBSS-BR-007, TBSS-BR-009, TBSS-BR-010 |
+| **TBSS-FR-002** | Xem bản thể hiện thông báo 04/SS | Hiển thị bản thể hiện theo phiên bản XML; cho phép mở hóa đơn gốc tại INVOIC từ số hóa đơn trong bảng chi tiết. | Must | TBSS-UC-002; TBSS-BR-008, TBSS-BR-009, TBSS-BR-011, TBSS-BR-012 |
+| **TBSS-FR-003** | Tải bản in/XML thông báo 04/SS | Tải bản in được kết xuất theo phiên bản XML hoặc XML gốc do SYNC lưu. | Should | TBSS-UC-003; TBSS-BR-011, TBSS-BR-012 |
 | **TBSS-FR-004** | Khởi tạo đồng bộ thủ công thông báo 04/SS | Tiếp nhận tài khoản và khoảng thời gian do người dùng chọn, gửi yêu cầu đồng bộ sang SYNC. | Must | TBSS-UC-004 |
-| **TBSS-FR-005** | Phân loại và liên kết thông báo 04/SS mới | Tiếp nhận thông báo từ SYNC, phân loại chiều và liên kết các hóa đơn đã tồn tại khi tìm thấy theo bộ khóa. | Must | Sự kiện từ SYNC |
-| **TBSS-FR-006** | Liên kết thông báo 04/SS với hóa đơn mới | Khi hóa đơn mới được đồng bộ về, tìm thông báo đã tồn tại và ghi nhận/bổ sung liên kết phù hợp. | Must | Sự kiện từ INVOIC |
+| **TBSS-FR-005** | Phân loại và liên kết thông báo 04/SS mới | Tiếp nhận thông báo từ SYNC, phân loại chiều và liên kết các hóa đơn đã tồn tại khi tìm thấy theo bộ khóa. | Must | Sự kiện từ SYNC; TBSS-BR-001, TBSS-BR-002, TBSS-BR-003, TBSS-BR-005, TBSS-BR-007 |
+| **TBSS-FR-006** | Liên kết thông báo 04/SS với hóa đơn mới | Khi hóa đơn mới được đồng bộ về, tìm thông báo đã tồn tại và ghi nhận/bổ sung liên kết phù hợp. | Must | Sự kiện từ INVOIC; TBSS-BR-002, TBSS-BR-003, TBSS-BR-006, TBSS-BR-007 |
 
 ---
 
