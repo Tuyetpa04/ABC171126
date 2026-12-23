@@ -36,7 +36,6 @@
   5. SYNC cập nhật trạng thái, tiến độ, log và phát event sau khi dữ liệu commit thành công.
 * **Alternative / Exception**: Theo luồng thay thế, ngoại lệ và chính sách trạng thái tại SYNC-FR-001, SYNC-FR-002.
 * **Postconditions**: Job và kết quả xử lý được ghi nhận; module nghiệp vụ có thể truy vấn trạng thái/kết quả qua API.
-* **Traceability**: SYNC-BR-003, SYNC-BR-004, SYNC-BR-012, SYNC-BR-020, SYNC-BR-022; SYNC-FR-001, SYNC-FR-002.
 
 ### 2.2. SYNC-UC-002: Đồng bộ dữ liệu hóa đơn
 
@@ -50,7 +49,6 @@
   5. SYNC cập nhật trạng thái, tiến độ, log và phát event sau khi dữ liệu commit thành công.
 * **Alternative / Exception**: Theo luồng thay thế, ngoại lệ và chính sách trạng thái tại SYNC-FR-003, SYNC-FR-004.
 * **Postconditions**: Job và kết quả xử lý được ghi nhận; module nghiệp vụ có thể truy vấn trạng thái/kết quả qua API.
-* **Traceability**: SYNC-BR-005 đến SYNC-BR-012, SYNC-BR-016 đến SYNC-BR-019, SYNC-BR-023 đến SYNC-BR-026; SYNC-FR-003, SYNC-FR-004.
 
 ### 2.3. SYNC-UC-003: Đồng bộ dữ liệu thông báo 04/SS
 
@@ -64,7 +62,6 @@
   5. SYNC cập nhật trạng thái, tiến độ, log và phát event sau khi dữ liệu commit thành công.
 * **Alternative / Exception**: Theo luồng thay thế, ngoại lệ và chính sách trạng thái tại SYNC-FR-005.
 * **Postconditions**: Job và kết quả xử lý được ghi nhận; module nghiệp vụ có thể truy vấn trạng thái/kết quả qua API.
-* **Traceability**: SYNC-BR-001, SYNC-BR-015, SYNC-BR-018 đến SYNC-BR-020; SYNC-FR-005.
 
 ### 2.4. SYNC-UC-004: Quản lý cấu hình và lịch đồng bộ
 
@@ -78,7 +75,6 @@
   5. SYNC cập nhật trạng thái, tiến độ, log và phát event sau khi dữ liệu commit thành công.
 * **Alternative / Exception**: Theo luồng thay thế, ngoại lệ và chính sách trạng thái tại SYNC-FR-006, SYNC-FR-007, SYNC-FR-008.
 * **Postconditions**: Job và kết quả xử lý được ghi nhận; module nghiệp vụ có thể truy vấn trạng thái/kết quả qua API.
-* **Traceability**: SYNC-BR-010, SYNC-BR-013, SYNC-BR-014; SYNC-FR-006, SYNC-FR-007, SYNC-FR-008.
 
 ### 2.5. SYNC-UC-005: Theo dõi và xử lý lỗi đồng bộ
 
@@ -92,5 +88,4 @@
   5. SYNC cập nhật trạng thái, tiến độ, log và phát event sau khi dữ liệu commit thành công.
 * **Alternative / Exception**: Theo luồng thay thế, ngoại lệ và chính sách trạng thái tại SYNC-FR-009.
 * **Postconditions**: Job và kết quả xử lý được ghi nhận; module nghiệp vụ có thể truy vấn trạng thái/kết quả qua API.
-* **Traceability**: SYNC-BR-020 đến SYNC-BR-024; SYNC-FR-009.
 
