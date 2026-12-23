@@ -16,7 +16,7 @@
 | **TBSS-UC-001** | Tra cứu Danh sách 04/SS theo từng hóa đơn | Kế toán viên | Must | Tra cứu thông báo theo tài khoản thuế, chiều, phiên bản, ngày thông báo và thông tin hóa đơn; mỗi dòng kết quả tương ứng một hóa đơn trong `dshdon`. | TBSS-BR-001, TBSS-BR-003, TBSS-BR-004, TBSS-BR-007, TBSS-BR-009, TBSS-BR-010; TBSS-FR-001 |
 | **TBSS-UC-002** | Xem Bản thể hiện thông báo 04/SS | Kế toán viên | Must | Xem bản thể hiện theo đúng phiên bản XML; từ số hóa đơn trong bảng chi tiết có thể mở hóa đơn gốc tại INVOIC. | TBSS-BR-008, TBSS-BR-009, TBSS-BR-011, TBSS-BR-012; TBSS-FR-002 |
 | **TBSS-UC-003** | Tải bản in/XML thông báo 04/SS | Kế toán viên | Should | Tải bản in được kết xuất theo phiên bản XML hoặc XML gốc do SYNC lưu. | TBSS-BR-011, TBSS-BR-012; TBSS-FR-003 |
-| **TBSS-UC-004** | Khởi tạo đồng bộ thủ công thông báo 04/SS | Kế toán viên | Must | Chọn tài khoản thuế và khoảng thời gian, gửi yêu cầu đồng bộ thủ công sang SYNC; TBSS không trực tiếp kết nối/gọi API CQT. | TBSS-FR-004 |
+| **TBSS-UC-004** | Khởi tạo đồng bộ thủ công thông báo 04/SS | Kế toán viên | Must | Chọn tài khoản thuế và khoảng thời gian, gửi yêu cầu đồng bộ thủ công sang SYNC; TBSS không trực tiếp kết nối/gọi API CQT. | TBSS-FR-004 |\n| **TBSS-UC-005** | Tự động tiếp nhận, phân loại và liên kết thông báo 04/SS | SYNC, INVOIC | Must | Tiếp nhận thông báo từ SYNC để phân loại chiều và liên kết hóa đơn đã tồn tại; khi INVOIC đồng bộ hóa đơn mới, tìm thông báo đã tiếp nhận và bổ sung liên kết phù hợp. | TBSS-BR-001, TBSS-BR-002, TBSS-BR-003, TBSS-BR-005, TBSS-BR-006, TBSS-BR-007; TBSS-FR-005, TBSS-FR-006 |
 
 ---
 
@@ -125,5 +125,56 @@
 - Yêu cầu đồng bộ thủ công được gửi sang SYNC. Việc kết nối CQT, tiếp nhận dữ liệu, xử lý trùng và retry thuộc SYNC; TBSS xử lý thông báo được SYNC chuyển sang theo UC-005.
 
 #### Giới hạn trách nhiệm:
-- TBSS không trực tiếp gọi API CQT, quản lý phiên/token kết nối hoặc thực hiện retry kết nối CQT.
+- TBSS không trực tiếp gọi API CQT, quản lý phiên/token kết nối hoặc thực hiện retry kết nối CQT.\n
+---
+
+### 2.5. TBSS-UC-005: Tự động tiếp nhận, phân loại và liên kết thông báo 04/SS
+
+#### Tác nhân
+- SYNC: chuyển thông báo 04/SS mới và dữ liệu liên quan sang TBSS.
+- INVOIC: phát sinh sự kiện hóa đơn mới được đồng bộ về.
+
+#### Tiền điều kiện
+- SYNC đã lưu thông báo 04/SS, XML gốc và PBan trước khi chuyển dữ liệu sang TBSS.
+- Hoặc INVOIC đã lưu hóa đơn mới và phát sinh sự kiện đồng bộ hóa đơn.
+- TBSS có thể truy vấn dữ liệu thông báo và hóa đơn cần đối chiếu.
+
+#### Luồng sự kiện chính (Main Flow)
+
+**Luồng A – Tiếp nhận thông báo mới từ SYNC**
+
+1. SYNC chuyển thông báo 04/SS mới cùng thông tin tài khoản thuế và dữ liệu liên quan sang TBSS.
+2. TBSS tiếp nhận thông báo và xác định chiều theo các quy tắc tại DOC-04.
+3. Với thông báo đã xác định chiều, TBSS đối chiếu từng dòng hóa đơn trong `dshdon` với hóa đơn đã tồn tại tại INVOIC theo bộ khóa liên kết.
+4. TBSS ghi nhận quan hệ liên kết cho từng dòng tìm thấy hóa đơn phù hợp.
+5. Với dòng chưa tìm thấy hóa đơn, TBSS bảo toàn dữ liệu ở trạng thái chưa liên kết để xử lý khi hóa đơn tương ứng được đồng bộ về sau.
+
+**Luồng B – Bổ sung liên kết khi INVOIC có hóa đơn mới**
+
+1. INVOIC phát sinh sự kiện hóa đơn mới được đồng bộ về và cung cấp thông tin hóa đơn cho TBSS.
+2. TBSS sử dụng bộ khóa liên kết của hóa đơn mới để tìm các thông báo 04/SS đã tiếp nhận có chứa hóa đơn đó; phạm vi tìm kiếm bao gồm cả thông báo đã liên kết với hóa đơn khác.
+3. Với thông báo chưa xác định chiều, TBSS kiểm tra điều kiện phân loại theo DOC-04; không tự gán chiều khi chưa đủ căn cứ.
+4. Với thông báo đã xác định chiều phù hợp, TBSS ghi nhận quan hệ liên kết còn thiếu giữa thông báo và hóa đơn mới.
+5. TBSS giữ nguyên các quan hệ liên kết đã tồn tại và không tạo quan hệ trùng.
+
+#### Luồng ngoại lệ
+- **EX-01:** Thiếu MST tài khoản hoặc MST gửi/lập 04/SS → bảo toàn thông báo ở trạng thái Chưa xác định chiều; không liên kết khi chưa đủ căn cứ.
+- **EX-02:** Dữ liệu hóa đơn thiếu thành phần bộ khóa hoặc không đọc được → không tạo liên kết cho dữ liệu đó; ghi nhận lỗi xử lý.
+- **EX-03:** Không tìm thấy hóa đơn hoặc thông báo phù hợp → bảo toàn dữ liệu, không tạo quan hệ liên kết.
+- **EX-04:** Một dòng hóa đơn không khớp hoặc phát sinh lỗi → tiếp tục xử lý các dòng độc lập còn lại.
+
+#### Luồng thay thế
+- **AF-01:** Thông báo đã được phân loại → giữ nguyên chiều đã xác định, chỉ tìm và bổ sung các liên kết còn thiếu.
+- **AF-02:** Một hóa đơn mới khớp với nhiều thông báo → xử lý tất cả thông báo phù hợp.
+- **AF-03:** Thông báo đã liên kết với hóa đơn khác → vẫn tiếp tục đối chiếu và bổ sung liên kết nếu bộ khóa khớp.
+
+#### Hậu điều kiện
+- Thông báo được bảo toàn và phân loại theo đủ căn cứ.
+- Các quan hệ liên kết phù hợp được ghi nhận; dòng chưa đủ điều kiện liên kết được giữ lại để xử lý sau.
+- Không tạo quan hệ liên kết trùng.
+
+#### Giới hạn trách nhiệm
+- Đây là luồng xử lý tự động giữa các hệ thống; kế toán viên không thực hiện thao tác phân loại hoặc liên kết thủ công tại TBSS.
+- Chống trùng thông báo, kết nối CQT, lưu XML gốc và PBan thuộc SYNC.
+- TBSS không thay đổi nội dung thông báo nguồn hoặc dữ liệu hóa đơn gốc tại INVOIC.
 
