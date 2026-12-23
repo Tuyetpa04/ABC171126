@@ -1,8 +1,8 @@
 # DOC-04 — Quy tắc Nghiệp vụ Phân hệ Quản lý Hóa đơn (INVOIC)
 
-| Phiên bản | Ngày | Tác giả | Trạng thái |
-| --------- | ---------- | -------- | ---------- |
-| 2.0 | 2026-11-08 | BA | Baseline Unified v2.0 |
+| **Phiên bản** | **Ngày**   | **Tác giả** | **Trạng thái** |
+| ------------- | ---------- | ----------- | -------------- |
+| 0.1           | 2026-12-22 | BA          | Draft          |
 
 > **Phân hệ:** `INVOIC` — Quản lý Hóa đơn Mua vào / Bán ra  
 > **Căn cứ tài liệu:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.  
