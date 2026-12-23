@@ -54,8 +54,6 @@
   - **EX-03:** Số hóa đơn vượt quá 8 ký tự; thông báo lỗi và không truy vấn.
   - **EX-04:** MST người mua/người bán sai định dạng; thông báo lỗi và không truy vấn.
 - **Hậu điều kiện:** Danh sách được hiển thị theo bộ lọc; bộ lọc và trang hiện tại được giữ khi EU quay lại danh sách từ thao tác khác.
-- **Quy tắc nghiệp vụ:** INVOIC-BR-001, BR-002, BR-003, BR-004.
-- **Chức năng:** INVOIC-FR-001.
 
 ### 2.2. INVOIC-UC-002 — Xem chi tiết bản thể hiện hóa đơn
 
@@ -74,8 +72,6 @@
   - **EX-02:** Không gọi được API SYNC hoặc lỗi kết nối; hiển thị thông báo lỗi chung, không tự suy luận nguyên nhân phía CQT.
   - **EX-03:** CAPTCHA không chính xác; thông báo lỗi và làm mới CAPTCHA để nhập lại.
 - **Hậu điều kiện:** Chi tiết hóa đơn được hiển thị khi đủ dữ liệu; dữ liệu nguồn được cập nhật theo kết quả SYNC/CQT, không ghi đè dữ liệu người dùng do INVOIC quản lý.
-- **Quy tắc nghiệp vụ:** INVOIC-BR-001, BR-003, BR-005, BR-015, BR-016.
-- **Chức năng:** INVOIC-FR-002.
 
 ### 2.3. INVOIC-UC-003 — Xem XML gốc
 
@@ -91,8 +87,6 @@
   - **EX-01:** SYNC báo không có tệp; hiển thị thông báo không có XML và không tự động yêu cầu thử lại.
   - **EX-02:** Không gọi được SYNC hoặc SYNC báo lỗi/Chờ phiên; hiển thị trạng thái tương ứng, không mở XML khi dữ liệu vẫn thiếu.
 - **Hậu điều kiện:** XML được hiển thị ở chế độ chỉ đọc; dữ liệu hóa đơn không bị thay đổi.
-- **Quy tắc nghiệp vụ:** INVOIC-BR-001, BR-003, BR-005, BR-006.
-- **Chức năng:** INVOIC-FR-003.
 
 ### 2.4. INVOIC-UC-004 — Tải hóa đơn đơn lẻ và hàng loạt
 
@@ -112,8 +106,6 @@
   - **EX-03:** Không có tệp nào tải được; thông báo không có dữ liệu tải xuống, không tạo ZIP rỗng.
   - **EX-04:** SYNC báo lỗi hoặc Chờ phiên; ghi nhận trạng thái/lý do cho hóa đơn tương ứng, không tự suy luận lỗi phía CQT.
 - **Hậu điều kiện:** Tệp sẵn sàng được tải; các hóa đơn chưa tải được và lý do được thông báo.
-- **Quy tắc nghiệp vụ:** INVOIC-BR-001, BR-003, BR-005, BR-006, BR-007, BR-011, BR-015.
-- **Chức năng:** INVOIC-FR-004.
 
 ### 2.5. INVOIC-UC-005 — Gán nhãn hóa đơn
 
@@ -131,8 +123,6 @@
   - **EX-01:** Chưa chọn hóa đơn; thông báo và không thực hiện.
   - **EX-02:** Tên nhãn trống, trùng hoặc vượt 50 ký tự; từ chối tạo nhãn và thông báo nguyên nhân.
 - **Hậu điều kiện:** Nhãn được gán/gỡ theo lựa chọn; dữ liệu hóa đơn nguồn không thay đổi.
-- **Quy tắc nghiệp vụ:** INVOIC-BR-003, BR-013.
-- **Chức năng:** INVOIC-FR-005.
 
 ### 2.6. INVOIC-UC-006 — Gán / Hủy ngày kê khai
 
@@ -151,8 +141,6 @@
   - **EX-02:** EU không xác nhận cảnh báo hóa đơn bị hủy/thay thế; dừng thao tác gán cho hóa đơn tương ứng.
   - **EX-03:** EU không xác nhận hủy kê khai; giữ nguyên ngày kê khai hiện tại.
 - **Hậu điều kiện:** Giá trị `nkekhai` được cập nhật hoặc xóa. Việc gán/hủy không làm thay đổi tờ khai 01/GTGT đã lưu; hóa đơn không có ngày kê khai bị loại khỏi bảng kê/tờ khai lập mới theo ngày kê khai nhưng vẫn được xét khi lập theo ngày lập hóa đơn.
-- **Quy tắc nghiệp vụ:** INVOIC-BR-003, BR-009, BR-010.
-- **Chức năng:** INVOIC-FR-006.
 
 ### 2.7. INVOIC-UC-007 — Quản lý tệp đính kèm chứng từ
 
@@ -171,8 +159,6 @@
   - **EX-02:** Tệp vượt 5 MB hoặc tổng số tệp đã đạt 10; từ chối tải lên và thông báo giới hạn.
   - **EX-03:** Người dùng không có quyền xem/tải; từ chối truy cập.
 - **Hậu điều kiện:** Tệp hợp lệ được lưu và liên kết với đúng hóa đơn; XML/PDF nhận từ email được quản lý tách biệt với tệp người dùng đính kèm.
-- **Quy tắc nghiệp vụ:** INVOIC-BR-001, BR-003, BR-011, BR-015.
-- **Chức năng:** INVOIC-FR-007.
 
 ### 2.8. INVOIC-UC-008 — Ghi chú nội bộ
 
@@ -188,8 +174,6 @@
 - **Luồng ngoại lệ:**
   - **EX-01:** Nội dung vượt 500 ký tự; hệ thống từ chối lưu và thông báo giới hạn.
 - **Hậu điều kiện:** Hóa đơn có tối đa một ghi chú nội bộ; ghi chú mới thay thế ghi chú cũ hoặc được gỡ khi lưu nội dung trống.
-- **Quy tắc nghiệp vụ:** INVOIC-BR-003, BR-012.
-- **Chức năng:** INVOIC-FR-008.
 
 ### 2.9. INVOIC-UC-009 — In một hoặc nhiều hóa đơn
 
@@ -207,8 +191,6 @@
   - **EX-01:** Chọn quá 100 hóa đơn; từ chối yêu cầu.
   - **EX-02:** SYNC báo lỗi hoặc Chờ phiên; bỏ qua hóa đơn tương ứng và ghi nhận vào danh sách lỗi; không tự suy luận nguyên nhân phía CQT.
 - **Hậu điều kiện:** Bản thể hiện sẵn sàng để in được mở; các hóa đơn không in được được thông báo kèm trạng thái/lý do.
-- **Quy tắc nghiệp vụ:** INVOIC-BR-001, BR-003, BR-005, BR-008, BR-016.
-- **Chức năng:** INVOIC-FR-009.
 
 ### 2.10. INVOIC-UC-010 — Quản lý danh mục nhãn
 
@@ -224,8 +206,6 @@
 - **Luồng ngoại lệ:**
   - **EX-01:** Tên nhãn trống, trùng hoặc vượt 50 ký tự; từ chối tạo/cập nhật và thông báo nguyên nhân.
 - **Hậu điều kiện:** Danh mục nhãn và các liên kết hóa đơn được cập nhật nhất quán.
-- **Quy tắc nghiệp vụ:** INVOIC-BR-003, BR-013, BR-014.
-- **Chức năng:** INVOIC-FR-010.
 
 ### 2.11. INVOIC-UC-011 — Ẩn / Hiện cảnh báo
 
@@ -244,8 +224,6 @@
   - **EX-03:** EU không xác nhận; giữ nguyên trạng thái.
   - **EX-04:** Nếu đánh giá lại gặp lỗi, sử dụng kết quả kiểm tra gần nhất, không tự chuyển sang Hợp lệ.
 - **Hậu điều kiện:** `hide_status` được cập nhật; `tthai`, `ttxly` và dữ liệu vi phạm không thay đổi. Cờ ẩn được giữ nguyên khi SYNC cập nhật hóa đơn.
-- **Quy tắc nghiệp vụ:** INVOIC-BR-003, BR-017.
-- **Chức năng:** INVOIC-FR-011.
 
 ### 2.12. INVOIC-UC-012 — Xem thông tin liên quan của hóa đơn
 
@@ -262,8 +240,6 @@
   - **EX-01:** Không có hóa đơn liên quan đã đồng bộ; hiển thị thông báo không có dữ liệu liên quan.
   - **EX-02:** Không truy xuất được thông tin 04/SS hoặc danh sách hóa đơn liên quan; hiển thị thông báo lỗi chung.
 - **Hậu điều kiện:** Thông tin 04/SS hoặc danh sách hóa đơn liên quan được hiển thị để EU xem; không phát sinh thay đổi dữ liệu hóa đơn.
-- **Quy tắc nghiệp vụ:** Phạm vi truy cập theo INVOIC-BR-003; dữ liệu 04/SS do TBSS quản lý, dữ liệu hóa đơn liên quan được INVOIC hiển thị theo thông tin đã có.
-- **Chức năng:** INVOIC-FR-012.
 
 ### 2.13. INVOIC-UC-013 — Đồng bộ hóa đơn ngay
 
@@ -288,6 +264,4 @@
   - **EX-07:** Job chuyển sang Chờ phiên; hướng dẫn EU đăng nhập lại CQT và thực hiện lại thao tác theo trạng thái job.
   - **EX-08:** SYNC trả `QUOTA_EXCEEDED`; áp dụng với phạm vi **Danh sách** (hóa đơn mới), thông báo lỗi và giữ phần dữ liệu đã tải.
 - **Hậu điều kiện:** Yêu cầu được SYNC tiếp nhận và có mã job hoặc được thông báo lý do từ chối. Đồng bộ thủ công không làm thay đổi `last_sync_date`; dữ liệu người dùng không bị ghi đè.
-- **Quy tắc nghiệp vụ:** INVOIC-BR-003; các điều kiện khởi tạo và theo dõi job được thực hiện theo INVOIC-FR-013 và hợp đồng tích hợp với TAXACC/SYNC.
-- **Chức năng:** INVOIC-FR-013.
 
