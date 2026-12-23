@@ -1,8 +1,8 @@
 # DOC-06 — Đặc tả Yêu cầu Phần mềm Phân hệ Kết nối Cơ quan Thuế (TAXACC)
 
-| Phiên bản | Ngày | Tác giả | Trạng thái |
-|-----------|------|---------|------------|
-| 2.0 | 2026-12-22 | BA | Draft |
+| **Phiên bản** | **Ngày**   | **Tác giả** | **Trạng thái** |
+| ------------- | ---------- | ----------- | -------------- |
+| 0.1           | 2026-12-22 | BA          | Draft          |
 
 > **Tiêu chuẩn tham khảo:** ISO/IEC/IEEE 29148:2018  
 > **Phân hệ:** `TAXACC` — Kết nối Cơ quan Thuế  
