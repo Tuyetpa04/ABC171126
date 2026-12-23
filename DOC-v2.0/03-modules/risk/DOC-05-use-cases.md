@@ -13,7 +13,7 @@
 ## 1. Danh sách Ca sử dụng (Use Cases Register)
 
 | **UC ID** | **Tên** | **Actor chính** | **Priority** | **Trace (BR/FR)** |
-|:---:|---|---|:---:|---|
+| --------- | ------- | --------------- | ------------ | ----------------- |
 | **RISK-UC-001** | Kiểm tra và ghi nhận kết quả rủi ro hóa đơn | SYNC (hệ thống phát sự kiện); RISK (hệ thống tiếp nhận, điều phối và kiểm tra) | Must | RISK-BR-001 đến RISK-BR-011, RISK-BR-013<br>RISK-FR-002 đến RISK-FR-008, RISK-FR-001 |
 | **RISK-UC-002** | Tra cứu MST hoặc CCCD | ACT-001 (Kế toán viên) | Must | RISK-BR-012<br>RISK-FR-009 |
 
