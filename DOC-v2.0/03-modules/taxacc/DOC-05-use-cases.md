@@ -29,7 +29,7 @@
 ### 2.1. TAXACC-UC-001 — Quản lý danh sách tài khoản CQT
 
 - **Actor**: Admin, Agent, Kế toán viên.
-- **Preconditions**: Người dùng đã đăng nhập mSMI.; Người dùng có quyền xem danh sách tài khoản CQT trong phạm vi được phân công.
+- **Preconditions**: Người dùng đã đăng nhập mSMI; Người dùng có quyền xem danh sách tài khoản CQT trong phạm vi được phân công.
 - **Main Flow**:
   1. Người dùng mở màn hình **Danh sách tài khoản CQT**.
   2. Hệ thống xác định phạm vi tài khoản người dùng được phép xem.
@@ -54,7 +54,7 @@
 ### 2.2. TAXACC-UC-002 — Khai báo và cập nhật tài khoản CQT
 
 - **Actor**: Admin, Agent.
-- **Preconditions**: Người dùng đã đăng nhập mSMI và có quyền quản lý tài khoản trong phạm vi tương ứng.; Khi cập nhật, tài khoản cần sửa đã tồn tại.
+- **Preconditions**: Người dùng đã đăng nhập mSMI và có quyền quản lý tài khoản trong phạm vi tương ứng; Khi cập nhật, tài khoản cần sửa đã tồn tại.
 - **Main Flow**:
   1. Người dùng chọn **Thêm tài khoản** hoặc chọn một tài khoản và nhấn **Chỉnh sửa**.
   2. Hệ thống hiển thị form khai báo. Với thao tác chỉnh sửa, hệ thống nạp thông tin tài khoản và cấu hình 5 luồng hiện tại.
@@ -85,7 +85,7 @@
 ### 2.3. TAXACC-UC-003 — Quản lý kết nối tài khoản CQT
 
 - **Actor**: Admin, Agent, Kế toán viên (đăng nhập lại); Admin, Agent (đăng xuất CQT và thay đổi cấu hình tự đăng nhập).
-- **Preconditions**: Người dùng đã đăng nhập mSMI.; Tài khoản CQT đã được khai báo và thuộc phạm vi truy cập của người dùng.; Người dùng có quyền tương ứng với thao tác được thực hiện.
+- **Preconditions**: Người dùng đã đăng nhập mSMI; Tài khoản CQT đã được khai báo và thuộc phạm vi truy cập của người dùng; Người dùng có quyền tương ứng với thao tác được thực hiện.
 
 #### 2.3.1. Đăng nhập lại tài khoản CQT (TAXACC-FR-003)
 
@@ -140,7 +140,7 @@
 ### 2.4. TAXACC-UC-004 — Cấu hình hiển thị tài khoản CQT
 
 - **Actor**: Admin, Agent.
-- **Preconditions**: Người dùng đã đăng nhập mSMI và có quyền quản lý tài khoản.; Có ít nhất một tài khoản trong phạm vi quản lý.
+- **Preconditions**: Người dùng đã đăng nhập mSMI và có quyền quản lý tài khoản; Có ít nhất một tài khoản trong phạm vi quản lý.
 - **Main Flow**:
   1. Hệ thống hiển thị danh sách tài khoản kèm số thứ tự và trạng thái hiển thị hiện tại.
   2. Người dùng thay đổi số thứ tự và chọn trạng thái ẩn/hiện cho từng tài khoản.
@@ -184,7 +184,7 @@
 ### 2.6. TAXACC-UC-006 — Khai báo ngày kê khai
 
 - **Actor**: Admin đơn vị, Agent.
-- **Preconditions**: Người dùng đã đăng nhập mSMI.; Người dùng có quyền quản lý cấu hình ngày kê khai đối với tài khoản thuộc phạm vi quản lý.
+- **Preconditions**: Người dùng đã đăng nhập mSMI; Người dùng có quyền quản lý cấu hình ngày kê khai đối với tài khoản thuộc phạm vi quản lý.
 
 #### 2.6.1. Xem danh sách cấu hình ngày kê khai (TAXACC-FR-008)
 
@@ -238,7 +238,7 @@
 ### 2.7. TAXACC-UC-007 — Tích hợp với SYNC
 
 - **Actor**: SYNC (bên gọi); TAXACC (bên cung cấp dữ liệu và xử lý yêu cầu).
-- **Preconditions**: Bên gọi là thành phần nội bộ được cấp quyền.; Tài khoản được yêu cầu tồn tại và thuộc phạm vi quản lý của TAXACC.
+- **Preconditions**: Bên gọi là thành phần nội bộ được cấp quyền; Tài khoản được yêu cầu tồn tại và thuộc phạm vi quản lý của TAXACC.
 - **Main Flow**:
   1. SYNC gửi yêu cầu lấy thông tin tài khoản và cấu hình luồng.
   2. TAXACC kiểm tra quyền và phạm vi yêu cầu; trả thông tin tài khoản, trạng thái kết nối, trạng thái phiên, cờ bật/tắt và ngày bắt đầu của 5 luồng. Tài khoản ẩn vẫn được trả nếu thuộc phạm vi yêu cầu hợp lệ.
