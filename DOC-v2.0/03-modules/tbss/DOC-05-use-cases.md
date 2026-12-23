@@ -11,13 +11,13 @@
 
 ## 1. Danh sách Ca sử dụng (Use Cases)
 
-| Mã Use Case | Tên Ca sử dụng | Tác nhân chính | Mức ưu tiên | Mô tả tóm tắt |
-|:---:|---|:---:|:---:|---|
-| **TBSS-UC-001** | Tra cứu Danh sách 04/SS theo từng hóa đơn | Kế toán viên | Must | Tra cứu thông báo theo tài khoản thuế, chiều, phiên bản, ngày thông báo và thông tin hóa đơn; mỗi dòng kết quả tương ứng một hóa đơn trong `dshdon`. |
-| **TBSS-UC-002** | Xem Bản thể hiện thông báo 04/SS | Kế toán viên | Must | Xem bản thể hiện theo đúng phiên bản XML; từ số hóa đơn trong bảng chi tiết có thể mở hóa đơn gốc tại INVOIC. |
-| **TBSS-UC-003** | Tải bản in/XML thông báo 04/SS | Kế toán viên | Should | Tải bản in được kết xuất theo phiên bản XML hoặc XML gốc do SYNC lưu. |
-| **TBSS-UC-004** | Khởi tạo đồng bộ thủ công thông báo 04/SS | Kế toán viên | Must | Chọn tài khoản thuế và khoảng thời gian, gửi yêu cầu đồng bộ thủ công sang SYNC; TBSS không trực tiếp kết nối/gọi API CQT. |
-| **TBSS-UC-005** | Quản lý liên kết và truy xuất thông báo 04/SS – hóa đơn | Hệ thống / Kế toán viên | Must | Tự động phân loại chiều, tìm và bổ sung liên kết khi thông báo hoặc hóa đơn được tiếp nhận; cho phép người dùng truy xuất qua lại giữa thông báo và hóa đơn. |
+| Mã Use Case | Tên Ca sử dụng | Tác nhân chính | Mức ưu tiên | Mô tả tóm tắt | Truy xuất BR / FR |
+|:---:|---|:---:|:---:|---|---|
+| **TBSS-UC-001** | Tra cứu Danh sách 04/SS theo từng hóa đơn | Kế toán viên | Must | Tra cứu thông báo theo tài khoản thuế, chiều, phiên bản, ngày thông báo và thông tin hóa đơn; mỗi dòng kết quả tương ứng một hóa đơn trong `dshdon`. | TBSS-BR-001, TBSS-BR-003, TBSS-BR-004, TBSS-BR-007, TBSS-BR-009, TBSS-BR-010; TBSS-FR-001 |
+| **TBSS-UC-002** | Xem Bản thể hiện thông báo 04/SS | Kế toán viên | Must | Xem bản thể hiện theo đúng phiên bản XML; từ số hóa đơn trong bảng chi tiết có thể mở hóa đơn gốc tại INVOIC. | TBSS-BR-008, TBSS-BR-009, TBSS-BR-011, TBSS-BR-012; TBSS-FR-002 |
+| **TBSS-UC-003** | Tải bản in/XML thông báo 04/SS | Kế toán viên | Should | Tải bản in được kết xuất theo phiên bản XML hoặc XML gốc do SYNC lưu. | TBSS-BR-011, TBSS-BR-012; TBSS-FR-003 |
+| **TBSS-UC-004** | Khởi tạo đồng bộ thủ công thông báo 04/SS | Kế toán viên | Must | Chọn tài khoản thuế và khoảng thời gian, gửi yêu cầu đồng bộ thủ công sang SYNC; TBSS không trực tiếp kết nối/gọi API CQT. | TBSS-FR-004 |
+| **TBSS-UC-005** | Quản lý liên kết và truy xuất thông báo 04/SS – hóa đơn | Hệ thống / Kế toán viên | Must | Tự động phân loại chiều, tìm và bổ sung liên kết khi thông báo hoặc hóa đơn được tiếp nhận; cho phép người dùng truy xuất qua lại giữa thông báo và hóa đơn. | TBSS-BR-001, TBSS-BR-002, TBSS-BR-003, TBSS-BR-005, TBSS-BR-006, TBSS-BR-007; TBSS-FR-005, TBSS-FR-006 |
 
 ---
 
