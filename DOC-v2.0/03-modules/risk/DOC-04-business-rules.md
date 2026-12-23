@@ -21,6 +21,12 @@
 | **RISK-BR-005** | Kiểm tra XML và chữ ký số | Kiểm tra cấu trúc XML, tính toàn vẹn dữ liệu sau ký và hiệu lực chứng thư số tại thời điểm ký. | Security / Crypto | Must | RISK-UC-001<br>RISK-FR-005 |
 | **RISK-BR-006** | Đối chiếu tên và địa chỉ người bán/người mua | So khớp riêng tên và địa chỉ của từng bên với nguồn dữ liệu đối chiếu tương ứng; độ tương đồng dưới 95% là vi phạm. | Text Match | Must | RISK-UC-001<br>RISK-FR-005 |
 | **RISK-BR-007** | Đối chiếu ngày ký với ngày lập hóa đơn | Ngày ký khác ngày lập hóa đơn thì ghi nhận cảnh báo và một vi phạm. | Temporal / Validation | Must | RISK-UC-001<br>RISK-FR-006 |
+| **RISK-BR-008** | Phạm vi kiểm tra rủi ro | Chỉ kiểm tra hóa đơn mua vào, gồm hóa đơn thông thường và hóa đơn MTT; không kiểm tra hóa đơn bán ra. | Scope | Must | RISK-UC-001<br>RISK-FR-002 đến RISK-FR-007 |
+| **RISK-BR-009** | Tổng hợp kết quả kiểm tra rủi ro | Xác định kết quả tổng thể Cảnh báo/Hợp lệ dựa trên vi phạm, thiếu dữ liệu ảnh hưởng kết luận và cảnh báo thông tin ảnh hưởng kết quả. | Aggregation | Must | RISK-UC-001<br>RISK-FR-007 |
+| **RISK-BR-010** | Xử lý thiếu dữ liệu và ngoại lệ kiểm tra | Phân biệt trường hợp thiếu XML, thiếu dữ liệu kiểm chứng, hóa đơn MTT thiếu thông tin và hóa đơn BTH thiếu ngày ký để xác định bước kiểm tra được bỏ qua và kết quả tương ứng. | Exception / Data | Must | RISK-UC-001<br>RISK-FR-002 đến RISK-FR-007 |
+| **RISK-BR-011** | Kích hoạt và kiểm tra lại rủi ro | Thực hiện kiểm tra khi hóa đơn mua vào đồng bộ thành công hoặc đến lịch định kỳ; retry khi kiểm tra/truy vấn thất bại và đánh giá lại kết quả sau khi retry thành công. | Event / Retry | Must | RISK-UC-003<br>RISK-FR-009 |
+| **RISK-BR-012** | Tra cứu hàng loạt bằng Excel | Quy định xử lý dòng trống, giá trị trùng, dữ liệu tra cứu không có hoặc không tìm thấy và xuất kết quả tra cứu. | Lookup / Data | Must | RISK-UC-002<br>RISK-FR-008 |
+| **RISK-BR-013** | Trạng thái ẩn cảnh báo | Trạng thái ẩn chỉ ảnh hưởng hiển thị; không dừng kiểm tra và không tự động bỏ ẩn khi cảnh báo thay đổi. | Display / State | Must | RISK-UC-001<br>RISK-FR-007 |
 
 ## 2. Chi tiết Quy tắc Nghiệp vụ (Detailed Business Rules Specification)
 
@@ -165,4 +171,98 @@
   3. Nếu thiếu ngày ký thuộc trường hợp được miễn kiểm tra theo quy tắc xử lý thiếu dữ liệu, bỏ qua bước đối chiếu; không tự động ghi nhận vi phạm chỉ vì thiếu dữ liệu.
 * **Schema / Fields**: Ngày lập hóa đơn; ngày ký hóa đơn.
 * **Source**: BRD-RISK, RISK-BR-009.
+
+---
+
+### 2.8. RISK-BR-008: Phạm vi kiểm tra rủi ro
+
+* **Statement**: RISK chỉ kiểm tra rủi ro đối với hóa đơn mua vào, bao gồm hóa đơn điện tử thông thường và hóa đơn khởi tạo từ máy tính tiền (MTT); không kiểm tra hóa đơn bán ra.
+* **Condition**: Khi tiếp nhận hóa đơn để kiểm tra rủi ro.
+* **Action / Algorithm**:
+  1. Xác định chiều hóa đơn và loại hóa đơn từ dữ liệu hóa đơn.
+  2. Chỉ đưa hóa đơn mua vào thuộc loại thông thường hoặc MTT vào phạm vi kiểm tra RISK.
+  3. Không thực hiện các tiêu chí kiểm tra rủi ro đối với hóa đơn bán ra.
+  4. Với các tiêu chí kiểm tra thông tin doanh nghiệp phát hành hóa đơn, sử dụng MST người bán.
+* **Exception**: Hóa đơn không xác định được chiều hoặc loại thì không tự suy diễn vào phạm vi kiểm tra.
+* **Source**: BRD-RISK, RISK-BR-001.
+
+---
+
+### 2.9. RISK-BR-009: Tổng hợp kết quả kiểm tra rủi ro
+
+* **Statement**: Kết quả tổng thể là **Cảnh báo** khi có vi phạm hoặc thiếu dữ liệu bắt buộc ảnh hưởng đến khả năng kết luận; là **Hợp lệ** khi không có các yếu tố này và không có cảnh báo thông tin ảnh hưởng đến kết quả tổng thể.
+* **Condition**: Sau khi hoàn tất các tiêu chí có thể thực hiện hoặc khi kết quả của một tiêu chí được cập nhật sau retry.
+* **Action / Algorithm**:
+  1. Tổng hợp kết quả hiện tại của sáu nhóm tiêu chí rủi ro.
+  2. Nếu có ít nhất một vi phạm, kết quả tổng thể là **Cảnh báo**.
+  3. Nếu có thiếu dữ liệu bắt buộc ảnh hưởng đến khả năng kết luận theo RISK-BR-010, kết quả tổng thể là **Cảnh báo**.
+  4. Nếu không có vi phạm và không có thiếu dữ liệu ảnh hưởng đến kết luận, xác định có cảnh báo thông tin nào được quy định là ảnh hưởng đến kết quả tổng thể hay không. Nếu có, kết quả là **Cảnh báo**; nếu không, kết quả là **Hợp lệ**.
+  5. Lưu riêng kết quả tổng thể, danh sách vi phạm, lý do thiếu dữ liệu và nội dung cảnh báo thông tin. Không gộp cảnh báo thông tin thành vi phạm.
+  6. Khi kết quả tiêu chí thay đổi, đánh giá lại kết quả tổng thể dựa trên kết quả hiện tại của cả sáu nhóm.
+* **Exception**: Cảnh báo thông tin không được mặc định làm phát sinh vi phạm hoặc chuyển kết quả sang Cảnh báo; chỉ áp dụng nếu có quy định rõ ảnh hưởng đến kết quả tổng thể.
+* **Source**: BRD-RISK, RISK-BR-002.
+
+---
+
+### 2.10. RISK-BR-010: Xử lý thiếu dữ liệu và ngoại lệ kiểm tra
+
+* **Statement**: RISK xử lý thiếu dữ liệu theo loại hóa đơn và loại thông tin bị thiếu; chỉ bỏ qua bước kiểm tra phụ thuộc trực tiếp vào dữ liệu thiếu và tiếp tục các bước độc lập còn đủ dữ liệu.
+* **Condition**: Khi một tiêu chí không có đủ dữ liệu đầu vào hoặc dữ liệu đối chiếu để thực hiện.
+* **Action / Algorithm**:
+  1. **Thiếu file XML**:
+     - Với hóa đơn thuộc trường hợp phải có XML, ghi nhận lý do thiếu dữ liệu “Thiếu file XML” và kết quả tổng thể **Cảnh báo**.
+     - Với hóa đơn gửi bảng tổng hợp (BTH), ghi nhận cảnh báo thông tin “Hóa đơn gửi bảng tổng hợp không có XML”; không ghi nhận vi phạm hoặc thiếu dữ liệu và không tự chuyển kết quả tổng thể sang **Cảnh báo** chỉ vì trường hợp này.
+  2. **Hóa đơn thông thường thiếu dữ liệu kiểm chứng**: ghi nhận lý do cụ thể tương ứng với tiêu chí không đủ dữ liệu; tiếp tục kiểm tra các tiêu chí khác có đủ dữ liệu.
+  3. **Hóa đơn MTT thiếu chữ ký số, ngày ký hoặc thông tin người mua**: bỏ qua các bước kiểm tra phụ thuộc trực tiếp vào thông tin bị thiếu; tiếp tục các bước kiểm tra độc lập và các bước còn đủ dữ liệu. Nếu các bước thực hiện được không phát hiện vi phạm thì kết quả tổng thể là **Hợp lệ**; nếu có vi phạm thì là **Cảnh báo**.
+  4. **Hóa đơn BTH thiếu ngày ký**: bỏ qua đối chiếu ngày ký với ngày lập; không tự chuyển kết quả tổng thể sang **Cảnh báo** chỉ vì thiếu ngày ký.
+  5. Chuyển các vi phạm, lý do thiếu dữ liệu và cảnh báo thông tin riêng biệt sang bước tổng hợp theo RISK-BR-009.
+* **Exception**: Không coi trường hợp thiếu dữ liệu được miễn xử lý nêu trên là vi phạm.
+* **Source**: BRD-RISK, RISK-BR-003.
+
+---
+
+### 2.11. RISK-BR-011: Kích hoạt và kiểm tra lại rủi ro
+
+* **Statement**: RISK thực hiện kiểm tra khi hóa đơn mua vào đồng bộ thành công hoặc theo lịch kiểm tra định kỳ; thực hiện retry khi kiểm tra hoặc truy vấn nguồn dữ liệu thất bại.
+* **Condition**: Khi nhận sự kiện hóa đơn mua vào đồng bộ thành công hoặc đến lịch kiểm tra định kỳ.
+* **Action / Algorithm**:
+  1. Tiếp nhận sự kiện từ SYNC khi hóa đơn được đồng bộ hoặc dữ liệu hóa đơn được cập nhật thành công; đồng thời thực hiện kiểm tra theo lịch định kỳ của hệ thống.
+  2. Xác định các tiêu chí cần kiểm tra theo dữ liệu hóa đơn hiện có.
+  3. Nếu tiêu chí thiếu dữ liệu, ghi nhận lý do tương ứng và tiếp tục kiểm tra các tiêu chí khác có đủ dữ liệu theo RISK-BR-010.
+  4. Nếu việc thực hiện kiểm tra hoặc truy vấn nguồn dữ liệu thất bại, đưa tác vụ vào cơ chế retry.
+  5. Khi retry thành công, cập nhật kết quả tiêu chí tương ứng.
+  6. Đánh giá lại kết quả tổng thể dựa trên kết quả hiện tại của cả sáu nhóm tiêu chí theo RISK-BR-009.
+* **Exception**: Không kết luận tiêu chí là hợp lệ chỉ vì lần kiểm tra hoặc truy vấn dữ liệu thất bại.
+* **Source**: BRD-RISK, RISK-BR-010.
+
+---
+
+### 2.12. RISK-BR-012: Tra cứu hàng loạt bằng Excel
+
+* **Statement**: Khi tra cứu nhiều MST/CMND/CCCD bằng Excel, hệ thống chuẩn hóa danh sách giá trị đầu vào theo quy tắc bỏ dòng trống và loại giá trị trùng; kết quả xuất ra phải phản ánh đầy đủ danh sách kết quả đang hiển thị.
+* **Condition**: Khi người dùng thực hiện tra cứu nhiều MST/CMND/CCCD bằng file Excel.
+* **Action / Algorithm**:
+  1. Đọc các giá trị trong phạm vi cột và dòng dữ liệu được chọn trong file Excel.
+  2. Bỏ qua các dòng trống và loại bỏ giá trị trùng trước khi gửi yêu cầu tra cứu.
+  3. Nếu file hoặc phạm vi dữ liệu được chọn không có giá trị để tra cứu, thông báo “Không tìm thấy dữ liệu” và không thực hiện tra cứu.
+  4. Giá trị có dữ liệu nhưng sai định dạng vẫn được gửi đi tra cứu; không tự loại bỏ chỉ vì sai định dạng.
+  5. Với giá trị không tìm thấy thông tin, hiển thị tình trạng “Không tìm thấy thông tin” cho giá trị đó.
+  6. Khi xuất Excel, xuất toàn bộ các dòng kết quả đang hiển thị trên màn hình, bao gồm cả dòng không tìm thấy thông tin; giữ nguyên nội dung và thứ tự hiển thị.
+* **Exception**: Không thay thế giá trị đầu vào sai định dạng bằng giá trị suy đoán.
+* **Source**: BRD-RISK, RISK-BR-011; HDSD mSMI, mục 6.15.
+
+---
+
+### 2.13. RISK-BR-013: Trạng thái ẩn cảnh báo
+
+* **Statement**: Trạng thái “Ẩn cảnh báo” chỉ ảnh hưởng đến hiển thị cảnh báo, không ảnh hưởng đến việc thực hiện kiểm tra rủi ro hoặc kết quả kiểm tra.
+* **Condition**: Khi người dùng ẩn cảnh báo của hóa đơn hoặc khi hóa đơn đang ở trạng thái ẩn được kiểm tra/cập nhật lại.
+* **Action / Algorithm**:
+  1. Khi người dùng ẩn cảnh báo, lưu trạng thái ẩn của hóa đơn.
+  2. Tiếp tục thực hiện kiểm tra rủi ro khi hóa đơn được đồng bộ mới hoặc cập nhật dữ liệu theo các quy định tương ứng.
+  3. Khi phát sinh cảnh báo mới hoặc nội dung cảnh báo thay đổi, cập nhật nội dung cảnh báo lưu trong hệ thống theo kết quả mới nhất.
+  4. Giữ nguyên trạng thái “Ẩn cảnh báo”; không tự động bỏ ẩn chỉ vì có cảnh báo mới hoặc cảnh báo thay đổi.
+  5. Không dùng trạng thái ẩn để thay đổi kết quả rủi ro tổng thể.
+* **Exception**: Không áp dụng trạng thái ẩn như một điều kiện loại trừ hóa đơn khỏi quá trình kiểm tra.
+* **Source**: BRD-RISK, RISK-BR-012; HDSD mSMI, mục Quản lý hóa đơn – Ẩn cảnh báo.
 
