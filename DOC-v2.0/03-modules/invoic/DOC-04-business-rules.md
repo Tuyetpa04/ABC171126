@@ -1,7 +1,7 @@
 # DOC-04 — Quy tắc Nghiệp vụ Phân hệ Quản lý Hóa đơn (INVOIC)
 
 | Phiên bản | Ngày | Tác giả | Trạng thái |
-|:---:|:---:|:---:|:---:|
+| ------ | --------------- | ---------------------- | ------------- | --------------- | ------------------- |
 | 2.0 | 2026-11-08 | BA | Baseline Unified v2.0 |
 
 > **Phân hệ:** `INVOIC` — Quản lý Hóa đơn Mua vào / Bán ra  
@@ -12,25 +12,25 @@
 
 ## 1. Danh mục Quy tắc Nghiệp vụ (Business Rules Register)
 
-| ID | Tên Quy tắc | Mô tả Tóm tắt Rule | Loại Rule | Mức ưu tiên | Trace (UC / FR) |
+| **ID** | **Tên Quy tắc** | **Mô tả Tóm tắt Rule** | **Loại Rule** | **Mức ưu tiên** | **Trace (UC / FR)** |
 |:---:|---|---|:---:|:---:|:---:|
-| **INVOIC-BR-001** | Khóa định danh hóa đơn | Nhận diện hóa đơn bằng MST người bán, ký hiệu mẫu số, ký hiệu hóa đơn và số hóa đơn đã chuẩn hóa; dùng khóa để thao tác đúng bản ghi. | Integrity | Must | UC-001, UC-002, UC-007 |
-| **INVOIC-BR-002** | Phân luồng hóa đơn theo type | Sử dụng trường `type` do SYNC cung cấp để phân biệt bốn luồng mua vào/bán ra thông thường và máy tính tiền. | Classification | Must | UC-001 |
-| **INVOIC-BR-003** | Phạm vi dữ liệu theo quyền tài khoản thuế | Chỉ hiển thị hóa đơn thuộc tài khoản thuế mà người dùng được quyền quản lý; nhân viên bị giới hạn theo phân quyền của Admin. | Authorization | Must | UC-001–UC-013 |
-| **INVOIC-BR-004** | Điều kiện lọc hợp lệ | Kiểm tra điều kiện ngày, số hóa đơn và MST trước khi truy vấn; quy định cách xử lý bộ lọc trống, nhãn và kết quả cảnh báo đã ẩn. | Validation | Must | UC-001 |
-| **INVOIC-BR-005** | Đồng bộ bổ sung theo nhu cầu | Khi xem, in hoặc tải thiếu chi tiết/XML, INVOIC xác minh dữ liệu thiếu, kiểm tra trạng thái kết nối và gửi yêu cầu bổ sung tới SYNC. | Integration | Must | UC-002–UC-004, UC-009, UC-013 |
-| **INVOIC-BR-006** | Quy tắc xem và tải XML | Kiểm soát trường hợp hóa đơn BTH không có XML riêng, phân biệt xem/tải XML và xác định nguồn XML ưu tiên. | Processing | Must | UC-003, UC-004 |
-| **INVOIC-BR-007** | Tải hóa đơn đơn lẻ và hàng loạt | Mỗi lượt chỉ tải XML hoặc PDF; tối đa 100 hóa đơn, xử lý dữ liệu thiếu theo từng dòng và đóng gói kết quả tải được. | Processing / Output | Must | UC-004 |
-| **INVOIC-BR-008** | In hóa đơn | Mở bản thể hiện để in; xử lý bổ sung dữ liệu thiếu qua SYNC và giới hạn tối đa 100 hóa đơn/lần. | Processing | Must | UC-009 |
-| **INVOIC-BR-009** | Quản lý ngày kê khai | Gán/hủy ngày kê khai theo tiêu chí Ngày cấp mã hoặc Ngày lập; không làm thay đổi tờ khai đã lưu. | State / Validation | Must | UC-006 |
-| **INVOIC-BR-010** | Cảnh báo khi kê khai hóa đơn bị hủy hoặc thay thế | Hiển thị cảnh báo rủi ro loại trừ chi phí và yêu cầu xác nhận trước khi gán ngày kê khai. | Validation | Must | UC-006 |
-| **INVOIC-BR-011** | Tệp đính kèm chứng từ | Kiểm soát định dạng, dung lượng 5 MB/tệp, số lượng tối đa 10 tệp/hóa đơn, quyền truy cập và lưu trữ. | Security / Storage | Should | UC-007 |
-| **INVOIC-BR-012** | Ghi chú nội bộ | Mỗi hóa đơn có tối đa một ghi chú nội bộ, giới hạn 500 ký tự. | Data Management | Should | UC-008 |
-| **INVOIC-BR-013** | Quản lý và gán nhãn | Quản lý danh mục nhãn theo tài khoản; hỗ trợ nhiều nhãn trên một hóa đơn và gán nhãn hàng loạt. | Classification / Metadata | Should | UC-005, UC-010 |
-| **INVOIC-BR-014** | Xóa và đổi tên nhãn | Cảnh báo/xác nhận khi xóa nhãn đang sử dụng; cập nhật tên nhãn trên các hóa đơn liên kết khi đổi tên. | Data Integrity | Should | UC-010 |
-| **INVOIC-BR-015** | Quản lý PDF nhà cung cấp | Cho phép tải nhiều phiên bản PDF NCC; bản mới nhất được ưu tiên hiển thị và việc tải lên tuân theo giới hạn tệp chung. | File Management | Should | UC-002, UC-007 |
-| **INVOIC-BR-016** | Ưu tiên nguồn bản hiển thị hóa đơn | Chọn PDF theo thứ tự nguồn ưu tiên; nếu không có PDF phù hợp thì hiển thị HTML, không tự sinh PDF. | Processing / Display | Must | UC-002, UC-008, UC-009 |
-| **INVOIC-BR-017** | Ẩn/hiện cảnh báo | INVOIC quản lý `hide_status`; thao tác chỉ thay đổi trạng thái hiển thị, không thay đổi kết quả kiểm tra do RISK tạo. | Authorization / State | Should | UC-011 |
+| **INVOIC-BR-001** | Khóa định danh hóa đơn | Nhận diện hóa đơn bằng MST người bán, ký hiệu mẫu số, ký hiệu hóa đơn và số hóa đơn đã chuẩn hóa; dùng khóa để thao tác đúng bản ghi. | Integrity | Must |  |
+| **INVOIC-BR-002** | Phân luồng hóa đơn theo type | Sử dụng trường `type` do SYNC cung cấp để phân biệt bốn luồng mua vào/bán ra thông thường và máy tính tiền. | Classification | Must |  |
+| **INVOIC-BR-003** | Phạm vi dữ liệu theo quyền tài khoản thuế | Chỉ hiển thị hóa đơn thuộc tài khoản thuế mà người dùng được quyền quản lý; nhân viên bị giới hạn theo phân quyền của Admin. | Authorization | Must |  |
+| **INVOIC-BR-004** | Điều kiện lọc hợp lệ | Kiểm tra điều kiện ngày, số hóa đơn và MST trước khi truy vấn; quy định cách xử lý bộ lọc trống, nhãn và kết quả cảnh báo đã ẩn. | Validation | Must |  |
+| **INVOIC-BR-005** | Đồng bộ bổ sung theo nhu cầu | Khi xem, in hoặc tải thiếu chi tiết/XML, INVOIC xác minh dữ liệu thiếu, kiểm tra trạng thái kết nối và gửi yêu cầu bổ sung tới SYNC. | Integration | Must |  |
+| **INVOIC-BR-006** | Quy tắc xem và tải XML | Kiểm soát trường hợp hóa đơn BTH không có XML riêng, phân biệt xem/tải XML và xác định nguồn XML ưu tiên. | Processing | Must |  |
+| **INVOIC-BR-007** | Tải hóa đơn đơn lẻ và hàng loạt | Mỗi lượt chỉ tải XML hoặc PDF; tối đa 100 hóa đơn, xử lý dữ liệu thiếu theo từng dòng và đóng gói kết quả tải được. | Processing / Output | Must |  |
+| **INVOIC-BR-008** | In hóa đơn | Mở bản thể hiện để in; xử lý bổ sung dữ liệu thiếu qua SYNC và giới hạn tối đa 100 hóa đơn/lần. | Processing | Must |  |
+| **INVOIC-BR-009** | Quản lý ngày kê khai | Gán/hủy ngày kê khai theo tiêu chí Ngày cấp mã hoặc Ngày lập; không làm thay đổi tờ khai đã lưu. | State / Validation | Must |  |
+| **INVOIC-BR-010** | Cảnh báo khi kê khai hóa đơn bị hủy hoặc thay thế | Hiển thị cảnh báo rủi ro loại trừ chi phí và yêu cầu xác nhận trước khi gán ngày kê khai. | Validation | Must |  |
+| **INVOIC-BR-011** | Tệp đính kèm chứng từ | Kiểm soát định dạng, dung lượng 5 MB/tệp, số lượng tối đa 10 tệp/hóa đơn, quyền truy cập và lưu trữ. | Security / Storage | Should |  |
+| **INVOIC-BR-012** | Ghi chú nội bộ | Mỗi hóa đơn có tối đa một ghi chú nội bộ, giới hạn 500 ký tự. | Data Management | Should |  |
+| **INVOIC-BR-013** | Quản lý và gán nhãn | Quản lý danh mục nhãn theo tài khoản; hỗ trợ nhiều nhãn trên một hóa đơn và gán nhãn hàng loạt. | Classification / Metadata | Should |  |
+| **INVOIC-BR-014** | Xóa và đổi tên nhãn | Cảnh báo/xác nhận khi xóa nhãn đang sử dụng; cập nhật tên nhãn trên các hóa đơn liên kết khi đổi tên. | Data Integrity | Should |  |
+| **INVOIC-BR-015** | Quản lý PDF nhà cung cấp | Cho phép tải nhiều phiên bản PDF NCC; bản mới nhất được ưu tiên hiển thị và việc tải lên tuân theo giới hạn tệp chung. | File Management | Should |  |
+| **INVOIC-BR-016** | Ưu tiên nguồn bản hiển thị hóa đơn | Chọn PDF theo thứ tự nguồn ưu tiên; nếu không có PDF phù hợp thì hiển thị HTML, không tự sinh PDF. | Processing / Display | Must |  |
+| **INVOIC-BR-017** | Ẩn/hiện cảnh báo | INVOIC quản lý `hide_status`; thao tác chỉ thay đổi trạng thái hiển thị, không thay đổi kết quả kiểm tra do RISK tạo. | Authorization / State | Should |  |
 
 ---
 
@@ -40,7 +40,7 @@
 
 * **Phát biểu quy tắc (Statement):** Mỗi hóa đơn được nhận diện bằng một khóa nghiệp vụ gồm bốn thành phần. INVOIC sử dụng khóa này để xác định đúng bản ghi khi xem, cập nhật dữ liệu hoặc quản lý tệp đính kèm.
 * **Điều kiện áp dụng (Condition):** Khi xác định hóa đơn cần thao tác hoặc cập nhật dữ liệu, thêm/xóa tệp đính kèm.
-* **Hành động & Quy trình xử lý nghiệp vụ (Business Workflow):**
+* **Action:**
   1. Xác định hóa đơn theo tổ hợp:
      - **MST người bán** (`nbmst`).
      - **Ký hiệu mẫu số hóa đơn** (`khmshdon`).
@@ -55,7 +55,7 @@
 
 * **Phát biểu quy tắc (Statement):** INVOIC sử dụng trường `type` do SYNC cung cấp để phân biệt bốn luồng hóa đơn: `purchase`, `purchase_sco`, `sold`, `sold_sco`.
 * **Điều kiện áp dụng (Condition):** Khi hiển thị, lọc hoặc xử lý nghiệp vụ theo chiều và loại hóa đơn.
-* **Hành động & Quy trình xử lý nghiệp vụ (Business Workflow):**
+* **Action:**
   1. Đọc giá trị `type` của hóa đơn từ dữ liệu do SYNC cung cấp.
   2. Ánh xạ các giá trị:
      - `purchase`: hóa đơn mua vào thông thường.
@@ -71,7 +71,7 @@
 
 * **Phát biểu quy tắc (Statement):** Người dùng chỉ được xem và thao tác trên hóa đơn thuộc các tài khoản thuế mà người dùng được quyền quản lý.
 * **Điều kiện áp dụng (Condition):** Khi truy cập danh sách, chi tiết hoặc thực hiện chức năng trên hóa đơn.
-* **Hành động & Quy trình xử lý nghiệp vụ (Business Workflow):**
+* **Action:**
   1. Xác định tài khoản thuế mà người dùng hiện tại được quyền quản lý.
   2. Chỉ truy vấn và hiển thị hóa đơn thuộc phạm vi tài khoản thuế đó.
   3. Với nhân viên, chỉ sử dụng danh sách tài khoản thuế được Admin phân quyền cho nhân viên.
@@ -83,7 +83,7 @@
 
 * **Phát biểu quy tắc (Statement):** INVOIC chỉ thực hiện truy vấn khi các điều kiện lọc có kiểm tra định dạng đều hợp lệ.
 * **Điều kiện áp dụng (Condition):** Khi người dùng nhập hoặc thay đổi điều kiện lọc danh sách hóa đơn.
-* **Hành động & Quy trình xử lý nghiệp vụ (Business Workflow):**
+* **Action:**
   1. Kiểm tra khoảng ngày lập: ngày bắt đầu không được lớn hơn ngày kết thúc.
   2. Kiểm tra số hóa đơn: độ dài không vượt quá 8 ký tự.
   3. Kiểm tra MST người bán và MST người mua nếu có nhập; giá trị phải đúng định dạng MST.
@@ -98,7 +98,7 @@
 
 * **Phát biểu quy tắc (Statement):** Khi người dùng xem, in hoặc tải hóa đơn thiếu dữ liệu chi tiết hoặc XML cần thiết, INVOIC xác minh tình trạng thiếu và gửi yêu cầu bổ sung tới SYNC. INVOIC không trực tiếp gọi CQT và không thực hiện quá trình đồng bộ.
 * **Điều kiện áp dụng (Condition):** Khi thao tác xem/in thiếu `detail_id` hoặc danh sách hàng hóa chi tiết; hoặc thao tác xem/tải XML nhưng chưa có XML.
-* **Hành động & Quy trình xử lý nghiệp vụ (Business Workflow):**
+* **Action:**
   1. Kiểm tra dữ liệu của hóa đơn để xác nhận đúng thành phần đang thiếu: `detail_id`, danh sách hàng hóa chi tiết hoặc XML.
   2. Với yêu cầu cần bổ sung dữ liệu từ CQT, kiểm tra trạng thái kết nối CQT dựa trên cảnh báo sớm do TAXACC cung cấp.
   3. Gửi yêu cầu bổ sung tới SYNC kèm khóa định danh hóa đơn theo BR-001 và thông tin loại dữ liệu cần bổ sung.
@@ -113,7 +113,7 @@
 
 * **Phát biểu quy tắc (Statement):** XML hóa đơn được hiển thị ở chế độ chỉ đọc; INVOIC phân biệt thao tác xem XML và tải XML, đồng thời lựa chọn nguồn XML theo thứ tự ưu tiên được quy định.
 * **Điều kiện áp dụng (Condition):** Khi người dùng xem hoặc tải XML của hóa đơn.
-* **Hành động & Quy trình xử lý nghiệp vụ (Business Workflow):**
+* **Action:**
   1. Nhận diện hóa đơn không mã gửi bảng tổng hợp theo điều kiện `!nky` và `hthdon = 2`.
   2. Với trường hợp này, chặn thao tác **Tải XML** ngay tại INVOIC, hiển thị thông báo không có XML riêng và không gửi yêu cầu sang SYNC.
   3. Cung cấp riêng hai thao tác **Xem XML** và **Tải XML**; cả hai đều chỉ đọc, không cho phép sửa nội dung XML.
@@ -127,7 +127,7 @@
 
 * **Phát biểu quy tắc (Statement):** Người dùng tải hóa đơn dưới dạng XML hoặc PDF. Mỗi lượt tải chỉ xử lý một loại tệp; tải hàng loạt tối đa 100 hóa đơn/lần.
 * **Điều kiện áp dụng (Condition):** Khi người dùng chọn một hoặc nhiều hóa đơn và yêu cầu tải XML hoặc PDF.
-* **Hành động & Quy trình xử lý nghiệp vụ (Business Workflow):**
+* **Action:**
   1. Xác định loại tệp được yêu cầu; một lượt chỉ chọn XML hoặc PDF, không trộn hai loại.
   2. Kiểm tra số lượng hóa đơn được chọn; tối đa 100 hóa đơn/lần.
   3. Với hóa đơn đã đủ dữ liệu và có tệp phù hợp, đưa trực tiếp vào danh sách tải.
@@ -143,7 +143,7 @@
 
 * **Phát biểu quy tắc (Statement):** INVOIC hỗ trợ in một hoặc nhiều hóa đơn; bản thể hiện được lựa chọn theo thứ tự nguồn tại BR-016.
 * **Điều kiện áp dụng (Condition):** Khi người dùng yêu cầu in một hóa đơn hoặc in hàng loạt.
-* **Hành động & Quy trình xử lý nghiệp vụ (Business Workflow):**
+* **Action:**
   1. Kiểm tra số lượng hóa đơn; tối đa 100 hóa đơn/lần.
   2. Với một hóa đơn, mở tài liệu/bản thể hiện ở tab hoặc cửa sổ mới để người dùng sử dụng lệnh in của trình duyệt.
   3. Chọn nguồn bản thể hiện theo BR-016.
@@ -157,7 +157,7 @@
 
 * **Phát biểu quy tắc (Statement):** INVOIC cho phép gán, cập nhật và hủy ngày kê khai trên hóa đơn. Ngày kê khai được xác định qua một trong hai tiêu chí: Ngày cấp mã hoặc Ngày lập.
 * **Điều kiện áp dụng (Condition):** Người dùng chọn một hoặc nhiều hóa đơn và thực hiện gán/cập nhật hoặc hủy ngày kê khai.
-* **Hành động & Quy trình xử lý nghiệp vụ (Business Workflow):**
+* **Action:**
   1. Khi gán ngày kê khai, hiển thị hộp thoại cho phép chọn đúng một trong hai tiêu chí: **Ngày cấp mã** hoặc **Ngày lập**.
   2. Nếu hóa đơn không có mã CQT, không cho phép áp dụng tiêu chí **Ngày cấp mã** cho hóa đơn đó.
   3. Lưu ngày kê khai được xác định vào trường `nkekhai`; khi trường có giá trị, hóa đơn được xác định là đã có ngày kê khai.
@@ -172,7 +172,7 @@
 
 * **Phát biểu quy tắc (Statement):** Trước khi gán ngày kê khai cho hóa đơn có trạng thái bị hủy hoặc bị thay thế, INVOIC phải cảnh báo rủi ro loại trừ chi phí và yêu cầu người dùng xác nhận.
 * **Điều kiện áp dụng (Condition):** Người dùng thực hiện gán ngày kê khai cho hóa đơn có trạng thái bị hủy hoặc bị thay thế.
-* **Hành động & Quy trình xử lý nghiệp vụ (Business Workflow):**
+* **Action:**
   1. Kiểm tra trạng thái nghiệp vụ của hóa đơn trước khi hoàn tất thao tác gán ngày kê khai.
   2. Nếu hóa đơn thuộc trường hợp bị hủy hoặc bị thay thế, hiển thị cảnh báo về rủi ro hóa đơn có thể bị loại trừ chi phí.
   3. Chờ người dùng đang thực hiện thao tác xác nhận.
@@ -184,7 +184,7 @@
 
 * **Phát biểu quy tắc (Statement):** INVOIC cho phép đính kèm hồ sơ chứng từ vào hóa đơn với định dạng, dung lượng và số lượng giới hạn; tệp được lưu trữ bảo mật và chỉ người có quyền mới được xem/tải.
 * **Điều kiện áp dụng (Condition):** Người dùng thêm, xem/tải hoặc xóa tệp chứng từ tại màn hình hóa đơn.
-* **Hành động & Quy trình xử lý nghiệp vụ (Business Workflow):**
+* **Action:**
   1. Chỉ chấp nhận các định dạng: PDF, PNG, JPG/JPEG, DOCX, XLSX.
   2. Giới hạn dung lượng tối đa **5 MB cho mỗi tệp**.
   3. Giới hạn tối đa **10 tệp trên một hóa đơn**; giới hạn này được tính chung cho tệp chứng từ và PDF nhà cung cấp theo BR-015.
@@ -198,7 +198,7 @@
 
 * **Phát biểu quy tắc (Statement):** Mỗi hóa đơn có tối đa một ghi chú nội bộ do người dùng quản lý, với độ dài không quá 500 ký tự.
 * **Điều kiện áp dụng (Condition):** Người dùng thêm, sửa hoặc xóa ghi chú tại hóa đơn.
-* **Hành động & Quy trình xử lý nghiệp vụ (Business Workflow):**
+* **Action:**
   1. Cho phép nhập một nội dung ghi chú cho mỗi hóa đơn.
   2. Giới hạn nội dung ghi chú tối đa 500 ký tự.
   3. Khi sửa, lưu nội dung mới thay thế ghi chú hiện tại.
@@ -210,7 +210,7 @@
 
 * **Phát biểu quy tắc (Statement):** Danh mục nhãn được quản lý dùng chung trong phạm vi tài khoản; một hóa đơn có thể được gán nhiều nhãn.
 * **Điều kiện áp dụng (Condition):** Người dùng tạo nhãn hoặc gán/gỡ nhãn trên một hay nhiều hóa đơn.
-* **Hành động & Quy trình xử lý nghiệp vụ (Business Workflow):**
+* **Action:**
   1. Mỗi tài khoản có danh mục nhãn dùng chung cho các hóa đơn thuộc tài khoản đó.
   2. Cho phép một hóa đơn được gán nhiều nhãn.
   3. Cho phép tạo nhãn ngay trong hộp thoại gán nhãn.
@@ -224,7 +224,7 @@
 
 * **Phát biểu quy tắc (Statement):** Việc xóa hoặc đổi tên nhãn phải bảo đảm nhất quán giữa danh mục nhãn và các hóa đơn đang liên kết.
 * **Điều kiện áp dụng (Condition):** Người dùng thực hiện xóa hoặc đổi tên một nhãn trong danh mục.
-* **Hành động & Quy trình xử lý nghiệp vụ (Business Workflow):**
+* **Action:**
   1. Khi nhãn đang được gán cho hóa đơn, hiển thị cảnh báo và yêu cầu người dùng xác nhận trước khi xóa.
   2. Sau khi xác nhận xóa, gỡ liên kết của nhãn khỏi toàn bộ hóa đơn đang sử dụng nhãn đó và xóa nhãn khỏi danh mục.
   3. Không thay đổi dữ liệu gốc của hóa đơn khi xóa nhãn.
@@ -236,7 +236,7 @@
 
 * **Phát biểu quy tắc (Statement):** Người dùng có thể tải lên nhiều phiên bản PDF nhà cung cấp cho cùng một hóa đơn; phiên bản mới nhất được ưu tiên sử dụng khi hiển thị.
 * **Điều kiện áp dụng (Condition):** Người dùng tải lên hoặc xóa PDF nhà cung cấp tại màn hình hóa đơn.
-* **Hành động & Quy trình xử lý nghiệp vụ (Business Workflow):**
+* **Action:**
   1. Mỗi lần tải lên chỉ nhận một tệp PDF, dung lượng tối đa 5 MB.
   2. Mỗi lần tải lên được lưu thành một phiên bản riêng; bản tải lên mới nhất là bản được ưu tiên hiển thị theo BR-016.
   3. PDF nhà cung cấp được tính vào giới hạn tối đa 10 tệp/hóa đơn theo BR-011.
@@ -249,7 +249,7 @@
 
 * **Phát biểu quy tắc (Statement):** Khi hiển thị hoặc in hóa đơn, INVOIC chọn nguồn PDF đầu tiên khả dụng theo thứ tự ưu tiên. Nếu không có PDF phù hợp, hiển thị HTML hóa đơn và không tự sinh PDF.
 * **Điều kiện áp dụng (Condition):** Khi người dùng xem hoặc in bản thể hiện hóa đơn.
-* **Hành động & Quy trình xử lý nghiệp vụ (Business Workflow):**
+* **Action:**
   1. Kiểm tra lần lượt các nguồn theo thứ tự:
      - **Ưu tiên 1:** PDF nhà cung cấp do người dùng tải lên, lấy bản mới nhất.
      - **Ưu tiên 2:** PDF nhận từ email.
@@ -267,7 +267,7 @@
 
 * **Phát biểu quy tắc (Statement):** INVOIC quản lý trạng thái ẩn/hiện cảnh báo thông qua `hide_status`; kết quả kiểm tra và dữ liệu vi phạm do RISK tạo. Thao tác ẩn/hiện không thay đổi dữ liệu đánh giá gốc.
 * **Điều kiện áp dụng (Condition):** Người dùng có quyền thực hiện thao tác ẩn cảnh báo đang hiển thị hoặc hiện lại cảnh báo đã ẩn.
-* **Hành động & Quy trình xử lý nghiệp vụ (Business Workflow):**
+* **Action:**
   1. **Ẩn cảnh báo:**
      - Chỉ cho phép ẩn hóa đơn đang có kết quả **Cảnh báo** và chưa bị ẩn.
      - Khi ẩn, đặt `hide_status = true`; không thay đổi `tthai`, `ttxly` hoặc xóa dữ liệu vi phạm.
