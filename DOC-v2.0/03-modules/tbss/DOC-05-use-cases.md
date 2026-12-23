@@ -74,8 +74,6 @@
 #### Hậu điều kiện:
 - Không thay đổi dữ liệu thông báo hoặc hóa đơn.
 
-#### Giới hạn chức năng:
-- Cửa sổ xem chỉ phục vụ xem bản thể hiện; không thực hiện in trực tiếp hoặc tải tệp. Chức năng tải được mô tả tại UC-003.
 
 ---
 
@@ -126,8 +124,7 @@
 #### Hậu điều kiện:
 - Yêu cầu đồng bộ thủ công được gửi sang SYNC. Việc kết nối CQT, tiếp nhận dữ liệu, xử lý trùng và retry thuộc SYNC; TBSS xử lý thông báo được SYNC chuyển sang theo UC-005.
 
-#### Giới hạn trách nhiệm:
-- TBSS không trực tiếp gọi API CQT, quản lý phiên/token kết nối hoặc thực hiện retry kết nối CQT.\n
+
 ---
 
 ### 2.5. TBSS-UC-005: Tự động tiếp nhận, phân loại và liên kết thông báo 04/SS
@@ -175,8 +172,5 @@
 - Các quan hệ liên kết phù hợp được ghi nhận; dòng chưa đủ điều kiện liên kết được giữ lại để xử lý sau.
 - Không tạo quan hệ liên kết trùng.
 
-#### Giới hạn trách nhiệm
-- Đây là luồng xử lý tự động giữa các hệ thống; kế toán viên không thực hiện thao tác phân loại hoặc liên kết thủ công tại TBSS.
-- Chống trùng thông báo, kết nối CQT, lưu XML gốc và PBan thuộc SYNC.
-- TBSS không thay đổi nội dung thông báo nguồn hoặc dữ liệu hóa đơn gốc tại INVOIC.
+
 
