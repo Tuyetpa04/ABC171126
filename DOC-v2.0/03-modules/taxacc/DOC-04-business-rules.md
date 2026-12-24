@@ -216,13 +216,13 @@ Quá trình xác thực thông tin tài khoản thuế trên Cổng Dịch vụ 
      - Có mã – bán ra: Ngày cấp mã.
      - Không mã – mua vào: Ngày ký.
      - Không mã – bán ra: Ngày lập.
-  5. Tên cấu hình là bắt buộc và không được trùng. Khi lưu cấu hình cho nhiều tài khoản, nếu có cấu hình cũ cần ghi đè, hệ thống yêu cầu người dùng xác nhận trước khi áp dụng.
+  5. Tên cấu hình là bắt buộc và không được trùng trong phạm vi cùng một đơn vị. Các đơn vị khác nhau được phép sử dụng cùng tên cấu hình. Khi lưu cấu hình cho nhiều tài khoản, nếu có cấu hình cũ cần ghi đè, hệ thống yêu cầu người dùng xác nhận trước khi áp dụng.
   6. Cho phép lưu cấu hình khi cờ “Tự động thêm ngày kê khai” được bật hoặc tắt.
   7. Chức năng khôi phục mặc định chỉ thay đổi dữ liệu trên form; cấu hình đã lưu không thay đổi cho đến khi người dùng nhấn Lưu.
   8. Việc lưu cấu hình ngày kê khai không thay đổi cờ hoặc ngày bắt đầu của 5 luồng đồng bộ và không phát sinh thông báo thay đổi cấu hình luồng sang SYNC hoặc yêu cầu tạo job đồng bộ.
 
 * **Exception:**
-  - Không có tài khoản được chọn, người dùng không có quyền, tên cấu hình trống/trùng hoặc dữ liệu cấu hình không hợp lệ: từ chối lưu và thông báo lý do.
+  - Không có tài khoản được chọn, người dùng không có quyền, tên cấu hình trống, trùng với cấu hình khác trong cùng đơn vị hoặc dữ liệu cấu hình không hợp lệ: từ chối lưu và thông báo lý do.
   - Người dùng hủy xác nhận ghi đè hoặc đóng form trước khi lưu: không thay đổi cấu hình đã lưu.
   - Lưu cấu hình cho nhiều tài khoản không thành công: không để xảy ra trạng thái chỉ một phần tài khoản được cập nhật.
 
