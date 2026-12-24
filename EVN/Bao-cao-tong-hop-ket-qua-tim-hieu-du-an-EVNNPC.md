@@ -13,13 +13,15 @@
 
 ## 1. TÓM TẮT ĐIỀU HÀNH
 
-Dự án hướng tới xây dựng phần mềm phục vụ thu thập, quản lý và giám sát tập trung dữ liệu tình trạng vận hành lưới điện của EVNNPC. Phạm vi nghiệp vụ trọng tâm được nhận diện gồm: giám sát trạm biến áp phân phối, giám sát nhiệt độ tại trạm biến áp 110 kV và giám sát hệ thống ắc quy tại trạm biến áp 110 kV.
+Dự án **Xây dựng phần mềm Thu thập, giám sát tình trạng vận hành lưới điện của EVNNPC** được triển khai nhằm hình thành một hệ thống giám sát tập trung, giúp thu thập và theo dõi thông tin vận hành từ các thiết bị, trạm điện trên lưới. Thay vì dữ liệu được khai thác phân tán qua nhiều nguồn, hệ thống hướng tới việc tập hợp thông tin về một đầu mối để người dùng thuận tiện theo dõi, tra cứu và nắm bắt tình trạng thiết bị.
 
-Ở góc độ nghiệp vụ, hệ thống có thể được nhìn nhận theo chuỗi xử lý xuyên suốt: **thiết bị và nguồn dữ liệu tại hiện trường → thu thập và truyền dữ liệu → tiếp nhận, chuẩn hóa và lưu trữ → giám sát và cảnh báo → người dùng khai thác, xử lý và lập báo cáo**. Bên cạnh chức năng giám sát, tài liệu còn đề cập đến tích hợp với các hệ thống liên quan và một số nghiệp vụ điều khiển từ xa theo phạm vi được phê duyệt.
+Theo bộ tài liệu dự án, phần mềm tập trung vào ba nhóm nghiệp vụ chính: giám sát trạm biến áp phân phối; giám sát nhiệt độ tại trạm biến áp 110 kV; và giám sát hệ thống ắc quy tại trạm biến áp 110 kV. Với các nhóm nghiệp vụ này, hệ thống không chỉ hiển thị thông số và trạng thái vận hành mà còn hỗ trợ theo dõi diễn biến dữ liệu, phát hiện trường hợp vượt ngưỡng cấu hình, gửi cảnh báo và lưu lại thông tin phục vụ tra cứu, quản lý.
 
-Bộ tài liệu thể hiện quy mô đáng kể, với 265 Use Case, 54 màn hình Web, 10 màn hình Mobile, 26 API và 35 quy tắc cảnh báo. Các yêu cầu phi chức năng tập trung vào năng lực tiếp nhận dữ liệu lớn, độ trễ xử lý, tính sẵn sàng, khả năng phục hồi và mở rộng hệ thống.
+Để đáp ứng các nhu cầu trên, phần mềm cần kết nối với thiết bị và các nguồn dữ liệu liên quan, tổ chức tiếp nhận, chuẩn hóa, lưu trữ và cung cấp dữ liệu trên nền tảng Web/Mobile. Một số nghiệp vụ điều khiển từ xa cũng được đề cập trong tài liệu; phạm vi thực hiện cụ thể cần tuân theo yêu cầu, điều kiện vận hành và cơ chế phân quyền được phê duyệt.
 
-Báo cáo này hệ thống hóa thông tin ở mức tổng quan, đưa ra sơ đồ khái quát phục vụ trao đổi và xác định các nhóm vấn đề cần tiếp tục phân tích. Các sơ đồ và cách phân nhóm chức năng trong báo cáo là góc nhìn phân tích, không thay thế thiết kế kiến trúc hoặc baseline nghiệp vụ chính thức.
+Bộ tài liệu hiện thể hiện quy mô gồm **265 Use Case, 54 màn hình Web, 10 màn hình Mobile, 26 API và 35 quy tắc cảnh báo**. Bên cạnh phạm vi chức năng, dự án cũng đặt ra các yêu cầu đáng chú ý về khả năng tiếp nhận dữ liệu lớn, tốc độ xử lý, tính sẵn sàng, phục hồi và mở rộng hệ thống.
+
+Báo cáo này tổng hợp những thông tin chính đã tìm hiểu từ hồ sơ dự án, qua đó phác họa bức tranh chung về mục tiêu, phạm vi nghiệp vụ, các nhóm chức năng và những vấn đề cần tiếp tục làm rõ. Các sơ đồ trong báo cáo được xây dựng nhằm hỗ trợ hình dung và trao đổi về hệ thống ở góc độ phân tích nghiệp vụ; không thay thế tài liệu thiết kế hoặc các nội dung đã được phê duyệt chính thức.
 
 ## 2. THÔNG TIN CHUNG VỀ DỰ ÁN
 
