@@ -102,125 +102,82 @@ Nghiệp vụ theo dõi tình trạng hệ thống ắc quy thông qua các thô
 
 ### 4.1. Sơ đồ luồng dữ liệu tổng quát
 
-```text
-                 NGUỒN DỮ LIỆU HIỆN TRƯỜNG
-       +----------------+----------------+----------------+
-       |                |                |                |
-   TBA phân phối   TBA 110 kV       Hệ thống ắc quy
-                   - Nhiệt độ
-       |                |                |
-       +----------------+----------------+
-                        |
-                        v
-                THU THẬP DỮ LIỆU
-           Gateway / Kết nối / Giao thức
-                        |
-                        v
-               NỀN TẢNG PHẦN MỀM
-          +-------------+--------------+
-          |             |              |
-     Tiếp nhận      Kiểm tra,       Lưu trữ
-      dữ liệu       chuẩn hóa       dữ liệu
-          |             |              |
-          +-------------+--------------+
-                        |
-             +----------+----------+
-             |                     |
-             v                     v
-       GIÁM SÁT TRỰC QUAN       QUẢN LÝ CẢNH BÁO
-       - Dashboard              - Kiểm tra ngưỡng
-       - Thông số               - Phát sinh cảnh báo
-       - Trạng thái             - Ghi nhận, theo dõi
-       - Dữ liệu lịch sử        - Tra cứu lịch sử
-             |                     |
-             +----------+----------+
-                        |
-                        v
-                 NGƯỜI SỬ DỤNG
-          - Theo dõi tình trạng vận hành
-          - Tra cứu dữ liệu
-          - Tiếp nhận, xử lý cảnh báo
-          - Lập và khai thác báo cáo
-          - Thực hiện điều khiển theo quyền
+```mermaid
+flowchart TB
+    subgraph FIELD["Nguồn dữ liệu hiện trường"]
+        D1["TBA phân phối"]
+        D2["TBA 110 kV - Giám sát nhiệt độ"]
+        D3["Hệ thống ắc quy"]
+    end
+    D1 --> G["Thu thập dữ liệu<br/>Gateway / Kết nối / Giao thức"]
+    D2 --> G
+    D3 --> G
+    G --> P["Nền tảng phần mềm"]
+    P --> I["Tiếp nhận dữ liệu"]
+    P --> V["Kiểm tra và chuẩn hóa"]
+    P --> S["Lưu trữ dữ liệu"]
+    I --> M["Giám sát trực quan<br/>Dashboard / Thông số / Trạng thái / Lịch sử"]
+    V --> M
+    S --> M
+    I --> A["Quản lý cảnh báo<br/>Kiểm tra ngưỡng / Phát sinh / Theo dõi / Tra cứu"]
+    V --> A
+    S --> A
+    M --> U["Người sử dụng"]
+    A --> U
+    U --> U1["Theo dõi tình trạng vận hành"]
+    U --> U2["Tra cứu dữ liệu"]
+    U --> U3["Tiếp nhận và xử lý cảnh báo"]
+    U --> U4["Lập và khai thác báo cáo"]
+    U --> U5["Điều khiển theo quyền"]
 ```
 
 *Sơ đồ thể hiện góc nhìn luồng nghiệp vụ và dữ liệu ở mức khái quát; không phải sơ đồ kiến trúc kỹ thuật chính thức.*
 
 ### 4.2. Sơ đồ phân rã nhóm chức năng
 
-```text
-PHẦN MỀM THU THẬP, GIÁM SÁT TÌNH TRẠNG VẬN HÀNH LƯỚI ĐIỆN
-|
-+-- 1. Quản trị hệ thống
-|   +-- Quản lý người dùng
-|   +-- Quản lý vai trò và phân quyền
-|   +-- Quản lý cấu hình
-|
-+-- 2. Quản lý dữ liệu thiết bị
-|   +-- Danh mục đơn vị/trạm
-|   +-- Danh mục thiết bị
-|   +-- Danh mục thông số, điểm đo
-|   +-- Cấu hình thu thập dữ liệu
-|
-+-- 3. Giám sát trạm biến áp phân phối
-|
-+-- 4. Giám sát nhiệt độ trạm biến áp 110 kV
-|
-+-- 5. Giám sát hệ thống ắc quy trạm biến áp 110 kV
-|
-+-- 6. Quản lý cảnh báo
-|   +-- Cấu hình ngưỡng
-|   +-- Phát sinh cảnh báo
-|   +-- Theo dõi và tra cứu cảnh báo
-|
-+-- 7. Báo cáo và thống kê
-|
-+-- 8. Điều khiển từ xa
-|   +-- Gửi lệnh điều khiển
-|   +-- Theo dõi phản hồi và kết quả
-|
-+-- 9. Tích hợp hệ thống
-|
-+-- 10. Ứng dụng Web/Mobile
+```mermaid
+flowchart TB
+    SYS["Phần mềm thu thập, giám sát tình trạng vận hành lưới điện"]
+    SYS --> F1["1. Quản trị hệ thống"]
+    F1 --> F11["Quản lý người dùng"]
+    F1 --> F12["Quản lý vai trò và phân quyền"]
+    F1 --> F13["Quản lý cấu hình"]
+    SYS --> F2["2. Quản lý dữ liệu thiết bị"]
+    F2 --> F21["Danh mục đơn vị/trạm"]
+    F2 --> F22["Danh mục thiết bị"]
+    F2 --> F23["Danh mục thông số, điểm đo"]
+    F2 --> F24["Cấu hình thu thập dữ liệu"]
+    SYS --> F3["3. Giám sát TBA phân phối"]
+    SYS --> F4["4. Giám sát nhiệt độ TBA 110 kV"]
+    SYS --> F5["5. Giám sát hệ thống ắc quy TBA 110 kV"]
+    SYS --> F6["6. Quản lý cảnh báo"]
+    F6 --> F61["Cấu hình ngưỡng"]
+    F6 --> F62["Phát sinh cảnh báo"]
+    F6 --> F63["Theo dõi và tra cứu cảnh báo"]
+    SYS --> F7["7. Báo cáo và thống kê"]
+    SYS --> F8["8. Điều khiển từ xa"]
+    F8 --> F81["Gửi lệnh điều khiển"]
+    F8 --> F82["Theo dõi phản hồi và kết quả"]
+    SYS --> F9["9. Tích hợp hệ thống"]
+    SYS --> F10["10. Ứng dụng Web/Mobile"]
 ```
 
 *Đây là cách phân nhóm chức năng phục vụ phân tích tổng quan. Cần đối chiếu với danh mục chức năng và Use Case chính thức trước khi sử dụng làm baseline.*
 
 ### 4.3. Luồng nghiệp vụ cảnh báo khái quát
 
-```text
-Dữ liệu từ thiết bị
-        |
-        v
-Tiếp nhận dữ liệu
-        |
-        v
-Kiểm tra và xử lý dữ liệu
-        |
-        v
-Đối chiếu ngưỡng cấu hình
-        |
-        +---- Không vượt ngưỡng
-        |          |
-        |          v
-        |    Tiếp tục giám sát
-        |
-        +---- Vượt ngưỡng
-                   |
-                   v
-             Phát sinh cảnh báo
-                   |
-                   v
-             Hiển thị/thông báo
-                   |
-                   v
-             Người dùng tiếp nhận
-                   |
-                   v
-             Theo dõi, xử lý
-                   |
-                   v
-             Lưu lịch sử cảnh báo
+```mermaid
+flowchart TD
+    D["Dữ liệu từ thiết bị"] --> R["Tiếp nhận dữ liệu"]
+    R --> C["Kiểm tra và xử lý dữ liệu"]
+    C --> T{"Đối chiếu ngưỡng cấu hình"}
+    T -->|"Không vượt ngưỡng"| M["Tiếp tục giám sát"]
+    M --> R
+    T -->|"Vượt ngưỡng"| A["Phát sinh cảnh báo"]
+    A --> N["Hiển thị / Thông báo"]
+    N --> U["Người dùng tiếp nhận"]
+    U --> H["Theo dõi, xử lý"]
+    H --> L["Lưu lịch sử cảnh báo"]
 ```
 
 Luồng trên mô tả chuỗi xử lý tổng quát. Các trạng thái cảnh báo, quy tắc chuyển trạng thái, cơ chế xác nhận và trách nhiệm xử lý cần được làm rõ theo đặc tả nghiệp vụ chi tiết.
