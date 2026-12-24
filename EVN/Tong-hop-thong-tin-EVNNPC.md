@@ -1,4 +1,4 @@
-# Tổng hợp thông tin dự án EVNNPC – Góc độ Business Analyst
+| 2.1 | Chỉnh lại mục 3 theo đúng mục V.3 của Thuyết minh BCKTKT: 3 phân hệ chức năng WEB, 1 nhóm chức năng APP; tách riêng nhóm quản trị hệ thống dùng chung trên WEB; làm rõ phạm vi cảnh báo/thông báo APP và giới hạn điều khiển TBA phân phối. |\n# Tổng hợp thông tin dự án EVNNPC – Góc độ Business Analyst
 
 > **Tên dự án:** Xây dựng phần mềm thu thập, giám sát tình trạng vận hành lưới điện của EVNNPC  
 > **Nguồn tham chiếu chính:** Thuyết minh Báo cáo kinh tế - kỹ thuật (BCKTKT) trong bộ hồ sơ dự án được cung cấp.  
@@ -53,65 +53,96 @@ Luồng giá trị tổng quát:
 
 **Phạm vi cần lưu ý:** Không mặc định AI/dự báo sự cố là chức năng thuộc phạm vi đầu tư hiện tại nếu hồ sơ được duyệt không quy định.
 
-## 3. Phạm vi nghiệp vụ
+## 3. Phạm vi nghiệp vụ theo nhiệm vụ, kết quả đầu ra trong thuyết minh
 
-Có thể chia phạm vi nghiệp vụ thành ba nhóm chính và các chức năng dùng chung.
+Theo mục **V.3 – Nhiệm vụ, kết quả đầu ra** của Thuyết minh BCKTKT, phạm vi chức năng được tổ chức thành **3 phân hệ chức năng trên WEB và 1 nhóm chức năng trên ứng dụng di động APP**. Không tách các nội dung con thành các phân hệ độc lập nếu thuyết minh không xác định như vậy.
 
-### 3.1. Giám sát TBA phân phối
+### 3.1. WEB – Phân hệ giám sát nhiệt độ TBA 110 kV
 
-Các nội dung nghiệp vụ cần phân tích:
+Các chức năng được nêu trong thuyết minh:
 
-- Giám sát nhiệt độ MBA và các điểm đo liên quan.
-- Giám sát thông số điện: điện áp, dòng điện, công suất, hệ số công suất, góc lệch pha.
-- Giám sát trạng thái thiết bị và tín hiệu liên quan.
-- Giám sát mức dầu, rơle Gas và các tín hiệu khác nếu thuộc danh mục được duyệt.
-- Giám sát sự cố/trạng thái RMU, Recloser, LBS theo phạm vi tích hợp.
-- Cảnh báo quá tải, lệch pha, quá nhiệt và các bất thường được cấu hình.
-- Tra cứu dữ liệu lịch sử và báo cáo.
-- Một số chức năng điều khiển từ xa có kiểm soát theo phạm vi được phê duyệt.
+- Thiết lập, quản lý giám sát nhiệt độ TBA 110 kV.
+- Đồng bộ dữ liệu nhiệt độ tại TBA 110 kV.
+- Hiển thị kết quả thu thập dữ liệu nhiệt và lịch sử đồng bộ dữ liệu.
+- Kiểm tra tín hiệu đo nhiệt độ, thời gian khi thực hiện giám sát (Test end-to-end).
+- Cảnh báo, thông báo giám sát nhiệt độ; xem lịch sử cảnh báo, thông báo.
+- Báo cáo, thống kê giám sát nhiệt độ TBA 110 kV.
+- Giám sát tình trạng phát nhiệt tại TBA 110 kV thông qua sơ đồ một sợi.
+- Giám sát trạng thái thiết bị đo nhiệt độ thông qua sơ đồ bố trí có kèm thiết bị đo nhiệt trên bản đồ layout.
 
-### 3.2. Giám sát nhiệt độ TBA 110 kV
+### 3.2. WEB – Phân hệ giám sát trạng thái ắc quy tại TBA 110 kV
 
-- Quản lý TBA, thiết bị đo, camera nhiệt/cảm biến và điểm đo.
-- Tiếp nhận dữ liệu nhiệt độ và trạng thái kết nối.
-- Hiển thị nhiệt độ theo thiết bị/điểm đo.
-- Hiển thị sơ đồ một sợi (Single Line Diagram) và bố trí thiết bị (Layout) nếu được quy định.
-- Theo dõi xu hướng, lịch sử nhiệt độ.
-- Đánh giá ngưỡng và phát cảnh báo quá nhiệt/mất kết nối.
-- Tra cứu và lập báo cáo.
+Các chức năng được nêu trong thuyết minh:
 
-### 3.3. Giám sát ắc quy TBA 110 kV
+- Thiết lập, quản lý giám sát trạng thái ắc quy tại TBA 110 kV.
+- Thu thập dữ liệu trạng thái ắc quy tại TBA 110 kV.
+- Hiển thị kết quả giám sát ắc quy.
+- Kiểm tra tín hiệu đo ắc quy, thời gian khi thực hiện giám sát (Test end-to-end).
+- Cảnh báo thông số ắc quy bất thường.
+- Xem lịch sử cảnh báo thông số ắc quy bất thường.
+- Báo cáo, thống kê trạng thái ắc quy.
 
-Nhóm thông số được đề cập trong phân tích gồm:
+### 3.3. WEB – Phân hệ giám sát TBA phân phối
 
-- Điện áp từng pin và điện áp chuỗi.
-- Dòng điện.
-- Nội trở pin.
-- Điện trở kết nối.
-- Nhiệt độ pin và nhiệt độ môi trường.
-- Trạng thái thiết bị/chuỗi và chất lượng dữ liệu.
+Các chức năng được nêu trong thuyết minh:
 
-Nghiệp vụ tổng quát: thu thập → kiểm tra dữ liệu → hiển thị → so sánh ngưỡng → cảnh báo → lưu lịch sử → báo cáo.
+- Thiết lập, quản lý giám sát TBA phân phối.
+- Thu thập dữ liệu giám sát TBA phân phối.
+- Hiển thị kết quả giám sát TBA phân phối.
+- Kiểm tra tín hiệu đo thông số, thời gian khi thực hiện giám sát (Test end-to-end).
+- Cảnh báo thông số TBA phân phối bất thường.
+- Xem lịch sử cảnh báo thông số TBA phân phối bất thường.
+- Báo cáo, thống kê giám sát TBA phân phối.
+- Tích hợp, chia sẻ với các hệ thống phần mềm dùng chung.
+- Phân hệ điều khiển thiết bị tại TBA phân phối, gồm:
+  - Quản lý danh mục điểm điều khiển và kiểm định.
+  - Ủy quyền thực hiện, phê duyệt lệnh điều khiển.
+  - Thiết lập quy tắc liên động, cờ “Đang công tác”.
+  - Điều khiển đèn chiếu sáng, quạt làm mát MBA.
+  - Điều khiển đóng/cắt ATM tổng, dàn tụ bù.
+  - Theo dõi nhật ký, báo cáo lệnh điều khiển.
 
-### 3.4. Chức năng dùng chung
+Thuyết minh nêu rõ điều khiển xa có kiểm soát áp dụng tại TBA phân phối có thiết bị nhận lệnh đã được kiểm định; không áp dụng điều khiển đối với TBA 110 kV và LBS/Recloser. Với ATM tổng, có yêu cầu phê duyệt hai người; cơ chế điều khiển được mô tả gồm Chọn – Thực hiện, ủy quyền, kiểm tra liên động, cờ “Đang công tác” và nhật ký bất biến.
 
-- Quản trị người dùng, vai trò và phân quyền.
-- Quản lý danh mục tổ chức, TBA, thiết bị và điểm đo.
-- Tiếp nhận, chuẩn hóa và lưu trữ dữ liệu.
-- Quản lý cảnh báo.
-- Báo cáo, thống kê và tra cứu lịch sử.
-- Tích hợp và chia sẻ dữ liệu.
-- Web và Mobile App theo phạm vi được duyệt.
-- Nhật ký hệ thống và nhật ký nghiệp vụ.
+### 3.4. Ứng dụng di động APP mobile – Cảnh báo, thông báo giám sát
 
-### 3.5. Phân biệt các nhóm giám sát
+Đây là **một nhóm chức năng APP**, không phải một phân hệ giám sát độc lập tương đương ba phân hệ WEB. Theo thuyết minh, APP được tích hợp vào ứng dụng hiện trường dùng chung của EVNNPC và tập trung vào cảnh báo/thông báo, lịch sử cảnh báo:
 
-| Tiêu chí | TBA phân phối | TBA 110 kV – nhiệt độ | TBA 110 kV – ắc quy |
-|---|---|---|---|
-| Trọng tâm | Thông số điện, nhiệt độ, trạng thái thiết bị | Nhiệt độ thiết bị/điểm đo | Tình trạng pin và chuỗi ắc quy |
-| Nguồn dữ liệu | Cảm biến, bộ thu phát, OCC/SCADA và nguồn liên quan | Camera nhiệt/cảm biến nhiệt | Bộ giám sát ắc quy/module đo |
-| Đầu ra | Màn hình giám sát, cảnh báo, báo cáo | Nhiệt độ, biểu đồ, sơ đồ/layout, cảnh báo | Thông số pin, xu hướng, cảnh báo |
-| Điều khiển | Có một số điểm điều khiển từ xa theo phạm vi | Không mặc định có điều khiển | Không mặc định có điều khiển |
+- Cảnh báo, thông báo giám sát TBA 110 kV:
+  - Cảnh báo, thông báo giám sát nhiệt độ TBA 110 kV.
+  - Cảnh báo, thông báo tình trạng kết nối đến TBA 110 kV.
+  - Cảnh báo, thông báo tình trạng kết nối đến thiết bị thu thập dữ liệu tại TBA 110 kV.
+  - Cảnh báo, thông báo trạng thái ắc quy.
+- Cảnh báo, thông báo giám sát TBA phân phối:
+  - Cảnh báo, thông báo tình trạng kết nối đến TBA phân phối.
+  - Cảnh báo, thông báo tình trạng kết nối đến thiết bị thu thập dữ liệu tại TBA phân phối.
+- Lịch sử cảnh báo, thông báo.
+
+Phần nội dung đầu tư mô tả cụ thể thêm các thông báo đẩy trên APP, gồm: cảnh báo nhiệt độ TBA 110 kV; cảnh báo giám sát nhiệt độ TBA phân phối; mất kết nối của thiết bị thu thập tại TBA 110 kV/TBA phân phối; mất kết nối của TBA 110 kV/TBA phân phối tới phần mềm trung tâm; và cảnh báo quá ngưỡng đối với điện áp pin, nội trở trong của pin, nhiệt độ pin, dòng của một chuỗi pin, nhiệt độ môi trường.
+
+### 3.5. Chức năng quản trị hệ thống dùng chung trên WEB
+
+Trong mục WEB, thuyết minh liệt kê nhóm **Quản trị hệ thống** gồm:
+
+- Quản lý truy cập hệ thống.
+- Quản trị phân quyền, người dùng.
+- Quản lý danh mục dùng chung.
+- Quản lý các thiết bị tại TBA 110 kV.
+- Quản lý các thiết bị tại TBA phân phối.
+
+Nhóm này là chức năng quản trị/hỗ trợ dùng chung, được trình bày riêng trong danh sách WEB; không làm thay đổi cách xác định ba phân hệ chức năng WEB nêu tại mục 3.1–3.3.
+
+### 3.6. Phân biệt phạm vi WEB và APP
+
+| Nền tảng | Nhóm chức năng theo thuyết minh | Nội dung trọng tâm |
+|---|---|---|
+| WEB | Phân hệ giám sát nhiệt độ TBA 110 kV | Thiết lập, đồng bộ, hiển thị, Test end-to-end, cảnh báo, lịch sử, báo cáo, sơ đồ một sợi và layout |
+| WEB | Phân hệ giám sát trạng thái ắc quy TBA 110 kV | Thiết lập, thu thập, hiển thị, Test end-to-end, cảnh báo, lịch sử, báo cáo |
+| WEB | Phân hệ giám sát TBA phân phối | Thiết lập, thu thập, hiển thị, Test end-to-end, cảnh báo, lịch sử, báo cáo, tích hợp/chia sẻ và điều khiển thiết bị tại TBA phân phối |
+| WEB | Quản trị hệ thống | Truy cập, người dùng/phân quyền, danh mục dùng chung, thiết bị tại TBA 110 kV và TBA phân phối |
+| APP | Cảnh báo, thông báo giám sát | Cảnh báo nhiệt độ, trạng thái ắc quy, mất kết nối TBA/thiết bị thu thập và lịch sử cảnh báo/thông báo |
+
+**Lưu ý về phạm vi:** Thuyết minh có mô tả các thông số và nghiệp vụ chi tiết hơn tại mục V.2 – Nội dung đầu tư; phần này cần được dùng để làm rõ nội dung bên trong từng phân hệ, không tự ý biến từng loại tín hiệu, cảnh báo, báo cáo hoặc thao tác thành một phân hệ độc lập. Chi tiết yêu cầu người sử dụng thuộc Phụ lục II; danh mục yêu cầu chức năng và mức ưu tiên thuộc Phụ lục III; 265 Use Case thuộc Phụ lục IV; màn hình WEB/APP lần lượt được mô tả tại Phụ lục IX/VIII; ma trận truy vết và tiêu chí nghiệm thu thuộc Phụ lục X.
 
 ## 4. Stakeholder và người dùng
 
