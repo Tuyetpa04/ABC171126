@@ -268,7 +268,7 @@
   8. Khi người dùng bỏ chọn “Tự động thêm ngày kê khai”, vẫn lưu cấu hình; các hóa đơn đồng bộ về sau không được tự động gán ngày kê khai.
 
   - **Ràng buộc:**
-    - Tên cấu hình bắt buộc và không được trùng.
+    - Tên cấu hình là bắt buộc và không được trùng trong phạm vi cùng một đơn vị; các đơn vị khác nhau được phép sử dụng cùng tên cấu hình.
     - Giá trị mặc định theo tổ hợp:
   
     | Có mã | Chiều | Ngày kê khai theo mặc định |
