@@ -6,7 +6,7 @@
 | # | Gap (tóm tắt) | Quyết định BA |
 |---|----------------|---------------|
 | 1 | **SYNC FR:** DOC-06 có **10** FR; FS / DOC-05·07 còn **9** FR (gộp danh sách+chi tiết ở FR-003…). BE đang theo DOC-06. | |
-| 2 | **SYNC BR:** DOC-04 có BR-001–006, BR-008–017; **không BR-007**. DOC-05·06·07 vẫn cite BR-018–026 (BRD cũ). BR-021→BR-001/015; BR-025/026→BR-003 (+ TAXACC-BR-011); BR-018→BR-013; BR-023→DOC-06 §3.2.3. | |
+| 2 | **SYNC BR:** DOC-04 có BR-001–006, BR-008–017; **không BR-007**. DOC-05·06·07/FS/BRD còn tham chiếu bộ BR cũ. | Đã đồng bộ trace DOC-05 và danh mục BRD theo DOC-04; sửa trace FR trong DOC-04; chuyển tham chiếu BR-025/026 về BR-003; loại BR-023 khỏi danh mục vì đây là yêu cầu cung cấp dữ liệu/API, không phải BR độc lập. BR-007 cũ đã nằm trong BR-004; BR-018–022/024 được thay thế hoặc phân rã vào các BR hiện hành. |
 | 3 | **RISK:** DOC-06 đổi nghĩa FR-001–009 so với FS (vd. FR-001=sự kiện, FR-002=MST). Hủy: DOC-04/06 `tthai=6` vs DOC-07 `tthai=4`. DOC-07 map AC↔FR lệch. AC-001 “chặn kê khai” vs BR-002. BR-009 **6** nhóm vs FR-008 **5** nhóm. | |
 | 4 | **TAXACC đăng nhập tự động:** BR-007 / FS FR-007 **toàn hệ** vs DOC-06 FR-007 / AC-008 **theo tài khoản**. | |
 | 5 | **TAXACC phiên:** FS gộp FR-010; DOC-06 tách FR-010 (phiên cho SYNC) và FR-011 (báo đổi luồng). | |
