@@ -6,7 +6,7 @@
 
 > **Phân hệ:** `TAXACC` — Kết nối Cơ quan Thuế & Đồng bộ HĐĐT  
 > **Căn cứ tài liệu:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.  
-> **Căn cứ pháp lý:** Luật Quản lý thuế số 108/2025/QH15; Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
+> **Căn cứ pháp lý:** Luật Quản lý thuế số 108/2025/QH15; Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15; Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
 
 ---
 
@@ -178,7 +178,7 @@ Quá trình xác thực thông tin tài khoản thuế trên Cổng Dịch vụ 
 * **Exception:** - Không thể mã hóa hoặc lưu thông tin xác thực: từ chối hoàn tất thao tác lưu và thông báo lỗi.
   - Yêu cầu API đòi hỏi trả mật khẩu/thông tin xác thực thô: từ chối cung cấp dữ liệu đó.
 
-* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.
+* **Source:** Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15 (khoản 4 Điều 3; khoản 1 và khoản 2 Điều 18; áp dụng trong phạm vi có xử lý dữ liệu cá nhân).
 
 ### 2.9. TAXACC-BR-009: Điều kiện thông báo thay đổi cấu hình luồng cho SYNC
 
