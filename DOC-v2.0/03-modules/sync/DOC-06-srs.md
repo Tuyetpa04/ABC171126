@@ -116,7 +116,7 @@
   - Trạng thái xử lý độc lập theo từng hóa đơn và từng loại tài nguyên: thành công, thất bại kèm nguyên nhân hoặc không có tài nguyên.
   - Kết quả xử lý theo chunk/pha, gồm số hóa đơn nhận được, tạo mới, cập nhật, bị từ chối, lỗi, thiếu chi tiết, thiếu XML hoặc không tải được.
   - Giá trị checkpoint mới (nếu đủ điều kiện cập nhật) và event tích hợp sau commit thành công.
-### 2.5. SYNC-FR-004: Đồng bộ bổ sung dữ liệu hóa đơn
+### 2.4. SYNC-FR-004: Đồng bộ bổ sung dữ liệu hóa đơn
 
 * **Mục tiêu:** Tải bổ sung một loại tài nguyên còn thiếu (chi tiết hoặc XML) cho tập hóa đơn được module nghiệp vụ chỉ định, không chạy lại toàn bộ pipeline lấy danh sách/tiêu đề.
 
@@ -143,7 +143,7 @@
   - Kết quả theo từng hóa đơn và loại tài nguyên: thành công, thất bại kèm nguyên nhân hoặc không có tài nguyên.
   - Kết quả tổng hợp job bổ sung và bản ghi lịch sử xử lý.
   - Event tích hợp được phát sau commit đối với dữ liệu lưu thành công.
-### 2.6. SYNC-FR-005: Đồng bộ dữ liệu thông báo 04/SS
+### 2.5. SYNC-FR-005: Đồng bộ dữ liệu thông báo 04/SS
 
 * **Mục tiêu:** Lấy và lưu dữ liệu thông báo 04/SS từ CQT vào vùng dữ liệu nguồn phục vụ phân hệ TBSS, bảo đảm chống trùng và giữ được XML gốc.
 
@@ -168,7 +168,7 @@
   - Trạng thái CQT của thông báo hiện có được cập nhật khi dữ liệu nguồn thay đổi; không tạo bản ghi trùng.
   - Kết quả xử lý gồm số thông báo nhận được, số thông báo tạo mới/cập nhật và số lỗi.
   - Event thông báo dữ liệu mới/cập nhật được phát cho TBSS sau commit thành công.
-### 2.7. SYNC-FR-006: Quản lý cấu hình đồng bộ theo đối tượng
+### 2.6. SYNC-FR-006: Quản lý cấu hình đồng bộ theo đối tượng
 
 * **Mục tiêu:** Cho phép Admin SYNC quản lý cấu hình lịch đồng bộ tự động độc lập theo từng đối tượng dữ liệu; tách biệt cấu hình lịch của SYNC với cấu hình tài khoản/luồng thuộc TAXACC.
 
@@ -194,7 +194,7 @@
   - Bản ghi cấu hình mới hoặc cấu hình đã cập nhật được lưu thành công.
   - Kết quả thao tác lưu: xác nhận thành công hoặc thông báo lỗi/giá trị không hợp lệ.
   - Cấu hình tài khoản CQT và flow do TAXACC quản lý không bị thay đổi.
-### 2.8. SYNC-FR-007: Lập lịch và khởi tạo yêu cầu đồng bộ tự động
+### 2.7. SYNC-FR-007: Lập lịch và khởi tạo yêu cầu đồng bộ tự động
 
 * **Mục tiêu:** Tự động xác định thời điểm, tài khoản/luồng và khoảng dữ liệu cần đồng bộ theo cấu hình lịch của đối tượng, sau đó gửi yêu cầu qua cơ chế tiếp nhận job tự động.
 
@@ -220,7 +220,7 @@
   - Danh sách yêu cầu đồng bộ tự động được tạo và gửi tiếp nhận theo từng tài khoản/flow đủ điều kiện, kèm khoảng ngày tương ứng.
   - Kết quả xử lý từng lượt lập lịch: tạo yêu cầu, bỏ lượt hoặc lỗi kèm nguyên nhân.
   - Yêu cầu đồng bộ 04/SS được phát sinh sau job hóa đơn khi đáp ứng điều kiện.
-### 2.9. SYNC-FR-008: Bù đồng bộ khi thay đổi cấu hình luồng
+### 2.8. SYNC-FR-008: Bù đồng bộ khi thay đổi cấu hình luồng
 
 * **Mục tiêu:** Xác định và tạo yêu cầu đồng bộ bù khi thay đổi cấu hình luồng do TAXACC quản lý làm phát sinh khoảng dữ liệu cần đồng bộ bổ sung.
 
@@ -244,7 +244,7 @@
   - Trạng thái tiếp nhận và thông tin hàng đợi của job bù; job được phân loại là yêu cầu thủ công.
   - Kết quả không tạo job khi thay đổi không làm phát sinh khoảng dữ liệu cần bù.
   - Không có thay đổi đối với cấu hình thuộc quyền quản lý của TAXACC.
-### 2.10. SYNC-FR-009: Tra cứu lịch sử và nhật ký đồng bộ
+### 2.9. SYNC-FR-009: Tra cứu lịch sử và nhật ký đồng bộ
 
 * **Mục tiêu:** Cung cấp khả năng tra cứu lịch sử đồng bộ và xem chi tiết kết quả xử lý theo phạm vi phân quyền, phục vụ theo dõi tiến độ và xác định nguyên nhân lỗi.
 
