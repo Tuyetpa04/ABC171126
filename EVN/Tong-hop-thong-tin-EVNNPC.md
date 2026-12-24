@@ -297,8 +297,7 @@ Danh sách trên chỉ là mẫu khởi đầu. Thuyết minh/danh mục phụ l
 | OMS | Thông tin lưới điện, TBA và nghiệp vụ liên quan |
 | QLMBA | Dữ liệu liên quan máy biến áp |
 | OCC/SCADA | Tín hiệu thiết bị như Recloser, LBS theo phạm vi |
-| Kho dữ liệu | Chia sẻ/khai thác dữ liệu |
-| ECP | Trao đổi dữ liệu qua API |
+| Kho dữ liệu | Chia sẻ/khai thác dữ liệu || ECP | Trao đổi dữ liệu qua API |
 
 Danh sách và chiều trao đổi phải xác nhận theo Phụ lục VII, không mặc định tất cả hệ thống đều tích hợp hai chiều.
 
@@ -598,7 +597,6 @@ Không nên gộp “cảnh báo” và “thông báo” thành một khái ni�
 Phụ lục I có đề cập quy trình điều khiển thiết bị TBA phân phối. Ở góc độ BA, cần làm rõ yêu cầu hệ thống và trách nhiệm nghiệp vụ, không tự suy diễn logic thao tác thiết bị.
 
 Cần xác nhận với đơn vị vận hành và hồ sơ thiết kế được duyệt:
-
 - Danh mục thiết bị/điểm điều khiển thuộc phạm vi dự án.
 - Vai trò được phép khởi tạo, phê duyệt và theo dõi yêu cầu.
 - Điều kiện cho phép/từ chối theo quy trình vận hành đã ban hành.
@@ -897,7 +895,6 @@ Phụ lục này liệt kê **265 yêu cầu chức năng**, mã yêu cầu đư
 | Phân loại Output | 138 |
 
 Theo cách thể hiện trong Phụ lục IV, cả 265 yêu cầu đều được đánh dấu là yêu cầu thuộc phạm vi bắt buộc (BMT = B). Vì vậy, cần phân biệt rõ **phạm vi yêu cầu** với **thứ tự ưu tiên**: M1/M2/M3 là thứ tự triển khai, kiểm thử và nghiệm thu, không tự động có nghĩa là loại bỏ yêu cầu khỏi phạm vi.
-
 ### 20.3. Ý nghĩa các mức ưu tiên
 
 - **M1:** nhóm cần được triển khai trước khi chạy thí điểm. Bao gồm các năng lực nền tảng và vận hành cốt lõi như truy cập, phân quyền, danh mục, thu thập dữ liệu, giám sát, cảnh báo và kiểm thử xuyên suốt.
@@ -1197,8 +1194,7 @@ Với dữ liệu tệp, cần phân biệt nội dung tệp với metadata tham
 | Điểm đo | MD_MEASURE_POINT | Định nghĩa tín hiệu/điểm đo |
 | Cấu hình | CFG_THRESHOLD, CFG_ALERT_RULE | Ngưỡng và quy tắc cảnh báo |
 | Thu thập và dữ liệu đo | RAW_MESSAGE, TS_MEASUREMENT | Bản tin nguồn và giá trị đo đã xử lý |
-| Cảnh báo/sự cố | ALM_ALERT, ALM_ALERT_HISTORY, ALM_INCIDENT | Cảnh báo, lịch sử trạng thái và quá trình xử lý |
-| Thông báo | ALM_NOTIFICATION, DEV_PUSH_TOKEN | Thông báo và thông tin phục vụ push |
+| Cảnh báo/sự cố | ALM_ALERT, ALM_ALERT_HISTORY, ALM_INCIDENT | Cảnh báo, lịch sử trạng thái và quá trình xử lý || Thông báo | ALM_NOTIFICATION, DEV_PUSH_TOKEN | Thông báo và thông tin phục vụ push |
 | Tích hợp | CFG_INTEGRATION, CFG_SYNC_JOB, API_LOG | Cấu hình kết nối, tác vụ đồng bộ và nhật ký API |
 | Sự kiện SCADA | SCADA_EVENT | Sự kiện nhận từ nguồn SCADA theo phạm vi |
 | Kiểm thử E2E | E2E_TEST_SESSION, E2E_TEST_RESULT | Phiên kiểm thử và kết quả đối soát |
@@ -1498,7 +1494,6 @@ Các nhóm tiêu chí được nêu gồm:
 7. **Truy vết:** có liên kết mã màn hình, Use Case, API và đối tượng dữ liệu.
 
 Tài liệu cũng yêu cầu không gom/tách màn hình làm giảm phạm vi nghiệp vụ; thao tác cập nhật phải kiểm tra quyền tại máy chủ, xác nhận khi cần và ghi nhật ký. Việc tinh chỉnh thẩm mỹ không được làm phát sinh khối lượng/chi phí ngoài phạm vi được duyệt.
-
 ### 24.11. Nhận xét BA và các điểm cần xác nhận
 
 1. **Ranh giới Web/Mobile:** xác nhận rõ chức năng nào chỉ có trên Web, chức năng nào có trên Mobile; không suy diễn quyền điều khiển trên Mobile.
@@ -1799,7 +1794,241 @@ Các điểm cần ưu tiên làm rõ là vòng đời cảnh báo và ACK, quy 
 
 ### 27.9. Ghi chú về mức độ xác nhận
 
-Nội dung mục này là bản tổng hợp phân tích từ Phụ lục VIII và phần đọc tài liệu trong cuộc trao đổi. Danh mục màn hình/UC và các nguyên tắc được ghi nhận cần được rà soát lại trên bản PDF gốc, đặc biệt tại các bảng đặc tả chi tiết từng màn hình. Những câu hỏi, quy tắc ngoại tuyến, Push và đồng bộ được nêu ở trên là các điểm BA cần xác nhận, không mặc nhiên là chức năng đã được phê duyệt.
+## 28. Phân tích Phụ lục IX – Đặc tả chức năng phần mềm Web
 
+### 28.1. Vai trò và phạm vi tài liệu
 
-| 1.8 | Bổ sung phân tích Phụ lục VIII: phạm vi Mobile App, danh mục 10 màn hình, nguyên tắc giao diện, luồng cảnh báo/ACK, liên hệ API và dữ liệu, điểm cần xác nhận và sản phẩm BA |
+Phụ lục IX là tài liệu đặc tả chức năng phần mềm Web của dự án “Xây dựng phần mềm thu thập, giám sát tình trạng vận hành lưới điện của EVNNPC”, phiên bản 2.0, hiệu chỉnh ngày 16/10/2026 theo nội dung tài liệu được cung cấp.
+
+Tài liệu mô tả các màn hình, trường dữ liệu, bộ lọc, thao tác, trạng thái và phản hồi hệ thống. Đây là căn cứ để BA làm rõ yêu cầu, đội phát triển thiết kế/hiện thực chức năng, QA xây dựng kiểm thử và các bên nghiệm thu. Phụ lục IX cần được đọc cùng Use Case, yêu cầu người dùng, mô hình dữ liệu, API và ma trận truy vết; không thay thế các tài liệu đó.
+
+### 28.2. Cấu trúc 14 nhóm chức năng
+
+| STT | Nhóm chức năng | Phạm vi nghiệp vụ chính |
+|---:|---|---|
+| 1 | Tiện ích và quy định chung | Quy tắc giao diện, tìm kiếm, lọc, sắp xếp, phân trang và trạng thái hiển thị |
+| 2 | Quản lý truy cập và Dashboard | Đăng nhập, dashboard tổng quan, danh sách/bản đồ/sơ đồ TBA |
+| 3 | Quản trị phân quyền, người dùng | Phân hệ, vai trò, quyền, đồng bộ nhân sự và nhật ký |
+| 4 | Quản lý danh mục dùng chung | Đồng bộ PMIS/OMS; danh mục đơn vị, TBA, MBA và thiết bị |
+| 5 | Quản lý thiết bị và kênh thu thập | Gateway, camera nhiệt, cảm biến, IED, thiết bị thu thập và kết nối |
+| 6 | Cấu hình giám sát, điểm đo và cảnh báo | Điểm đo, chu kỳ, ngưỡng, cấu hình cảnh báo và sơ đồ/eMap |
+| 7 | Thu thập dữ liệu và giám sát luồng thu thập | Theo dõi bản tin, luồng xử lý, SCADA/OCC và trạng thái dữ liệu |
+| 8 | Kiểm thử end-to-end | Đối soát giá trị đo và timestamp với dữ liệu tham chiếu hiện trường |
+| 9 | Giám sát vận hành | Giám sát nhiệt độ, TBA phân phối và ắc quy |
+| 10 | Lịch sử cảnh báo và sự cố | Tra cứu lịch sử cảnh báo, trạng thái và quá trình xử lý |
+| 11 | Báo cáo thống kê | Báo cáo nhiệt độ, ắc quy và TBA phân phối |
+| 12 | Trung tâm cảnh báo và thông báo Web | Tập trung cảnh báo, tiếp nhận, giao xử lý, cập nhật và đóng |
+| 13 | Cấu hình API và tích hợp | Quản lý kết nối, cấu hình tích hợp và nhật ký |
+| 14 | Điều khiển thiết bị tại TBA phân phối | Điểm điều khiển, ủy quyền, liên động, thực hiện lệnh và nhật ký |
+
+Có thể khái quát chuỗi nghiệp vụ thành: **quản lý danh mục/thiết bị → cấu hình giám sát → thu thập dữ liệu → giám sát và phát hiện bất thường → cảnh báo/xử lý → báo cáo và khai thác**. Đây là mô hình tổng hợp phục vụ BA, không phải trình tự kỹ thuật bắt buộc cho mọi chức năng.
+
+### 28.3. Phân tích các nhóm chức năng
+
+#### A. Truy cập, Dashboard và quản trị người dùng
+
+Dashboard cung cấp góc nhìn tổng quan và khả năng đi sâu theo đơn vị, TBA, thiết bị, thời gian và loại giám sát. Các màn hình được mô tả bao gồm đăng nhập; danh sách TBA 110 kV; thống kê thu thập; dữ liệu nhiệt độ bất thường; trạng thái ắc quy; thiết bị đo nhiệt; sơ đồ một sợi/eMap TBA 110 kV; danh sách và bản đồ TBA phân phối.
+
+Nhóm quản trị bao gồm quản lý phân hệ, vai trò/quyền, đồng bộ HRMS và nhân viên, nhật ký hoạt động, cấu hình người nhận thông báo/cảnh báo. Ma trận quyền được mô tả có các quyền như xem, thêm, sửa, xóa, duyệt và xuất; phạm vi dữ liệu gắn với đơn vị (scope_org_id).
+
+BA cần xác nhận:
+- SSO/đăng nhập, vòng đời tài khoản và cách xử lý tài khoản không còn hiệu lực.
+- Một người có thể có nhiều vai trò hay không; quy tắc kết hợp quyền khi có nhiều vai trò.
+- Phạm vi kế thừa giữa Tổng công ty, PC, Điện lực, Xí nghiệp và TBA.
+- Quyền ở giao diện có được kiểm tra tương ứng tại API/backend hay không.
+- Những thao tác nào bắt buộc lưu dữ liệu trước/sau và lý do thay đổi.
+
+#### B. Danh mục dùng chung, thiết bị và kênh thu thập
+
+Danh mục dùng chung tiếp nhận dữ liệu PMIS/OMS và quản lý quan hệ đơn vị – TBA – MBA – thiết bị. Chức năng đồng bộ có các thông tin vận hành như lịch/chu kỳ, watermark, lần chạy gần nhất, số bản ghi, kết quả, lỗi, correlation ID và lịch sử; có thể chạy đồng bộ ngay ngoài lịch.
+
+Quản lý thiết bị/kênh thu thập bao gồm thiết bị tại TBA 110 kV và TBA phân phối, gateway, camera nhiệt, cảm biến, IED, thiết bị đo ắc quy, cấu hình giao thức và gắn thiết bị với TBA/điểm đo. Tài liệu đề cập các giao thức như IEC 104, MQTT, Modbus, API và ONVIF trong các trường hợp áp dụng.
+
+Các trạng thái kết nối/thiết bị được nêu gồm ONLINE, OFFLINE, STALE và INACTIVE. BA cần phân biệt trạng thái thiết bị, trạng thái kênh truyền, trạng thái bản tin và độ mới của dữ liệu; không gộp chúng thành một trạng thái chung.
+
+Câu hỏi cần xác nhận:
+- Hệ thống nguồn nào là chủ quản cho từng loại danh mục?
+- Quy tắc mapping mã đơn vị/TBA/MBA/thiết bị và xử lý trùng/thiếu mã?
+- Quan hệ giữa thiết bị điện, thiết bị thu thập, gateway, kênh và điểm đo?
+- Khi thay thế thiết bị/cảm biến, lịch sử dữ liệu được liên kết và truy xuất thế nào?
+- Chu kỳ đồng bộ, retry, đồng bộ bù và xử lý bản ghi lỗi?
+
+#### C. Cấu hình giám sát, điểm đo và cảnh báo
+
+Nhóm cấu hình gồm khai báo điểm đo nhiệt, chu kỳ đồng bộ/thu thập, ngưỡng nhiệt độ, cấu hình nhận cảnh báo nhiệt/mất kết nối/ắc quy, đồng bộ sơ đồ một sợi/eMap, gán điểm đo TBA phân phối và cấu hình ngưỡng/chu kỳ cho ắc quy.
+
+Các nội dung cần quản lý gồm loại tín hiệu, thiết bị gắn điểm đo, đơn vị đo, chu kỳ thu thập, mức Warning/Major/Critical, số chu kỳ duy trì, vùng trễ, phiên bản cấu hình, thời gian hiệu lực, người tạo/duyệt và trạng thái áp dụng. Tài liệu nêu cơ chế kế thừa ngưỡng theo các cấp điểm đo → thiết bị đo → loại thiết bị → TBA → đơn vị → hệ thống; cần xác nhận quy tắc ưu tiên thực tế khi có cấu hình ở nhiều cấp.
+
+Một số chu kỳ mặc định được nêu trong từ điển trường dữ liệu:
+- TBA phân phối: 1–60 phút, mặc định 5 phút.
+- Nhiệt độ TBA 110 kV: 5–60 phút, mặc định 15 phút.
+- Thu thập thông số ắc quy TBA 110 kV: 5–60 phút, mặc định 15 phút.
+- Đồng bộ danh mục: 1–24 giờ.
+
+Các giá trị này cần đối chiếu cấu hình riêng từng màn hình/tín hiệu và được chủ đầu tư/đơn vị nghiệp vụ phê duyệt trước khi coi là baseline vận hành.
+
+#### D. Thu thập dữ liệu và giám sát luồng
+
+Nhóm chức năng theo dõi luồng thu thập TBA 110 kV/ắc quy, TBA phân phối, SCADA LBS/Recloser và kết nối OCC. Chuỗi xử lý khái quát gồm chọn/đăng ký điểm đo, gửi yêu cầu thu thập, nhận bản tin, kiểm tra/giải mã, lưu dữ liệu và hiển thị kết quả.
+
+Thông tin cần theo dõi có thể gồm thiết bị nguồn, bản tin, giá trị đo, quality, measured_at, received_at, trạng thái giải mã/lưu, lỗi và lịch sử xử lý. Các trạng thái thành công, đang xử lý, lỗi hoặc chậm cập nhật cần được định nghĩa rõ theo từng bước.
+
+BA cần tách biệt:
+- Thiết bị/kênh mất kết nối.
+- Không có bản tin mới hoặc dữ liệu đến muộn.
+- Bản tin sai định dạng/không giải mã được.
+- Dữ liệu không đạt chất lượng.
+- Dữ liệu hợp lệ nhưng vượt ngưỡng nghiệp vụ.
+
+#### E. Kiểm thử end-to-end
+
+Chức năng E2E hỗ trợ chọn loại kiểm thử, đơn vị/TBA, thiết bị/điểm đo và thời điểm đối soát; lấy giá trị hệ thống, nhập giá trị tham chiếu hiện trường cùng timestamp, tính chênh lệch và kết luận ĐẠT/KHÔNG ĐẠT; lưu biên bản và xuất PDF.
+
+Các dung sai ví dụ trong tài liệu gồm:
+- Nhiệt độ: ±2 °C hoặc ±2%.
+- Điện áp: ±1%.
+- Dòng điện: ±2%.
+- cosφ: ±0,02.
+- Đồng hồ: sai số thời gian ≤ 2 giây.
+
+Một điểm được đánh giá đạt khi cả sai số giá trị và sai số thời gian đáp ứng dung sai; phiên kiểm thử được mô tả là đạt khi 100% điểm được kiểm thử đạt. BA cần xác nhận công thức, quy tắc làm tròn, cách chọn mẫu, nguồn giá trị tham chiếu, xử lý thiếu timestamp và phê duyệt kết quả.
+
+#### F. Giám sát vận hành, lịch sử và báo cáo
+
+Giám sát vận hành bao gồm nhiệt độ TBA 110 kV, thông số TBA phân phối, trạng thái ắc quy TBA 110 kV và biểu đồ thông số TBA phân phối. Màn hình có thể hiển thị KPI, biểu đồ xu hướng, danh sách điểm đo, giá trị/đơn vị, quality, thời điểm đo/nhận, ảnh nhiệt, sơ đồ một sợi hoặc eMap.
+
+Lịch sử cảnh báo/sự cố hỗ trợ tra cứu theo đối tượng, mức độ, thời gian và trạng thái. Vòng đời trạng thái được mô tả khái quát là NEW → ACK → PROCESSING → CLOSED; cần xác nhận vai trò, điều kiện chuyển trạng thái, thông tin bắt buộc và trường hợp mở lại/đóng tự động.
+
+Báo cáo gồm giám sát nhiệt độ TBA 110 kV, ắc quy TBA 110 kV và TBA phân phối; hỗ trợ chọn mẫu, đơn vị/TBA, khoảng thời gian, tham số, xem trước, xuất XLSX/PDF và theo dõi lịch sử kết xuất. BA cần làm rõ công thức KPI, cách tổng hợp, múi giờ, kỳ chốt số liệu, quyền xuất và giới hạn dữ liệu.
+
+#### G. Trung tâm cảnh báo và thông báo Web
+
+Trung tâm cảnh báo tập trung cảnh báo từ TBA 110 kV, ắc quy và TBA phân phối. Người dùng có thể lọc theo đơn vị, nhóm/mức độ, trạng thái và thời gian; xem chi tiết; ACK; giao người xử lý; ghi chú; đóng và xuất dữ liệu theo quyền.
+
+Cần phân biệt bản ghi cảnh báo (ALM_ALERT) với hồ sơ xử lý sự cố (ALM_INCIDENT). Hai đối tượng có liên quan nhưng không mặc nhiên là một. Việc gửi/nhận thông báo cũng không đồng nghĩa sự cố đã được xử lý hoặc cảnh báo đã đóng.
+
+#### H. API, tích hợp và điều khiển TBA phân phối
+
+Cấu hình tích hợp quản lý hệ thống nguồn/đích, chiều IN/OUT/IN-OUT, endpoint tham chiếu, phương thức xác thực, timeout, retry và trạng thái. Giao diện cần hỗ trợ kiểm tra kết nối, bật/tắt cấu hình, chạy lại tác vụ, xem log và che token/mật khẩu/secret.
+
+Nhóm điều khiển TBA phân phối gồm danh mục điểm điều khiển, ủy quyền, quy tắc liên động/khóa, bảng điều khiển và nhật ký/báo cáo lệnh. Tài liệu đề cập các đối tượng như đèn, quạt, ATM tổng và tụ bù; đồng thời nêu kiểm tra quyền, chế độ tại chỗ/từ xa, kết nối, liên động, khóa khi công tác, phê duyệt hai người đối với ATM tổng và xác thực lại MFA cho một số lệnh theo quy định.
+
+Vòng đời lệnh được mô tả gồm các trạng thái như DRAFT, PENDING_APPROVAL, APPROVED, SELECTED, EXECUTING, SUCCESS, FAILED và TIMEOUT. Đây là nghiệp vụ OT có rủi ro cao: BA chỉ ghi nhận và truy vết yêu cầu đã được chủ đầu tư/đơn vị vận hành phê duyệt; không tự đặt logic thao tác, điều kiện liên động hoặc hướng dẫn vận hành thiết bị. Cần phân biệt trạng thái yêu cầu, trạng thái truyền lệnh, phản hồi thiết bị và trạng thái thực tế được xác nhận.
+
+### 28.4. Quy tắc nghiệp vụ xuyên suốt
+
+#### Quy tắc cảnh báo
+
+- Thứ tự ngưỡng: Warning < Major < Critical.
+- Có cơ chế kế thừa ngưỡng theo cấp cấu hình; cần chốt quy tắc ưu tiên khi có nhiều cấp cùng khai báo.
+- Chống trùng cảnh báo: tài liệu mô tả tối đa một cảnh báo đang hiệu lực cho mỗi cặp quy tắc và điểm đo.
+- Có cơ chế chống dao động, số chu kỳ duy trì/vùng trễ và nhắc lại cảnh báo Major/Critical chưa ACK theo cấu hình.
+- Quality BAD/UNCERTAIN không dùng để kích hoạt cảnh báo vận hành theo quy tắc được nêu.
+- Cấu hình ngưỡng có phiên bản, người duyệt và thời điểm hiệu lực.
+- Giá trị ngưỡng mặc định cần được chủ đầu tư phê duyệt trước vận hành thử.
+
+#### Quy tắc dữ liệu và hiển thị
+
+- Giá trị đo cần đi kèm đơn vị, quality và timestamp phù hợp.
+- Phân biệt thời điểm đo (measured_at) và thời điểm nhận (received_at).
+- Dữ liệu chậm/mất phải được nhận diện, không trình bày như dữ liệu hiện thời bình thường.
+- Định dạng thời gian hiển thị được nêu là dd/MM/yyyy HH:mm:ss.
+- Giới hạn khoảng thời gian tra cứu giám sát/lịch sử được nêu tối đa 31 ngày; báo cáo/nhật ký tối đa 366 ngày.
+- Khi khoảng thời gian giám sát vượt 2 ngày, tài liệu nêu việc chuyển sang dữ liệu tổng hợp giờ.
+- Không làm tròn số liệu theo cách làm sai lệch việc so sánh ngưỡng.
+
+Các giới hạn trên cần được kiểm tra theo từng màn hình/API và thống nhất với chính sách lưu trữ, phân tầng dữ liệu trong Phụ lục V.
+
+#### Quy tắc giao diện dùng chung
+
+- Giao diện tiếng Việt, responsive trên máy tính và máy tính bảng.
+- Hỗ trợ tìm kiếm, lọc, sắp xếp và phân trang; mặc định 10 bản ghi/trang, có thể chọn 20/50/100 theo màn hình.
+- Có trạng thái Loading, Empty, Error và Stale.
+- Icon cần có tooltip; thao tác nguy hiểm như xóa/ngừng phải xác nhận.
+- Thay đổi dữ liệu quan trọng cần có xác nhận và nhật ký.
+- Phân quyền phải được kiểm tra ở backend/API, không chỉ ẩn nút trên giao diện.
+
+### 28.5. Các nhóm dữ liệu/đối tượng BA cần theo dõi
+
+| Nhóm | Đối tượng tiêu biểu được nhắc trong đặc tả | Mục đích phân tích |
+|---|---|---|
+| Người dùng/phân quyền | SYS_USER, SYS_ROLE, SYS_PERMISSION, SYS_USER_ROLE | Tài khoản, vai trò và quyền |
+| Danh mục | SYS_ORG_UNIT, MD_STATION, MD_DEVICE | Đơn vị, TBA và thiết bị |
+| Điểm đo/dữ liệu đo | MD_MEASURE_POINT, TS_MEASUREMENT | Ánh xạ tín hiệu và lịch sử giá trị |
+| Bản tin thu thập | RAW_MESSAGE | Truy vết bản tin nguồn |
+| Cấu hình | CFG_INTEGRATION, CFG_SYNC_JOB, CFG_ALERT_RULE, CFG_THRESHOLD | Tích hợp, đồng bộ và ngưỡng |
+| Cảnh báo/sự cố | ALM_ALERT, ALM_INCIDENT, ALM_NOTIFICATION | Vòng đời cảnh báo, sự cố và thông báo |
+| Nhật ký | AUDIT_LOG, API_LOG | Kiểm toán và xử lý lỗi |
+| Điều khiển | CTL_CONTROL_POINT, CTL_COMMAND, CTL_COMMAND_LOG | Điểm điều khiển, lệnh và lịch sử |
+| Kiểm thử E2E | E2E_TEST_SESSION, E2E_TEST_RESULT | Phiên và kết quả đối soát |
+
+Tên bảng/đối tượng trong phần này là các tên được nêu trong nội dung đặc tả/tổng hợp; BA cần đối chiếu Phụ lục V và thiết kế CSDL được duyệt trước khi coi là physical schema chính thức.
+
+### 28.6. Các vấn đề BA cần xác nhận
+
+| STT | Chủ đề | Nội dung cần xác nhận | Ưu tiên |
+|---:|---|---|---|
+| 1 | Phân quyền | Vai trò, quyền chức năng và phạm vi đơn vị/TBA; quy tắc nhiều vai trò | Cao |
+| 2 | Danh mục | Nguồn chuẩn PMIS/OMS/HRMS; mapping mã và xử lý sai lệch | Cao |
+| 3 | Thiết bị/điểm đo | Quan hệ TBA – MBA – thiết bị – gateway – kênh – điểm đo | Cao |
+| 4 | Thu thập | Chu kỳ, retry, timeout, bản tin trùng/đến muộn và đồng bộ bù | Cao |
+| 5 | Chất lượng dữ liệu | Định nghĩa GOOD/BAD/UNCERTAIN/STALE và cách hiển thị | Cao |
+| 6 | Ngưỡng | Giá trị chính thức, kế thừa, duyệt, hiệu lực và rollback | Cao |
+| 7 | Cảnh báo | Chống trùng/dao động, nhắc lại, ACK, giao xử lý và đóng | Cao |
+| 8 | E2E | Nguồn tham chiếu, dung sai, timestamp, công thức và biên bản | Cao |
+| 9 | Dashboard | Định nghĩa KPI, độ trễ, drill-down và bộ lọc thống nhất | Trung bình |
+| 10 | Báo cáo | Công thức, mẫu, tổng hợp, kỳ chốt và giới hạn xuất | Trung bình |
+| 11 | Tích hợp | Chủ quản hệ thống, endpoint, chiều trao đổi, xác thực và lỗi | Cao |
+| 12 | Điều khiển | Quyền, phê duyệt, liên động, khóa, phản hồi và trạng thái thực tế | Rất cao |
+| 13 | Nhật ký | Sự kiện bắt buộc lưu, dữ liệu trước/sau, thời hạn và quyền tra cứu | Cao |
+| 14 | Nghiệm thu | Tiêu chí đo được cho từng màn hình, luồng, trạng thái và vai trò | Cao |
+
+### 28.7. Sản phẩm BA nên xây dựng từ Phụ lục IX
+
+| Sản phẩm | Nội dung |
+|---|---|
+| Web Screen Catalogue | Danh mục màn hình, mã, mục đích, actor và phân hệ |
+| Screen Specification | Trường dữ liệu, bộ lọc, thao tác, validation và trạng thái |
+| Screen–Use Case Matrix | Truy vết màn hình với UC/yêu cầu |
+| Role & Permission Matrix | Vai trò × chức năng × phạm vi dữ liệu × hành động |
+| Business Rules Catalogue | Quy tắc ngưỡng, quality, cảnh báo, đồng bộ và trạng thái |
+| Data Dictionary | Định nghĩa trường, kiểu, đơn vị, timestamp, nguồn và miền giá trị |
+| Device/Point Mapping | Quan hệ TBA – thiết bị – kênh – điểm đo |
+| Alert Lifecycle Matrix | Trạng thái cảnh báo, vai trò, điều kiện chuyển và thông báo |
+| E2E Test Specification | Dữ liệu tham chiếu, dung sai, timestamp và kết quả |
+| Integration Configuration Matrix | Hệ thống, endpoint, chiều trao đổi, xác thực và xử lý lỗi |
+| Control State Matrix | Trạng thái lệnh, vai trò và điều kiện chuyển trạng thái đã được phê duyệt |
+| RTM & UAT | Truy vết yêu cầu – UC – màn hình – API – dữ liệu – test – nghiệm thu |
+
+### 28.8. Liên kết Phụ lục IX với các phụ lục khác
+
+- **Phụ lục II:** đối chiếu quy trình nghiệp vụ và vai trò.
+- **Phụ lục III:** đối chiếu danh mục yêu cầu, mã và mức ưu tiên.
+- **Phụ lục IV:** đối chiếu Use Case, actor, luồng chính/ngoại lệ và hậu điều kiện.
+- **Phụ lục V:** xác nhận entity, trường dữ liệu, quan hệ, lưu trữ và chất lượng dữ liệu.
+- **Phụ lục VI:** thống nhất quy tắc giao diện và phạm vi màn hình Web.
+- **Phụ lục VII:** ánh xạ màn hình/thao tác với API và hệ thống tích hợp.
+- **Phụ lục VIII:** phân định chức năng Web và Mobile, nhất là cảnh báo/ACK.
+- **Phụ lục X:** truy vết yêu cầu với tiêu chí nghiệm thu và bằng chứng kiểm thử.
+
+### 28.9. Kết luận BA từ Phụ lục IX
+
+Phụ lục IX mô tả phạm vi chức năng Web tương đối rộng, bao phủ quản trị, danh mục, thiết bị/kênh thu thập, cấu hình giám sát, tiếp nhận dữ liệu, kiểm thử E2E, giám sát vận hành, cảnh báo, báo cáo, tích hợp và điều khiển TBA phân phối.
+
+BA cần tập trung làm rõ ba chuỗi xuyên suốt:
+
+1. **Chuỗi dữ liệu:** nguồn → thiết bị/gateway → kênh/bản tin → kiểm tra chất lượng → điểm đo → lưu trữ → màn hình/báo cáo.
+2. **Chuỗi cảnh báo:** cấu hình ngưỡng → đánh giá dữ liệu → phát cảnh báo → thông báo → ACK/giao xử lý → đóng và lưu lịch sử.
+3. **Chuỗi điều khiển:** điểm điều khiển → ủy quyền/phê duyệt → kiểm tra điều kiện theo quy trình được duyệt → gửi lệnh → nhận phản hồi → xác nhận trạng thái thực tế → nhật ký.
+
+Các chuỗi trên là khung phân tích để BA truy vết, không thay thế thiết kế kỹ thuật hoặc quy trình vận hành được phê duyệt. Những thông số mặc định, trạng thái và quy tắc nêu trong phụ lục cần được đối chiếu với các phụ lục liên quan và xác nhận của chủ đầu tư/đơn vị nghiệp vụ trước khi chốt baseline.
+
+### 28.10. Ghi chú về mức độ xác nhận
+
+Nội dung mục này là bản tổng hợp và phân tích BA từ Phụ lục IX được cung cấp trong cuộc trao đổi. Các danh sách nhóm chức năng, quy tắc và thông số cần được rà soát lại với bản gốc ở cấp trường/màn hình và đối chiếu Phụ lục X trước khi sử dụng làm tiêu chí phát triển hoặc nghiệm thu. Những câu hỏi và sản phẩm BA đề xuất là đầu việc cần xác nhận, không mặc nhiên là yêu cầu đã được phê duyệt.
+
+## 29. Nhật ký cập nhật
+
+| Phiên bản | Nội dung |
+|---|---|
+| 1.9 | Bổ sung phân tích Phụ lục IX: 14 nhóm chức năng Web, luồng dữ liệu/giám sát/cảnh báo/điều khiển, quy tắc dùng chung, vấn đề cần xác nhận và sản phẩm BA |
