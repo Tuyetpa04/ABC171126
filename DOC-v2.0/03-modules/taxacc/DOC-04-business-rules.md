@@ -44,7 +44,6 @@ Quá trình xác thực thông tin tài khoản thuế trên Cổng Dịch vụ 
 | `06` | Không xác thực được Captcha, vui lòng thử lại | Tự động lấy lại Captcha SVG/hình ảnh mới và gửi lại cho module OCR/giải mã. |
 | `07` | Tên đăng nhập hoặc mật khẩu không đúng | Thông báo người dùng kiểm tra đăng nhập trực tiếp trên trang `hoadondientu.gdt.gov.vn`. |
 
-* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.
 
 ### 2.2. TAXACC-BR-002: Mã hóa Mật khẩu Tài khoản Thuế (AES-256-CBC)
 
