@@ -188,7 +188,7 @@
   - **EX-02:** Không tải được dữ liệu → thông báo lỗi và cho phép tải lại.
   - **EX-03:** Không có kết quả tìm kiếm → hiển thị danh sách rỗng.
   - **EX-04:** Người dùng yêu cầu khai báo khi chưa chọn tài khoản → thông báo yêu cầu chọn ít nhất một tài khoản.
-  - **EX-05:** Tên cấu hình trống hoặc trùng tên không hợp lệ → thông báo lỗi, không lưu.
+  - **EX-05:** Tên cấu hình trống hoặc trùng với cấu hình khác trong cùng đơn vị không hợp lệ → thông báo lỗi, không lưu.
   - **EX-06:** Lưu cấu hình cho nhiều tài khoản thất bại → không lưu một phần; giữ nguyên cấu hình đã lưu trước đó của tất cả tài khoản.
 - **Postconditions**: Cấu hình được lưu cho các tài khoản đã chọn. Cấu hình chỉ tác động đến hóa đơn đồng bộ về sau; không thay đổi ngày kê khai của hóa đơn đã tồn tại và không thay đổi cờ/ngày bắt đầu của 5 luồng đồng bộ.
 
