@@ -301,7 +301,7 @@ Feature: Khai báo và cập nhật cấu hình ngày kê khai
 
   Scenario: Lưu cấu hình hợp lệ cho một tài khoản
     Given Form đang hiển thị với một tài khoản được chọn
-    And Người dùng đã nhập tên cấu hình không trống và không trùng theo quy tắc áp dụng
+    And Người dùng đã nhập tên cấu hình không trống và không trùng với cấu hình khác trong cùng đơn vị
     And Người dùng đã thiết lập trạng thái tự động thêm ngày kê khai và đầy đủ căn cứ cho các tổ hợp
     When Người dùng chọn "Lưu"
     And Người dùng xác nhận ghi đè nếu hệ thống yêu cầu
@@ -345,11 +345,18 @@ Feature: Khai báo và cập nhật cấu hình ngày kê khai
     And Cấu hình đã lưu trước đó của các tài khoản không thay đổi
 
   Scenario: Từ chối lưu khi tên cấu hình bị trùng
-    Given Người dùng nhập tên cấu hình đã tồn tại theo phạm vi kiểm tra trùng được áp dụng
+    Given Người dùng nhập tên cấu hình đã được sử dụng bởi một cấu hình khác trong cùng đơn vị
     When Người dùng chọn "Lưu"
     Then Hệ thống từ chối lưu
-    And Hệ thống thông báo tên cấu hình không hợp lệ
+    And Hệ thống thông báo tên cấu hình đã tồn tại trong đơn vị
     And Cấu hình đã lưu trước đó của các tài khoản không thay đổi
+
+  Scenario: Cho phép trùng tên cấu hình ở đơn vị khác
+    Given Một đơn vị khác đã có cấu hình sử dụng tên cấu hình dự kiến nhập
+    And Đơn vị hiện tại chưa có cấu hình nào sử dụng tên đó
+    When Người dùng nhập tên cấu hình và lưu với dữ liệu hợp lệ
+    Then Hệ thống chấp nhận tên cấu hình trong phạm vi đơn vị hiện tại
+    And Cấu hình của đơn vị khác không bị thay đổi
 
   Scenario: Hủy xác nhận ghi đè
     Given Người dùng đã chỉnh sửa cấu hình
