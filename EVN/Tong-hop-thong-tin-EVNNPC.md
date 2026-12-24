@@ -1675,3 +1675,131 @@ Các nội dung phân tích và sản phẩm BA nêu trên là đầu việc c�
 | 1.5 | Bổ sung phân tích Phụ lục V: kiến trúc lưu trữ, nhóm dữ liệu, quy tắc dữ liệu, dung lượng, RPO/RTO, E2E và sản phẩm BA |
 | 1.6 | Bổ sung phân tích Phụ lục VI: khung giao diện, 20 màn hình Web, 10 màn hình Mobile, quy tắc hiển thị, phân quyền, nghiệm thu và sản phẩm BA |
 | 1.7 | Bổ sung phân tích Phụ lục VII: danh mục API-197–API-222, giao thức, mapping dữ liệu, bảo mật, xử lý lỗi, điều khiển, nghiệm thu và sản phẩm BA |
+
+## 27. Phân tích Phụ lục VIII – Đặc tả chức năng Mobile App
+
+### 27.1. Vai trò và phạm vi
+
+Phụ lục VIII là tài liệu đặc tả chức năng và thành phần giao diện thuộc phạm vi Mobile App của phần mềm thu thập, giám sát tình trạng vận hành lưới điện EVNNPC. Tài liệu tập trung mô tả các màn hình, thành phần hiển thị và thao tác trên ứng dụng di động; không nên hiểu đây là đặc tả toàn bộ hệ thống Web.
+
+Mobile App được tích hợp vào ứng dụng hiện trường dùng chung của EVNNPC. Theo nội dung đặc tả được tổng hợp:
+- Đăng nhập thông qua cơ chế SSO của ứng dụng hiện trường (OIDC); không có màn hình đăng nhập riêng và không xử lý mật khẩu trên Mobile App.
+- Người dùng tiếp nhận thông báo đẩy (Push Notification), tra cứu lịch sử và xem chi tiết cảnh báo.
+- Có các thao tác xác nhận đã tiếp nhận cảnh báo (ACK) và ghi chú xử lý theo quyền được cấp.
+- Phạm vi giám sát trên Mobile tập trung vào cảnh báo TBA 110 kV, TBA phân phối, tình trạng ắc quy và kết nối thiết bị thu thập dữ liệu.
+- Không thực hiện cấu hình hoặc điều khiển thiết bị trên Mobile App theo phạm vi được mô tả; cấu hình nhận cảnh báo được thực hiện trên Web.
+
+### 27.2. Danh mục màn hình Mobile App
+
+Danh mục 10 màn hình được nhận diện trong Phụ lục VIII:
+
+| STT | Màn hình | Mục đích nghiệp vụ | Use Case liên quan được nêu |
+|---|---|---|---|
+| 1 | Trang vào module / Tổng quan thông báo | Tổng hợp và tiếp nhận thông báo | UC215–UC220 |
+| 2 | Thông báo cảnh báo TBA 110 kV | Xem danh sách cảnh báo TBA 110 kV | UC215, UC216 |
+| 3 | Thông báo cảnh báo TBA phân phối | Xem cảnh báo TBA phân phối | UC219, UC220 |
+| 4 | Lịch sử cảnh báo nhiệt TBA 110 kV | Tra cứu lịch sử cảnh báo nhiệt | UC221–UC225 |
+| 5 | Lịch sử cảnh báo ắc quy TBA 110 kV | Tra cứu thông số và cảnh báo ắc quy | UC226–UC233 |
+| 6 | Lịch sử cảnh báo TBA phân phối | Tra cứu lịch sử cảnh báo vận hành | UC234–UC255 |
+| 7 | Chi tiết cảnh báo và liên kết nội dung giám sát | Xem thông tin và xác nhận xử lý cảnh báo | UC215–UC255 |
+| 8 | Cảnh báo trạng thái ắc quy TBA 110 kV | Theo dõi cảnh báo ắc quy | UC217 |
+| 9 | Cảnh báo kết nối thiết bị thu thập tại TBA 110 kV | Theo dõi mất/khôi phục kết nối | UC218, UC225 |
+| 10 | Cảnh báo kết nối thiết bị thu thập tại TBA phân phối | Theo dõi kết nối thiết bị tại trạm | UC220, UC254, UC255 |
+
+Các màn hình có thể dùng chung thành phần và không nhất thiết tương ứng một-một với Use Case. BA cần đối chiếu bảng đặc tả gốc và Phụ lục IV để xác nhận mã UC, tên màn hình và quan hệ truy vết trước khi chốt Screen–UC Matrix.
+
+### 27.3. Nguyên tắc giao diện và hiển thị
+
+Các nguyên tắc đáng chú ý trong đặc tả gồm:
+
+**Bố cục và trải nghiệm**
+- Giao diện sử dụng tiếng Việt, phù hợp kích thước và thao tác trên điện thoại.
+- Ưu tiên khả năng tiếp nhận cảnh báo và tra cứu nhanh.
+- Điều hướng nhất quán giữa các màn hình.
+- Giữ điều kiện lọc khi chuyển màn hình trong các luồng có liên quan.
+
+**Tìm kiếm và lọc**
+- Các tiêu chí lọc có thể gồm đơn vị, loại trạm, TBA, nhóm cảnh báo, mức độ cảnh báo và khoảng thời gian.
+- Phạm vi dữ liệu trả về phải tuân thủ quyền của người dùng.
+- Cần xác nhận cách kết hợp nhiều điều kiện lọc, sắp xếp, phân trang và hành vi khi không có kết quả.
+
+**Hiển thị cảnh báo**
+- Thông tin cần thể hiện phù hợp với loại cảnh báo, tối thiểu xem xét mức độ, thời điểm phát sinh, đối tượng, trạng thái xử lý và giá trị/ngưỡng nếu có.
+- Cần phân biệt cảnh báo mới, đã ACK và các trạng thái xử lý tiếp theo theo quy trình được duyệt.
+- Khi người dùng mở thông báo, cần điều hướng tới đúng cảnh báo/đối tượng liên quan nếu có hỗ trợ deep link.
+
+**Trạng thái dữ liệu**
+- Thiết kế cần phân biệt trạng thái đang tải (Loading), không có dữ liệu (Empty), lỗi (Error) và dữ liệu cũ (Stale).
+- Dữ liệu quá chu kỳ cập nhật cần được nhận diện là chậm cập nhật hoặc mất dữ liệu; không trình bày như dữ liệu hiện thời bình thường.
+- Cần phân biệt thời điểm đo và thời điểm hệ thống nhận dữ liệu nếu thông tin này được API cung cấp.
+
+**Phân quyền và nhật ký**
+- Quyền xem và thao tác phải theo vai trò và phạm vi đơn vị/dữ liệu.
+- Backend/API phải kiểm tra quyền; ẩn nút trên giao diện không được xem là biện pháp phân quyền đầy đủ.
+- Các thao tác ACK và cập nhật thông tin xử lý cần được ghi nhận để truy vết theo yêu cầu.
+
+### 27.4. Luồng nghiệp vụ Mobile App khái quát
+
+Luồng sử dụng tổng quát:
+1. Người dùng đăng nhập ứng dụng hiện trường thông qua SSO/OIDC.
+2. Mobile App nhận thông báo đẩy khi có cảnh báo thuộc phạm vi người dùng được nhận.
+3. Người dùng mở thông báo hoặc truy cập module để xem danh sách cảnh báo.
+4. Người dùng lọc, tra cứu và mở chi tiết cảnh báo.
+5. Người dùng xác nhận đã tiếp nhận (ACK) và/hoặc ghi chú xử lý nếu được phân quyền.
+6. Hệ thống cập nhật trạng thái, đồng bộ với các kênh liên quan và ghi nhật ký theo thiết kế.
+
+Đây là luồng khái quát phục vụ phân tích; điều kiện phát Push, trạng thái cảnh báo, quyền ACK, quy tắc ghi chú và cơ chế đồng bộ phải được xác nhận từ Use Case, API và quy trình nghiệp vụ chi tiết.
+
+### 27.5. Quan hệ với dữ liệu và API
+
+Phụ lục VIII cần được đối chiếu trực tiếp với:
+- **Phụ lục V – Cơ sở dữ liệu:** các đối tượng liên quan gồm tổ chức/đơn vị, người dùng, trạm, thiết bị, điểm đo, dữ liệu đo, cảnh báo, thông báo, thông tin xử lý sự cố và nhật ký.
+- **Phụ lục VII – API:** API-221–API-222 được tổng hợp là nhóm API phục vụ đăng ký/hủy Push Token và tra cứu/xác nhận cảnh báo trên Mobile.
+- **Phụ lục IV – Use Case:** xác nhận actor, tiền điều kiện, luồng chính, luồng thay thế/ngoại lệ và hậu điều kiện của từng thao tác.
+- **Phụ lục VI và IX – Giao diện:** xác nhận ranh giới chức năng Web/Mobile và tính nhất quán về trạng thái, thuật ngữ, bộ lọc và quy tắc hiển thị.
+
+Không suy diễn cấu trúc bảng, tên trường API hoặc quy tắc nghiệp vụ chi tiết chỉ từ tên màn hình; cần dùng schema/API và mô hình dữ liệu đã được phê duyệt.
+
+### 27.6. Các điểm BA cần xác nhận
+
+1. **Ranh giới Web/Mobile:** chức năng nào chỉ có trên Web, chức năng nào có trên Mobile; xác nhận rõ Mobile không có quyền cấu hình/điều khiển thiết bị trong phạm vi hiện tại.
+2. **Đối tượng nhận Push:** điều kiện phát sinh thông báo, nhóm người nhận, phạm vi đơn vị và cách xử lý khi người dùng thay đổi vai trò/đơn vị.
+3. **Vòng đời cảnh báo:** định nghĩa trạng thái mới, ACK, đang xử lý, đã xử lý/đóng; xác định ai được chuyển trạng thái.
+4. **ACK:** ACK là xác nhận cá nhân hay xác nhận chung của cảnh báo; có cho phép ACK nhiều lần, thu hồi ACK hoặc ACK khi ngoại tuyến không.
+5. **Ghi chú xử lý:** ai được ghi chú, có sửa/xóa được không, có cần đính kèm bằng chứng và lưu lịch sử phiên bản không.
+6. **Deep link:** khi chạm Push Notification, hệ thống xử lý ra sao nếu người dùng chưa đăng nhập, cảnh báo đã đóng hoặc không còn quyền truy cập.
+7. **Ngoại tuyến:** dữ liệu nào được lưu đệm, thời hạn lưu, cách đồng bộ lại và xử lý xung đột khi có nhiều người cùng thao tác.
+8. **Chất lượng dữ liệu:** quy tắc hiển thị dữ liệu trễ, mất kết nối, không hợp lệ và không có dữ liệu.
+9. **Phân quyền:** kiểm thử quyền theo vai trò, đơn vị, TBA và từng hành động trên cả Mobile lẫn API.
+10. **Thông báo:** quy tắc badge/chưa đọc, âm thanh/rung (nếu áp dụng), nhóm/gộp thông báo, chống gửi trùng và xử lý khi thiết bị không nhận được Push.
+11. **Tương thích:** phiên bản hệ điều hành, loại thiết bị, quyền thông báo của hệ điều hành và yêu cầu hiệu năng.
+12. **Kiểm toán:** dữ liệu nhật ký cần lưu cho thao tác ACK, ghi chú và các lần đồng bộ.
+
+### 27.7. Sản phẩm BA nên lập từ Phụ lục VIII
+
+| Sản phẩm | Nội dung |
+|---|---|
+| Mobile Screen Catalogue | Danh mục màn hình, mã, mục đích và nền tảng |
+| Screen–UC Matrix | Truy vết màn hình với Use Case/yêu cầu |
+| Mobile User Flow | Luồng điều hướng, mở Push, tra cứu và xử lý cảnh báo |
+| Mobile Screen Specification | Thành phần, trường hiển thị, thao tác, validation và trạng thái |
+| Push Notification Rules | Điều kiện phát, người nhận, nội dung, deep link và xử lý lỗi |
+| Alert State/ACK Matrix | Trạng thái cảnh báo, quyền và điều kiện ACK |
+| Offline & Sync Rules | Lưu đệm, đồng bộ lại và xử lý xung đột |
+| Mobile Permission Matrix | Vai trò, phạm vi dữ liệu và quyền thao tác |
+| API–Screen Mapping | Liên kết màn hình/thao tác với API và dữ liệu |
+| Mobile Acceptance Criteria | Tiêu chí kiểm thử giao diện, thông báo, phân quyền, ngoại tuyến và tương thích |
+| RTM | Truy vết yêu cầu ↔ Use Case ↔ màn hình ↔ API ↔ dữ liệu ↔ test case |
+
+### 27.8. Kết luận BA từ Phụ lục VIII
+
+Phụ lục VIII làm rõ trải nghiệm và phạm vi nghiệp vụ trên Mobile App: tiếp nhận thông báo, tra cứu cảnh báo, xem chi tiết, xác nhận ACK và ghi chú xử lý theo quyền. Mobile là kênh hỗ trợ người vận hành tiếp cận thông tin cảnh báo; không nên mặc định đây là kênh cấu hình hoặc điều khiển thiết bị.
+
+Các điểm cần ưu tiên làm rõ là vòng đời cảnh báo và ACK, quy tắc Push/deep link, phân quyền theo đơn vị, dữ liệu cũ/mất kết nối, lưu đệm ngoại tuyến và đồng bộ trạng thái với Web. BA cần nối Phụ lục VIII với Use Case, API, cơ sở dữ liệu và tiêu chí nghiệm thu để bảo đảm truy vết xuyên suốt.
+
+### 27.9. Ghi chú về mức độ xác nhận
+
+Nội dung mục này là bản tổng hợp phân tích từ Phụ lục VIII và phần đọc tài liệu trong cuộc trao đổi. Danh mục màn hình/UC và các nguyên tắc được ghi nhận cần được rà soát lại trên bản PDF gốc, đặc biệt tại các bảng đặc tả chi tiết từng màn hình. Những câu hỏi, quy tắc ngoại tuyến, Push và đồng bộ được nêu ở trên là các điểm BA cần xác nhận, không mặc nhiên là chức năng đã được phê duyệt.
+
+
+| 1.8 | Bổ sung phân tích Phụ lục VIII: phạm vi Mobile App, danh mục 10 màn hình, nguyên tắc giao diện, luồng cảnh báo/ACK, liên hệ API và dữ liệu, điểm cần xác nhận và sản phẩm BA |
