@@ -24,8 +24,8 @@
 | **TAXACC-BR-007** | Chính sách tự đăng nhập và thử lại | Việc tự đăng nhập phụ thuộc cờ tự đăng nhập của từng tài khoản và điều kiện thử lại theo nhóm lỗi; phải tôn trọng Retry-After, không tự động thử lại khi sai thông tin đăng nhập hoặc tài khoản bị khóa. | Authentication / Retry | Must | TAXACC-UC-003<br>TAXACC-FR-007 |
 | **TAXACC-BR-008** | Quản lý và bảo vệ thông tin xác thực CQT | Thông tin xác thực được lưu trữ an toàn, không hiển thị lại hoặc trả qua API; chỉ được sử dụng nội bộ cho yêu cầu đăng nhập CQT và không được ghi vào nhật ký. | Security | Must | TAXACC-UC-002, UC-003, UC-007<br>TAXACC-FR-002, FR-003, FR-010 |
 | **TAXACC-BR-009** | Điều kiện thông báo thay đổi cấu hình luồng cho SYNC | TAXACC thông báo SYNC khi thêm tài khoản có luồng bật, bật một luồng đang tắt hoặc lùi ngày bắt đầu của luồng đang bật; thay đổi không mở rộng phạm vi dữ liệu không phát sinh yêu cầu đồng bộ bù. | Integration | Must | TAXACC-UC-002<br>TAXACC-FR-002 |
-| **TAXACC-BR-010** | Quản lý cấu hình ngày kê khai | Cấu hình ngày kê khai gồm cờ tự động thêm, tên cấu hình và căn cứ ngày kê khai theo từng tổ hợp loại hóa đơn, trạng thái có mã/không mã và chiều mua vào/bán ra; một lần lưu áp dụng cho toàn bộ tài khoản được chọn. | Configuration | Must | TAXACC-UC-006<br>TAXACC-FR-008 |
-| **TAXACC-BR-011** | Xác định ngày kê khai tự động cho hóa đơn | Khi cấu hình bật tự động thêm ngày kê khai, hóa đơn đồng bộ về sau thời điểm lưu được gán ngày kê khai theo căn cứ đã cấu hình cho đúng tổ hợp; cấu hình không làm thay đổi ngày kê khai của hóa đơn đã tồn tại. | Data Processing | Must | TAXACC-UC-006<br>TAXACC-FR-009 |
+| **TAXACC-BR-010** | Quản lý cấu hình ngày kê khai | Quy định thành phần cấu hình, phạm vi tài khoản và các thao tác khai báo, chỉnh sửa, lưu cấu hình ngày kê khai. | Configuration | Must | TAXACC-UC-006<br>TAXACC-FR-008 |
+| **TAXACC-BR-011** | Hiệu lực áp dụng cấu hình ngày kê khai | Quy định thời điểm có hiệu lực, điều kiện áp dụng cấu hình cho hóa đơn mới và nguyên tắc không cập nhật hồi tố hóa đơn đã tồn tại. | Configuration / Data Scope | Must | TAXACC-UC-006<br>TAXACC-FR-009 |
 
 ---
 
@@ -197,39 +197,47 @@ Quá trình xác thực thông tin tài khoản thuế trên Cổng Dịch vụ 
 * **Source:** Môi trường test mSMI: https://test-qlhd.minvoice.com.vn/ (căn cứ đối chiếu giao diện và hành vi hiện tại của hệ thống).
 ### 2.10. TAXACC-BR-010: Quản lý cấu hình ngày kê khai
 
-* **Statement:** Cấu hình ngày kê khai được quản lý theo tài khoản thuế và gồm cờ tự động thêm ngày kê khai, tên cấu hình và bảng căn cứ ngày kê khai theo từng tổ hợp loại hóa đơn, trạng thái có mã/không mã và chiều mua vào/bán ra.
+* **Statement:** Hệ thống cho phép người dùng quản lý cấu hình ngày kê khai theo tài khoản thuế. Cấu hình gồm tên cấu hình, cờ tự động thêm ngày kê khai và bảng căn cứ ngày kê khai theo từng tổ hợp loại hóa đơn, trạng thái có mã/không mã và chiều mua vào/bán ra.
 
-* **Condition:** Áp dụng khi người dùng có quyền xem danh sách, khai báo hoặc chỉnh sửa cấu hình ngày kê khai cho một hoặc nhiều tài khoản.
+* **Condition:** Áp dụng khi người dùng có quyền xem danh sách, khai báo hoặc chỉnh sửa cấu hình ngày kê khai cho một hoặc nhiều tài khoản thuế.
 
 * **Action:**
-  1. Danh sách cấu hình chỉ hiển thị tài khoản trong phạm vi quản lý của người dùng; tài khoản chưa khai báo hiển thị tên cấu hình trống.
-  2. Cho phép chọn một hoặc nhiều tài khoản để khai báo/chỉnh sửa. Khi chọn nhiều tài khoản, một lần lưu áp dụng cùng tên cấu hình, cờ tự động thêm và bảng căn cứ cho tất cả tài khoản được chọn.
-  3. Bảng căn cứ có một dòng cho mỗi tổ hợp loại hóa đơn, có mã/không mã và chiều mua vào/bán ra; trường “Ngày kê khai theo” nhận một trong các giá trị: Ngày lập, Ngày cấp mã hoặc Ngày ký.
-  4. Giá trị mặc định theo tài liệu chức năng: có mã–mua vào: Ngày lập; có mã–bán ra: Ngày cấp mã; không mã–mua vào: Ngày ký; không mã–bán ra: Ngày lập.
-  5. Tên cấu hình là bắt buộc và không được trùng. Khi lưu nhiều tài khoản, yêu cầu xác nhận ghi đè cấu hình cũ trước khi áp dụng.
-  6. Bỏ chọn “Tự động thêm ngày kê khai” vẫn cho phép lưu cấu hình; từ thời điểm lưu, hóa đơn đồng bộ về không được tự động gán ngày kê khai.
-  7. Khôi phục mặc định chỉ thay đổi dữ liệu trên form; chỉ có hiệu lực khi người dùng nhấn Lưu.
-  8. Lưu cấu hình ngày kê khai không thay đổi cờ/ngày bắt đầu của 5 luồng đồng bộ và không phát sinh thông báo SYNC hoặc job đồng bộ.
+  1. Danh sách cấu hình chỉ hiển thị các tài khoản trong phạm vi quản lý của người dùng; tài khoản chưa được khai báo cấu hình hiển thị tên cấu hình trống.
+  2. Cho phép chọn một hoặc nhiều tài khoản để khai báo hoặc chỉnh sửa cấu hình. Khi chọn nhiều tài khoản, một lần lưu áp dụng cùng tên cấu hình, cờ tự động thêm và bảng căn cứ ngày kê khai cho tất cả tài khoản được chọn.
+  3. Bảng căn cứ ngày kê khai có một dòng cho mỗi tổ hợp loại hóa đơn, trạng thái có mã/không mã và chiều mua vào/bán ra. Trường “Ngày kê khai theo” nhận một trong các giá trị: Ngày lập, Ngày cấp mã hoặc Ngày ký.
+  4. Giá trị mặc định theo tài liệu chức năng:
+     - Có mã – mua vào: Ngày lập.
+     - Có mã – bán ra: Ngày cấp mã.
+     - Không mã – mua vào: Ngày ký.
+     - Không mã – bán ra: Ngày lập.
+  5. Tên cấu hình là bắt buộc và không được trùng. Khi lưu cấu hình cho nhiều tài khoản, nếu có cấu hình cũ cần ghi đè, hệ thống yêu cầu người dùng xác nhận trước khi áp dụng.
+  6. Cho phép lưu cấu hình khi cờ “Tự động thêm ngày kê khai” được bật hoặc tắt.
+  7. Chức năng khôi phục mặc định chỉ thay đổi dữ liệu trên form; cấu hình đã lưu không thay đổi cho đến khi người dùng nhấn Lưu.
+  8. Việc lưu cấu hình ngày kê khai không thay đổi cờ hoặc ngày bắt đầu của 5 luồng đồng bộ và không phát sinh thông báo thay đổi cấu hình luồng sang SYNC hoặc yêu cầu tạo job đồng bộ.
 
-* **Exception:** - Không có tài khoản được chọn, không có quyền, tên cấu hình trống/trùng hoặc dữ liệu cấu hình không hợp lệ: từ chối lưu và thông báo lý do.
+* **Exception:**
+  - Không có tài khoản được chọn, người dùng không có quyền, tên cấu hình trống/trùng hoặc dữ liệu cấu hình không hợp lệ: từ chối lưu và thông báo lý do.
   - Người dùng hủy xác nhận ghi đè hoặc đóng form trước khi lưu: không thay đổi cấu hình đã lưu.
-  - Lưu cho nhiều tài khoản không thành công: không để xảy ra trạng thái chỉ một phần tài khoản được cập nhật.
+  - Lưu cấu hình cho nhiều tài khoản không thành công: không để xảy ra trạng thái chỉ một phần tài khoản được cập nhật.
 
-* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Môi trường test mSMI: https://test-qlhd.minvoice.com.vn/ (căn cứ đối chiếu giao diện và hành vi hiện tại của hệ thống); Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC.
-### 2.11. TAXACC-BR-011: Xác định ngày kê khai tự động cho hóa đơn
+* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Môi trường test mSMI: https://test-qlhd.minvoice.com.vn/ (căn cứ đối chiếu giao diện và hành vi hiện tại của hệ thống).
 
-* **Statement:** Hệ thống chỉ tự động gán ngày kê khai cho hóa đơn đồng bộ về sau thời điểm lưu cấu hình khi cấu hình tương ứng bật “Tự động thêm ngày kê khai”; căn cứ ngày được xác định theo đúng tổ hợp loại hóa đơn, có mã/không mã và chiều mua vào/bán ra.
+### 2.11. TAXACC-BR-011: Hiệu lực áp dụng cấu hình ngày kê khai
 
-* **Condition:** Áp dụng khi hóa đơn mới được đồng bộ về và xử lý theo cấu hình ngày kê khai đang có hiệu lực của tài khoản thuế.
+* **Statement:** Cấu hình ngày kê khai đã được lưu thành công là căn cứ phục vụ việc tự động gán ngày kê khai cho hóa đơn mới được đồng bộ về. Việc thay đổi cấu hình chỉ ảnh hưởng đến hóa đơn được đồng bộ về sau thời điểm cấu hình mới có hiệu lực, không làm thay đổi ngày kê khai của hóa đơn đã tồn tại.
+
+* **Condition:** Áp dụng khi cấu hình ngày kê khai được tạo mới hoặc chỉnh sửa và lưu thành công cho tài khoản thuế.
 
 * **Action:**
-  1. Kiểm tra cờ “Tự động thêm ngày kê khai” của cấu hình đang áp dụng cho tài khoản.
-  2. Nếu cờ tắt, không tự động gán ngày kê khai cho hóa đơn.
-  3. Nếu cờ bật, xác định dòng cấu hình theo loại hóa đơn, trạng thái có mã/không mã và chiều mua vào/bán ra.
-  4. Lấy giá trị ngày theo căn cứ đã cấu hình: Ngày lập, Ngày cấp mã hoặc Ngày ký; áp dụng cho hóa đơn mới được đồng bộ về sau thời điểm lưu cấu hình.
-  5. Không thay đổi ngày kê khai của hóa đơn đã tồn tại khi đồng bộ lại; thay đổi cấu hình chỉ có hiệu lực đối với hóa đơn đồng bộ về sau.
+  1. Cấu hình ngày kê khai được sử dụng theo tài khoản thuế tương ứng và có hiệu lực kể từ khi lưu thành công.
+  2. Khi cờ “Tự động thêm ngày kê khai” được bật, cấu hình cung cấp căn cứ ngày kê khai theo đúng tổ hợp loại hóa đơn, trạng thái có mã/không mã và chiều mua vào/bán ra để phục vụ việc tự động gán ngày kê khai.
+  3. Khi cờ “Tự động thêm ngày kê khai” được tắt, cấu hình không áp dụng việc tự động gán ngày kê khai cho hóa đơn mới được đồng bộ về sau thời điểm lưu.
+  4. Khi thay đổi tên cấu hình, cờ tự động thêm hoặc bảng căn cứ ngày kê khai, cấu hình mới chỉ có hiệu lực đối với hóa đơn được đồng bộ về sau thời điểm lưu cấu hình mới.
+  5. Không thay đổi hoặc cập nhật hồi tố ngày kê khai của hóa đơn đã tồn tại trước thời điểm cấu hình mới có hiệu lực, kể cả khi cấu hình được tạo mới, chỉnh sửa, thay đổi trạng thái bật/tắt tự động thêm ngày kê khai hoặc hóa đơn được đồng bộ lại.
 
-* **Exception:** - Không tìm thấy dòng cấu hình tương ứng hoặc không có giá trị ngày nguồn theo căn cứ đã chọn: không tự suy diễn ngày kê khai; xử lý theo trạng thái dữ liệu của hóa đơn.
-  - Cấu hình tắt tự động thêm: để trống ngày kê khai tự động, không ảnh hưởng việc đồng bộ hóa đơn.
+* **Exception:**
+  - Cấu hình chưa được lưu thành công: tiếp tục sử dụng cấu hình đã lưu trước đó.
+  - Không có cấu hình hợp lệ cho tài khoản thuế: không tự suy diễn hoặc tự tạo căn cứ ngày kê khai.
+  - Cấu hình tắt tự động thêm ngày kê khai: không tự động gán ngày kê khai cho hóa đơn mới theo cấu hình này.
 
-* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC.
+* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Môi trường test mSMI: https://test-qlhd.minvoice.com.vn/ (căn cứ đối chiếu giao diện và hành vi hiện tại của hệ thống).
