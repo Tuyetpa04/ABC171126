@@ -98,7 +98,8 @@ Quá trình xác thực thông tin tài khoản thuế trên Cổng Dịch vụ 
   4. Cập nhật trạng thái khi thông tin mật khẩu hoặc phiên thay đổi sau thao tác đăng nhập, đăng nhập lại hoặc đăng xuất.
   5. Khi tải danh sách hoặc cảnh báo, sử dụng dữ liệu trạng thái đã có; không gọi CQT để kiểm tra phiên theo thời gian thực chỉ nhằm hiển thị trạng thái.
 
-* **Exception:** - Không tải được dữ liệu tài khoản: thông báo lỗi tải dữ liệu; không tự suy diễn trạng thái.
+* **Exception:**
+  - Không tải được dữ liệu tài khoản: thông báo lỗi tải dữ liệu; không tự suy diễn trạng thái.
   - Không có token hoặc phiên không còn hợp lệ: không hiển thị trạng thái Đã kết nối.
 
 * **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Môi trường test mSMI: https://test-qlhd.minvoice.com.vn/ (căn cứ đối chiếu giao diện và hành vi hiện tại của hệ thống).
@@ -115,7 +116,8 @@ Quá trình xác thực thông tin tài khoản thuế trên Cổng Dịch vụ 
   4. Danh sách thông thường loại tài khoản ẩn và sắp xếp các tài khoản còn hiển thị theo thứ tự đã lưu.
   5. Khi cung cấp danh sách tài khoản cho SYNC hoặc tính cảnh báo, không loại tài khoản chỉ vì tài khoản đó đang ẩn.
 
-* **Exception:** - Có dòng chưa có số thứ tự hoặc thao tác làm ẩn toàn bộ tài khoản: từ chối lưu.
+* **Exception:**
+  - Có dòng chưa có số thứ tự hoặc thao tác làm ẩn toàn bộ tài khoản: từ chối lưu.
   - Người dùng không xác nhận thao tác ẩn: không lưu thay đổi.
 
 * **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Môi trường test mSMI: https://test-qlhd.minvoice.com.vn/ (căn cứ đối chiếu giao diện và hành vi hiện tại của hệ thống).
@@ -133,7 +135,8 @@ Quá trình xác thực thông tin tài khoản thuế trên Cổng Dịch vụ 
   5. Giữ nguyên dữ liệu đã đồng bộ và cấu hình đồng bộ theo đối tượng do SYNC quản lý.
   6. Cập nhật trạng thái tài khoản và danh sách cảnh báo sau khi đăng xuất.
 
-* **Exception:** - Người dùng hủy xác nhận: không thay đổi dữ liệu.
+* **Exception:**
+  - Người dùng hủy xác nhận: không thay đổi dữ liệu.
   - Không hủy được phiên CQT: thông báo lỗi, không thông báo đăng xuất thành công.
   - Job SYNC đang chạy khi phiên bị hủy: xử lý trạng thái chờ phiên theo quy tắc vòng đời job của SYNC; TAXACC không tự tạo hoặc điều phối job.
 
@@ -154,7 +157,8 @@ Quá trình xác thực thông tin tài khoản thuế trên Cổng Dịch vụ 
   7. Khi không thể tự đăng nhập, trả kết quả không có phiên để bên gọi xử lý theo trạng thái tương ứng; việc chờ phiên và tiếp tục job thuộc SYNC.
   8. Khi đăng xuất CQT theo TAXACC-BR-006, tắt cờ tự đăng nhập của chính tài khoản đó.
 
-* **Exception:** - Cờ tự đăng nhập của tài khoản tắt (đối với tự đăng nhập) hoặc chưa hết Retry-After: không gửi yêu cầu đến CQT.
+* **Exception:**
+  - Cờ tự đăng nhập của tài khoản tắt (đối với tự đăng nhập) hoặc chưa hết Retry-After: không gửi yêu cầu đến CQT.
   - Sai username/mật khẩu hoặc tài khoản bị khóa: không tự động thử lại.
   - Lỗi CQT/CAPTCHA: chỉ thử lại trong giới hạn và thời gian chờ của nhóm lỗi tương ứng; không tự lặp vô hạn.
 
@@ -172,7 +176,8 @@ Quá trình xác thực thông tin tài khoản thuế trên Cổng Dịch vụ 
   4. Khi trả dữ liệu tài khoản qua API, chỉ cung cấp định danh, trạng thái, cấu hình luồng và phiên hợp lệ theo đúng phạm vi API; không bao gồm mật khẩu.
   5. Không ghi mật khẩu hoặc thông tin xác thực thô vào console, log ứng dụng, log lỗi hoặc nhật ký thao tác.
 
-* **Exception:** - Không thể mã hóa hoặc lưu thông tin xác thực: từ chối hoàn tất thao tác lưu và thông báo lỗi.
+* **Exception:**
+  - Không thể mã hóa hoặc lưu thông tin xác thực: từ chối hoàn tất thao tác lưu và thông báo lỗi.
   - Yêu cầu API đòi hỏi trả mật khẩu/thông tin xác thực thô: từ chối cung cấp dữ liệu đó.
 
 * **Source:** Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15 (khoản 4 Điều 3; khoản 1 và khoản 2 Điều 18; áp dụng trong phạm vi có xử lý dữ liệu cá nhân).
@@ -191,7 +196,8 @@ Quá trình xác thực thông tin tài khoản thuế trên Cổng Dịch vụ 
   5. Việc tắt luồng do đăng xuất CQT theo TAXACC-BR-006 không phát sinh yêu cầu đồng bộ bù.
   6. Việc tiếp nhận, kiểm tra trùng, xếp hàng và tạo job sau thông báo thuộc trách nhiệm SYNC.
 
-* **Exception:** - Gửi thông báo sang SYNC thất bại: không hoàn tác cấu hình TAXACC đã lưu; ghi nhận lỗi và thực hiện gửi lại cho đến khi thông báo được tiếp nhận.
+* **Exception:**
+  - Gửi thông báo sang SYNC thất bại: không hoàn tác cấu hình TAXACC đã lưu; ghi nhận lỗi và thực hiện gửi lại cho đến khi thông báo được tiếp nhận.
   - Lưu cấu hình thất bại: không gửi thông báo thay đổi sang SYNC.
 
 * **Source:** Môi trường test mSMI: https://test-qlhd.minvoice.com.vn/ (căn cứ đối chiếu giao diện và hành vi hiện tại của hệ thống).
