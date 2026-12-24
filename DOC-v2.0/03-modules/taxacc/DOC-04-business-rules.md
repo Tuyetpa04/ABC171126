@@ -101,7 +101,7 @@ Quá trình xác thực thông tin tài khoản thuế trên Cổng Dịch vụ 
 * **Exception:** - Không tải được dữ liệu tài khoản: thông báo lỗi tải dữ liệu; không tự suy diễn trạng thái.
   - Không có token hoặc phiên không còn hợp lệ: không hiển thị trạng thái Đã kết nối.
 
-* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Môi trường test mSMI: https://test-qlhd.minvoice.com.vn/ (căn cứ đối chiếu giao diện và hành vi hiện tại của hệ thống).
+* **Source:** Môi trường test mSMI: https://test-qlhd.minvoice.com.vn/ (căn cứ đối chiếu giao diện và hành vi hiện tại của hệ thống).
 ### 2.5. TAXACC-BR-005: Phạm vi ảnh hưởng của cấu hình ẩn/hiện tài khoản
 
 * **Statement:** Cấu hình ẩn/hiện và thứ tự tài khoản chỉ điều khiển việc trình bày danh sách tài khoản thông thường, không thay đổi trạng thái tài khoản hoặc phạm vi xử lý nghiệp vụ.
