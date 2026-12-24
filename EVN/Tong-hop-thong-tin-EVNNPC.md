@@ -1350,6 +1350,188 @@ Phụ lục V là nền tảng để hiểu cách hệ thống định danh, lư
 
 Các nhận xét BA trong mục này là nội dung phân tích cần xác nhận với chủ đầu tư, đơn vị nghiệp vụ, kiến trúc sư và DBA; không thay thế thiết kế dữ liệu đã được phê duyệt.
 
+## 24. Phân tích Phụ lục VI – Khung giao diện và danh mục màn hình tổng thể
+
+### 24.1. Vai trò và phạm vi của phụ lục
+
+Phụ lục VI xác định khung giao diện chung, danh mục màn hình Web/Mobile, thành phần hiển thị, nguyên tắc tương tác và tiêu chí nghiệm thu giao diện cho phần mềm Thu thập, giám sát tình trạng vận hành lưới điện EVNNPC.
+
+Tài liệu đóng vai trò cầu nối giữa yêu cầu chức năng/Use Case và thiết kế màn hình. Đây là khung tổng thể; cần đọc cùng:
+- Phụ lục III: yêu cầu chức năng.
+- Phụ lục IV: Use Case và giao dịch.
+- Phụ lục V: thiết kế cơ sở dữ liệu.
+- Phụ lục VIII: thiết kế chi tiết ứng dụng di động.
+- Phụ lục IX: thiết kế chi tiết ứng dụng Web.
+- Phụ lục X: ma trận truy vết, kiểm thử và nghiệm thu.
+
+Khi đặc tả hoặc nghiệm thu, cần đối chiếu bản chi tiết tương ứng; không suy diễn các trường, quy tắc hay thao tác chưa được mô tả trong phụ lục chi tiết.
+
+### 24.2. Nguyên tắc thiết kế giao diện
+
+Phụ lục nêu các nguyên tắc chính:
+1. Giao diện tiếng Việt, thuật ngữ thống nhất với nghiệp vụ điện lực.
+2. Web hỗ trợ responsive trên máy tính và máy tính bảng; Mobile ưu tiên thông báo, tra cứu và xử lý cảnh báo.
+3. Phân quyền theo vai trò và phạm vi đơn vị; phải kiểm tra ở cả giao diện và máy chủ/API.
+4. Trạng thái bình thường/cảnh báo/sự cố cần thể hiện bằng màu sắc, biểu tượng và nhãn chữ, không chỉ dựa vào màu.
+5. Danh sách hỗ trợ tìm kiếm, lọc, sắp xếp, phân trang và xuất dữ liệu theo quyền.
+6. Biểu mẫu thể hiện trường bắt buộc, kiểm tra định dạng và xác nhận với thao tác có ảnh hưởng dữ liệu.
+7. Dữ liệu giám sát phải thể hiện thời điểm cập nhật gần nhất, chất lượng và nguồn dữ liệu.
+
+### 24.3. Khung giao diện Web chung
+
+Khung giao diện được tổ chức thành sáu vùng:
+- **Đầu trang:** logo, tên hệ thống, đơn vị, người dùng và thông báo; hỗ trợ truy cập hồ sơ/đăng xuất.
+- **Điều hướng:** menu theo module và vai trò; ẩn/hiện theo quyền, hỗ trợ thu gọn.
+- **Bộ lọc chung:** đơn vị, loại trạm, trạm và khoảng thời gian; duy trì điều kiện khi chuyển giữa các màn hình liên quan.
+- **Vùng nội dung:** KPI, biểu đồ, bảng, eMap và thông tin chi tiết; có trạng thái Loading, Empty, Error và Stale.
+- **Vùng cảnh báo:** mức độ, thời gian, đối tượng và trạng thái xử lý; ưu tiên cảnh báo nghiêm trọng.
+- **Chân trang:** phiên bản, hỗ trợ và thời gian hệ thống.
+
+### 24.4. Danh mục 20 màn hình Web
+
+| Mã | Màn hình | Chức năng chính |
+|---|---|---|
+| WEB-01 | Đăng nhập/đăng xuất | Đăng nhập SSO EVNNPC |
+| WEB-02 | Dashboard tổng thể | KPI, biểu đồ và drill-down |
+| WEB-03 | Quản trị người dùng | Tra cứu, đồng bộ, khóa/mở và phân vai trò |
+| WEB-04 | Vai trò và phân quyền | Thêm, sửa và gán quyền |
+| WEB-05 | Danh mục đơn vị/TBA/MBA | Đồng bộ, tra cứu và xem lịch sử |
+| WEB-06 | Danh mục thiết bị/kênh | Quản lý thiết bị, giao thức và kết nối |
+| WEB-07 | Danh sách điểm đo | Cấu hình, kích hoạt và ánh xạ nguồn |
+| WEB-08 | Cấu hình chu kỳ đồng bộ | Cấu hình, chạy thử và bật/tắt |
+| WEB-09 | Cấu hình ngưỡng cảnh báo | Tạo phiên bản, duyệt và áp dụng |
+| WEB-10 | Giám sát nhiệt độ TBA 110 kV | Giá trị, xu hướng, eMap và ảnh nhiệt |
+| WEB-11 | Giám sát ắc quy TBA 110 kV | Điện áp, dòng, nội trở và nhiệt độ |
+| WEB-12 | Giám sát TBA phân phối | Nhiệt độ, thông số điện, trạng thái và biểu đồ |
+| WEB-13 | Giám sát SCADA OCC | Sự kiện, timestamp và nguồn |
+| WEB-14 | Kiểm thử end-to-end | Phát lệnh kiểm thử, nhận dữ liệu và đối soát |
+| WEB-15 | Cảnh báo đang hoạt động | Xác nhận, giao xử lý, ghi chú và đóng |
+| WEB-16 | Lịch sử cảnh báo/sự cố | Tra cứu, timeline và xuất dữ liệu |
+| WEB-17 | Báo cáo thống kê | Xem trước, xuất và lưu tham số |
+| WEB-18 | Cấu hình API/tích hợp | Kiểm tra kết nối, bật/tắt và xem log |
+| WEB-19 | Nhật ký hệ thống | Tra cứu, đối soát và xuất |
+| WEB-20 | Điều khiển thiết bị TBA phân phối | Ủy quyền, liên động, thực hiện lệnh và phê duyệt |
+
+Các màn hình cần đặc biệt chú ý:
+- WEB-01 sử dụng SSO qua OIDC; không mặc định có biểu mẫu nhập mật khẩu riêng.
+- WEB-02 là điểm vào tổng quan, cần làm rõ KPI, bộ lọc và quy tắc drill-down.
+- WEB-10, WEB-11, WEB-12 là các màn hình giám sát nghiệp vụ trọng tâm.
+- WEB-15 và WEB-16 phục vụ vòng đời cảnh báo/sự cố.
+- WEB-20 liên quan đến điều khiển thiết bị TBA phân phối, phải đối chiếu chặt với UC256–UC265 và các yêu cầu an toàn/ủy quyền đã được phê duyệt.
+
+### 24.5. Danh mục 10 màn hình Mobile
+
+| Mã | Màn hình | Nội dung chính |
+|---|---|---|
+| APP01 | Trang vào module/tổng quan thông báo | Số cảnh báo chưa xử lý |
+| APP02 | Thông báo cảnh báo TBA 110 kV | Cảnh báo nhiệt, ắc quy và kết nối |
+| APP03 | Thông báo cảnh báo TBA phân phối | Cảnh báo vận hành và trạng thái |
+| APP04 | Lịch sử cảnh báo nhiệt TBA 110 kV | Danh sách cảnh báo nhiệt |
+| APP05 | Lịch sử cảnh báo ắc quy TBA 110 kV | Cảnh báo giàn/bình |
+| APP06 | Lịch sử cảnh báo TBA phân phối | Nhóm cảnh báo theo quy tắc AR-P |
+| APP07 | Chi tiết cảnh báo | Giá trị, ngưỡng, mã quy tắc và lịch sử |
+| APP08 | Cảnh báo trạng thái ắc quy | Thông số ắc quy bất thường |
+| APP09 | Cảnh báo kết nối thiết bị TBA 110 kV | Mất kết nối bộ thu thập/thiết bị đo |
+| APP10 | Cảnh báo kết nối thiết bị TBA phân phối | Mất kết nối gateway/cảm biến |
+
+Mobile được tích hợp vào ứng dụng hiện trường dùng chung EVNNPC. Phạm vi được mô tả tập trung vào nhận thông báo, tra cứu lịch sử và xác nhận xử lý cảnh báo; không có chức năng điều khiển thiết bị. BA cần tránh mặc định Mobile có toàn bộ chức năng tương đương Web.
+
+### 24.6. Cấu trúc đặc tả màn hình
+
+Mỗi màn hình chi tiết cần làm rõ tối thiểu:
+1. Mã và tên màn hình.
+2. Tác nhân, vai trò và quyền.
+3. Điều kiện vào/tiền điều kiện.
+4. Thành phần giao diện và trường dữ liệu.
+5. Quy tắc kiểm tra/validation.
+6. Thao tác và kết quả tương ứng.
+7. Nguồn dữ liệu/API, phân trang và cache.
+8. Trạng thái Loading, Empty, Error, mất kết nối hoặc dữ liệu cũ.
+9. Nhật ký cần ghi nhận.
+10. Tiêu chí nghiệm thu về chức năng, hiệu năng, bảo mật và tương thích.
+
+Đây là cấu trúc đầu vào để BA lập Screen Specification; cần lấy nội dung Phụ lục VIII/IX để điền đặc tả thực tế, không tự tạo trường hoặc hành vi chưa có căn cứ.
+
+### 24.7. Quy tắc hiển thị và kiểm tra dữ liệu
+
+- Thời gian hiển thị theo định dạng `dd/MM/yyyy HH:mm:ss`; khi trao đổi liên hệ thống cần xác định rõ múi giờ.
+- Giá trị đo đi kèm đơn vị đo, chất lượng dữ liệu và thời điểm nhận; không làm tròn theo cách gây hiểu sai việc so sánh ngưỡng.
+- Dữ liệu quá chu kỳ cho phép phải được gắn nhãn chậm cập nhật/dữ liệu cũ hoặc mất dữ liệu theo đúng trạng thái.
+- Mức cảnh báo được thể hiện bằng nhãn và màu: INFO (xanh dương), WARNING (vàng/cam), MAJOR (đỏ), CRITICAL (đỏ). Cần đối chiếu bảng màu/quy tắc chi tiết tại Phụ lục IX.
+- Các thao tác nhạy cảm như cập nhật ngưỡng, thay đổi phân quyền, cấu hình tích hợp và đóng sự cố cần cơ chế xác nhận và ghi nhật ký theo quy định.
+
+Với dữ liệu giám sát, BA cần giữ phân biệt giữa thời điểm đo (`measured_at`), thời điểm nhận (`received_at`), chất lượng dữ liệu (`quality`) và trạng thái hiển thị dữ liệu cũ/mất dữ liệu.
+
+### 24.8. Wireframe và nhóm màn hình trọng yếu
+
+Phụ lục nêu bố cục/nhóm thành phần cho các màn hình:
+- Dashboard tổng thể: bộ lọc, KPI, biểu đồ và danh sách cảnh báo.
+- Giám sát nhiệt độ 110 kV: cây đơn vị/trạm, sơ đồ một sợi/eMap, điểm đo và ảnh nhiệt.
+- Giám sát ắc quy 110 kV: trạm, giàn, cell, thông số và ngưỡng.
+- Giám sát TBA phân phối: bản đồ, MBA, thiết bị, điểm đo và timestamp.
+- Sơ đồ một sợi/eMap: canvas, lớp thiết bị và chú giải trạng thái.
+- Cảnh báo: bộ lọc, danh sách và timeline xử lý.
+- Báo cáo: loại báo cáo, tham số, xem trước và lịch sử xuất.
+- Tích hợp: hệ thống nguồn/đích, xác thực, timeout, retry và log.
+- Mobile thông báo: danh sách cảnh báo, badge chưa đọc và chi tiết cảnh báo.
+
+### 24.9. Ma trận trường dữ liệu và quyền giao diện
+
+| Nhóm màn hình | Trường dữ liệu trọng yếu | Quyền cần kiểm soát |
+|---|---|---|
+| Danh mục/cấu hình | Mã, tên, đơn vị, loại, trạng thái, hiệu lực, nguồn | Xem/thêm/sửa/xóa/duyệt theo vai trò |
+| Giám sát | Đối tượng, giá trị, đơn vị, quality, measured_at, received_at, nguồn | Xem theo phạm vi; không sửa dữ liệu đo |
+| Cảnh báo/sự cố | Mức độ, trạng thái, giá trị, ngưỡng, thời gian, người xử lý, timeline | Xem/ACK/giao xử lý/đóng theo vai trò |
+| Tích hợp | Hệ thống, chiều trao đổi, trạng thái, lần chạy, duration, lỗi/correlation | Quản trị tích hợp; che thông tin bí mật |
+
+Ẩn nút trên giao diện không thay thế kiểm tra quyền tại backend/API. Cần kiểm thử cả quyền chức năng và phạm vi dữ liệu theo đơn vị/TBA.
+
+### 24.10. Tiêu chí nghiệm thu giao diện
+
+Các nhóm tiêu chí được nêu gồm:
+1. **Đầy đủ:** chức năng tại Phụ lục III–IV có màn hình hoặc cơ chế xử lý được truy vết.
+2. **Đúng quyền:** kiểm thử vai trò và phạm vi đơn vị ở giao diện lẫn API.
+3. **Khả dụng:** bố cục không vỡ, thao tác rõ ràng.
+4. **Tương thích:** kiểm thử trình duyệt, hệ điều hành và thiết bị theo kế hoạch.
+5. **Hiệu năng:** đáp ứng NFR của BCKTKT.
+6. **An toàn:** kiểm tra XSS/CSRF, đầu vào, che dữ liệu nhạy cảm và quản lý phiên.
+7. **Truy vết:** có liên kết mã màn hình, Use Case, API và đối tượng dữ liệu.
+
+Tài liệu cũng yêu cầu không gom/tách màn hình làm giảm phạm vi nghiệp vụ; thao tác cập nhật phải kiểm tra quyền tại máy chủ, xác nhận khi cần và ghi nhật ký. Việc tinh chỉnh thẩm mỹ không được làm phát sinh khối lượng/chi phí ngoài phạm vi được duyệt.
+
+### 24.11. Nhận xét BA và các điểm cần xác nhận
+
+1. **Ranh giới Web/Mobile:** xác nhận rõ chức năng nào chỉ có trên Web, chức năng nào có trên Mobile; không suy diễn quyền điều khiển trên Mobile.
+2. **Danh mục màn hình – Use Case:** lập ma trận Screen–UC, bảo đảm mọi UC có màn hình hoặc cơ chế xử lý phù hợp và không bỏ sót luồng thay thế/ngoại lệ.
+3. **Phân quyền:** xác định quyền theo vai trò, đơn vị, TBA và thao tác; kiểm thử cả giao diện và API.
+4. **Bộ lọc dùng chung:** xác nhận phạm vi áp dụng, cách giữ điều kiện lọc, quyền xem dữ liệu và hành vi khi chuyển màn hình.
+5. **Chất lượng dữ liệu:** chuẩn hóa cách hiển thị dữ liệu trễ, mất kết nối, không hợp lệ và không có dữ liệu; phân biệt thời điểm đo/nhận.
+6. **Cảnh báo:** làm rõ màu, nhãn, mức độ, thứ tự ưu tiên, trạng thái ACK/giao xử lý/đóng và lịch sử.
+7. **Thao tác nhạy cảm:** xác định thao tác cần xác nhận, phê duyệt, audit và thông báo kết quả.
+8. **WEB-20:** quản lý riêng yêu cầu điều khiển; đối chiếu UC256–UC265, Phụ lục V và quy trình an toàn. Không tự xây dựng quy tắc thao tác thiết bị.
+9. **eMap/sơ đồ/ảnh nhiệt:** xác định nguồn tệp, phiên bản, quyền truy cập, quy tắc gắn thiết bị/điểm đo và trạng thái khi không tải được.
+10. **Nghiệm thu:** chuyển tiêu chí giao diện thành test case theo vai trò, độ phân giải, trạng thái dữ liệu, lỗi kết nối và truy vết.
+
+### 24.12. Sản phẩm BA nên lập từ Phụ lục VI
+
+| Sản phẩm | Nội dung |
+|---|---|
+| Screen Catalogue | Danh mục màn hình, mã, nền tảng, module và trạng thái |
+| Screen–UC Matrix | Truy vết màn hình với Use Case và yêu cầu |
+| Actor/Permission Matrix | Vai trò, quyền thao tác và phạm vi dữ liệu |
+| Screen Specification | Trường, thành phần, thao tác, validation, API và trạng thái |
+| User Flow/Wireflow | Luồng điều hướng và tương tác giữa màn hình |
+| UI Business Rules | Quy tắc lọc, hiển thị, cảnh báo, xác nhận và dữ liệu cũ |
+| Data Display Mapping | Trường giao diện ↔ API ↔ dữ liệu/đơn vị/chất lượng |
+| UI Acceptance Criteria | Tiêu chí kiểm thử giao diện, responsive, bảo mật và truy vết |
+| RTM | Liên kết yêu cầu ↔ UC ↔ màn hình ↔ API/dữ liệu ↔ test case |
+
+### 24.13. Kết luận BA từ Phụ lục VI
+
+Phụ lục VI trả lời bốn câu hỏi nền tảng: hệ thống có những màn hình nào; mỗi màn hình phục vụ nghiệp vụ gì; người dùng được xem/thao tác những gì; và giao diện được nghiệm thu theo tiêu chí nào. Giá trị chính đối với BA là xác lập phạm vi giao diện và tạo đầu mối truy vết từ yêu cầu/Use Case sang thiết kế, dữ liệu, API và kiểm thử.
+
+Khi phân tích tiếp, cần đọc Phụ lục VIII và IX để hoàn thiện đặc tả từng màn hình, trường dữ liệu, thao tác và quy tắc hiển thị. Các nhận xét BA ở mục này là nội dung cần xác nhận với chủ đầu tư/đơn vị nghiệp vụ/kỹ thuật, không thay thế thiết kế được phê duyệt.
+
 ## 24. Nhật ký cập nhật
 
 | Phiên bản | Nội dung |
@@ -1360,3 +1542,4 @@ Các nhận xét BA trong mục này là nội dung phân tích cần xác nhậ
 | 1.3 | Bổ sung phân tích Phụ lục III: thống kê 265 yêu cầu, mức ưu tiên, nhóm Web/Mobile, UC256–UC265, điểm cần xác nhận và sản phẩm BA |
 | 1.4 | Bổ sung phân tích Phụ lục IV: 265 UC, cấu trúc Web/App, tác nhân/giao dịch, độ phức tạp, nhóm điều khiển, điểm cần xác nhận và sản phẩm BA |
 | 1.5 | Bổ sung phân tích Phụ lục V: kiến trúc lưu trữ, nhóm dữ liệu, quy tắc dữ liệu, dung lượng, RPO/RTO, E2E và sản phẩm BA |
+| 1.6 | Bổ sung phân tích Phụ lục VI: khung giao diện, 20 màn hình Web, 10 màn hình Mobile, quy tắc hiển thị, phân quyền, nghiệm thu và sản phẩm BA |
