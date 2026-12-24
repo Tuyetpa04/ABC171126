@@ -7,7 +7,8 @@
 > **Tiêu chuẩn tham khảo:** ISO/IEC/IEEE 29148:2018  
 > **Phân hệ:** `TAXACC` — Kết nối Cơ quan Thuế  
 > **Căn cứ tài liệu:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.  
-> **Căn cứ pháp lý:** Luật Quản lý thuế số 108/2025/QH15; Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
+> **Nguồn tham chiếu hệ thống:** Môi trường test mSMI: https://test-qlhd.minvoice.com.vn/ (đối chiếu giao diện và hành vi hiện tại của hệ thống).  
+> **Căn cứ pháp lý:** Luật Quản lý thuế số 108/2025/QH15; Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15; Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
 > **Tài liệu liên quan:** DOC-04 — Business Rules; DOC-05 — Use Cases; FS-TAXACC.
 
 ---
