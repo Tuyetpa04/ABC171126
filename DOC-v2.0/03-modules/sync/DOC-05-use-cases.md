@@ -14,11 +14,11 @@
 
 | **UC ID** | **Tên** | **Actor chính** | **Priority** | **Trace (BR/FR)** |
 | --------- | ------- | --------------- | ------------ | ----------------- |
-| **SYNC-UC-001** | Tiếp nhận yêu cầu đồng bộ | Module nghiệp vụ, Scheduler, hệ thống | Must | SYNC-BR-001, SYNC-BR-002, SYNC-BR-014, SYNC-BR-016, SYNC-BR-017<br>SYNC-FR-001, SYNC-FR-002 |
-| **SYNC-UC-002** | Đồng bộ dữ liệu hóa đơn | Worker SYNC; INVOIC là module yêu cầu | Must | SYNC-BR-002 đến SYNC-BR-006, SYNC-BR-011 đến SYNC-BR-014, SYNC-BR-016, SYNC-BR-017<br>SYNC-FR-003, SYNC-FR-004 |
-| **SYNC-UC-003** | Đồng bộ dữ liệu thông báo 04/SS | Worker SYNC; TBSS là module yêu cầu/nhận dữ liệu | Must | SYNC-BR-010 đến SYNC-BR-014, SYNC-BR-016, SYNC-BR-017<br>SYNC-FR-005 |
-| **SYNC-UC-004** | Quản lý cấu hình và lịch đồng bộ | Admin SYNC, Scheduler, TAXACC | Must | SYNC-BR-002, SYNC-BR-005, SYNC-BR-008, SYNC-BR-009, SYNC-BR-014, SYNC-BR-015, SYNC-BR-016, SYNC-BR-017<br>SYNC-FR-006, SYNC-FR-007, SYNC-FR-008 |
-| **SYNC-UC-005** | Tra cứu lịch sử và nhật ký đồng bộ | Admin SYNC, Agent, Kế toán viên | Must | SYNC-BR-014, SYNC-BR-015, SYNC-BR-016, SYNC-BR-017<br>SYNC-FR-009 |
+| **SYNC-UC-001** | Tiếp nhận yêu cầu đồng bộ | Module nghiệp vụ, Scheduler, hệ thống | Must | SYNC-BR-003, SYNC-BR-004, SYNC-BR-012, SYNC-BR-020, SYNC-BR-022<br>SYNC-FR-001, SYNC-FR-002 |
+| **SYNC-UC-002** | Đồng bộ dữ liệu hóa đơn | Worker SYNC; INVOIC là module yêu cầu | Must | SYNC-BR-005 đến SYNC-BR-012, SYNC-BR-016 đến SYNC-BR-019, SYNC-BR-023 đến SYNC-BR-026<br>SYNC-FR-003, SYNC-FR-004 |
+| **SYNC-UC-003** | Đồng bộ dữ liệu thông báo 04/SS | Worker SYNC; TBSS là module yêu cầu/nhận dữ liệu | Must | SYNC-BR-001, SYNC-BR-015, SYNC-BR-018 đến SYNC-BR-020<br>SYNC-FR-005 |
+| **SYNC-UC-004** | Quản lý cấu hình và lịch đồng bộ | Admin SYNC, Scheduler, TAXACC | Must | SYNC-BR-010, SYNC-BR-013, SYNC-BR-014<br>SYNC-FR-006, SYNC-FR-007, SYNC-FR-008 |
+| **SYNC-UC-005** | Theo dõi và xử lý lỗi đồng bộ | Admin SYNC, Agent, Kế toán viên | Must | SYNC-BR-020 đến SYNC-BR-024<br>SYNC-FR-009 |
 
 ---
 
@@ -80,7 +80,7 @@
 - **Exceptions**: Ngoại lệ được xử lý theo quy định tại SYNC-FR-006, SYNC-FR-007, SYNC-FR-008.
 - **Postconditions**: Job và kết quả xử lý được ghi nhận; module nghiệp vụ có thể truy vấn trạng thái/kết quả qua API.
 
-### 2.5. SYNC-UC-005 — Tra cứu lịch sử và nhật ký đồng bộ
+### 2.5. SYNC-UC-005 — Theo dõi và xử lý lỗi đồng bộ
 
 - **Actor**: Admin SYNC, Agent, Kế toán viên.
 - **Preconditions**: Module gọi đã kiểm tra điều kiện nghiệp vụ thuộc phạm vi quản lý; tài khoản, luồng và phiên kết nối đáp ứng điều kiện tương ứng.

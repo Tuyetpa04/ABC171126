@@ -61,7 +61,7 @@ Feature: Đồng bộ danh sách và chi tiết hóa đơn
     Given hệ thống SYNC đáp ứng các tiền điều kiện của SYNC-FR-003
     When yêu cầu được kích hoạt và xử lý theo đặc tả SYNC-FR-003
     Then Đồng bộ lại cùng khoảng ngày không tạo hóa đơn trùng.
-    And Đồng bộ lại không làm mất hoặc thay đổi nhãn, ghi chú, tệp đính kèm và dữ liệu người dùng/nghiệp vụ khác do INVOIC quản lý; ngày kê khai xử lý theo SYNC-BR-003; `hide_status` không bị SYNC thay đổi.
+    And Đồng bộ lại không làm mất hoặc thay đổi nhãn, ghi chú, tệp đính kèm và dữ liệu người dùng/nghiệp vụ khác do INVOIC quản lý; ngày kê khai xử lý theo SYNC-BR-026; `hide_status` không bị SYNC thay đổi.
     And Chunk xong là kết quả chunk đó hiển thị cho bên đọc ngay, không chờ chunk khác.
     And Lỗi một chunk không làm mất kết quả chunk khác; `last_sync_date` không nhảy qua chunk lỗi.
     And Đồng bộ thủ công không cập nhật `last_sync_date`.
