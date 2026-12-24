@@ -4,9 +4,10 @@
 | ------------- | ---------- | ----------- | -------------- |
 | 0.1           | 2026-12-22 | BA          | Draft          |
 
-> **Phân hệ:** `TAXACC` — Kết nối Cơ quan Thuế
+> **Phân hệ:** `TAXACC` — Kết nối Cơ quan Thuế  
 > **Căn cứ tài liệu:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.  
-> **Căn cứ pháp lý:** Luật Quản lý thuế số 108/2025/QH15; Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
+> **Nguồn tham chiếu hệ thống:** Môi trường test mSMI: https://test-qlhd.minvoice.com.vn/ (đối chiếu giao diện và hành vi hiện tại của hệ thống).  
+> **Căn cứ pháp lý:** Luật Quản lý thuế số 108/2025/QH15; Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15; Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
 
 ---
 
@@ -14,13 +15,13 @@
 
 | **UC ID** | **Tên** | **Actor chính** | **Priority** | **Trace (BR/FR)** |
 | --------- | ------- | --------------- | ------------ | ----------------- |
-| **TAXACC-UC-001** | Quản lý danh sách tài khoản CQT | Admin, Agent, Kế toán viên | Must | TAXACC-BR-004, BR-005<br>TAXACC-FR-001 |
-| **TAXACC-UC-002** | Khai báo và cập nhật tài khoản CQT | Admin, Agent | Must | TAXACC-BR-001, BR-002, BR-003, BR-007, BR-008, BR-009<br>TAXACC-FR-002 |
-| **TAXACC-UC-003** | Quản lý kết nối tài khoản CQT | Admin, Agent, Kế toán viên | Must | TAXACC-BR-003, BR-004, BR-006, BR-007, BR-008<br>TAXACC-FR-003, FR-004, FR-007 |
+| **TAXACC-UC-001** | Quản lý danh sách tài khoản CQT | Admin, Agent, Kế toán viên | Must | TAXACC-BR-004<br>TAXACC-FR-001 |
+| **TAXACC-UC-002** | Khai báo và cập nhật tài khoản CQT | Admin, Agent | Must | TAXACC-BR-001, BR-002, BR-008, BR-009<br>TAXACC-FR-002 |
+| **TAXACC-UC-003** | Quản lý kết nối tài khoản CQT | Admin, Agent, Kế toán viên | Must | TAXACC-BR-006, BR-007, BR-008<br>TAXACC-FR-003, FR-004, FR-007 |
 | **TAXACC-UC-004** | Cấu hình hiển thị tài khoản CQT | Admin, Agent | Should | TAXACC-BR-005<br>TAXACC-FR-005 |
-| **TAXACC-UC-005** | Theo dõi cảnh báo kết nối | Admin, Agent, Kế toán viên | Should | TAXACC-BR-004, BR-005<br>TAXACC-FR-006 |
+| **TAXACC-UC-005** | Theo dõi cảnh báo kết nối | Admin, Agent, Kế toán viên | Should | TAXACC-BR-004<br>TAXACC-FR-006 |
 | **TAXACC-UC-006** | Khai báo ngày kê khai | Admin đơn vị, Agent | Must | TAXACC-BR-010, BR-011<br>TAXACC-FR-008, FR-009 |
-| **TAXACC-UC-007** | Cung cấp thông tin tài khoản và phiên CQT cho SYNC | SYNC | Must | TAXACC-BR-002, BR-005, BR-008, BR-010, BR-011<br>TAXACC-FR-010 |
+| **TAXACC-UC-007** | Cung cấp thông tin tài khoản và phiên CQT cho SYNC | SYNC | Must | TAXACC-BR-002, BR-003, BR-008<br>TAXACC-FR-010 |
 
 ---
 
