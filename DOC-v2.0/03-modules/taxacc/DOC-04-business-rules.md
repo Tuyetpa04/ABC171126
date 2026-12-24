@@ -77,7 +77,8 @@ Quá trình xác thực thông tin tài khoản thuế trên Cổng Dịch vụ 
   5. Nếu lưu tài khoản/cấu hình thành công nhưng đăng nhập thất bại, vẫn giữ tài khoản và cấu hình đã lưu; trạng thái tài khoản là Chưa kết nối và cho phép thực hiện đăng nhập lại.
   6. Khi SYNC yêu cầu phiên, TAXACC trả phiên hiện có nếu còn hợp lệ; nếu chưa có phiên, việc tự đăng nhập phải tuân thủ TAXACC-BR-007.
 
-* **Exception:** - Thông tin xác thực không hợp lệ hoặc tài khoản CQT bị khóa: không xác định kết nối thành công; xử lý theo nhóm lỗi tại TAXACC-BR-001 và TAXACC-BR-007.
+* **Exception:**
+  - Thông tin xác thực không hợp lệ hoặc tài khoản CQT bị khóa: không xác định kết nối thành công; xử lý theo nhóm lỗi tại TAXACC-BR-001 và TAXACC-BR-007.
   - Không đủ điều kiện thử lại: không gửi yêu cầu đăng nhập đến CQT; trả kết quả không có phiên và trạng thái phù hợp.
   - Đăng nhập thất bại sau khi lưu tài khoản: không hoàn tác tài khoản/cấu hình đã lưu.
 
