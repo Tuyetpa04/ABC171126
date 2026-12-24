@@ -5,7 +5,10 @@
 | 0.1           | 2026-12-22 | BA          | Draft          |
 
 > **Tiêu chuẩn tham khảo:** Gherkin BDD (Given / When / Then)  
-> **Phân hệ:** `TAXACC` — Kết nối Cơ quan Thuế
+> **Phân hệ:** `TAXACC` — Kết nối Cơ quan Thuế  
+> **Căn cứ tài liệu:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.  
+> **Nguồn tham chiếu hệ thống:** Môi trường test mSMI: https://test-qlhd.minvoice.com.vn/ (đối chiếu giao diện và hành vi hiện tại của hệ thống).  
+> **Căn cứ pháp lý:** Luật Quản lý thuế số 108/2025/QH15; Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15; Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
 
 ---
 
@@ -180,49 +183,204 @@ Feature: Quản lý tự đăng nhập tài khoản CQT
 ### TAXACC-AC-009: Tìm kiếm, xem trước và chọn tài khoản trong danh sách cấu hình ngày kê khai (TAXACC-FR-008)
 ```gherkin
 Feature: Xem danh sách cấu hình ngày kê khai
-  As an Admin đơn vị hoặc Agent
+  As an Admin đơn vị hoặc Agent có quyền quản lý cấu hình ngày kê khai
   I want to Tìm kiếm, xem trước và chọn tài khoản thuế
-  So that Tôi có thể xác định tài khoản cần khai báo hoặc cập nhật cấu hình
+  So that Tôi có thể xác định đúng tài khoản cần khai báo hoặc cập nhật cấu hình
 
-  Scenario: Tìm kiếm và xem trước cấu hình
-    Given Người dùng có quyền quản lý cấu hình ngày kê khai
-    And Danh sách có tài khoản đã khai báo và tài khoản chưa có cấu hình
-    When Người dùng tìm kiếm theo MST, tên công ty hoặc tên cấu hình
-    And Người dùng mở xem trước cấu hình của một tài khoản trong kết quả
-    Then Hệ thống chỉ hiển thị các tài khoản phù hợp điều kiện tìm kiếm
-    And Hệ thống hiển thị cấu hình hiện tại ở chế độ chỉ đọc
-    And Với tài khoản chưa có cấu hình, hệ thống hiển thị cấu hình mặc định
-    And Việc xem trước không làm thay đổi dữ liệu
+  Background:
+    Given Người dùng đã đăng nhập mSMI
+    And Người dùng có quyền quản lý cấu hình ngày kê khai
+    And Phạm vi quản lý có các tài khoản với MST, tên công ty và cấu hình ngày kê khai tương ứng
 
-  Scenario: Chọn nhóm tài khoản cùng cấu hình
+  Scenario: Hiển thị danh sách theo phạm vi được phân quyền
+    When Người dùng mở chức năng "Khai báo ngày kê khai"
+    Then Hệ thống chỉ hiển thị tài khoản thuộc phạm vi được phép quản lý
+    And Mỗi dòng hiển thị MST, tên công ty, tên cấu hình, trạng thái tự động thêm ngày kê khai và thao tác
+    And Tài khoản chưa có cấu hình hiển thị tên cấu hình trống
+    And Tài khoản ngoài phạm vi không xuất hiện trong danh sách
+
+  Scenario Outline: Tìm kiếm tài khoản theo từng tiêu chí được hỗ trợ
+    When Người dùng nhập "<tieu_chi>" có giá trị khớp với một hoặc nhiều tài khoản vào ô tìm kiếm
+    Then Danh sách chỉ hiển thị các tài khoản phù hợp với "<tieu_chi>"
+    And Kết quả tìm kiếm vẫn nằm trong phạm vi tài khoản người dùng được phép quản lý
+
+    Examples:
+      | tieu_chi   |
+      | MST        |
+      | Tên công ty|
+      | Tên cấu hình|
+
+  Scenario: Không có kết quả phù hợp điều kiện tìm kiếm
+    Given Danh sách có tài khoản trong phạm vi quản lý
+    When Người dùng nhập điều kiện không khớp với tài khoản nào
+    Then Hệ thống hiển thị danh sách rỗng
+    And Hệ thống không hiển thị tài khoản ngoài phạm vi để thay thế kết quả
+
+  Scenario: Sắp xếp danh sách theo cột được hỗ trợ
+    Given Danh sách có nhiều tài khoản với giá trị khác nhau tại một cột được hỗ trợ sắp xếp
+    When Người dùng chọn sắp xếp theo cột đó
+    Then Danh sách được sắp xếp theo tiêu chí đã chọn
+    And Tập tài khoản vẫn bị giới hạn trong phạm vi được phân quyền
+
+  Scenario: Xem trước cấu hình đã tồn tại
+    Given Một tài khoản trong danh sách đã có cấu hình ngày kê khai
+    When Người dùng chọn thao tác xem trước tại tài khoản đó
+    Then Hệ thống hiển thị cấu hình hiện tại ở chế độ chỉ đọc
+    And Thông tin hiển thị gồm tên cấu hình, trạng thái tự động thêm ngày kê khai và bảng căn cứ ngày kê khai
+    And Người dùng không thể thay đổi hoặc lưu dữ liệu từ chế độ xem trước
+
+  Scenario: Xem trước cấu hình mặc định của tài khoản chưa được khai báo
+    Given Một tài khoản trong danh sách chưa có cấu hình ngày kê khai
+    When Người dùng chọn thao tác xem trước tại tài khoản đó
+    Then Hệ thống hiển thị cấu hình mặc định ở chế độ chỉ đọc
+    And Việc xem trước không tạo mới cấu hình cho tài khoản
+
+  Scenario: Chọn một tài khoản
+    When Người dùng chọn một tài khoản trong danh sách
+    Then Tài khoản đó được đưa vào tập tài khoản đã chọn
+    And Không có tài khoản khác bị tự động chọn ngoài quy tắc chọn nhóm cùng cấu hình
+
+  Scenario: Chọn nhiều tài khoản
+    Given Danh sách có ít nhất hai tài khoản thuộc phạm vi quản lý
+    When Người dùng chọn nhiều tài khoản
+    Then Tất cả tài khoản được chọn được đưa vào tập tài khoản chuyển sang FR-009
+    And Tài khoản không được chọn không thuộc tập tài khoản chuyển sang FR-009
+
+  Scenario: Chọn nhóm tài khoản theo tên cấu hình
     Given Có nhiều tài khoản đang sử dụng cùng một tên cấu hình
     When Người dùng chọn tên cấu hình đó
     Then Hệ thống tự chọn các tài khoản đang sử dụng cùng cấu hình
+    And Không tự chọn tài khoản chỉ có tên cấu hình tương tự nhưng không thuộc cùng cấu hình
+
+  Scenario: Chuyển sang khai báo hoặc cập nhật cấu hình
+    Given Người dùng đã chọn ít nhất một tài khoản
+    When Người dùng yêu cầu khai báo hoặc cập nhật cấu hình
+    Then Hệ thống chuyển sang FR-009 với đúng tập tài khoản đã chọn
+
+  Scenario: Từ chối truy cập khi không có quyền
+    Given Người dùng không có quyền quản lý cấu hình ngày kê khai
+    When Người dùng truy cập chức năng bằng đường dẫn hoặc yêu cầu trực tiếp
+    Then Hệ thống từ chối truy cập
+    And Không trả về danh sách hoặc thông tin cấu hình ngoài quyền của người dùng
 ```
 
 ### TAXACC-AC-010: Lưu cấu hình ngày kê khai cho các tài khoản được chọn (TAXACC-FR-009)
 ```gherkin
 Feature: Khai báo và cập nhật cấu hình ngày kê khai
-  As an Admin đơn vị hoặc Agent
+  As an Admin đơn vị hoặc Agent có quyền quản lý cấu hình ngày kê khai
   I want to Thiết lập căn cứ xác định ngày kê khai cho một hoặc nhiều tài khoản
-  So that Hóa đơn đồng bộ về sau được gán ngày kê khai theo cấu hình
+  So that Hóa đơn đồng bộ về sau được xử lý theo cấu hình đã lưu
 
-  Scenario: Lưu cấu hình cho nhiều tài khoản
-    Given Người dùng đã chọn một hoặc nhiều tài khoản và mở form cấu hình
-    When Người dùng bật hoặc tắt tự động thêm ngày kê khai
-    And Người dùng nhập tên cấu hình hợp lệ
-    And Người dùng chọn căn cứ Ngày lập, Ngày cấp mã hoặc Ngày ký cho từng tổ hợp nghiệp vụ
-    And Người dùng lưu và xác nhận ghi đè cấu hình cũ
-    Then Hệ thống áp dụng cùng cấu hình cho tất cả tài khoản đã chọn
+  Background:
+    Given Người dùng đã đăng nhập mSMI
+    And Người dùng có quyền quản lý cấu hình ngày kê khai
+    And Người dùng đã chọn ít nhất một tài khoản từ FR-008
+
+  Scenario: Mở form với cấu hình hiện tại của một tài khoản
+    Given Tài khoản được chọn đã có cấu hình ngày kê khai
+    When Người dùng mở form khai báo hoặc cập nhật cấu hình
+    Then Hệ thống nạp cấu hình hiện tại của tài khoản được chọn
+
+  Scenario: Mở form với cấu hình chung của nhiều tài khoản
+    Given Nhiều tài khoản được chọn đang sử dụng cùng một cấu hình
+    When Người dùng mở form khai báo hoặc cập nhật cấu hình
+    Then Hệ thống nạp cấu hình hiện tại đang được sử dụng chung
+
+  Scenario: Mở form với cấu hình của tài khoản được chọn đầu tiên
+    Given Nhiều tài khoản được chọn đang có các cấu hình khác nhau
+    And Thứ tự chọn tài khoản đã được xác định
+    When Người dùng mở form khai báo hoặc cập nhật cấu hình
+    Then Hệ thống nạp cấu hình của tài khoản được chọn đầu tiên
+    And Không tự hợp nhất các giá trị từ những cấu hình khác nhau
+
+  Scenario: Mở form cho tài khoản chưa có cấu hình
+    Given Tài khoản được chọn chưa có cấu hình ngày kê khai
+    When Người dùng mở form khai báo hoặc cập nhật cấu hình
+    Then Hệ thống nạp các giá trị cấu hình mặc định
+    And Việc mở form không tự lưu cấu hình cho tài khoản
+
+  Scenario: Lưu cấu hình hợp lệ cho một tài khoản
+    Given Form đang hiển thị với một tài khoản được chọn
+    And Người dùng đã nhập tên cấu hình không trống và không trùng theo quy tắc áp dụng
+    And Người dùng đã thiết lập trạng thái tự động thêm ngày kê khai và đầy đủ căn cứ cho các tổ hợp
+    When Người dùng chọn "Lưu"
+    And Người dùng xác nhận ghi đè nếu hệ thống yêu cầu
+    Then Hệ thống lưu cấu hình cho tài khoản được chọn
+    And Hệ thống thông báo kết quả lưu thành công
+
+  Scenario: Lưu cùng một cấu hình cho nhiều tài khoản
+    Given Nhiều tài khoản đã được chọn
+    And Người dùng đã nhập một cấu hình hợp lệ
+    When Người dùng chọn "Lưu" và xác nhận ghi đè nếu được yêu cầu
+    Then Hệ thống áp dụng cùng tên cấu hình, trạng thái tự động thêm và bảng căn cứ cho tất cả tài khoản được chọn
+    And Tài khoản không được chọn không bị thay đổi
     And Hệ thống thông báo kết quả lưu
-    And Cấu hình chỉ tác động đến hóa đơn đồng bộ về sau
-    And Ngày kê khai của hóa đơn đã tồn tại không bị thay đổi
-    And Cờ và ngày bắt đầu của 5 luồng đồng bộ không bị thay đổi
+
+  Scenario: Xác định ngày kê khai theo từng tổ hợp
+    Given Form cấu hình đang được mở
+    When Người dùng thiết lập căn cứ ngày kê khai cho từng tổ hợp loại hóa đơn, trạng thái có mã hoặc không mã và chiều mua vào hoặc bán ra
+    Then Mỗi tổ hợp có một giá trị căn cứ được chọn
+    And Giá trị được chọn chỉ thuộc một trong các lựa chọn "Ngày lập", "Ngày cấp mã" hoặc "Ngày ký"
+
+  Scenario: Khôi phục giá trị mặc định trên form
+    Given Người dùng đã thay đổi một hoặc nhiều trường trên form
+    When Người dùng chọn "Khôi phục mặc định"
+    Then Các trường trên form trở về giá trị mặc định theo từng tổ hợp
+    And Cấu hình đã lưu không thay đổi
+    And Chỉ khi người dùng tiếp tục chọn "Lưu" và hoàn tất xác nhận thì giá trị mặc định mới được áp dụng
+
+  Scenario: Lưu cấu hình khi tắt tự động thêm ngày kê khai
+    Given Người dùng đã nhập tên cấu hình hợp lệ và thiết lập bảng căn cứ
+    And Người dùng tắt "Tự động thêm ngày kê khai"
+    When Người dùng chọn "Lưu" và xác nhận ghi đè nếu được yêu cầu
+    Then Hệ thống vẫn lưu tên cấu hình, trạng thái tắt và bảng căn cứ
+    And Hóa đơn đồng bộ về sau thời điểm cấu hình có hiệu lực không được tự động gán ngày kê khai theo cấu hình này
+
+  Scenario: Từ chối lưu khi tên cấu hình để trống
+    Given Người dùng đã mở form cấu hình
+    And Tên cấu hình đang để trống
+    When Người dùng chọn "Lưu"
+    Then Hệ thống từ chối lưu
+    And Hệ thống thông báo tên cấu hình là bắt buộc
+    And Cấu hình đã lưu trước đó của các tài khoản không thay đổi
+
+  Scenario: Từ chối lưu khi tên cấu hình bị trùng
+    Given Người dùng nhập tên cấu hình đã tồn tại theo phạm vi kiểm tra trùng được áp dụng
+    When Người dùng chọn "Lưu"
+    Then Hệ thống từ chối lưu
+    And Hệ thống thông báo tên cấu hình không hợp lệ
+    And Cấu hình đã lưu trước đó của các tài khoản không thay đổi
 
   Scenario: Hủy xác nhận ghi đè
-    Given Người dùng đã chỉnh sửa cấu hình và hệ thống hiển thị yêu cầu xác nhận ghi đè
-    When Người dùng chọn Hủy
+    Given Người dùng đã chỉnh sửa cấu hình
+    And Hệ thống hiển thị yêu cầu xác nhận ghi đè
+    When Người dùng chọn "Hủy"
     Then Hệ thống không thay đổi cấu hình đã lưu
+    And Thông tin đang chỉnh sửa vẫn được giữ trên form
+
+  Scenario: Đóng form trước khi lưu
+    Given Người dùng đã thay đổi một hoặc nhiều trường trên form
+    When Người dùng đóng form trước khi lưu
+    Then Hệ thống không thay đổi cấu hình đã lưu
+
+  Scenario: Không lưu một phần khi cập nhật nhiều tài khoản thất bại
+    Given Nhiều tài khoản đã được chọn để áp dụng cùng một cấu hình
+    When Quá trình lưu cấu hình cho tập tài khoản thất bại
+    Then Hệ thống không để xảy ra trạng thái chỉ một phần tài khoản được cập nhật
+    And Cấu hình đã lưu trước đó của tất cả tài khoản được giữ nguyên
+    And Hệ thống thông báo lỗi lưu
+
+  Scenario: Không thay đổi ngày kê khai của hóa đơn đã tồn tại
+    Given Một hoặc nhiều hóa đơn đã tồn tại trước thời điểm cấu hình mới có hiệu lực
+    When Người dùng lưu cấu hình ngày kê khai mới thành công
+    Then Ngày kê khai của các hóa đơn đã tồn tại không bị thay đổi
+    And Quy tắc này vẫn áp dụng khi cấu hình được tạo mới, chỉnh sửa hoặc thay đổi trạng thái tự động thêm ngày kê khai
+
+  Scenario: Không thay đổi cấu hình 5 luồng đồng bộ
+    Given Tài khoản có cấu hình 5 luồng đồng bộ đã được lưu
+    When Người dùng lưu cấu hình ngày kê khai thành công
+    Then Cờ bật/tắt và ngày bắt đầu của 5 luồng đồng bộ không thay đổi
+    And TAXACC không phát sinh thông báo thay đổi cấu hình luồng sang SYNC hoặc yêu cầu tạo job đồng bộ từ thao tác này
 ```
 
 ### TAXACC-AC-011: Cung cấp thông tin tài khoản và phiên CQT cho SYNC theo phạm vi hợp lệ (TAXACC-FR-010)
