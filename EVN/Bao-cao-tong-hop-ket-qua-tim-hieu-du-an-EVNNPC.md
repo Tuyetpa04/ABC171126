@@ -15,7 +15,7 @@
 
 Dự án **Xây dựng phần mềm Thu thập, giám sát tình trạng vận hành lưới điện của EVNNPC** được triển khai nhằm hình thành một hệ thống giám sát tập trung, giúp thu thập và theo dõi thông tin vận hành từ các thiết bị, trạm điện trên lưới. Thay vì dữ liệu được khai thác phân tán qua nhiều nguồn, hệ thống hướng tới việc tập hợp thông tin về một đầu mối để người dùng thuận tiện theo dõi, tra cứu và nắm bắt tình trạng thiết bị.
 
-Theo bộ tài liệu dự án, phần mềm tập trung vào ba nhóm nghiệp vụ chính: giám sát trạm biến áp phân phối; giám sát nhiệt độ tại trạm biến áp 110 kV; và giám sát hệ thống ắc quy tại trạm biến áp 110 kV. Với các nhóm nghiệp vụ này, hệ thống không chỉ hiển thị thông số và trạng thái vận hành mà còn hỗ trợ theo dõi diễn biến dữ liệu, phát hiện trường hợp vượt ngưỡng cấu hình, gửi cảnh báo và lưu lại thông tin phục vụ tra cứu, quản lý.
+Phần mềm tập trung vào ba nhóm đối tượng: trạm biến áp phân phối, nhiệt độ tại trạm biến áp 110 kV và hệ thống ắc quy tại trạm biến áp 110 kV. Đây là ba nhóm nghiệp vụ giám sát nổi bật, bên cạnh các chức năng quản trị, tích hợp, cảnh báo, báo cáo và các chức năng hỗ trợ vận hành khác. Với các nhóm nghiệp vụ này, hệ thống không chỉ hiển thị thông số và trạng thái vận hành mà còn hỗ trợ theo dõi diễn biến dữ liệu, phát hiện trường hợp vượt ngưỡng cấu hình, gửi cảnh báo và lưu lại thông tin phục vụ tra cứu, quản lý.
 
 Để đáp ứng các nhu cầu trên, phần mềm cần kết nối với thiết bị và các nguồn dữ liệu liên quan, tổ chức tiếp nhận, chuẩn hóa, lưu trữ và cung cấp dữ liệu trên nền tảng Web/Mobile. Một số nghiệp vụ điều khiển từ xa cũng được đề cập trong tài liệu; phạm vi thực hiện cụ thể cần tuân theo yêu cầu, điều kiện vận hành và cơ chế phân quyền được phê duyệt.
 
