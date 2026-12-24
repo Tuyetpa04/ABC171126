@@ -6,6 +6,7 @@
 
 > **Phân hệ:** `INVOIC` — Quản lý Hóa đơn Mua vào / Bán ra  
 > **Căn cứ tài liệu:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.  
+> **Nguồn tham chiếu hệ thống:** Môi trường test mSMI: https://test-qlhd.minvoice.com.vn/ (đối chiếu giao diện và hành vi hiện tại của hệ thống).  
 > **Căn cứ pháp lý:** Luật Quản lý thuế số 108/2025/QH15; Nghị định số 123/2020/NĐ-CP; Nghị định số 254/2026/NĐ-CP; Thông tư số 78/2021/TT-BTC; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
 
 ---
@@ -53,7 +54,7 @@
 
 * **Exception:** Nếu thiếu thành phần bắt buộc, không thực hiện thao tác cần định danh và thông báo dữ liệu không đủ để xác định hóa đơn.
 
-* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
+* **Source:** Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
 
 ### 2.2. INVOIC-BR-002 — Phân luồng hóa đơn theo `type`
 
@@ -73,7 +74,7 @@
 
 * **Exception:** Nếu `type` không có hoặc không thuộc các giá trị được hỗ trợ, không tự gán loại thay thế; xử lý theo cơ chế dữ liệu không hợp lệ và không phân loại nhầm hóa đơn.
 
-* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
+* **Source:** Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
 
 ### 2.3. INVOIC-BR-003 — Phạm vi dữ liệu theo quyền tài khoản thuế
 
@@ -108,7 +109,7 @@
 
 * **Exception:** Nếu vi phạm một trong các điều kiện ngày, số hóa đơn hoặc MST, thông báo điều kiện không hợp lệ và không thực hiện truy vấn.
 
-* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.
+* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Môi trường test mSMI: https://test-qlhd.minvoice.com.vn/ (đối chiếu giao diện và hành vi hiện tại của hệ thống).
 
 ### 2.5. INVOIC-BR-005 — Đồng bộ bổ sung theo nhu cầu
 
@@ -127,7 +128,7 @@
 
 * **Exception:** Nếu trạng thái kết nối không đáp ứng điều kiện hoặc SYNC tiếp nhận/thực hiện không thành công, không mở nội dung cần dữ liệu còn thiếu; thông báo trạng thái/lỗi theo kết quả nhận được.
 
-* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC.
+* **Source:** Môi trường test mSMI: https://test-qlhd.minvoice.com.vn/ (đối chiếu giao diện và hành vi hiện tại của hệ thống).
 
 ### 2.6. INVOIC-BR-006 — Quy tắc xem và tải XML
 
@@ -145,7 +146,7 @@
 
 * **Exception:** Không gửi yêu cầu SYNC đối với hóa đơn BTH thuộc trường hợp không có XML riêng; không cho phép sửa XML ở màn hình xem.
 
-* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
+* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Môi trường test mSMI: https://test-qlhd.minvoice.com.vn/ (đối chiếu giao diện và hành vi hiện tại của hệ thống); Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
 
 ### 2.7. INVOIC-BR-007 — Tải hóa đơn đơn lẻ và hàng loạt
 
@@ -165,7 +166,7 @@
 
 * **Exception:** Nếu vượt quá 100 hóa đơn, từ chối lượt tải và yêu cầu người dùng giảm số lượng. Nếu không có tệp nào tải được, thông báo không có dữ liệu tải xuống; không tạo ZIP rỗng.
 
-* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC.
+* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Môi trường test mSMI: https://test-qlhd.minvoice.com.vn/ (đối chiếu giao diện và hành vi hiện tại của hệ thống); Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC.
 
 ### 2.8. INVOIC-BR-008 — In hóa đơn
 
@@ -183,7 +184,7 @@
 
 * **Exception:** Nếu vượt quá 100 hóa đơn, từ chối yêu cầu. Sau khi xử lý, thông báo tổng hợp danh sách hóa đơn không in được và nguyên nhân theo trạng thái nhận từ SYNC.
 
-* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC.
+* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Môi trường test mSMI: https://test-qlhd.minvoice.com.vn/ (đối chiếu giao diện và hành vi hiện tại của hệ thống); Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC.
 
 ### 2.9. INVOIC-BR-009 — Quản lý ngày kê khai (`nkekhai`)
 
@@ -202,7 +203,7 @@
 
 * **Exception:** Nếu người dùng hủy xác nhận, giữ nguyên ngày kê khai hiện tại. Không áp dụng tiêu chí Ngày cấp mã cho hóa đơn không có mã CQT.
 
-* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC.
+* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Môi trường test mSMI: https://test-qlhd.minvoice.com.vn/ (đối chiếu giao diện và hành vi hiện tại của hệ thống); Luật Quản lý thuế số 108/2025/QH15; Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC.
 
 ### 2.10. INVOIC-BR-010 — Cảnh báo khi kê khai hóa đơn bị hủy hoặc thay thế
 
@@ -218,7 +219,7 @@
 
 * **Exception:** Nếu người dùng không xác nhận, dừng thao tác và giữ nguyên ngày kê khai hiện tại.
 
-* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC.
+* **Source:** Luật Quản lý thuế số 108/2025/QH15; Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC.
 
 ### 2.11. INVOIC-BR-011 — Tệp đính kèm chứng từ
 
@@ -236,7 +237,7 @@
 
 * **Exception:** Từ chối tệp sai định dạng, vượt 5 MB hoặc vượt tổng số 10 tệp; thông báo rõ nguyên nhân và không lưu tệp bị từ chối.
 
-* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.
+* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Môi trường test mSMI: https://test-qlhd.minvoice.com.vn/ (đối chiếu giao diện và hành vi hiện tại của hệ thống).
 
 ### 2.12. INVOIC-BR-012 — Ghi chú nội bộ
 
@@ -252,7 +253,7 @@
 
 * **Exception:** Không lưu nội dung vượt quá 500 ký tự; thông báo giới hạn cho người dùng.
 
-* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.
+* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Môi trường test mSMI: https://test-qlhd.minvoice.com.vn/ (đối chiếu giao diện và hành vi hiện tại của hệ thống).
 
 ### 2.13. INVOIC-BR-013 — Quản lý và gán nhãn
 
@@ -270,7 +271,7 @@
 
 * **Exception:** Không tạo nhãn nếu tên bị bỏ trống, vượt 50 ký tự hoặc trùng tên trong cùng tài khoản; thông báo lỗi để người dùng điều chỉnh.
 
-* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.
+* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Môi trường test mSMI: https://test-qlhd.minvoice.com.vn/ (đối chiếu giao diện và hành vi hiện tại của hệ thống).
 
 ### 2.14. INVOIC-BR-014 — Xóa và đổi tên nhãn
 
@@ -286,7 +287,7 @@
 
 * **Exception:** Nếu người dùng không xác nhận xóa, giữ nguyên nhãn và các liên kết hiện có.
 
-* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.
+* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Môi trường test mSMI: https://test-qlhd.minvoice.com.vn/ (đối chiếu giao diện và hành vi hiện tại của hệ thống).
 
 ### 2.15. INVOIC-BR-015 — Quản lý PDF nhà cung cấp
 
@@ -303,7 +304,7 @@
 
 * **Exception:** Từ chối tải lên nếu tệp không phải PDF, vượt 5 MB hoặc tổng số tệp đã đạt 10; thông báo nguyên nhân.
 
-* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.
+* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Môi trường test mSMI: https://test-qlhd.minvoice.com.vn/ (đối chiếu giao diện và hành vi hiện tại của hệ thống).
 
 ### 2.16. INVOIC-BR-016 — Ưu tiên nguồn bản hiển thị hóa đơn
 
@@ -325,7 +326,7 @@
 
 * **Exception:** Nếu không đáp ứng điều kiện tự tra cứu hoặc tra cứu không có PDF, chuyển sang hiển thị HTML; không tự sinh PDF.
 
-* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC.
+* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Môi trường test mSMI: https://test-qlhd.minvoice.com.vn/ (đối chiếu giao diện và hành vi hiện tại của hệ thống); Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC.
 
 ### 2.17. INVOIC-BR-017 — Ẩn/hiện cảnh báo (`hide_status`)
 
@@ -350,4 +351,6 @@
 
 * **Exception:** Từ chối thao tác nếu người dùng không có quyền hoặc hóa đơn không ở trạng thái phù hợp; giữ nguyên `hide_status` và kết quả đánh giá.
 
+
+* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Môi trường test mSMI: https://test-qlhd.minvoice.com.vn/ (đối chiếu giao diện và hành vi hiện tại của hệ thống).
 ---
