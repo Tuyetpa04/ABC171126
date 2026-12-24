@@ -15,16 +15,16 @@
 
 | FR ID | Tên Yêu cầu | Mô tả Chi tiết | Mức ưu tiên | Source (UC / BR) |
 |:---:|---|---|:---:|---|
-| **SYNC-FR-001** | Tiếp nhận yêu cầu đồng bộ thủ công | Tiếp nhận yêu cầu do module nghiệp vụ gửi sau thao tác của người dùng; kiểm tra cấu trúc và điều kiện kỹ thuật, kiểm tra trùng lặp, tạo job và trả mã job cùng trạng thái tiếp nhận. | Must | SYNC-UC-001; SYNC-BR-001, SYNC-BR-002, SYNC-BR-014, SYNC-BR-016, SYNC-BR-017 |
-| **SYNC-FR-002** | Tiếp nhận yêu cầu đồng bộ tự động | Tiếp nhận yêu cầu do Scheduler hoặc tác nhân hệ thống phát sinh; kiểm tra kỹ thuật và trùng lặp, tạo job tự động hoặc ghi nhận lượt bị bỏ theo chính sách điều phối. | Must | SYNC-UC-001; SYNC-BR-001, SYNC-BR-002, SYNC-BR-014, SYNC-BR-016, SYNC-BR-017 |
-| **SYNC-FR-003** | Đồng bộ danh sách và thông tin hóa đơn | Truy vấn danh sách/tiêu đề hóa đơn từ CQT theo luồng và khoảng ngày; phân trang, phân tích, chuẩn hóa, định danh, chống trùng và lưu thông tin hóa đơn thuộc phạm vi SYNC quản lý. | Must | SYNC-UC-002; SYNC-BR-003, SYNC-BR-004, SYNC-BR-005, SYNC-BR-006, SYNC-BR-011, SYNC-BR-012, SYNC-BR-013, SYNC-BR-014, SYNC-BR-016, SYNC-BR-017 |
-| **SYNC-FR-004** | Đồng bộ chi tiết và XML hóa đơn theo pipeline | Tải và lưu chi tiết dòng hàng, XML cho các hóa đơn đã được xác định trong pipeline đồng bộ theo khoảng ngày; ghi nhận kết quả độc lập theo hóa đơn và loại tài nguyên. | Must | SYNC-UC-002; SYNC-BR-002, SYNC-BR-003, SYNC-BR-004, SYNC-BR-005, SYNC-BR-006, SYNC-BR-011, SYNC-BR-012, SYNC-BR-013, SYNC-BR-014, SYNC-BR-016, SYNC-BR-017 |
-| **SYNC-FR-005** | Đồng bộ bổ sung dữ liệu hóa đơn | Tải bổ sung riêng chi tiết hoặc XML cho tập hóa đơn được chỉ định bằng bộ khóa; không truy vấn lại danh sách/tiêu đề và không mở rộng sang hóa đơn ngoài tập yêu cầu. | Must | SYNC-UC-002; SYNC-BR-002, SYNC-BR-003, SYNC-BR-004, SYNC-BR-005, SYNC-BR-006, SYNC-BR-011, SYNC-BR-012, SYNC-BR-013, SYNC-BR-014, SYNC-BR-016, SYNC-BR-017 |
-| **SYNC-FR-006** | Đồng bộ dữ liệu thông báo 04/SS | Lấy thông báo 04/SS từ CQT, lưu dữ liệu thông báo và XML gốc, chống trùng theo khóa thông báo, ghi nhận kết quả và phát sự kiện sau commit. | Must | SYNC-UC-003; SYNC-BR-010, SYNC-BR-011, SYNC-BR-012, SYNC-BR-013, SYNC-BR-014, SYNC-BR-016, SYNC-BR-017 |
-| **SYNC-FR-007** | Quản lý cấu hình đồng bộ theo đối tượng | Cho phép Admin SYNC tạo, xem và cập nhật cấu hình lịch tự động độc lập theo từng đối tượng dữ liệu; không quản lý thay cấu hình tài khoản/luồng thuộc TAXACC. | Must | SYNC-UC-004; SYNC-BR-008, SYNC-BR-014, SYNC-BR-015 |
-| **SYNC-FR-008** | Lập lịch và khởi tạo yêu cầu đồng bộ tự động | Scheduler căn cứ cấu hình đối tượng, điều kiện tài khoản/luồng do TAXACC cung cấp, ngày bắt đầu hoặc checkpoint để xác định phạm vi và gửi yêu cầu đồng bộ tự động. | Must | SYNC-UC-004; SYNC-BR-002, SYNC-BR-005, SYNC-BR-008, SYNC-BR-011, SYNC-BR-014, SYNC-BR-016, SYNC-BR-017 |
-| **SYNC-FR-009** | Bù đồng bộ khi thay đổi cấu hình luồng | Tiếp nhận thông báo thay đổi cấu hình luồng đã lưu từ TAXACC; xác định khoảng dữ liệu phát sinh cần bù và tạo yêu cầu bù được xếp hàng theo chính sách yêu cầu thủ công. | Should | SYNC-UC-004; SYNC-BR-002, SYNC-BR-005, SYNC-BR-009, SYNC-BR-014, SYNC-BR-016, SYNC-BR-017 |
-| **SYNC-FR-010** | Tra cứu lịch sử và nhật ký đồng bộ | Cho phép tra cứu lịch sử theo tài khoản, đối tượng, phương thức và thời gian; xem chi tiết trigger, chunk, pha, trạng thái, tiến độ và nguyên nhân lỗi theo phạm vi phân quyền. | Must | SYNC-UC-005; SYNC-BR-014, SYNC-BR-015, SYNC-BR-016, SYNC-BR-017 |
+| **SYNC-FR-001** | Tiếp nhận yêu cầu đồng bộ thủ công | Tiếp nhận yêu cầu do module nghiệp vụ gửi sau thao tác của người dùng; kiểm tra cấu trúc và điều kiện kỹ thuật, kiểm tra trùng lặp, tạo job và trả mã job cùng trạng thái tiếp nhận. | Must | SYNC-UC-001; SYNC-BR-001, SYNC-BR-002, SYNC-BR-013, SYNC-BR-015, SYNC-BR-016 |
+| **SYNC-FR-002** | Tiếp nhận yêu cầu đồng bộ tự động | Tiếp nhận yêu cầu do Scheduler hoặc tác nhân hệ thống phát sinh; kiểm tra kỹ thuật và trùng lặp, tạo job tự động hoặc ghi nhận lượt bị bỏ theo chính sách điều phối. | Must | SYNC-UC-001; SYNC-BR-001, SYNC-BR-002, SYNC-BR-013, SYNC-BR-015, SYNC-BR-016 |
+| **SYNC-FR-003** | Đồng bộ danh sách và thông tin hóa đơn | Truy vấn danh sách/tiêu đề hóa đơn từ CQT theo luồng và khoảng ngày; phân trang, phân tích, chuẩn hóa, định danh, chống trùng và lưu thông tin hóa đơn thuộc phạm vi SYNC quản lý. | Must | SYNC-UC-002; SYNC-BR-003, SYNC-BR-004, SYNC-BR-005, SYNC-BR-006, SYNC-BR-010, SYNC-BR-011, SYNC-BR-012, SYNC-BR-013, SYNC-BR-015, SYNC-BR-016 |
+| **SYNC-FR-004** | Đồng bộ chi tiết và XML hóa đơn theo pipeline | Tải và lưu chi tiết dòng hàng, XML cho các hóa đơn đã được xác định trong pipeline đồng bộ theo khoảng ngày; ghi nhận kết quả độc lập theo hóa đơn và loại tài nguyên. | Must | SYNC-UC-002; SYNC-BR-002, SYNC-BR-003, SYNC-BR-004, SYNC-BR-005, SYNC-BR-006, SYNC-BR-010, SYNC-BR-011, SYNC-BR-012, SYNC-BR-013, SYNC-BR-015, SYNC-BR-016 |
+| **SYNC-FR-005** | Đồng bộ bổ sung dữ liệu hóa đơn | Tải bổ sung riêng chi tiết hoặc XML cho tập hóa đơn được chỉ định bằng bộ khóa; không truy vấn lại danh sách/tiêu đề và không mở rộng sang hóa đơn ngoài tập yêu cầu. | Must | SYNC-UC-002; SYNC-BR-002, SYNC-BR-003, SYNC-BR-004, SYNC-BR-005, SYNC-BR-006, SYNC-BR-010, SYNC-BR-011, SYNC-BR-012, SYNC-BR-013, SYNC-BR-015, SYNC-BR-016 |
+| **SYNC-FR-006** | Đồng bộ dữ liệu thông báo 04/SS | Lấy thông báo 04/SS từ CQT, lưu dữ liệu thông báo và XML gốc, chống trùng theo khóa thông báo, ghi nhận kết quả và phát sự kiện sau commit. | Must | SYNC-UC-003; SYNC-BR-009, SYNC-BR-010, SYNC-BR-011, SYNC-BR-012, SYNC-BR-013, SYNC-BR-015, SYNC-BR-016 |
+| **SYNC-FR-007** | Quản lý cấu hình đồng bộ theo đối tượng | Cho phép Admin SYNC tạo, xem và cập nhật cấu hình lịch tự động độc lập theo từng đối tượng dữ liệu; không quản lý thay cấu hình tài khoản/luồng thuộc TAXACC. | Must | SYNC-UC-004; SYNC-BR-007, SYNC-BR-013, SYNC-BR-014 |
+| **SYNC-FR-008** | Lập lịch và khởi tạo yêu cầu đồng bộ tự động | Scheduler căn cứ cấu hình đối tượng, điều kiện tài khoản/luồng do TAXACC cung cấp, ngày bắt đầu hoặc checkpoint để xác định phạm vi và gửi yêu cầu đồng bộ tự động. | Must | SYNC-UC-004; SYNC-BR-002, SYNC-BR-005, SYNC-BR-007, SYNC-BR-010, SYNC-BR-013, SYNC-BR-015, SYNC-BR-016 |
+| **SYNC-FR-009** | Bù đồng bộ khi thay đổi cấu hình luồng | Tiếp nhận thông báo thay đổi cấu hình luồng đã lưu từ TAXACC; xác định khoảng dữ liệu phát sinh cần bù và tạo yêu cầu bù được xếp hàng theo chính sách yêu cầu thủ công. | Should | SYNC-UC-004; SYNC-BR-002, SYNC-BR-005, SYNC-BR-008, SYNC-BR-013, SYNC-BR-015, SYNC-BR-016 |
+| **SYNC-FR-010** | Tra cứu lịch sử và nhật ký đồng bộ | Cho phép tra cứu lịch sử theo tài khoản, đối tượng, phương thức và thời gian; xem chi tiết trigger, chunk, pha, trạng thái, tiến độ và nguyên nhân lỗi theo phạm vi phân quyền. | Must | SYNC-UC-005; SYNC-BR-013, SYNC-BR-014, SYNC-BR-015, SYNC-BR-016 |
 
 ---
 
@@ -125,8 +125,8 @@
   4. Theo dõi trạng thái riêng cho từng hóa đơn và từng loại tài nguyên (chi tiết, XML); việc một loại tài nguyên thành công không làm mất kết quả của loại còn lại.
   5. Không ghi đè dữ liệu người dùng/nghiệp vụ do module khác quản lý, đặc biệt là nhãn, ghi chú, tệp đính kèm, PDF nhà cung cấp và hide_status.
   6. Áp dụng hạn mức theo SYNC-BR-006. Khi hết hạn mức, dừng phần chưa tải, giữ dữ liệu đã tải thành công và không tự động thử lại phần bị dừng do hết hạn mức.
-  7. Áp dụng chính sách phân loại và thử lại theo SYNC-BR-012; lỗi của một chunk/pha được ghi nhận riêng và không làm mất dữ liệu đã commit thành công ở chunk/pha khác.
-  8. Khi chunk hoàn tất, ghi nhận kết quả chunk và cập nhật checkpoint tự động theo SYNC-BR-005. Sau khi dữ liệu commit thành công, phát event theo SYNC-BR-013.
+  7. Áp dụng chính sách phân loại và thử lại theo SYNC-BR-011; lỗi của một chunk/pha được ghi nhận riêng và không làm mất dữ liệu đã commit thành công ở chunk/pha khác.
+  8. Khi chunk hoàn tất, ghi nhận kết quả chunk và cập nhật checkpoint tự động theo SYNC-BR-005. Sau khi dữ liệu commit thành công, phát event theo SYNC-BR-012.
 
 * **Đầu ra:**
   - Dữ liệu chi tiết dòng hàng và XML được lưu theo từng hóa đơn khi CQT cung cấp thành công.
@@ -152,8 +152,8 @@
   5. Lưu tài nguyên lấy được vào vùng dữ liệu nguồn của hóa đơn; không ghi đè dữ liệu người dùng/nghiệp vụ do module khác quản lý, gồm PDF nhà cung cấp.
   6. Cập nhật kết quả riêng theo từng hóa đơn: thành công, thất bại kèm nguyên nhân hoặc không có tài nguyên.
   7. Trường hợp CQT không có XML cho hóa đơn, ghi nhận trạng thái không có XML; không xem đây là lỗi cần tự động thử lại.
-  8. Áp dụng chính sách phiên, hạn mức và retry theo SYNC-BR-006, SYNC-BR-011 và SYNC-BR-012.
-  9. Sau khi dữ liệu được commit thành công, phát event theo SYNC-BR-013; ghi nhận kết quả job và lịch sử theo SYNC-BR-014, SYNC-BR-016, SYNC-BR-017.
+  8. Áp dụng chính sách phiên, hạn mức và retry theo SYNC-BR-006, SYNC-BR-010 và SYNC-BR-011.
+  9. Sau khi dữ liệu được commit thành công, phát event theo SYNC-BR-012; ghi nhận kết quả job và lịch sử theo SYNC-BR-013, SYNC-BR-015, SYNC-BR-016.
 
 * **Đầu ra:**
   - Tài nguyên được yêu cầu được lưu cho từng hóa đơn khi CQT cung cấp thành công.
@@ -178,7 +178,7 @@
   5. Nếu thông báo chưa tồn tại, lưu bản ghi thông báo và XML gốc. Nếu đã tồn tại, không tạo bản ghi trùng; cập nhật trạng thái CQT khi dữ liệu nguồn có thay đổi.
   6. Không thực hiện liên kết hóa đơn theo bộ khóa hóa đơn trong dữ liệu 04/SS.
   7. Ghi nhận kết quả từng thông báo; lỗi XML của một thông báo không làm dừng xử lý các thông báo còn lại.
-  8. Áp dụng chính sách phiên và retry theo SYNC-BR-011, SYNC-BR-012. Dữ liệu được commit thành công mới phát event cho TBSS theo SYNC-BR-013.
+  8. Áp dụng chính sách phiên và retry theo SYNC-BR-010, SYNC-BR-011. Dữ liệu được commit thành công mới phát event cho TBSS theo SYNC-BR-012.
 
 * **Đầu ra:**
   - Bản ghi thông báo 04/SS và XML gốc được tạo/lưu trữ.
@@ -294,14 +294,14 @@
 
 |**Mã**|**Yêu cầu / ràng buộc**|**Phạm vi áp dụng**|
 |---|---|---|
-|NFR\-01|Tiếp nhận yêu cầu trả mã job ngay, không chờ batch hoàn tất\. Mục tiêu ưu tiên đồng bộ chi tiết một hóa đơn ≤ 5 giây \(theo INVOIC NFR\-01\); chỉ tiêu cho các tác vụ khác chưa xác định\.|FR\-001, FR\-004|
-|NFR\-02|Chạy lại, retry, event lặp không tạo bản ghi trùng; job gián đoạn chạy tiếp được, không bỏ sót phần chưa xử lý\.|FR\-003 đến FR\-005, FR\-008|
-|NFR\-03|Lỗi một chunk không làm mất kết quả chunk khác; checkpoint không nhảy qua chunk lỗi\.|FR\-003|
-|NFR\-04|Có cơ chế giới hạn đồng thời, khóa phiên, khóa chunk, throttle khi gọi Cổng HĐĐT|FR\-003 đến FR\-005|
-|NFR\-05|Quyền truy cập kiểm tra phía server theo vai trò và phạm vi tài khoản, không chỉ ẩn thao tác trên giao diện\.|FR\-001, FR\-006, FR\-009|
+|NFR\-01|Tiếp nhận yêu cầu trả mã job ngay, không chờ batch hoàn tất\. Mục tiêu ưu tiên đồng bộ chi tiết một hóa đơn ≤ 5 giây \(theo INVOIC NFR\-01\); chỉ tiêu cho các tác vụ khác chưa xác định\.|FR\-001, FR\-005|
+|NFR\-02|Chạy lại, retry, event lặp không tạo bản ghi trùng; job gián đoạn chạy tiếp được, không bỏ sót phần chưa xử lý\.|FR\-003 đến FR\-006, FR\-009|
+|NFR\-03|Lỗi một chunk không làm mất kết quả chunk khác; checkpoint không nhảy qua chunk lỗi\.|FR\-003, FR\-004|
+|NFR\-04|Có cơ chế giới hạn đồng thời, khóa phiên, khóa chunk, throttle khi gọi Cổng HĐĐT|FR\-003 đến FR\-006|
+|NFR\-05|Quyền truy cập kiểm tra phía server theo vai trò và phạm vi tài khoản, không chỉ ẩn thao tác trên giao diện\.|FR\-001, FR\-007, FR\-010|
 |NFR\-06|Không ghi mật khẩu, token vào log; có log theo trigger, đối tượng, chunk, pha\.|Toàn module|
-|NFR\-07|Truy vấn lịch sử phân trang, đối chiếu bộ khóa dùng truy vấn có chỉ mục\.|FR\-003, FR\-005, FR\-009|
-|NFR\-08|Thông báo lỗi rõ nguyên nhân bằng tiếng Việt; hỗ trợ Chrome, Firefox bản ổn định gần nhất \(màn Cấu hình, Lịch sử\)\.|FR\-006, FR\-009|
+|NFR\-07|Truy vấn lịch sử phân trang, đối chiếu bộ khóa dùng truy vấn có chỉ mục\.|FR\-003, FR\-006, FR\-010|
+|NFR\-08|Thông báo lỗi rõ nguyên nhân bằng tiếng Việt; hỗ trợ Chrome, Firefox bản ổn định gần nhất \(màn Cấu hình, Lịch sử\)\.|FR\-007, FR\-010|
 
 ---
 
@@ -335,10 +335,10 @@
 
 - **API tạo yêu cầu \(module nghiệp vụ → SYNC\):** FR\-001\. Trả mã job hoặc lỗi\.
 
-- **API trạng thái \(SYNC → module nghiệp vụ\):** SYNC\-BR\-023\. Trả trạng thái job, tiến độ chunk/pha, trạng thái từng hóa đơn \(job bổ sung\), thống kê thiếu chi tiết, thiếu XML, không tải được, nguyên nhân lỗi\.
+- **API trạng thái \(SYNC → module nghiệp vụ\):** theo mục 3.2.3. Trả trạng thái job, tiến độ chunk/pha, trạng thái từng hóa đơn \(job bổ sung\), thống kê thiếu chi tiết, thiếu XML, không tải được, nguyên nhân lỗi\.
 
-- **Event \(SYNC → RISK, TBSS, INVOIC\):** SYNC\-BR\-018\. Phát sau commit, mang định danh và metadata\.
+- **Event \(SYNC → RISK, TBSS, INVOIC\):** SYNC\-BR\-012\. Phát sau commit, mang định danh và metadata\.
 
-- **API TAXACC \(SYNC → TAXACC\):** lấy phiên hợp lệ, danh sách tài khoản và cấu hình luồng; nhận thông báo thay đổi cấu hình \(FR\-008\)\.
+- **API TAXACC \(SYNC → TAXACC\):** lấy phiên hợp lệ, danh sách tài khoản và cấu hình luồng; nhận thông báo thay đổi cấu hình \(FR\-009\)\.
 
 ---

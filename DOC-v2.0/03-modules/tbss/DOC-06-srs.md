@@ -141,15 +141,15 @@
 
 ### 2.6. TBSS-FR-006 — Liên kết thông báo 04/SS với hóa đơn mới
 
-**Mục tiêu:** Khi INVOIC đồng bộ và lưu hóa đơn mới thành công, tìm các thông báo 04/SS đã tiếp nhận có chứa hóa đơn đó và bổ sung quan hệ liên kết phù hợp.
+**Mục tiêu:** Khi SYNC phát sự kiện hóa đơn mới sau commit thành công, tìm các thông báo 04/SS đã tiếp nhận có chứa hóa đơn đó và bổ sung quan hệ liên kết phù hợp.
 
 **Đầu vào:**
-- Sự kiện hóa đơn mới được đồng bộ và lưu thành công từ INVOIC.
+- Sự kiện hóa đơn mới do SYNC phát sau khi dữ liệu đã commit thành công.
 - Dữ liệu hóa đơn mới, bao gồm các trường thuộc bộ khóa liên kết.
 - Các thông báo 04/SS đã được TBSS tiếp nhận và dữ liệu các dòng hóa đơn trong `dshdon`.
 
 **Xử lý:**
-1. Tiếp nhận sự kiện hóa đơn mới từ INVOIC sau khi hóa đơn đã được lưu thành công.
+1. Tiếp nhận sự kiện hóa đơn mới từ SYNC sau khi dữ liệu đã commit thành công. INVOIC không phát sự kiện liên kết 04/SS.
 2. Kiểm tra dữ liệu hóa đơn mới có đủ các trường cần thiết để đối chiếu. Nếu thiếu trường khóa hoặc dữ liệu không đọc được, không thực hiện tìm kiếm/liên kết và ghi nhận lỗi xử lý.
 3. Sử dụng bộ khóa liên kết quy định tại DOC-04 để tìm các thông báo 04/SS đã tồn tại có dòng hóa đơn tương ứng. Phạm vi tìm kiếm bao gồm cả thông báo đã có liên kết với hóa đơn khác, không chỉ các thông báo chưa có liên kết.
 4. Với từng thông báo tìm được, kiểm tra trạng thái phân loại:

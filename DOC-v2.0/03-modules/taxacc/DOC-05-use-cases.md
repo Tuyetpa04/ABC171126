@@ -20,7 +20,7 @@
 | **TAXACC-UC-004** | Cấu hình hiển thị tài khoản CQT | Admin, Agent | Should | TAXACC-BR-005<br>TAXACC-FR-005 |
 | **TAXACC-UC-005** | Theo dõi cảnh báo kết nối | Admin, Agent, Kế toán viên | Should | TAXACC-BR-004, BR-005<br>TAXACC-FR-006 |
 | **TAXACC-UC-006** | Khai báo ngày kê khai | Admin đơn vị, Agent | Must | TAXACC-BR-010, BR-011<br>TAXACC-FR-008, FR-009 |
-| **TAXACC-UC-007** | Tích hợp với SYNC | SYNC, TAXACC | Must | TAXACC-BR-002, BR-005, BR-008, BR-009, BR-010, BR-011<br>TAXACC-FR-010 |
+| **TAXACC-UC-007** | Tích hợp với SYNC | SYNC, TAXACC | Must | TAXACC-BR-002, BR-005, BR-008, BR-010, BR-011<br>TAXACC-FR-010 |
 
 ---
 
@@ -64,7 +64,7 @@
   6. Hệ thống kiểm tra username, mật khẩu (khi bắt buộc), trạng thái từng luồng và ngày bắt đầu theo các quy tắc nghiệp vụ.
   7. Nếu dữ liệu hợp lệ, hệ thống lưu thông tin tài khoản và cấu hình 5 luồng. Mật khẩu được bảo vệ theo quy định; không hiển thị lại mật khẩu đã lưu.
   8. Nếu là tài khoản mới, mật khẩu được thay đổi hoặc tài khoản chưa có token, hệ thống thực hiện đăng nhập Cổng HĐĐT theo điều kiện đăng nhập và chính sách thử lại.
-  9. Nếu thay đổi thuộc trường hợp phải thông báo, TAXACC gửi thông tin thay đổi cấu hình luồng sang SYNC theo TAXACC-FR-010.
+  9. Nếu thay đổi thuộc trường hợp phải thông báo theo TAXACC-BR-009, TAXACC gửi thông tin thay đổi cấu hình luồng sang SYNC như một phần của TAXACC-FR-002. TAXACC không tạo hoặc điều phối job đồng bộ.
   10. Hệ thống thông báo kết quả lưu và kết quả kết nối; làm mới danh sách tài khoản.
 - **Alternative Flow**:
   - **AF-01 – Hủy thao tác:** Người dùng đóng hoặc hủy form trước khi lưu → hệ thống đóng form, không ghi nhận thay đổi.
@@ -247,13 +247,10 @@
   5. Nếu chưa có phiên hợp lệ, TAXACC kiểm tra tùy chọn tự đăng nhập của chính tài khoản và các điều kiện đăng nhập/thử lại.
   6. Nếu được phép tự đăng nhập, TAXACC sử dụng thông tin xác thực đã lưu để đăng nhập CQT theo chính sách CAPTCHA, thử lại và thời gian chờ.
   7. TAXACC trả phiên hợp lệ nếu đăng nhập thành công; nếu không thành công hoặc không đủ điều kiện, trả kết quả không có phiên kèm trạng thái phù hợp.
-  8. Khi TAXACC lưu thành công thay đổi cấu hình luồng thuộc trường hợp phải thông báo, TAXACC gửi thông báo sang SYNC kèm định danh tài khoản và dữ liệu cấu hình thay đổi.
 - **Alternative Flow**:
   - **AF-01 – Không tự đăng nhập:** Tùy chọn tự đăng nhập của tài khoản đang tắt hoặc tài khoản chưa đủ điều kiện đăng nhập lại → TAXACC không gọi CQT, trả kết quả không có phiên kèm trạng thái.
   - **AF-02 – Tài khoản chưa có phiên:** TAXACC vẫn trả cấu hình tài khoản và 5 luồng độc lập với việc tài khoản có phiên CQT hợp lệ hay không.
-  - **AF-03 – Thông báo thay đổi cấu hình:** TAXACC gửi thông báo cho SYNC sau khi lưu thành công thay đổi cấu hình luồng thuộc phạm vi quy định.
 - **Exceptions**:
   - **EX-01:** Bên gọi không có quyền hoặc yêu cầu ngoài phạm vi → từ chối yêu cầu.
   - **EX-02:** Không tìm thấy tài khoản được yêu cầu → trả kết quả không tìm thấy tài khoản.
-  - **EX-03:** Gửi thông báo thay đổi cấu hình sang SYNC thất bại → ghi nhận lỗi và thực hiện gửi lại; không hoàn tác cấu hình TAXACC đã lưu.
 - **Postconditions**: SYNC nhận được dữ liệu cấu hình và phiên CQT (nếu có) để xử lý nghiệp vụ đồng bộ. TAXACC không tạo hoặc điều phối job đồng bộ.

@@ -133,9 +133,9 @@
 
 ### 2.6. TBSS-BR-006: Bổ sung liên kết khi Hóa đơn mới được đồng bộ
 
-* **Statement:** Khi hóa đơn mới được đồng bộ, TBSS tìm các dòng thông báo 04/SS đã tồn tại theo bộ khóa, phân loại nếu cần và bổ sung quan hệ liên kết còn thiếu, không tạo liên kết trùng.
+* **Statement:** Khi TBSS nhận sự kiện hóa đơn mới từ SYNC sau khi dữ liệu đã commit thành công, TBSS tìm các dòng thông báo 04/SS đã tồn tại theo bộ khóa, phân loại nếu cần và bổ sung quan hệ liên kết còn thiếu, không tạo liên kết trùng.
 
-* **Condition:** Hóa đơn mới được SYNC đồng bộ vào hệ thống.
+* **Condition:** SYNC đã commit hóa đơn mới và phát sự kiện cho TBSS theo SYNC-BR-012. INVOIC không phát sự kiện liên kết 04/SS.
 
 * **Action:**
 

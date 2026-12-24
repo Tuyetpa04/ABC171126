@@ -70,7 +70,7 @@
   4. Nếu MST người bán thuộc danh sách có hiệu lực tại ngày lập hóa đơn, ghi nhận vi phạm và nội dung cảnh báo: "Doanh nghiệp thuộc danh mục rủi ro cao 1.500 DN của Tổng cục Thuế".
   5. Nếu ngày lập hóa đơn trước thời điểm hiệu lực của danh sách, không ghi nhận vi phạm theo danh sách đó, kể cả khi hóa đơn được đồng bộ về hệ thống sau thời điểm danh sách có hiệu lực.
   6. Lưu thông tin căn cứ danh sách dùng để đối chiếu, gồm thông tin văn bản/danh sách và thời điểm hiệu lực nếu dữ liệu nguồn có cung cấp.
-  7. Kết quả đối chiếu chỉ được lưu làm dữ liệu rủi ro; RISK không khóa thao tác gán kê khai, không ngăn chặn khấu trừ và không yêu cầu người dùng thực hiện quy trình phê duyệt kê khai.
+  7. Kết quả đối chiếu chỉ được lưu làm dữ liệu rủi ro; RISK không khóa thao tác gán hóa đơn vào kỳ kê khai. Việc đưa hóa đơn vào tờ khai không thuộc phạm vi RISK.
 * **Schema / Fields**: `taxcodeclassificationappls.{mst, name, dispatch_no, dispatch_date, reason}`, ngày lập hóa đơn.
 
 * **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 252/2026/NĐ-CP; Thông tư số 94/2026/TT-BTC.
@@ -204,12 +204,12 @@
 * **Condition:** Sau khi hoàn tất các tiêu chí có thể thực hiện hoặc khi kết quả của một tiêu chí được cập nhật sau retry.
 
 * **Action:**
-  1. Tổng hợp kết quả hiện tại của sáu nhóm tiêu chí rủi ro.
+  1. Tổng hợp kết quả hiện tại của năm nhóm tiêu chí đánh giá rủi ro: mốc thời gian pháp lý, danh sách doanh nghiệp rủi ro cao, trạng thái nghiệp vụ hóa đơn, XML/chữ ký số/thông tin người bán-người mua, và ngày ký. Tình trạng MST người bán chỉ phục vụ hiển thị, không tham gia tổng hợp.
   2. Nếu có ít nhất một vi phạm, kết quả tổng thể là **Cảnh báo**.
   3. Nếu có thiếu dữ liệu bắt buộc ảnh hưởng đến khả năng kết luận theo RISK-BR-010, kết quả tổng thể là **Cảnh báo**.
   4. Nếu không có vi phạm và không có thiếu dữ liệu ảnh hưởng đến kết luận, xác định có cảnh báo thông tin nào được quy định là ảnh hưởng đến kết quả tổng thể hay không. Nếu có, kết quả là **Cảnh báo**; nếu không, kết quả là **Hợp lệ**.
   5. Lưu riêng kết quả tổng thể, danh sách vi phạm, lý do thiếu dữ liệu và nội dung cảnh báo thông tin. Không gộp cảnh báo thông tin thành vi phạm.
-  6. Khi kết quả tiêu chí thay đổi, đánh giá lại kết quả tổng thể dựa trên kết quả hiện tại của cả sáu nhóm.
+  6. Khi kết quả tiêu chí thay đổi, đánh giá lại kết quả tổng thể dựa trên kết quả hiện tại của cả năm nhóm.
 
 * **Exception:** Cảnh báo thông tin không được mặc định làm phát sinh vi phạm hoặc chuyển kết quả sang Cảnh báo; chỉ áp dụng nếu có quy định rõ ảnh hưởng đến kết quả tổng thể.
 
@@ -241,12 +241,12 @@
 * **Condition:** Khi nhận sự kiện hóa đơn mua vào đồng bộ thành công hoặc đến lịch kiểm tra định kỳ.
 
 * **Action:**
-  1. Tiếp nhận sự kiện từ SYNC khi hóa đơn được đồng bộ hoặc dữ liệu hóa đơn được cập nhật thành công; đồng thời thực hiện kiểm tra theo lịch định kỳ của hệ thống.
+  1. Tiếp nhận sự kiện từ SYNC sau khi hóa đơn được đồng bộ hoặc dữ liệu hóa đơn được cập nhật và commit thành công; đồng thời thực hiện kiểm tra theo lịch định kỳ của hệ thống.
   2. Xác định các tiêu chí cần kiểm tra theo dữ liệu hóa đơn hiện có.
   3. Nếu tiêu chí thiếu dữ liệu, ghi nhận lý do tương ứng và tiếp tục kiểm tra các tiêu chí khác có đủ dữ liệu theo RISK-BR-010.
   4. Nếu việc thực hiện kiểm tra hoặc truy vấn nguồn dữ liệu thất bại, đưa tác vụ vào cơ chế retry.
   5. Khi retry thành công, cập nhật kết quả tiêu chí tương ứng.
-  6. Đánh giá lại kết quả tổng thể dựa trên kết quả hiện tại của cả sáu nhóm tiêu chí theo RISK-BR-009.
+  6. Đánh giá lại kết quả tổng thể dựa trên kết quả hiện tại của cả năm nhóm tiêu chí theo RISK-BR-009.
 
 * **Exception:** Không kết luận tiêu chí là hợp lệ chỉ vì lần kiểm tra hoặc truy vấn dữ liệu thất bại.
 

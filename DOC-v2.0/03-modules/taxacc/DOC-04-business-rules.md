@@ -20,9 +20,9 @@
 | **TAXACC-BR-004** | Xác định trạng thái tài khoản CQT | Trạng thái tài khoản được xác định từ tình trạng mật khẩu và thông tin phiên đã lưu theo thứ tự ưu tiên: Mật khẩu hết hạn, Đã kết nối, Chưa kết nối; không kiểm tra phiên CQT thời gian thực khi tải danh sách hoặc cảnh báo. | State / Validation | Must | TAXACC-UC-001, TAXACC-UC-005<br>TAXACC-FR-001, TAXACC-FR-006 |
 | **TAXACC-BR-005** | Phạm vi ảnh hưởng của cấu hình ẩn/hiện tài khoản | Cấu hình ẩn/hiện và thứ tự chỉ điều khiển cách hiển thị danh sách thông thường; tài khoản ẩn vẫn thuộc phạm vi đồng bộ, tính bản quyền và cảnh báo kết nối. | Display / Scope | Must | TAXACC-UC-004<br>TAXACC-FR-005 |
 | **TAXACC-BR-006** | Ngắt kết nối tài khoản CQT | Khi Admin/Agent xác nhận đăng xuất CQT, hệ thống hủy phiên CQT, tắt tự đăng nhập và cả 5 cờ luồng của tài khoản; dữ liệu đã đồng bộ và cấu hình đồng bộ do SYNC quản lý được giữ nguyên. | Account Lifecycle | Must | TAXACC-UC-003<br>TAXACC-FR-004 |
-| **TAXACC-BR-007** | Chính sách tự đăng nhập và thử lại | Việc tự đăng nhập phụ thuộc chính sách toàn hệ thống và điều kiện thử lại theo nhóm lỗi; phải tôn trọng Retry-After, không tự động thử lại khi sai thông tin đăng nhập hoặc tài khoản bị khóa. | Authentication / Retry | Must | TAXACC-UC-003<br>TAXACC-FR-007 |
+| **TAXACC-BR-007** | Chính sách tự đăng nhập và thử lại | Việc tự đăng nhập phụ thuộc cờ tự đăng nhập của từng tài khoản và điều kiện thử lại theo nhóm lỗi; phải tôn trọng Retry-After, không tự động thử lại khi sai thông tin đăng nhập hoặc tài khoản bị khóa. | Authentication / Retry | Must | TAXACC-UC-003<br>TAXACC-FR-007 |
 | **TAXACC-BR-008** | Quản lý và bảo vệ thông tin xác thực CQT | Thông tin xác thực được lưu trữ an toàn, không hiển thị lại hoặc trả qua API; chỉ được sử dụng nội bộ cho yêu cầu đăng nhập CQT và không được ghi vào nhật ký. | Security | Must | TAXACC-UC-002, UC-003, UC-007<br>TAXACC-FR-002, FR-003, FR-010 |
-| **TAXACC-BR-009** | Điều kiện thông báo thay đổi cấu hình luồng cho SYNC | TAXACC thông báo SYNC khi thêm tài khoản có luồng bật, bật một luồng đang tắt hoặc lùi ngày bắt đầu của luồng đang bật; thay đổi không mở rộng phạm vi dữ liệu không phát sinh yêu cầu đồng bộ bù. | Integration | Must | TAXACC-UC-002<br>TAXACC-FR-011 |
+| **TAXACC-BR-009** | Điều kiện thông báo thay đổi cấu hình luồng cho SYNC | TAXACC thông báo SYNC khi thêm tài khoản có luồng bật, bật một luồng đang tắt hoặc lùi ngày bắt đầu của luồng đang bật; thay đổi không mở rộng phạm vi dữ liệu không phát sinh yêu cầu đồng bộ bù. | Integration | Must | TAXACC-UC-002<br>TAXACC-FR-002 |
 | **TAXACC-BR-010** | Quản lý cấu hình ngày kê khai | Cấu hình ngày kê khai gồm cờ tự động thêm, tên cấu hình và căn cứ ngày kê khai theo từng tổ hợp loại hóa đơn, trạng thái có mã/không mã và chiều mua vào/bán ra; một lần lưu áp dụng cho toàn bộ tài khoản được chọn. | Configuration | Must | TAXACC-UC-006<br>TAXACC-FR-008 |
 | **TAXACC-BR-011** | Xác định ngày kê khai tự động cho hóa đơn | Khi cấu hình bật tự động thêm ngày kê khai, hóa đơn đồng bộ về sau thời điểm lưu được gán ngày kê khai theo căn cứ đã cấu hình cho đúng tổ hợp; cấu hình không làm thay đổi ngày kê khai của hóa đơn đã tồn tại. | Data Processing | Must | TAXACC-UC-006<br>TAXACC-FR-009 |
 
@@ -143,20 +143,21 @@ Quá trình xác thực thông tin tài khoản thuế trên Cổng Dịch vụ 
 
 ### 2.7. TAXACC-BR-007: Chính sách tự đăng nhập và thử lại
 
-* **Statement:** TAXACC chỉ tự động đăng nhập CQT khi chính sách tự đăng nhập toàn hệ thống được bật và yêu cầu đăng nhập đáp ứng điều kiện thử lại tương ứng với loại lỗi gần nhất.
+* **Statement:** TAXACC chỉ tự động đăng nhập CQT khi cờ tự đăng nhập của chính tài khoản được bật và yêu cầu đăng nhập đáp ứng điều kiện thử lại tương ứng với loại lỗi gần nhất. Cờ tự đăng nhập được quản lý riêng theo từng tài khoản CQT.
 
 * **Condition:** Áp dụng khi tạo/cập nhật tài khoản cần đăng nhập, khi người dùng yêu cầu đăng nhập lại và khi SYNC yêu cầu TAXACC cung cấp phiên nhưng tài khoản chưa có phiên hợp lệ.
 
 * **Action:**
-  1. Chỉ Admin được bật hoặc tắt chính sách tự đăng nhập toàn hệ thống.
-  2. Khi chính sách tắt, TAXACC không tự gửi yêu cầu đăng nhập CQT; tài khoản không có phiên được xác định là Chưa kết nối.
-  3. Khi chính sách bật, kiểm tra kết quả đăng nhập thất bại gần nhất và điều kiện thử lại của nhóm lỗi trước khi gửi yêu cầu mới.
+  1. Admin/Agent được bật hoặc tắt tự đăng nhập riêng cho từng tài khoản CQT. Thay đổi cờ của một tài khoản không làm đổi cờ của tài khoản khác.
+  2. Khi cờ tự đăng nhập của tài khoản tắt, TAXACC không tự gửi yêu cầu đăng nhập CQT cho tài khoản đó; tài khoản không có phiên được xác định là Chưa kết nối. Người dùng vẫn được yêu cầu đăng nhập lại theo TAXACC-FR-003 nếu đủ điều kiện thử lại.
+  3. Khi cờ tự đăng nhập của tài khoản bật, kiểm tra kết quả đăng nhập thất bại gần nhất và điều kiện thử lại của nhóm lỗi trước khi gửi yêu cầu mới.
   4. Tôn trọng thời điểm Retry-After được ghi nhận; không gửi yêu cầu đăng nhập khi vẫn còn thời gian chờ.
   5. Không tự động thử lại đối với lỗi sai username/mật khẩu hoặc tài khoản bị khóa. Trường hợp sai mật khẩu, chỉ cho phép thử lại sau khi thông tin mật khẩu được cập nhật.
   6. Áp dụng số lượt thử lại và thời gian chờ theo nhóm lỗi được quy định trong chính sách đăng nhập; xử lý CAPTCHA tự động phía server.
   7. Khi không thể tự đăng nhập, trả kết quả không có phiên để bên gọi xử lý theo trạng thái tương ứng; việc chờ phiên và tiếp tục job thuộc SYNC.
+  8. Khi đăng xuất CQT theo TAXACC-BR-006, tắt cờ tự đăng nhập của chính tài khoản đó.
 
-* **Exception:** - Chính sách tự đăng nhập tắt hoặc chưa hết Retry-After: không gửi yêu cầu đến CQT.
+* **Exception:** - Cờ tự đăng nhập của tài khoản tắt (đối với tự đăng nhập) hoặc chưa hết Retry-After: không gửi yêu cầu đến CQT.
   - Sai username/mật khẩu hoặc tài khoản bị khóa: không tự động thử lại.
   - Lỗi CQT/CAPTCHA: chỉ thử lại trong giới hạn và thời gian chờ của nhóm lỗi tương ứng; không tự lặp vô hạn.
 
@@ -191,7 +192,8 @@ Quá trình xác thực thông tin tài khoản thuế trên Cổng Dịch vụ 
   2. Thông báo phải nhận diện được tài khoản và luồng liên quan, cờ bật/tắt cùng ngày bắt đầu cần thiết để SYNC xác định phạm vi thay đổi.
   3. Chỉ gửi thông báo sau khi cấu hình mới đã được lưu thành công.
   4. Với thay đổi không mở rộng phạm vi dữ liệu, ví dụ chỉ đổi mật khẩu hoặc chỉ thay đổi thông tin không ảnh hưởng luồng, không phát sinh yêu cầu đồng bộ bù.
-  5. Việc tiếp nhận, kiểm tra trùng, xếp hàng và tạo job sau thông báo thuộc trách nhiệm SYNC.
+  5. Việc tắt luồng do đăng xuất CQT theo TAXACC-BR-006 không phát sinh yêu cầu đồng bộ bù.
+  6. Việc tiếp nhận, kiểm tra trùng, xếp hàng và tạo job sau thông báo thuộc trách nhiệm SYNC.
 
 * **Exception:** - Gửi thông báo sang SYNC thất bại: không hoàn tác cấu hình TAXACC đã lưu; ghi nhận lỗi và thực hiện gửi lại cho đến khi thông báo được tiếp nhận.
   - Lưu cấu hình thất bại: không gửi thông báo thay đổi sang SYNC.

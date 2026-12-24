@@ -34,7 +34,7 @@
 - **Mục tiêu:** Kích hoạt kiểm tra rủi ro phù hợp khi hóa đơn được đồng bộ hoặc cập nhật thành công.
 - **Đầu vào:** Sự kiện từ SYNC gồm thông tin nhận diện hóa đơn và loại sự kiện; dữ liệu hóa đơn hiện tại.
 - **Xử lý:**
-  1. Tiếp nhận sự kiện do SYNC gửi đến khi hóa đơn được đồng bộ thành công hoặc dữ liệu hóa đơn được cập nhật thành công.
+  1. Tiếp nhận sự kiện do SYNC gửi đến sau khi hóa đơn được đồng bộ hoặc dữ liệu hóa đơn được cập nhật và commit thành công.
   2. Kiểm tra sự kiện đã được tiếp nhận và xử lý trước đó hay chưa. Nếu sự kiện đã xử lý, không kích hoạt lượt kiểm tra mới và không tạo kết quả trùng.
   3. Truy xuất dữ liệu hóa đơn hiện tại; xác định phạm vi xử lý theo loại sự kiện và dữ liệu hóa đơn.
   4. Chỉ kích hoạt kiểm tra rủi ro đối với hóa đơn mua vào; không kích hoạt kiểm tra đối với hóa đơn bán ra.

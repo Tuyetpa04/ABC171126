@@ -14,11 +14,11 @@
 
 | **UC ID** | **Tên** | **Actor chính** | **Priority** | **Trace (BR/FR)** |
 | --------- | ------- | --------------- | ------------ | ----------------- |
-| **SYNC-UC-001** | Tiếp nhận yêu cầu đồng bộ | Module nghiệp vụ, Scheduler, hệ thống | Must | SYNC-BR-003, SYNC-BR-004, SYNC-BR-012, SYNC-BR-020, SYNC-BR-022<br>SYNC-FR-001, SYNC-FR-002 |
-| **SYNC-UC-002** | Đồng bộ dữ liệu hóa đơn | Worker SYNC; INVOIC là module yêu cầu | Must | SYNC-BR-005 đến SYNC-BR-012, SYNC-BR-016 đến SYNC-BR-019, SYNC-BR-023 đến SYNC-BR-026<br>SYNC-FR-003, SYNC-FR-004 |
-| **SYNC-UC-003** | Đồng bộ dữ liệu thông báo 04/SS | Worker SYNC; TBSS là module yêu cầu/nhận dữ liệu | Must | SYNC-BR-001, SYNC-BR-015, SYNC-BR-018 đến SYNC-BR-020<br>SYNC-FR-005 |
-| **SYNC-UC-004** | Quản lý cấu hình và lịch đồng bộ | Admin SYNC, Scheduler, TAXACC | Must | SYNC-BR-010, SYNC-BR-013, SYNC-BR-014<br>SYNC-FR-006, SYNC-FR-007, SYNC-FR-008 |
-| **SYNC-UC-005** | Theo dõi và xử lý lỗi đồng bộ | Admin SYNC, Agent, Kế toán viên | Must | SYNC-BR-020 đến SYNC-BR-024<br>SYNC-FR-009 |
+| **SYNC-UC-001** | Tiếp nhận yêu cầu đồng bộ | Module nghiệp vụ, Scheduler, hệ thống | Must | SYNC-BR-001, SYNC-BR-002, SYNC-BR-013, SYNC-BR-015<br>SYNC-FR-001, SYNC-FR-002 |
+| **SYNC-UC-002** | Đồng bộ dữ liệu hóa đơn | Worker SYNC; INVOIC là module yêu cầu | Must | SYNC-BR-002, SYNC-BR-003, SYNC-BR-004, SYNC-BR-005, SYNC-BR-006, SYNC-BR-010, SYNC-BR-011, SYNC-BR-012, SYNC-BR-015, SYNC-BR-016; DOC-06 §3.2.3<br>SYNC-FR-003, SYNC-FR-004, SYNC-FR-005 |
+| **SYNC-UC-003** | Đồng bộ dữ liệu thông báo 04/SS | Worker SYNC; TBSS là module yêu cầu/nhận dữ liệu | Must | SYNC-BR-009, SYNC-BR-012, SYNC-BR-013<br>SYNC-FR-006 |
+| **SYNC-UC-004** | Quản lý cấu hình và lịch đồng bộ | Admin SYNC, Scheduler, TAXACC | Must | SYNC-BR-005, SYNC-BR-007, SYNC-BR-008<br>SYNC-FR-007, SYNC-FR-008, SYNC-FR-009 |
+| **SYNC-UC-005** | Theo dõi và xử lý lỗi đồng bộ | Admin SYNC, Agent, Kế toán viên | Must | SYNC-BR-013, SYNC-BR-014, SYNC-BR-015, SYNC-BR-016; DOC-06 §3.2.3<br>SYNC-FR-010 |
 
 ---
 
@@ -48,8 +48,8 @@
   3. SYNC kiểm tra trùng lặp, tạo hoặc xếp job theo chính sách ưu tiên.
   4. Worker thực thi pipeline/flow tương ứng, ghi nhận kết quả theo chunk/pha.
   5. SYNC cập nhật trạng thái, tiến độ, log và phát event sau khi dữ liệu commit thành công.
-- **Alternative Flow**: Luồng thay thế được xử lý theo chính sách trạng thái tại SYNC-FR-003, SYNC-FR-004.
-- **Exceptions**: Ngoại lệ được xử lý theo quy định tại SYNC-FR-003, SYNC-FR-004.
+- **Alternative Flow**: Luồng thay thế được xử lý theo chính sách trạng thái tại SYNC-FR-003, SYNC-FR-004, SYNC-FR-005.
+- **Exceptions**: Ngoại lệ được xử lý theo quy định tại SYNC-FR-003, SYNC-FR-004, SYNC-FR-005.
 - **Postconditions**: Job và kết quả xử lý được ghi nhận; module nghiệp vụ có thể truy vấn trạng thái/kết quả qua API.
 
 ### 2.3. SYNC-UC-003 — Đồng bộ dữ liệu thông báo 04/SS
@@ -62,8 +62,8 @@
   3. SYNC kiểm tra trùng lặp, tạo hoặc xếp job theo chính sách ưu tiên.
   4. Worker thực thi pipeline/flow tương ứng, ghi nhận kết quả theo chunk/pha.
   5. SYNC cập nhật trạng thái, tiến độ, log và phát event sau khi dữ liệu commit thành công.
-- **Alternative Flow**: Luồng thay thế được xử lý theo chính sách trạng thái tại SYNC-FR-005.
-- **Exceptions**: Ngoại lệ được xử lý theo quy định tại SYNC-FR-005.
+- **Alternative Flow**: Luồng thay thế được xử lý theo chính sách trạng thái tại SYNC-FR-006.
+- **Exceptions**: Ngoại lệ được xử lý theo quy định tại SYNC-FR-006.
 - **Postconditions**: Job và kết quả xử lý được ghi nhận; module nghiệp vụ có thể truy vấn trạng thái/kết quả qua API.
 
 ### 2.4. SYNC-UC-004 — Quản lý cấu hình và lịch đồng bộ
@@ -76,8 +76,8 @@
   3. SYNC kiểm tra trùng lặp, tạo hoặc xếp job theo chính sách ưu tiên.
   4. Worker thực thi pipeline/flow tương ứng, ghi nhận kết quả theo chunk/pha.
   5. SYNC cập nhật trạng thái, tiến độ, log và phát event sau khi dữ liệu commit thành công.
-- **Alternative Flow**: Luồng thay thế được xử lý theo chính sách trạng thái tại SYNC-FR-006, SYNC-FR-007, SYNC-FR-008.
-- **Exceptions**: Ngoại lệ được xử lý theo quy định tại SYNC-FR-006, SYNC-FR-007, SYNC-FR-008.
+- **Alternative Flow**: Luồng thay thế được xử lý theo chính sách trạng thái tại SYNC-FR-007, SYNC-FR-008, SYNC-FR-009.
+- **Exceptions**: Ngoại lệ được xử lý theo quy định tại SYNC-FR-007, SYNC-FR-008, SYNC-FR-009.
 - **Postconditions**: Job và kết quả xử lý được ghi nhận; module nghiệp vụ có thể truy vấn trạng thái/kết quả qua API.
 
 ### 2.5. SYNC-UC-005 — Theo dõi và xử lý lỗi đồng bộ
@@ -90,7 +90,7 @@
   3. SYNC kiểm tra trùng lặp, tạo hoặc xếp job theo chính sách ưu tiên.
   4. Worker thực thi pipeline/flow tương ứng, ghi nhận kết quả theo chunk/pha.
   5. SYNC cập nhật trạng thái, tiến độ, log và phát event sau khi dữ liệu commit thành công.
-- **Alternative Flow**: Luồng thay thế được xử lý theo chính sách trạng thái tại SYNC-FR-009.
-- **Exceptions**: Ngoại lệ được xử lý theo quy định tại SYNC-FR-009.
+- **Alternative Flow**: Luồng thay thế được xử lý theo chính sách trạng thái tại SYNC-FR-010.
+- **Exceptions**: Ngoại lệ được xử lý theo quy định tại SYNC-FR-010.
 - **Postconditions**: Job và kết quả xử lý được ghi nhận; module nghiệp vụ có thể truy vấn trạng thái/kết quả qua API.
 

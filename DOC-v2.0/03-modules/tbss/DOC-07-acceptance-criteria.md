@@ -305,14 +305,14 @@ Kịch bản: Không tạo quan hệ liên kết trùng
 | Tài khoản thuế | MST 0100000001 |
 | Thông báo đã tồn tại | TB-2026-010, MST gửi/lập = 0100000002 |
 | Dòng hóa đơn trong thông báo | nbmst = 0100000002; khmshdon = 1; khhdon = C26TBD; shdon = 0000401 |
-| Hóa đơn mới từ INVOIC | type = purchase; MST người bán = 0100000002; khmshdon = 1; khhdon = C26TBD; shdon = 0000401 |
+| Hóa đơn mới sau commit SYNC | type = purchase; MST người bán = 0100000002; khmshdon = 1; khhdon = C26TBD; shdon = 0000401 |
 | Liên kết trước sự kiện | TB-2026-010 đã liên kết với hóa đơn khác ở một dòng khác; chưa liên kết với hóa đơn mới nêu trên |
 
 ```gherkin
 Kịch bản: Tìm thông báo đã tồn tại theo bộ khóa của hóa đơn mới
   Cho rằng TBSS đã tiếp nhận TB-2026-010 trước đó
   Và TB-2026-010 có dòng hóa đơn với bộ khóa (0100000002, 1, C26TBD, 0000401)
-  Khi INVOIC phát sinh sự kiện hóa đơn mới có bộ khóa (0100000002, 1, C26TBD, 0000401)
+  Khi SYNC phát sự kiện hóa đơn mới sau commit, bộ khóa (0100000002, 1, C26TBD, 0000401)
   Thì TBSS tìm thấy dòng tương ứng trong TB-2026-010
   Và phạm vi tìm kiếm vẫn bao gồm TB-2026-010 dù thông báo đã có liên kết với hóa đơn khác
 

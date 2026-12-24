@@ -24,7 +24,7 @@
 | **TAXACC-AC-009** | TAXACC-FR-008 | Tìm kiếm, xem trước và chọn tài khoản trong danh sách cấu hình ngày kê khai | Must |
 | **TAXACC-AC-010** | TAXACC-FR-009 | Lưu cấu hình ngày kê khai cho các tài khoản được chọn | Must |
 | **TAXACC-AC-011** | TAXACC-FR-010 | Cung cấp thông tin tài khoản và phiên CQT cho SYNC theo phạm vi hợp lệ | Must |
-| **TAXACC-AC-012** | TAXACC-FR-011 | Thông báo cho SYNC khi thay đổi cấu hình luồng làm mở rộng phạm vi dữ liệu cần đồng bộ | Must |
+| **TAXACC-AC-012** | TAXACC-FR-002 | Thông báo cho SYNC khi thay đổi cấu hình luồng làm mở rộng phạm vi dữ liệu cần đồng bộ | Must |
 
 ---
 
@@ -247,7 +247,7 @@ Feature: Cung cấp dữ liệu tài khoản và phiên CQT cho SYNC
     And TAXACC không đăng nhập lại CQT chỉ để thay thế phiên đang hợp lệ
 ```
 
-### TAXACC-AC-012: Thông báo cho SYNC khi thay đổi cấu hình luồng làm mở rộng phạm vi dữ liệu cần đồng bộ (TAXACC-FR-011)
+### TAXACC-AC-012: Thông báo cho SYNC khi thay đổi cấu hình luồng làm mở rộng phạm vi dữ liệu cần đồng bộ (TAXACC-FR-002)
 ```gherkin
 Feature: Thông báo thay đổi cấu hình luồng cho SYNC
   As a Thành phần TAXACC
@@ -279,7 +279,7 @@ Feature: Thông báo thay đổi cấu hình luồng cho SYNC
 | FR | AC |
 |---|---|
 | TAXACC-FR-001 | TAXACC-AC-001 |
-| TAXACC-FR-002 | TAXACC-AC-002, TAXACC-AC-003 |
+| TAXACC-FR-002 | TAXACC-AC-002, TAXACC-AC-003, TAXACC-AC-012 |
 | TAXACC-FR-003 | TAXACC-AC-004 |
 | TAXACC-FR-004 | TAXACC-AC-005 |
 | TAXACC-FR-005 | TAXACC-AC-006 |
@@ -288,4 +288,3 @@ Feature: Thông báo thay đổi cấu hình luồng cho SYNC
 | TAXACC-FR-008 | TAXACC-AC-009 |
 | TAXACC-FR-009 | TAXACC-AC-010 |
 | TAXACC-FR-010 | TAXACC-AC-011 |
-| TAXACC-FR-011 | TAXACC-AC-012 |

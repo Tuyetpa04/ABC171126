@@ -18,7 +18,7 @@
 | **TBSS-UC-002** | Xem Bản thể hiện thông báo 04/SS | Kế toán viên | Must | TBSS-BR-008, TBSS-BR-009, TBSS-BR-011, TBSS-BR-012; TBSS-FR-002 |
 | **TBSS-UC-003** | Tải bản in/XML thông báo 04/SS | Kế toán viên | Should | TBSS-BR-011, TBSS-BR-012; TBSS-FR-003 |
 | **TBSS-UC-004** | Khởi tạo đồng bộ thủ công thông báo 04/SS | Kế toán viên | Must | TBSS-FR-004 |
-| **TBSS-UC-005** | Tự động tiếp nhận, phân loại và liên kết thông báo 04/SS | SYNC, INVOIC | Must | TBSS-BR-001, TBSS-BR-002, TBSS-BR-003, TBSS-BR-005, TBSS-BR-006, TBSS-BR-007; TBSS-FR-005, TBSS-FR-006 |
+| **TBSS-UC-005** | Tự động tiếp nhận, phân loại và liên kết thông báo 04/SS | SYNC | Must | TBSS-BR-001, TBSS-BR-002, TBSS-BR-003, TBSS-BR-005, TBSS-BR-006, TBSS-BR-007; TBSS-FR-005, TBSS-FR-006 |
 
 ---
 
@@ -97,8 +97,8 @@
 
 ### 2.5. TBSS-UC-005 — Tự động tiếp nhận, phân loại và liên kết thông báo 04/SS
 
-- **Actor**: SYNC: chuyển thông báo 04/SS mới và dữ liệu liên quan sang TBSS; INVOIC: phát sinh sự kiện hóa đơn mới được đồng bộ về.
-- **Preconditions**: SYNC đã lưu thông báo 04/SS, XML gốc và PBan trước khi chuyển dữ liệu sang TBSS; Hoặc INVOIC đã lưu hóa đơn mới và phát sinh sự kiện đồng bộ hóa đơn; TBSS có thể truy vấn dữ liệu thông báo và hóa đơn cần đối chiếu.
+- **Actor**: SYNC: chuyển thông báo 04/SS mới và phát sự kiện hóa đơn mới sau khi dữ liệu đã commit thành công.
+- **Preconditions**: SYNC đã lưu thông báo 04/SS, XML gốc và PBan trước khi chuyển dữ liệu sang TBSS; hoặc SYNC đã commit hóa đơn mới và phát sự kiện cho TBSS; TBSS có thể truy vấn dữ liệu thông báo và hóa đơn cần đối chiếu.
 - **Main Flow**:
 
 **Luồng A – Tiếp nhận thông báo mới từ SYNC**
@@ -108,8 +108,8 @@
   4. TBSS ghi nhận quan hệ liên kết cho từng dòng tìm thấy hóa đơn phù hợp.
   5. Với dòng chưa tìm thấy hóa đơn, TBSS bảo toàn dữ liệu ở trạng thái chưa liên kết để xử lý khi hóa đơn tương ứng được đồng bộ về sau.
 
-**Luồng B – Bổ sung liên kết khi INVOIC có hóa đơn mới**
-  1. INVOIC phát sinh sự kiện hóa đơn mới được đồng bộ về và cung cấp thông tin hóa đơn cho TBSS.
+**Luồng B – Bổ sung liên kết khi SYNC phát sự kiện hóa đơn mới**
+  1. SYNC phát sự kiện hóa đơn mới sau khi dữ liệu đã commit thành công. TBSS đọc dữ liệu hóa đơn đã ghi nhận để đối chiếu; INVOIC không phát sự kiện liên kết 04/SS.
   2. TBSS sử dụng bộ khóa liên kết của hóa đơn mới để tìm các thông báo 04/SS đã tiếp nhận có chứa hóa đơn đó; phạm vi tìm kiếm bao gồm cả thông báo đã liên kết với hóa đơn khác.
   3. Với thông báo chưa xác định chiều, TBSS kiểm tra điều kiện phân loại theo DOC-04; không tự gán chiều khi chưa đủ căn cứ.
   4. Với thông báo đã xác định chiều phù hợp, TBSS ghi nhận quan hệ liên kết còn thiếu giữa thông báo và hóa đơn mới.

@@ -17,7 +17,7 @@
 | FR ID | Tên Yêu cầu | Mô tả Chi tiết | Mức ưu tiên | Truy xuất (UC / BR) |
 |:---:|---|---|:---:|:---:|
 | **TAXACC-FR-001** | Quản lý danh sách tài khoản CQT | Hệ thống phải hiển thị danh sách tài khoản CQT trong phạm vi phân quyền, bao gồm thông tin tài khoản, trạng thái kết nối, cấu hình 5 luồng và thông tin đồng bộ gần đây do SYNC cung cấp. | Must | TAXACC-UC-001<br>TAXACC-BR-004, BR-005 |
-| **TAXACC-FR-002** | Khai báo và cập nhật tài khoản CQT | Hệ thống phải cho phép Admin/Agent tạo mới hoặc cập nhật thông tin tài khoản CQT và cấu hình bật/tắt, ngày bắt đầu của 5 luồng dữ liệu. | Must | TAXACC-UC-002<br>TAXACC-BR-001, BR-002, BR-003, BR-007, BR-008, BR-009 |
+| **TAXACC-FR-002** | Khai báo và cập nhật tài khoản CQT | Hệ thống phải cho phép Admin/Agent tạo mới hoặc cập nhật thông tin tài khoản CQT và cấu hình bật/tắt, ngày bắt đầu của 5 luồng dữ liệu; sau khi lưu thành công thay đổi làm mở rộng phạm vi dữ liệu cần đồng bộ, TAXACC thông báo SYNC và không tạo hoặc điều phối job đồng bộ. | Must | TAXACC-UC-002<br>TAXACC-BR-001, BR-002, BR-003, BR-007, BR-008, BR-009 |
 | **TAXACC-FR-003** | Đăng nhập lại tài khoản CQT | Hệ thống phải cho phép người dùng có quyền yêu cầu đăng nhập lại tài khoản CQT bằng thông tin xác thực đã lưu hoặc mật khẩu mới theo quyền được cấp; kết quả kết nối chỉ được xác nhận khi có phiên CQT hợp lệ. | Must | TAXACC-UC-003<br>TAXACC-BR-001, BR-003, BR-004, BR-007, BR-008 |
 | **TAXACC-FR-004** | Ngắt kết nối tài khoản CQT | Hệ thống phải cho phép Admin/Agent đăng xuất CQT đối với một tài khoản, hủy phiên CQT, tắt tự đăng nhập và tắt 5 cờ luồng của tài khoản đó. | Must | TAXACC-UC-003<br>TAXACC-BR-006 |
 | **TAXACC-FR-005** | Cấu hình hiển thị tài khoản CQT | Hệ thống phải cho phép Admin/Agent thay đổi thứ tự và trạng thái ẩn/hiện tài khoản trong danh sách thông thường mà không làm thay đổi phạm vi đồng bộ, bản quyền hoặc cảnh báo. | Should | TAXACC-UC-004<br>TAXACC-BR-005 |
@@ -26,7 +26,6 @@
 | **TAXACC-FR-008** | Xem danh sách cấu hình ngày kê khai | Hệ thống phải hiển thị danh sách tài khoản thuế và thông tin cấu hình ngày kê khai trong phạm vi quản lý; hỗ trợ tìm kiếm, sắp xếp, xem trước và chọn tài khoản. | Must | TAXACC-UC-006<br>TAXACC-BR-010 |
 | **TAXACC-FR-009** | Khai báo và cập nhật cấu hình ngày kê khai | Hệ thống phải cho phép người có quyền tạo mới hoặc cập nhật cấu hình ngày kê khai cho một hoặc nhiều tài khoản thuế; cấu hình xác định căn cứ gán ngày kê khai theo từng tổ hợp nghiệp vụ. | Must | TAXACC-UC-006<br>TAXACC-BR-010, BR-011 |
 | **TAXACC-FR-010** | Cung cấp thông tin tài khoản và phiên CQT cho SYNC | TAXACC phải cung cấp cho SYNC thông tin tài khoản, trạng thái kết nối, cấu hình 5 luồng và phiên CQT hợp lệ theo phạm vi yêu cầu; không cung cấp mật khẩu hoặc thông tin xác thực thô. | Must | TAXACC-UC-007<br>TAXACC-BR-003, BR-004, BR-005, BR-007, BR-008 |
-| **TAXACC-FR-011** | Thông báo thay đổi cấu hình luồng cho SYNC | TAXACC phải thông báo cho SYNC sau khi lưu thành công thay đổi cấu hình tài khoản làm mở rộng phạm vi dữ liệu cần đồng bộ; TAXACC không tạo hoặc điều phối job đồng bộ. | Must | TAXACC-UC-002, UC-007<br>TAXACC-BR-009 |
 
 ---
 
@@ -61,7 +60,7 @@
 
 ### 2.2. TAXACC-FR-002: Khai báo và cập nhật tài khoản CQT
 
-- **Mục tiêu:** Cho phép Admin/Agent tạo mới hoặc cập nhật thông tin tài khoản CQT và cấu hình 5 luồng dữ liệu thuộc tài khoản.
+- **Mục tiêu:** Cho phép Admin/Agent tạo mới hoặc cập nhật thông tin tài khoản CQT và cấu hình 5 luồng dữ liệu thuộc tài khoản; sau khi lưu thành công thay đổi làm mở rộng phạm vi dữ liệu cần đồng bộ, thông báo SYNC để SYNC tự quyết định việc tiếp nhận và xử lý.
 - **Đầu vào:**
   - Thao tác được chọn: tạo mới hoặc cập nhật.
   - Username/MST tài khoản CQT.
@@ -77,20 +76,28 @@
   5. Khi cập nhật, ngày bắt đầu của từng luồng chỉ được giữ nguyên hoặc lùi về trước, không được chuyển muộn hơn ngày đã lưu. Không cho thêm/sửa ngày bắt đầu của luồng đang tắt.
   6. Lưu thông tin tài khoản và cấu hình 5 luồng khi dữ liệu hợp lệ.
   7. Nếu là tài khoản mới, mật khẩu được thay đổi hoặc tài khoản chưa có token, thực hiện đăng nhập CQT theo điều kiện kết nối và chính sách thử lại.
-  8. Nếu thay đổi cấu hình thuộc trường hợp phải thông báo, phát sinh thông báo sang SYNC theo TAXACC-FR-011 sau khi cấu hình đã lưu thành công.
-  9. Trả kết quả lưu và kết quả đăng nhập; làm mới danh sách tài khoản.
+  8. Chỉ xét phát sinh thông báo sang SYNC sau khi thông tin tài khoản/cấu hình đã được lưu thành công.
+  9. Phát sinh thông báo khi có một trong các thay đổi: bật một luồng trước đó đang tắt; lùi ngày bắt đầu của một luồng đang bật; hoặc tạo mới tài khoản có ít nhất một luồng được bật.
+  10. Tạo nội dung thông báo gồm định danh tài khoản và thông tin luồng/cấu hình cần thiết để SYNC nhận biết thay đổi; gửi thông báo sang SYNC.
+  11. Ghi nhận kết quả tiếp nhận; nếu gửi thất bại, ghi nhận lỗi và thực hiện gửi lại theo cơ chế tích hợp.
+  12. Không phát sinh thông báo yêu cầu đồng bộ bù đối với thay đổi không mở rộng phạm vi dữ liệu, chẳng hạn chỉ đổi mật khẩu hoặc thông tin không ảnh hưởng cấu hình luồng.
+  13. Trả kết quả lưu và kết quả đăng nhập; làm mới danh sách tài khoản.
 
   - **Ràng buộc:**
     - Lưu tài khoản thành công không đồng nghĩa với đăng nhập CQT thành công.
     - Nếu lưu thành công nhưng đăng nhập thất bại, giữ tài khoản và cấu hình đã lưu; trạng thái tài khoản là Chưa kết nối và cho phép đăng nhập lại.
     - Không đăng nhập lại khi chỉ cập nhật cấu hình, không đổi mật khẩu và tài khoản đang có token hợp lệ.
+    - Không gửi thông báo nếu thao tác lưu tài khoản/cấu hình thất bại.
     - Thông báo SYNC chỉ phát sinh khi: bật một luồng trước đó đang tắt; lùi ngày bắt đầu của một luồng đang bật; hoặc tạo mới tài khoản có ít nhất một luồng bật.
     - Nếu gửi thông báo thất bại, không hoàn tác cấu hình đã lưu; ghi nhận lỗi và thực hiện gửi lại.
+    - TAXACC không tạo hoặc điều phối job; việc kiểm tra trùng, xếp hàng và tạo job thuộc SYNC.
+    - Việc tắt luồng do đăng xuất CQT theo FR-004 không phát sinh yêu cầu đồng bộ bù.
     - Tuân thủ TAXACC-BR-001, BR-002, BR-003, BR-007, BR-008 và BR-009.
 - **Đầu ra:**
   - Bản ghi tài khoản mới hoặc thông tin tài khoản đã cập nhật.
   - Cấu hình mới nhất của 5 luồng, gồm cờ bật/tắt và ngày bắt đầu.
   - Kết quả đăng nhập CQT nếu phát sinh yêu cầu đăng nhập.
+  - Thông báo thay đổi cấu hình luồng gửi sang SYNC khi thuộc diện thông báo, kèm kết quả tiếp nhận hoặc thông tin lỗi phục vụ gửi lại.
   - Thông báo kết quả lưu; thông tin lỗi xác thực, lỗi lưu hoặc lỗi gửi thông báo sang SYNC (nếu có).
 
 ### 2.3. TAXACC-FR-003: Đăng nhập lại tài khoản CQT
@@ -308,44 +315,15 @@
   - Phiên CQT hợp lệ hoặc kết quả không có phiên kèm trạng thái tương ứng.
   - Kết quả xác thực/ủy quyền hoặc thông tin lỗi khi yêu cầu không hợp lệ.
 
-### 2.11. TAXACC-FR-011: Thông báo thay đổi cấu hình luồng cho SYNC
-
-- **Mục tiêu:** Thông báo cho SYNC khi cấu hình tài khoản thay đổi theo hướng mở rộng phạm vi dữ liệu cần đồng bộ, để SYNC tự quyết định việc tiếp nhận và xử lý yêu cầu.
-* **Bên gửi/Bên nhận:** TAXACC → SYNC.
-- **Đầu vào:**
-  - Kết quả lưu thành công tài khoản và cấu hình 5 luồng từ FR-002.
-  - Định danh tài khoản.
-  - Cấu hình luồng trước và sau thay đổi: loại luồng, cờ bật/tắt và ngày bắt đầu.
-- **Xử lý:**
-  1. Chỉ xét phát sinh thông báo sau khi thông tin tài khoản/cấu hình đã được lưu thành công.
-  2. Phát sinh thông báo khi có một trong các thay đổi:
-     - Bật một luồng trước đó đang tắt.
-     - Lùi ngày bắt đầu của một luồng đang bật.
-     - Tạo mới tài khoản có ít nhất một luồng được bật.
-  3. Tạo nội dung thông báo gồm định danh tài khoản và thông tin luồng/cấu hình cần thiết để SYNC nhận biết thay đổi.
-  4. Gửi thông báo sang SYNC.
-  5. Ghi nhận kết quả tiếp nhận; nếu gửi thất bại, ghi nhận lỗi và thực hiện gửi lại theo cơ chế tích hợp.
-  6. Không phát sinh thông báo yêu cầu đồng bộ bù đối với thay đổi không mở rộng phạm vi dữ liệu, chẳng hạn chỉ đổi mật khẩu hoặc thông tin không ảnh hưởng cấu hình luồng.
-
-  - **Ràng buộc:**
-    - Không gửi thông báo nếu thao tác lưu tài khoản/cấu hình thất bại.
-    - Gửi thông báo thất bại không làm hoàn tác cấu hình TAXACC đã lưu.
-    - TAXACC không tạo hoặc điều phối job; việc kiểm tra trùng, xếp hàng và tạo job thuộc SYNC.
-    - Việc tắt luồng do đăng xuất CQT theo FR-004 không phát sinh yêu cầu đồng bộ bù.
-    - Tuân thủ TAXACC-BR-009.
-- **Đầu ra:**
-  - Thông báo thay đổi cấu hình luồng được gửi sang SYNC, kèm thông tin tài khoản và cấu hình liên quan.
-  - Kết quả tiếp nhận thông báo hoặc thông tin lỗi phục vụ ghi nhận và gửi lại.
-
 ---
 
 ## 3. Yêu cầu phi chức năng liên quan
 
 | Mã | Yêu cầu/ràng buộc | Phạm vi áp dụng |
 |---|---|---|
-| **TAXACC-NFR-001** | Kiểm tra quyền và phạm vi tài khoản ở phía server; không chỉ dựa vào việc ẩn thao tác trên giao diện. | FR-001 đến FR-011 |
+| **TAXACC-NFR-001** | Kiểm tra quyền và phạm vi tài khoản ở phía server; không chỉ dựa vào việc ẩn thao tác trên giao diện. | FR-001 đến FR-010 |
 | **TAXACC-NFR-002** | Mật khẩu CQT phải được bảo vệ khi lưu trữ và sử dụng; không trả mật khẩu qua API và không ghi mật khẩu vào log. | FR-002, FR-003, FR-010 |
-| **TAXACC-NFR-003** | Thông báo thay đổi cấu hình sang SYNC phải được ghi nhận và có cơ chế gửi lại khi thất bại; không làm mất thay đổi đã lưu tại TAXACC. | FR-002, FR-011 |
+| **TAXACC-NFR-003** | Thông báo thay đổi cấu hình sang SYNC phải được ghi nhận và có cơ chế gửi lại khi thất bại; không làm mất thay đổi đã lưu tại TAXACC. | FR-002 |
 | **TAXACC-NFR-004** | Khi lưu cấu hình cho nhiều tài khoản, dữ liệu phải được cập nhật nhất quán theo kết quả xác nhận; không để xảy ra trạng thái cập nhật một phần. | FR-009 |
 | **TAXACC-NFR-005** | Danh sách tài khoản và danh sách cấu hình ngày kê khai phải hỗ trợ tìm kiếm, sắp xếp và phân trang theo phạm vi được phân quyền. | FR-001, FR-008 |
 | **TAXACC-NFR-006** | Nhật ký thao tác không được chứa mật khẩu hoặc thông tin xác thực thô. | FR-002, FR-003, FR-004, FR-007, FR-009 |
