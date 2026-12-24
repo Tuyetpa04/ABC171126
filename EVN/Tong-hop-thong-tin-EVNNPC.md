@@ -1532,7 +1532,138 @@ Phụ lục VI trả lời bốn câu hỏi nền tảng: hệ thống có nhữ
 
 Khi phân tích tiếp, cần đọc Phụ lục VIII và IX để hoàn thiện đặc tả từng màn hình, trường dữ liệu, thao tác và quy tắc hiển thị. Các nhận xét BA ở mục này là nội dung cần xác nhận với chủ đầu tư/đơn vị nghiệp vụ/kỹ thuật, không thay thế thiết kế được phê duyệt.
 
-## 24. Nhật ký cập nhật
+
+## 25. Phân tích Phụ lục VII – Đặc tả API và tích hợp hệ thống
+
+### 25.1. Vai trò và phạm vi
+
+Phụ lục VII quy định danh mục API, cấu trúc request/response, dữ liệu trao đổi, phương thức kết nối, yêu cầu bảo mật, giám sát, xử lý lỗi và tiêu chí kiểm thử/nghiệm thu tích hợp. Danh mục API được đánh số từ API-197 đến API-222 (26 API).
+
+Đây là căn cứ để BA phân tích ranh giới giữa phần mềm giám sát và các hệ thống/thiết bị liên quan; xác định dữ liệu nguồn–đích, quy tắc trao đổi, trách nhiệm tích hợp và kịch bản kiểm thử. Danh mục API không thay thế tài liệu OpenAPI 3.x và mapping chi tiết được yêu cầu khi triển khai.
+
+### 25.2. Danh mục API theo nhóm nghiệp vụ
+
+| Nhóm | Mã API | Nội dung |
+|---|---|---|
+| Xác thực/phiên | API-197 | Trao đổi mã xác thực SSO |
+| Giám sát TBA 110 kV | API-198–API-207 | Dữ liệu nhiệt độ; danh sách và trạng thái thiết bị đo nhiệt; dữ liệu/cảnh báo ắc quy và nhiệt độ; dữ liệu MBA; ảnh eMap, vị trí thiết bị và ảnh nhiệt |
+| Giám sát TBA phân phối | API-208–API-211 | Dữ liệu giám sát; thiết bị đo nhiệt; cảnh báo nhiệt độ; trạng thái thiết bị đo nhiệt |
+| Báo cáo/nhật ký | API-212–API-213 | Truy vấn dữ liệu báo cáo; truy vấn log thay đổi dữ liệu |
+| SCADA/điều khiển | API-214–API-220 | Tiếp nhận dữ liệu SCADA qua DataDiOT; đồng bộ sự kiện vận hành; tạo, phê duyệt/từ chối, thực hiện, hủy và tra cứu lệnh/nhật ký điều khiển |
+| Mobile/cảnh báo | API-221–API-222 | Đăng ký/hủy Push Token; tra cứu và xác nhận cảnh báo |
+
+### 25.3. Các nhóm dữ liệu và nghiệp vụ tích hợp trọng yếu
+
+**Giám sát TBA 110 kV:** API phục vụ truy vấn nhiệt độ, trạng thái thiết bị đo, thông số ắc quy, cảnh báo, thông tin MBA, ảnh eMap/vị trí thiết bị và ảnh nhiệt. Nhóm dữ liệu ắc quy được mô tả gồm điện áp bình/chuỗi, dòng điện, nội trở, điện trở kết nối, nhiệt độ bình/phòng và chất lượng dữ liệu.
+
+**Giám sát TBA phân phối:** API cung cấp dữ liệu đo, danh mục/trạng thái thiết bị đo nhiệt và cảnh báo nhiệt độ.
+
+**Báo cáo và truy vết:** API hỗ trợ truy vấn dữ liệu báo cáo và nhật ký thay đổi, phục vụ quản trị, kiểm tra và kiểm toán.
+
+**SCADA và điều khiển:** API tiếp nhận sự kiện/tín hiệu SCADA, đồng bộ sự kiện vận hành và quản lý vòng đời lệnh điều khiển. Cần phân biệt việc tạo/gửi lệnh với phản hồi và trạng thái thực tế của thiết bị; không đồng nhất phản hồi kỹ thuật của API với kết quả thao tác ngoài hiện trường.
+
+**Mobile và cảnh báo:** API quản lý Push Token và hỗ trợ tra cứu/xác nhận cảnh báo trên kênh ứng dụng di động.
+
+### 25.4. Trường dữ liệu và quy tắc trao đổi
+
+Các trường được nêu trong đặc tả minh họa cách API mang định danh đối tượng, thời gian, giá trị đo và chất lượng dữ liệu. Ví dụ với API truy vấn nhiệt độ TBA 110 kV, các tham số gồm mã trạm, mã thiết bị, mã điểm đo, thời gian bắt đầu/kết thúc và thông tin phân trang; dữ liệu trả về có định danh trạm/thiết bị/điểm đo, tên điểm đo, thời điểm đo/nhận, giá trị, đơn vị và mã chất lượng.
+
+Với dữ liệu SCADA, đặc tả đề cập các thông tin như eventId, sourceSystem, deviceCode, pointCode, eventTime, value/status và qualityCode. Cần hỗ trợ nhận diện bản ghi trùng, phản hồi kết quả theo từng bản ghi và xử lý lỗi phù hợp.
+
+Các nguyên tắc kỹ thuật chung được nêu gồm:
+- API REST sử dụng HTTPS và JSON UTF-8.
+- Có versioning API, phân trang và giới hạn truy vấn.
+- Có request/correlation ID và timestamp để truy vết.
+- Có cơ chế chống xử lý trùng/idempotency phù hợp với từng luồng.
+- Có xác thực, phân quyền và kiểm soát truy cập máy–máy.
+- Không ghi token, secret hoặc thông tin xác thực đầy đủ vào log.
+
+Các giá trị giới hạn, thời hạn token, timeout và kích thước lô cần được đối chiếu với đặc tả endpoint/OpenAPI được phê duyệt trước khi đưa vào thiết kế hoặc tiêu chí nghiệm thu.
+
+### 25.5. Giao thức kết nối thiết bị
+
+Phụ lục đề cập các giao thức chính:
+- **IEC 60870-5-104:** phục vụ trao đổi tín hiệu/sự kiện SCADA trong phạm vi kết nối được thiết kế.
+- **MQTT 3.1.1/5.0:** phục vụ truyền dữ liệu từ gateway/thiết bị, có yêu cầu bảo mật và cơ chế QoS/lưu đệm theo cấu hình.
+- **Modbus TCP:** phục vụ kết nối nội bộ giữa thiết bị/bộ thu thập và máy chủ tại trạm theo phạm vi thiết kế.
+
+Tài liệu mapping tín hiệu cần liên kết mã điểm, tên tín hiệu, đơn vị, địa chỉ/IOA, kiểu dữ liệu và quy tắc nghiệp vụ. BA cần phối hợp với chuyên gia OT/SCADA để xác nhận mapping thực tế; không tự suy diễn địa chỉ hoặc quy tắc điều khiển.
+
+### 25.6. Bảo mật, giám sát và xử lý lỗi
+
+Các nhóm yêu cầu cần được đưa vào phân tích:
+- Xác thực và phân quyền tập trung; quản lý token/chứng thư/secret an toàn.
+- Giới hạn lưu lượng và kiểm soát truy cập theo nguồn kết nối.
+- Ghi log có định danh tương quan, nhưng che dữ liệu bí mật.
+- Theo dõi số request, tỷ lệ lỗi, độ trễ, timeout, retry, backlog và dữ liệu bị từ chối.
+- Phân loại lỗi xác thực, phân quyền, dữ liệu không hợp lệ, không tìm thấy, xung đột/trùng, vượt giới hạn, lỗi hệ thống nguồn và timeout.
+- Có phương án retry, lưu đệm, đối soát và xử lý thông điệp lỗi/DLQ theo từng giao thức.
+
+Phụ lục cũng nêu các chỉ tiêu SLA/hiệu năng cho API và khả năng tiếp nhận lại dữ liệu SCADA. Khi lập test case, cần lấy đúng ngưỡng trong bản đặc tả được duyệt và xác định rõ điều kiện đo, tải thử, thời gian đo và cách tính kết quả.
+
+### 25.7. Quy trình lệnh điều khiển – góc độ phân tích
+
+Nhóm API-216 đến API-220 bao phủ việc tạo lệnh, phê duyệt/từ chối, thực hiện, hủy và tra cứu nhật ký. Các trạng thái được nêu trong đặc tả gồm DRAFT, PENDING_APPROVAL, APPROVED, REJECTED, SELECTED, EXECUTING và CANCELLED.
+
+BA cần lập state transition table riêng, trong đó làm rõ:
+- Vai trò được tạo, phê duyệt, thực hiện hoặc hủy lệnh.
+- Điều kiện tiền kiểm và liên động do đơn vị vận hành phê duyệt.
+- Điều kiện chuyển trạng thái và trạng thái kết thúc thành công/thất bại.
+- Xử lý timeout, mất kết nối, gửi lại và phản hồi không xác định.
+- Cách đối chiếu kết quả API với trạng thái thực tế của thiết bị.
+- Nhật ký bất biến, mã tương quan và bằng chứng phê duyệt.
+
+Đây là nghiệp vụ OT có rủi ro cao. BA chỉ đặc tả quy trình và yêu cầu đã được chủ đầu tư/đơn vị vận hành xác nhận; không tự xây dựng hướng dẫn thao tác thiết bị hoặc quy tắc liên động.
+
+### 25.8. Sản phẩm bàn giao và nghiệm thu tích hợp
+
+Phụ lục nêu các sản phẩm chính:
+1. Tài liệu OpenAPI 3.x đầy đủ endpoint, schema, ví dụ, security scheme và mã lỗi.
+2. Tài liệu mapping nguồn–đích, quy tắc chuyển đổi, miền giá trị và đơn vị.
+3. Bộ kiểm thử API gồm trường hợp hợp lệ/không hợp lệ, xác thực, phân quyền, idempotency, rate limit và timeout.
+4. Biên bản kiểm thử tích hợp và đối soát dữ liệu với đại diện hệ thống nguồn/đích.
+5. Tài liệu vận hành về cấu hình, chứng thư/secret, log, dashboard, cảnh báo và DLQ.
+6. Kết quả kiểm thử an toàn thông tin và danh sách vấn đề còn tồn tại/biện pháp xử lý được phê duyệt.
+
+### 25.9. Các điểm BA cần xác nhận
+
+1. **Chủ quản và đầu mối hệ thống:** xác định đơn vị quản lý, đầu mối nghiệp vụ/kỹ thuật và môi trường kết nối của từng hệ thống nguồn/đích.
+2. **Chiều trao đổi:** xác nhận API nào đọc, ghi, nhận sự kiện hay đồng bộ hai chiều; xác định hệ thống nào là nguồn dữ liệu chuẩn.
+3. **Định danh:** thống nhất mã đơn vị, TBA, MBA, thiết bị, điểm đo, điểm điều khiển và event giữa các hệ thống.
+4. **Data mapping:** xác nhận kiểu dữ liệu, đơn vị, miền giá trị, timezone, quy tắc chuyển đổi và dữ liệu thiếu/sai.
+5. **Tần suất và độ trễ:** xác định real-time, polling, batch, chu kỳ đồng bộ và yêu cầu dữ liệu đến muộn.
+6. **Chất lượng dữ liệu:** phân biệt GOOD/BAD/UNCERTAIN/STALE (nếu áp dụng), mất kết nối, không có dữ liệu và giá trị bất thường.
+7. **Cảnh báo/ACK:** xác định vòng đời cảnh báo, người nhận, xác nhận, giao xử lý, đóng và đồng bộ trạng thái giữa Web/Mobile.
+8. **Điều khiển:** xác nhận vai trò, phê duyệt, liên động, trạng thái, timeout, phản hồi và đối chiếu trạng thái thực tế với đơn vị vận hành.
+9. **Lỗi và phục hồi:** thống nhất retry, idempotency, lưu đệm, DLQ, đồng bộ bù và đối soát.
+10. **Bảo mật:** xác nhận cơ chế SSO, service identity, chứng thư, phân quyền, phân vùng mạng và quy trình cấp/thu hồi thông tin xác thực.
+11. **SLA/hiệu năng:** thống nhất cách đo và điều kiện nghiệm thu cho từng endpoint/luồng.
+12. **Phiên bản và thay đổi:** quy định quản lý version API, thông báo thay đổi schema và tương thích ngược.
+
+### 25.10. Sản phẩm BA nên lập từ Phụ lục VII
+
+| Sản phẩm | Nội dung |
+|---|---|
+| Integration Catalogue | Danh mục hệ thống, chủ quản, chiều trao đổi và mục đích |
+| Interface/API Catalogue | Mã API, endpoint, phương thức, trigger, tần suất và hệ thống liên quan |
+| Data Mapping | Mapping trường nguồn–đích, kiểu, đơn vị và quy tắc chuyển đổi |
+| Data Dictionary/API Schema | Định nghĩa request/response, mã trạng thái và mã lỗi |
+| Protocol/Signal Mapping | Mapping tín hiệu thiết bị, điểm đo, đơn vị và mã giao thức |
+| Interface Sequence Diagram | Trình tự trao đổi giữa phần mềm, gateway và hệ thống nguồn/đích |
+| Error & Retry Matrix | Phân loại lỗi, retry, timeout, DLQ và đồng bộ bù |
+| Security Matrix | Cơ chế xác thực, phân quyền, chứng thư và phạm vi mạng |
+| Control State Transition | Trạng thái lệnh, điều kiện chuyển trạng thái và vai trò |
+| Integration Test Suite | Test case API, E2E, đối soát, hiệu năng và bảo mật |
+| RTM | Truy vết yêu cầu ↔ UC ↔ API ↔ dữ liệu ↔ màn hình ↔ test case |
+
+### 25.11. Kết luận BA từ Phụ lục VII
+
+Phụ lục VII trả lời bốn câu hỏi: phần mềm trao đổi dữ liệu với hệ thống nào; dữ liệu nào được trao đổi; kết nối và bảo vệ dữ liệu ra sao; và tích hợp được kiểm thử/nghiệm thu theo tiêu chí nào. BA cần sử dụng phụ lục này cùng Phụ lục V (mô hình dữ liệu), Phụ lục III–IV (yêu cầu và Use Case), Phụ lục VI (giao diện) và các phụ lục thiết kế Web/Mobile để tạo chuỗi truy vết xuyên suốt.
+
+Các nội dung phân tích và sản phẩm BA nêu trên là đầu việc cần xác nhận/hoàn thiện; không thay thế OpenAPI, tài liệu kiến trúc tích hợp hoặc quy trình vận hành được phê duyệt.
+
+
+## 26. Nhật ký cập nhật
 
 | Phiên bản | Nội dung |
 |---|---|
@@ -1543,3 +1674,4 @@ Khi phân tích tiếp, cần đọc Phụ lục VIII và IX để hoàn thiện
 | 1.4 | Bổ sung phân tích Phụ lục IV: 265 UC, cấu trúc Web/App, tác nhân/giao dịch, độ phức tạp, nhóm điều khiển, điểm cần xác nhận và sản phẩm BA |
 | 1.5 | Bổ sung phân tích Phụ lục V: kiến trúc lưu trữ, nhóm dữ liệu, quy tắc dữ liệu, dung lượng, RPO/RTO, E2E và sản phẩm BA |
 | 1.6 | Bổ sung phân tích Phụ lục VI: khung giao diện, 20 màn hình Web, 10 màn hình Mobile, quy tắc hiển thị, phân quyền, nghiệm thu và sản phẩm BA |
+| 1.7 | Bổ sung phân tích Phụ lục VII: danh mục API-197–API-222, giao thức, mapping dữ liệu, bảo mật, xử lý lỗi, điều khiển, nghiệm thu và sản phẩm BA |
