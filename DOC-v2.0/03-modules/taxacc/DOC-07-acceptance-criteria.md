@@ -436,20 +436,3 @@ Feature: Thông báo thay đổi cấu hình luồng cho SYNC
     Then TAXACC giữ nguyên cấu hình đã lưu
     And TAXACC ghi nhận lỗi và thực hiện gửi lại theo cơ chế tích hợp
 ```
-
----
-
-## 3. Phạm vi bao phủ
-
-| FR | AC |
-|---|---|
-| TAXACC-FR-001 | TAXACC-AC-001 |
-| TAXACC-FR-002 | TAXACC-AC-002, TAXACC-AC-003, TAXACC-AC-012 |
-| TAXACC-FR-003 | TAXACC-AC-004 |
-| TAXACC-FR-004 | TAXACC-AC-005 |
-| TAXACC-FR-005 | TAXACC-AC-006 |
-| TAXACC-FR-006 | TAXACC-AC-007 |
-| TAXACC-FR-007 | TAXACC-AC-008 |
-| TAXACC-FR-008 | TAXACC-AC-009 |
-| TAXACC-FR-009 | TAXACC-AC-010 |
-| TAXACC-FR-010 | TAXACC-AC-011 |
