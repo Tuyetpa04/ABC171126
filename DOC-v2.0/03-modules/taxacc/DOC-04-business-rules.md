@@ -62,7 +62,6 @@ Quá trình xác thực thông tin tài khoản thuế trên Cổng Dịch vụ 
   5. Cấm tuyệt đối việc in log mật khẩu (`console.log`, log file, Winston logger) ở bất kỳ tầng nào.
 * **Schema / Fields**: `externalaccounts.password` (chuỗi hex/base64 mã hóa), `externalaccounts.iv`.
 
-* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.
 
 ### 2.3. TAXACC-BR-003: Điều kiện đăng nhập và kết nối CQT
 
