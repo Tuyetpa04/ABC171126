@@ -17,14 +17,13 @@
 |:---:|---|---|:---:|---|
 | **SYNC-FR-001** | Tiếp nhận yêu cầu đồng bộ thủ công | Tiếp nhận yêu cầu do module nghiệp vụ gửi sau thao tác của người dùng; kiểm tra cấu trúc và điều kiện kỹ thuật, kiểm tra trùng lặp, tạo job và trả mã job cùng trạng thái tiếp nhận. | Must | SYNC-UC-001; SYNC-BR-001, SYNC-BR-002, SYNC-BR-014, SYNC-BR-016, SYNC-BR-017 |
 | **SYNC-FR-002** | Tiếp nhận yêu cầu đồng bộ tự động | Tiếp nhận yêu cầu do Scheduler hoặc tác nhân hệ thống phát sinh; kiểm tra kỹ thuật và trùng lặp, tạo job tự động hoặc ghi nhận lượt bị bỏ theo chính sách điều phối. | Must | SYNC-UC-001; SYNC-BR-001, SYNC-BR-002, SYNC-BR-014, SYNC-BR-016, SYNC-BR-017 |
-| **SYNC-FR-003** | Đồng bộ danh sách và thông tin hóa đơn | Truy vấn danh sách/tiêu đề hóa đơn từ CQT theo luồng và khoảng ngày; phân trang, phân tích, chuẩn hóa, định danh, chống trùng và lưu thông tin hóa đơn thuộc phạm vi SYNC quản lý. | Must | SYNC-UC-002; SYNC-BR-003, SYNC-BR-004, SYNC-BR-005, SYNC-BR-006, SYNC-BR-011, SYNC-BR-012, SYNC-BR-013, SYNC-BR-014, SYNC-BR-016, SYNC-BR-017 |
-| **SYNC-FR-004** | Đồng bộ chi tiết và XML hóa đơn theo pipeline | Tải và lưu chi tiết dòng hàng, XML cho các hóa đơn đã được xác định trong pipeline đồng bộ theo khoảng ngày; ghi nhận kết quả độc lập theo hóa đơn và loại tài nguyên. | Must | SYNC-UC-002; SYNC-BR-002, SYNC-BR-003, SYNC-BR-004, SYNC-BR-005, SYNC-BR-006, SYNC-BR-011, SYNC-BR-012, SYNC-BR-013, SYNC-BR-014, SYNC-BR-016, SYNC-BR-017 |
-| **SYNC-FR-005** | Đồng bộ bổ sung dữ liệu hóa đơn | Tải bổ sung riêng chi tiết hoặc XML cho tập hóa đơn được chỉ định bằng bộ khóa; không truy vấn lại danh sách/tiêu đề và không mở rộng sang hóa đơn ngoài tập yêu cầu. | Must | SYNC-UC-002; SYNC-BR-002, SYNC-BR-003, SYNC-BR-004, SYNC-BR-005, SYNC-BR-006, SYNC-BR-011, SYNC-BR-012, SYNC-BR-013, SYNC-BR-014, SYNC-BR-016, SYNC-BR-017 |
-| **SYNC-FR-006** | Đồng bộ dữ liệu thông báo 04/SS | Lấy thông báo 04/SS từ CQT, lưu dữ liệu thông báo và XML gốc, chống trùng theo khóa thông báo, ghi nhận kết quả và phát sự kiện sau commit. | Must | SYNC-UC-003; SYNC-BR-010, SYNC-BR-011, SYNC-BR-012, SYNC-BR-013, SYNC-BR-014, SYNC-BR-016, SYNC-BR-017 |
-| **SYNC-FR-007** | Quản lý cấu hình đồng bộ theo đối tượng | Cho phép Admin SYNC tạo, xem và cập nhật cấu hình lịch tự động độc lập theo từng đối tượng dữ liệu; không quản lý thay cấu hình tài khoản/luồng thuộc TAXACC. | Must | SYNC-UC-004; SYNC-BR-008, SYNC-BR-014, SYNC-BR-015 |
-| **SYNC-FR-008** | Lập lịch và khởi tạo yêu cầu đồng bộ tự động | Scheduler căn cứ cấu hình đối tượng, điều kiện tài khoản/luồng do TAXACC cung cấp, ngày bắt đầu hoặc checkpoint để xác định phạm vi và gửi yêu cầu đồng bộ tự động. | Must | SYNC-UC-004; SYNC-BR-002, SYNC-BR-005, SYNC-BR-008, SYNC-BR-011, SYNC-BR-014, SYNC-BR-016, SYNC-BR-017 |
-| **SYNC-FR-009** | Bù đồng bộ khi thay đổi cấu hình luồng | Tiếp nhận thông báo thay đổi cấu hình luồng đã lưu từ TAXACC; xác định khoảng dữ liệu phát sinh cần bù và tạo yêu cầu bù được xếp hàng theo chính sách yêu cầu thủ công. | Should | SYNC-UC-004; SYNC-BR-002, SYNC-BR-005, SYNC-BR-009, SYNC-BR-014, SYNC-BR-016, SYNC-BR-017 |
-| **SYNC-FR-010** | Tra cứu lịch sử và nhật ký đồng bộ | Cho phép tra cứu lịch sử theo tài khoản, đối tượng, phương thức và thời gian; xem chi tiết trigger, chunk, pha, trạng thái, tiến độ và nguyên nhân lỗi theo phạm vi phân quyền. | Must | SYNC-UC-005; SYNC-BR-014, SYNC-BR-015, SYNC-BR-016, SYNC-BR-017 |
+| **SYNC-FR-003** | Đồng bộ danh sách và chi tiết hóa đơn | Thực hiện pipeline hóa đơn theo khoảng ngày: lấy danh sách/tiêu đề, chuẩn hóa, định danh, chống trùng, lưu dữ liệu hóa đơn và tải chi tiết dòng hàng/XML; theo dõi kết quả theo chunk và từng loại tài nguyên. | Must | SYNC-UC-002; SYNC-BR-003, SYNC-BR-004, SYNC-BR-005, SYNC-BR-006, SYNC-BR-011, SYNC-BR-012, SYNC-BR-013, SYNC-BR-014, SYNC-BR-016, SYNC-BR-017 |
+| **SYNC-FR-004** | Đồng bộ bổ sung dữ liệu hóa đơn | Tải bổ sung riêng chi tiết hoặc XML cho tập hóa đơn được chỉ định bằng bộ khóa; không truy vấn lại danh sách/tiêu đề và không mở rộng sang hóa đơn ngoài tập yêu cầu. | Must | SYNC-UC-002; SYNC-BR-002, SYNC-BR-003, SYNC-BR-004, SYNC-BR-005, SYNC-BR-006, SYNC-BR-011, SYNC-BR-012, SYNC-BR-013, SYNC-BR-014, SYNC-BR-016, SYNC-BR-017 |
+| **SYNC-FR-005** | Đồng bộ dữ liệu thông báo 04/SS | Lấy thông báo 04/SS từ CQT, lưu dữ liệu thông báo và XML gốc, chống trùng theo khóa thông báo, ghi nhận kết quả và phát sự kiện sau commit. | Must | SYNC-UC-003; SYNC-BR-010, SYNC-BR-011, SYNC-BR-012, SYNC-BR-013, SYNC-BR-014, SYNC-BR-016, SYNC-BR-017 |
+| **SYNC-FR-006** | Quản lý cấu hình đồng bộ theo đối tượng | Cho phép Admin SYNC tạo, xem và cập nhật cấu hình lịch tự động độc lập theo từng đối tượng dữ liệu; không quản lý thay cấu hình tài khoản/luồng thuộc TAXACC. | Must | SYNC-UC-004; SYNC-BR-008, SYNC-BR-014, SYNC-BR-015 |
+| **SYNC-FR-007** | Lập lịch và khởi tạo yêu cầu đồng bộ tự động | Scheduler căn cứ cấu hình đối tượng, điều kiện tài khoản/luồng do TAXACC cung cấp, ngày bắt đầu hoặc checkpoint để xác định phạm vi và gửi yêu cầu đồng bộ tự động. | Must | SYNC-UC-004; SYNC-BR-002, SYNC-BR-005, SYNC-BR-008, SYNC-BR-011, SYNC-BR-014, SYNC-BR-016, SYNC-BR-017 |
+| **SYNC-FR-008** | Bù đồng bộ khi thay đổi cấu hình luồng | Tiếp nhận thông báo thay đổi cấu hình luồng đã lưu từ TAXACC; xác định khoảng dữ liệu phát sinh cần bù và tạo yêu cầu bù được xếp hàng theo chính sách yêu cầu thủ công. | Should | SYNC-UC-004; SYNC-BR-002, SYNC-BR-005, SYNC-BR-009, SYNC-BR-014, SYNC-BR-016, SYNC-BR-017 |
+| **SYNC-FR-009** | Tra cứu lịch sử và nhật ký đồng bộ | Cho phép tra cứu lịch sử theo tài khoản, đối tượng, phương thức và thời gian; xem chi tiết trigger, chunk, pha, trạng thái, tiến độ và nguyên nhân lỗi theo phạm vi phân quyền. | Must | SYNC-UC-005; SYNC-BR-014, SYNC-BR-015, SYNC-BR-016, SYNC-BR-017 |
 
 ---
 
@@ -78,16 +77,18 @@
   - Khi được tiếp nhận: mã job nội bộ, trạng thái job và thông tin hàng đợi.
   - Khi bị bỏ lượt hoặc từ chối: mã/trạng thái kết quả và nguyên nhân.
   - Bản ghi trigger tự động và kết quả điều phối trong nhật ký; không yêu cầu phản hồi mã job cho người dùng cuối.
-### 2.3. SYNC-FR-003: Đồng bộ danh sách và thông tin hóa đơn
+### 2.3. SYNC-FR-003: Đồng bộ danh sách và chi tiết hóa đơn
 
-* **Mục tiêu:** Lấy danh sách/tiêu đề hóa đơn từ CQT theo khoảng thời gian của job, chuẩn hóa và ghi nhận thông tin hóa đơn vào vùng dữ liệu do SYNC quản lý, bảo đảm định danh và chống trùng.
+* **Mục tiêu:** Thực hiện pipeline đồng bộ hóa đơn theo khoảng thời gian của job, bao gồm lấy danh sách/tiêu đề, chuẩn hóa và ghi nhận thông tin hóa đơn, tải chi tiết dòng hàng và XML; bảo đảm định danh, chống trùng và theo dõi độc lập kết quả từng loại tài nguyên.
 
 * **Đầu vào:**
-  - Mã job hóa đơn.
+  - Mã job hóa đơn theo khoảng ngày.
   - Mã tài khoản CQT, mã flow hóa đơn, ngày bắt đầu và ngày kết thúc.
   - Phiên kết nối CQT hợp lệ do TAXACC cung cấp.
   - Căn cứ/cấu hình xác định ngày kê khai (nếu áp dụng).
   - Dữ liệu danh sách/tiêu đề hóa đơn và thông tin phân trang do CQT trả về.
+  - Danh sách hóa đơn đã được định danh từ pha danh sách/tiêu đề, gồm bộ khóa và thông tin cần thiết để truy vấn chi tiết/XML.
+  - Thông tin hạn mức đồng bộ còn khả dụng.
 
 * **Xử lý:**
   1. Lấy phiên CQT hợp lệ thông qua TAXACC; không tiếp nhận hoặc lưu thông tin xác thực thô.
@@ -99,41 +100,23 @@
   7. Với hóa đơn chưa tồn tại theo bộ khóa, tạo bản ghi mới và ghi nhận ngày kê khai theo quy tắc nghiệp vụ. Với hóa đơn đã tồn tại, chỉ cập nhật các trường thuộc phạm vi SYNC quản lý; không tự điền, khôi phục hoặc ghi đè ngày kê khai hiện có của hóa đơn cũ.
   8. Không ghi đè dữ liệu người dùng/nghiệp vụ do module khác quản lý, gồm nhãn, ghi chú, tệp đính kèm, PDF nhà cung cấp, hide_status và kết quả RISK.
   9. Tính hạn mức theo hóa đơn mới dựa trên bộ khóa; một hóa đơn chỉ được tính một lần.
-  10. Ghi nhận kết quả danh sách/tiêu đề theo từng chunk ngay khi hoàn tất. Với đồng bộ tự động, cập nhật checkpoint theo các chunk thành công liên tục; không vượt qua chunk lỗi. Đồng bộ thủ công không cập nhật last_sync_date.
-  11. Tổng hợp kết quả của pha danh sách/tiêu đề và ghi nhận số hóa đơn mới, cập nhật, bị từ chối do dữ liệu không hợp lệ và lỗi truy vấn (nếu có).
+  10. Tiếp nhận danh sách hóa đơn thuộc phạm vi chunk đã lấy được từ pha danh sách/tiêu đề để tải chi tiết dòng hàng và XML; không tự mở rộng sang hóa đơn ngoài kết quả của chunk.
+  11. Với từng hóa đơn, thực hiện lấy chi tiết dòng hàng và XML theo khả năng cung cấp của CQT; lưu chi tiết vào vùng dữ liệu nguồn do SYNC quản lý và lưu XML gốc theo cơ chế lưu trữ của hệ thống.
+  12. Theo dõi trạng thái riêng cho từng hóa đơn và từng loại tài nguyên (chi tiết, XML); việc một loại tài nguyên thành công không làm mất kết quả của loại còn lại. Ghi nhận trường hợp không có tài nguyên và lỗi tải riêng biệt.
+  13. Áp dụng hạn mức theo SYNC-BR-006. Khi hết hạn mức, dừng phần chưa tải, giữ dữ liệu đã tải thành công và không tự động thử lại phần bị dừng do hết hạn mức.
+  14. Áp dụng chính sách phân loại và thử lại theo SYNC-BR-012; lỗi của một chunk/pha được ghi nhận riêng và không làm mất dữ liệu đã commit thành công ở chunk/pha khác.
+  15. Ghi nhận kết quả theo từng chunk ngay khi hoàn tất. Với đồng bộ tự động, cập nhật checkpoint theo các chunk thành công liên tục; không vượt qua chunk lỗi. Đồng bộ thủ công không cập nhật last_sync_date.
+  16. Tổng hợp kết quả pipeline, gồm số hóa đơn nhận được, tạo mới, cập nhật, bị từ chối, lỗi truy vấn, thiếu chi tiết, thiếu XML và không tải được. Sau khi dữ liệu tương ứng commit thành công, phát event theo SYNC-BR-013.
 
 * **Đầu ra:**
   - Bản ghi hóa đơn mới được tạo hoặc bản ghi hiện có được cập nhật trong phạm vi SYNC quản lý.
   - Thông tin định danh và quan hệ hóa đơn liên quan được lưu khi có dữ liệu nguồn.
   - Ngày kê khai của hóa đơn mới được xác định theo quy tắc; ngày kê khai của hóa đơn đã tồn tại được giữ nguyên.
-  - Kết quả xử lý theo chunk: số hóa đơn nhận được, tạo mới, cập nhật, bị từ chối và lỗi.
-  - Giá trị checkpoint mới (nếu đủ điều kiện cập nhật).
-### 2.4. SYNC-FR-004: Đồng bộ chi tiết và XML hóa đơn theo pipeline
-
-* **Mục tiêu:** Tải và lưu hai loại tài nguyên chi tiết dòng hàng và XML cho các hóa đơn được xác định trong pipeline đồng bộ theo khoảng ngày; theo dõi độc lập kết quả của từng tài nguyên.
-
-* **Đầu vào:**
-  - Mã job hóa đơn theo khoảng ngày.
-  - Danh sách hóa đơn đã được định danh từ pha danh sách/tiêu đề, gồm bộ khóa và thông tin cần thiết để truy vấn tài nguyên.
-  - Mã tài khoản CQT, mã flow và phiên CQT hợp lệ do TAXACC cung cấp.
-  - Thông tin hạn mức đồng bộ còn khả dụng.
-
-* **Xử lý:**
-  1. Tiếp nhận danh sách hóa đơn thuộc phạm vi chunk đã lấy được từ pha danh sách/tiêu đề; không tự mở rộng sang hóa đơn ngoài kết quả của chunk.
-  2. Với từng hóa đơn, thực hiện lấy chi tiết dòng hàng và XML theo khả năng cung cấp của CQT.
-  3. Lưu chi tiết dòng hàng vào vùng dữ liệu nguồn do SYNC quản lý; lưu XML gốc theo cơ chế lưu trữ của hệ thống.
-  4. Theo dõi trạng thái riêng cho từng hóa đơn và từng loại tài nguyên (chi tiết, XML); việc một loại tài nguyên thành công không làm mất kết quả của loại còn lại.
-  5. Không ghi đè dữ liệu người dùng/nghiệp vụ do module khác quản lý, đặc biệt là nhãn, ghi chú, tệp đính kèm, PDF nhà cung cấp và hide_status.
-  6. Áp dụng hạn mức theo SYNC-BR-006. Khi hết hạn mức, dừng phần chưa tải, giữ dữ liệu đã tải thành công và không tự động thử lại phần bị dừng do hết hạn mức.
-  7. Áp dụng chính sách phân loại và thử lại theo SYNC-BR-012; lỗi của một chunk/pha được ghi nhận riêng và không làm mất dữ liệu đã commit thành công ở chunk/pha khác.
-  8. Khi chunk hoàn tất, ghi nhận kết quả chunk và cập nhật checkpoint tự động theo SYNC-BR-005. Sau khi dữ liệu commit thành công, phát event theo SYNC-BR-013.
-
-* **Đầu ra:**
   - Dữ liệu chi tiết dòng hàng và XML được lưu theo từng hóa đơn khi CQT cung cấp thành công.
   - Trạng thái xử lý độc lập theo từng hóa đơn và từng loại tài nguyên: thành công, thất bại kèm nguyên nhân hoặc không có tài nguyên.
-  - Kết quả xử lý theo chunk/pha và số lượng hóa đơn thiếu chi tiết, thiếu XML hoặc không tải được.
-  - Event tích hợp được phát sau khi dữ liệu tương ứng commit thành công.
-### 2.5. SYNC-FR-005: Đồng bộ bổ sung dữ liệu hóa đơn
+  - Kết quả xử lý theo chunk/pha, gồm số hóa đơn nhận được, tạo mới, cập nhật, bị từ chối, lỗi, thiếu chi tiết, thiếu XML hoặc không tải được.
+  - Giá trị checkpoint mới (nếu đủ điều kiện cập nhật) và event tích hợp sau commit thành công.
+### 2.5. SYNC-FR-004: Đồng bộ bổ sung dữ liệu hóa đơn
 
 * **Mục tiêu:** Tải bổ sung một loại tài nguyên còn thiếu (chi tiết hoặc XML) cho tập hóa đơn được module nghiệp vụ chỉ định, không chạy lại toàn bộ pipeline lấy danh sách/tiêu đề.
 
@@ -160,7 +143,7 @@
   - Kết quả theo từng hóa đơn và loại tài nguyên: thành công, thất bại kèm nguyên nhân hoặc không có tài nguyên.
   - Kết quả tổng hợp job bổ sung và bản ghi lịch sử xử lý.
   - Event tích hợp được phát sau commit đối với dữ liệu lưu thành công.
-### 2.6. SYNC-FR-006: Đồng bộ dữ liệu thông báo 04/SS
+### 2.6. SYNC-FR-005: Đồng bộ dữ liệu thông báo 04/SS
 
 * **Mục tiêu:** Lấy và lưu dữ liệu thông báo 04/SS từ CQT vào vùng dữ liệu nguồn phục vụ phân hệ TBSS, bảo đảm chống trùng và giữ được XML gốc.
 
@@ -185,7 +168,7 @@
   - Trạng thái CQT của thông báo hiện có được cập nhật khi dữ liệu nguồn thay đổi; không tạo bản ghi trùng.
   - Kết quả xử lý gồm số thông báo nhận được, số thông báo tạo mới/cập nhật và số lỗi.
   - Event thông báo dữ liệu mới/cập nhật được phát cho TBSS sau commit thành công.
-### 2.7. SYNC-FR-007: Quản lý cấu hình đồng bộ theo đối tượng
+### 2.7. SYNC-FR-006: Quản lý cấu hình đồng bộ theo đối tượng
 
 * **Mục tiêu:** Cho phép Admin SYNC quản lý cấu hình lịch đồng bộ tự động độc lập theo từng đối tượng dữ liệu; tách biệt cấu hình lịch của SYNC với cấu hình tài khoản/luồng thuộc TAXACC.
 
@@ -211,7 +194,7 @@
   - Bản ghi cấu hình mới hoặc cấu hình đã cập nhật được lưu thành công.
   - Kết quả thao tác lưu: xác nhận thành công hoặc thông báo lỗi/giá trị không hợp lệ.
   - Cấu hình tài khoản CQT và flow do TAXACC quản lý không bị thay đổi.
-### 2.8. SYNC-FR-008: Lập lịch và khởi tạo yêu cầu đồng bộ tự động
+### 2.8. SYNC-FR-007: Lập lịch và khởi tạo yêu cầu đồng bộ tự động
 
 * **Mục tiêu:** Tự động xác định thời điểm, tài khoản/luồng và khoảng dữ liệu cần đồng bộ theo cấu hình lịch của đối tượng, sau đó gửi yêu cầu qua cơ chế tiếp nhận job tự động.
 
@@ -237,7 +220,7 @@
   - Danh sách yêu cầu đồng bộ tự động được tạo và gửi tiếp nhận theo từng tài khoản/flow đủ điều kiện, kèm khoảng ngày tương ứng.
   - Kết quả xử lý từng lượt lập lịch: tạo yêu cầu, bỏ lượt hoặc lỗi kèm nguyên nhân.
   - Yêu cầu đồng bộ 04/SS được phát sinh sau job hóa đơn khi đáp ứng điều kiện.
-### 2.9. SYNC-FR-009: Bù đồng bộ khi thay đổi cấu hình luồng
+### 2.9. SYNC-FR-008: Bù đồng bộ khi thay đổi cấu hình luồng
 
 * **Mục tiêu:** Xác định và tạo yêu cầu đồng bộ bù khi thay đổi cấu hình luồng do TAXACC quản lý làm phát sinh khoảng dữ liệu cần đồng bộ bổ sung.
 
@@ -261,7 +244,7 @@
   - Trạng thái tiếp nhận và thông tin hàng đợi của job bù; job được phân loại là yêu cầu thủ công.
   - Kết quả không tạo job khi thay đổi không làm phát sinh khoảng dữ liệu cần bù.
   - Không có thay đổi đối với cấu hình thuộc quyền quản lý của TAXACC.
-### 2.10. SYNC-FR-010: Tra cứu lịch sử và nhật ký đồng bộ
+### 2.10. SYNC-FR-009: Tra cứu lịch sử và nhật ký đồng bộ
 
 * **Mục tiêu:** Cung cấp khả năng tra cứu lịch sử đồng bộ và xem chi tiết kết quả xử lý theo phạm vi phân quyền, phục vụ theo dõi tiến độ và xác định nguyên nhân lỗi.
 
