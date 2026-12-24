@@ -161,51 +161,35 @@
 
 ---
 
-### 2.6. TAXACC-UC-006 — Khai báo ngày kê khai
+### 2.6. TAXACC-UC-006 — Quản lý cấu hình ngày kê khai
 
 - **Actor**: Admin đơn vị, Agent.
 - **Preconditions**: Người dùng đã đăng nhập mSMI và có quyền quản lý cấu hình ngày kê khai đối với tài khoản thuộc phạm vi quản lý.
-
-#### 2.6.1. Xem danh sách cấu hình ngày kê khai (TAXACC-FR-008)
-
 - **Main Flow**:
   1. Người dùng mở menu **Khai báo ngày kê khai**.
   2. Hệ thống hiển thị danh sách tài khoản thuế trong phạm vi quản lý, gồm MST, tên công ty, tên cấu hình, trạng thái tự động thêm ngày kê khai và thao tác.
-  3. Người dùng tìm kiếm, sắp xếp, xem trước cấu hình hoặc chọn tài khoản để khai báo/chỉnh sửa.
+  3. Người dùng chọn một hoặc nhiều tài khoản cần khai báo/chỉnh sửa cấu hình; có thể chọn nhóm tài khoản đang sử dụng cùng một cấu hình.
+  4. Hệ thống hiển thị form cấu hình tương ứng; nếu các tài khoản được chọn có cấu hình khác nhau, form hiển thị cấu hình của tài khoản được chọn đầu tiên. Tài khoản chưa có cấu hình sử dụng giá trị mặc định.
+  5. Người dùng bật/tắt **Tự động thêm ngày kê khai**, nhập **Tên cấu hình** và chọn căn cứ **Ngày kê khai theo** cho từng tổ hợp loại hóa đơn, trạng thái có mã/không mã và chiều mua vào/bán ra.
+  6. Người dùng chọn **Lưu**.
+  7. Hệ thống kiểm tra dữ liệu và yêu cầu xác nhận nếu cần ghi đè cấu hình cũ.
+  8. Người dùng xác nhận; hệ thống lưu cấu hình cho các tài khoản được chọn và thông báo kết quả.
 - **Alternative Flow**:
-  - **AF-01 – Tìm kiếm:** Người dùng lọc theo MST, tên công ty hoặc tên cấu hình.
-  - **AF-02 – Sắp xếp:** Người dùng sắp xếp theo các cột được hỗ trợ.
-  - **AF-03 – Xem trước:** Người dùng chọn biểu tượng xem → hệ thống hiển thị cấu hình ở chế độ chỉ đọc; nếu chưa có cấu hình, hiển thị cấu hình mặc định.
-  - **AF-04 – Chọn nhóm cùng cấu hình:** Người dùng chọn tên cấu hình → hệ thống chọn các tài khoản đang sử dụng cùng cấu hình.
-  - **AF-05 – Chỉnh sửa một tài khoản:** Người dùng chọn thao tác sửa tại một dòng.
-  - **AF-06 – Khai báo nhiều tài khoản:** Người dùng chọn nhiều tài khoản và nhấn **Khai báo ngày kê khai**.
+  - **AF-01 – Tìm kiếm:** Người dùng lọc danh sách theo MST, tên công ty hoặc tên cấu hình.
+  - **AF-02 – Sắp xếp:** Người dùng sắp xếp danh sách theo các cột được hỗ trợ.
+  - **AF-03 – Xem trước cấu hình:** Người dùng chọn biểu tượng xem → hệ thống hiển thị cấu hình ở chế độ chỉ đọc; nếu tài khoản chưa có cấu hình, hiển thị cấu hình mặc định.
+  - **AF-04 – Khôi phục mặc định:** Người dùng chọn **Khôi phục mặc định** → các lựa chọn trên form trở về cấu hình mặc định; chỉ được lưu khi người dùng tiếp tục chọn **Lưu** và xác nhận.
+  - **AF-05 – Đóng form:** Người dùng chọn **Đóng** → không lưu thay đổi.
+  - **AF-06 – Tắt tự động thêm ngày kê khai:** Người dùng bỏ chọn tùy chọn; cấu hình vẫn được lưu nhưng không bật việc tự động gán ngày kê khai cho hóa đơn đồng bộ về sau.
+  - **AF-07 – Chỉ sửa một tài khoản:** Người dùng chỉ chọn một tài khoản để sửa → cấu hình của các tài khoản còn lại không thay đổi.
+  - **AF-08 – Hủy xác nhận ghi đè:** Người dùng chọn **Hủy** tại hộp thoại xác nhận → không lưu; thông tin đang chỉnh sửa vẫn được giữ trên form.
 - **Exceptions**:
-  - **EX-01:** Người dùng không có quyền → không hiển thị menu hoặc từ chối truy cập.
+  - **EX-01:** Người dùng không có quyền → không hiển thị menu hoặc từ chối truy cập/thao tác.
   - **EX-02:** Không tải được dữ liệu → thông báo lỗi và cho phép tải lại.
   - **EX-03:** Không có kết quả tìm kiếm → hiển thị danh sách rỗng.
   - **EX-04:** Người dùng yêu cầu khai báo khi chưa chọn tài khoản → thông báo yêu cầu chọn ít nhất một tài khoản.
-- **Postconditions**: Danh sách cấu hình được hiển thị; không có dữ liệu cấu hình bị thay đổi.
-
-#### 2.6.2. Khai báo/chỉnh sửa cấu hình ngày kê khai (TAXACC-FR-009)
-
-- **Main Flow**:
-  1. Người dùng chọn một hoặc nhiều tài khoản và mở form **Khai báo ngày kê khai**.
-  2. Hệ thống hiển thị cấu hình tương ứng; nếu các tài khoản có cấu hình khác nhau, form hiển thị cấu hình của tài khoản được chọn đầu tiên. Tài khoản chưa có cấu hình sử dụng giá trị mặc định.
-  3. Người dùng bật/tắt **Tự động thêm ngày kê khai**, nhập **Tên cấu hình** và chọn căn cứ **Ngày kê khai theo** cho từng tổ hợp loại hóa đơn, trạng thái có mã/không mã và chiều mua vào/bán ra.
-  4. Người dùng chọn **Lưu**.
-  5. Hệ thống kiểm tra dữ liệu và yêu cầu xác nhận nếu cần ghi đè cấu hình cũ.
-  6. Người dùng xác nhận; hệ thống lưu cấu hình cho các tài khoản được chọn và thông báo kết quả.
-- **Alternative Flow**:
-  - **AF-01 – Khôi phục mặc định:** Người dùng chọn **Khôi phục mặc định** → các lựa chọn trên form trở về cấu hình mặc định; chỉ được lưu khi người dùng tiếp tục chọn **Lưu** và xác nhận.
-  - **AF-02 – Đóng form:** Người dùng chọn **Đóng** → không lưu thay đổi.
-  - **AF-03 – Tắt tự động thêm ngày kê khai:** Người dùng bỏ chọn tùy chọn; cấu hình vẫn được lưu nhưng không bật việc tự động gán ngày kê khai cho hóa đơn đồng bộ về sau.
-  - **AF-04 – Sửa nhóm tài khoản cùng cấu hình:** Người dùng chỉnh sửa và lưu nhóm tài khoản → cấu hình mới áp dụng cho các tài khoản được chọn.
-  - **AF-05 – Chỉ sửa một tài khoản:** Người dùng chỉ chọn một tài khoản để sửa → cấu hình của các tài khoản còn lại không thay đổi.
-  - **AF-06 – Hủy xác nhận ghi đè:** Người dùng chọn **Hủy** tại hộp thoại xác nhận → không lưu; thông tin đang chỉnh sửa vẫn được giữ trên form.
-- **Exceptions**:
-  - **EX-01:** Tên cấu hình trống hoặc trùng tên không hợp lệ → thông báo lỗi, không lưu.
-  - **EX-02:** Người dùng không có quyền → từ chối thao tác.
-  - **EX-03:** Lưu cấu hình cho nhiều tài khoản thất bại → không lưu một phần; giữ nguyên cấu hình đã lưu trước đó của tất cả tài khoản.
+  - **EX-05:** Tên cấu hình trống hoặc trùng tên không hợp lệ → thông báo lỗi, không lưu.
+  - **EX-06:** Lưu cấu hình cho nhiều tài khoản thất bại → không lưu một phần; giữ nguyên cấu hình đã lưu trước đó của tất cả tài khoản.
 - **Postconditions**: Cấu hình được lưu cho các tài khoản đã chọn. Cấu hình chỉ tác động đến hóa đơn đồng bộ về sau; không thay đổi ngày kê khai của hóa đơn đã tồn tại và không thay đổi cờ/ngày bắt đầu của 5 luồng đồng bộ.
 
 ---
