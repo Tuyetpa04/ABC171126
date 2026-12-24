@@ -1029,7 +1029,128 @@ Ba điểm cần kiểm soát xuyên suốt là: **(1)** không nhầm mức ưu
 
 Các nhận định và sản phẩm BA đề xuất trong mục này là nội dung phân tích, cần được xác nhận với các bên liên quan; chúng không tự động trở thành yêu cầu đã được phê duyệt.
 
-## 21. Nhật ký cập nhật
+
+
+## 22. Phân tích Phụ lục IV – Bảng chuyển đổi yêu cầu chức năng sang Use Case và phân loại độ phức tạp
+
+### 22.1. Thông tin chung và cách hiểu tài liệu
+
+Phụ lục IV phiên bản 10/2026 (hiệu chỉnh theo ý kiến thẩm định ngày 14/9, 06/10, 13/10 và 15/10/2026) chuyển các yêu cầu chức năng thành các trường hợp sử dụng (Use Case – UC), mô tả tác nhân chính, các giao dịch (Transaction), phân loại BMT và độ phức tạp.
+
+- Tổng số: **265 UC**.
+- Đơn giản: **45 UC**; Trung bình: **138 UC**; Phức tạp: **82 UC**.
+- Tiêu chí độ phức tạp theo số giao dịch: Đơn giản ≤ 3; Trung bình 4–7; Phức tạp > 7.
+- Bảng phân loại BMT của các UC trong phụ lục đều ghi **B**.
+- Phân hệ Web có UC 1–214 và nhóm UC 256–265; phân hệ App có UC 215–255. Cách đánh số này cần được giữ nguyên khi truy vết, không tự sắp xếp lại hoặc cấp mã mới.
+
+**Lưu ý:** Phân loại BMT và phân loại độ phức tạp là hai trường thông tin khác nhau. Không được suy luận rằng UC “Đơn giản” có thể bỏ qua, hoặc UC có ít giao dịch thì không cần đặc tả ngoại lệ, bảo mật và tiêu chí nghiệm thu.
+
+### 22.2. Cấu trúc Use Case theo phân hệ
+
+**A. Phân hệ Web**
+
+1. **Quản lý truy cập hệ thống:** đăng nhập SSO EVNNPC qua OIDC/liên kết AD và đăng xuất.
+2. **Quản trị phân quyền, người dùng:** quản lý người dùng, vai trò và quyền truy cập.
+3. **Quản lý danh mục dùng chung:** khai thác, đồng bộ các danh mục phục vụ nghiệp vụ.
+4. **Quản lý thiết bị/kênh thu thập dữ liệu:** quản lý thiết bị thu thập, kênh và điểm đo tại TBA 110 kV và TBA phân phối.
+5. **Dịch vụ giám sát nhiệt độ và trạng thái ắc quy tại TBA 110 kV:** cấu hình phạm vi giám sát, ngưỡng, chu kỳ và thông tin theo dõi.
+6. **Thu thập dữ liệu:** đồng bộ dữ liệu nhiệt độ, thu thập dữ liệu ắc quy và dữ liệu tại TBA phân phối.
+7. **Kiểm tra tín hiệu đo nhiệt độ và timestamp (Test end-to-end):** kiểm tra xuyên suốt dữ liệu tại TBA 110 kV, dữ liệu ắc quy và TBA phân phối.
+8. **Thông tin kết quả giám sát:** hiển thị kết quả giám sát nhiệt độ 110 kV, TBA phân phối và ắc quy.
+9. **Lịch sử cảnh báo, sự cố:** tra cứu lịch sử theo các nhóm nhiệt độ 110 kV, ắc quy và TBA phân phối.
+10. **Báo cáo thống kê:** báo cáo giám sát nhiệt độ 110 kV, ắc quy và TBA phân phối.
+11. **Cảnh báo, thông báo:** phát và hiển thị cảnh báo trên website theo nhóm đối tượng giám sát.
+12. **Tích hợp với các hệ thống phần mềm dùng chung EVNNPC:** các API chia sẻ dữ liệu giám sát, cảnh báo, báo cáo, log và tích hợp dữ liệu/sự kiện SCADA.
+13. **Điều khiển thiết bị tại TBA phân phối:** nhóm UC256–UC265, gồm danh mục điểm điều khiển, ủy quyền/phê duyệt, điều khiển các nhóm thiết bị, quy tắc liên động, nhật ký, báo cáo và tiếp nhận phản hồi.
+
+**B. Phân hệ App**
+
+1. Gửi cảnh báo, thông báo giám sát tại TBA 110 kV và TBA phân phối, bao gồm các nhóm nhiệt độ, ắc quy và trạng thái.
+2. Lịch sử cảnh báo, sự cố theo nhóm giám sát nhiệt độ 110 kV, ắc quy và TBA phân phối.
+
+Phụ lục nêu rõ 35 UC ứng dụng di động (UC221–UC255) được viết lại giao dịch theo đặc thù mobile: tải danh sách từng phần, lưu đệm ngoại tuyến, mở chi tiết từ thông báo đẩy bằng deep link và xác nhận ACK đồng bộ với Web. Các UC này dùng chung 03 màn hình lịch sử tại Phụ lục VIII, khác nhau theo bộ lọc loại cảnh báo và quy tắc cảnh báo; tài liệu phân loại lại nhóm này xuống Trung bình (5 giao dịch).
+
+### 22.3. Những nội dung nghiệp vụ quan trọng rút ra từ các UC
+
+**1. Truy cập và phân quyền**
+- Đăng nhập sử dụng SSO EVNNPC; hệ thống chuyển tới máy chủ định danh, nhận mã ủy quyền, đổi token và kiểm tra trạng thái tài khoản, vai trò, phạm vi.
+- Tác nhân được mô tả theo nhiều nhóm: người dùng NPC/PC, người dùng có vai trò quản lý, quản trị hệ thống và người dùng PC được ủy quyền.
+- BA cần mô hình hóa cả quyền chức năng và phạm vi dữ liệu theo đơn vị/TBA; không chỉ lập danh sách vai trò chung.
+
+**2. Danh mục, thiết bị và cấu hình thu thập**
+- Các UC bao quát quản lý thiết bị/kênh thu thập, điểm đo, trạng thái kết nối, chu kỳ đồng bộ và cấu hình theo phạm vi.
+- Cần làm rõ quan hệ dữ liệu: đơn vị – TBA – thiết bị – kênh – điểm đo; mã định danh và quy tắc đồng bộ với hệ thống nguồn.
+- Cần đặc tả riêng các tình huống thiết bị chưa cấu hình, ngừng hoạt động, mất kết nối, dữ liệu đến trễ hoặc không hợp lệ.
+
+**3. Thu thập và kiểm thử end-to-end**
+- Phụ lục có nhóm UC riêng cho đồng bộ nhiệt độ TBA 110 kV, thu thập dữ liệu ắc quy, thu thập dữ liệu TBA phân phối và kiểm tra end-to-end giá trị đo/timestamp.
+- Đây là căn cứ để BA xác định các điểm kiểm soát: nguồn dữ liệu, thời điểm đo, thời điểm nhận, đơn vị đo, chất lượng dữ liệu, trạng thái xử lý và khả năng đối soát.
+- Không nên đồng nhất “đã nhận bản tin” với “dữ liệu hợp lệ” hoặc “đã hiển thị trên màn hình”.
+
+**4. Giám sát và cảnh báo**
+- Kết quả giám sát được thể hiện qua dashboard, danh sách, sơ đồ 1 sợi/eMap, bản đồ và thông tin chi tiết.
+- Lịch sử cảnh báo được chia theo nhóm đối tượng và loại cảnh báo; một số UC mobile cho phép lọc theo thời gian, TBA, mức độ, trạng thái xử lý, mở chi tiết qua deep link, ACK và ghi chú.
+- Cần phân biệt rõ: điều kiện phát sinh cảnh báo, bản ghi cảnh báo, thông báo gửi tới người dùng, ACK tiếp nhận và trạng thái xử lý/đóng cảnh báo.
+- Các quy tắc cảnh báo mã AR được dẫn chiếu sang Phụ lục IX, mục II.7; không tự xây dựng ngưỡng hoặc công thức cảnh báo chỉ dựa trên tên UC.
+
+**5. Báo cáo và tích hợp**
+- UC báo cáo bao gồm các nhóm giám sát nhiệt độ, ắc quy và TBA phân phối.
+- Nhóm tích hợp gồm API chia sẻ dữ liệu giám sát, cảnh báo, trạng thái thiết bị, MBA, ảnh eMap/vị trí thiết bị, báo cáo, log, dữ liệu SCADA qua DataDiOT và sự kiện vận hành SCADA.
+- Cần đặc tả theo từng API: bên cung cấp/bên tiêu thụ, dữ liệu, chiều trao đổi, xác thực/ủy quyền, tần suất, giới hạn, mã lỗi, timeout, retry, logging và tiêu chí nghiệm thu. Tên UC “cấu hình API” chưa đủ để thay thế đặc tả hợp đồng API.
+
+**6. Nhóm điều khiển thiết bị tại TBA phân phối (UC256–UC265)**
+- UC256: quản lý danh mục điểm điều khiển, địa chỉ lệnh và điểm phản hồi; trạng thái ban đầu “Chưa kiểm định”, chỉ chuyển sang trạng thái cho phép sau khi có thông tin kiểm định tại hiện trường.
+- UC257: quản lý ủy quyền theo người dùng, phạm vi, loại lệnh, vai trò thực hiện/phê duyệt và thời hạn; tài liệu nêu nguyên tắc không tự phê duyệt lệnh của chính mình.
+- UC258–UC261: các nhóm chức năng điều khiển đèn chiếu sáng, quạt làm mát MBA, ATM tổng và dàn tụ bù.
+- UC262: quản lý quy tắc liên động, phiên bản, phê duyệt và chạy thử.
+- UC263–UC264: theo dõi trạng thái, nhật ký và báo cáo lệnh điều khiển.
+- UC265: tiếp nhận phản hồi từ gateway, đối chiếu lệnh và cập nhật trạng thái lệnh/điểm điều khiển.
+
+Đối với BA, cần mô hình hóa vòng đời yêu cầu/lệnh và trạng thái phản hồi; phân biệt yêu cầu được tạo, được phê duyệt, được gửi, thiết bị phản hồi và trạng thái thực tế được xác nhận. Cần làm rõ quyền hạn, phạm vi, điều kiện cho phép, cơ chế chặn, hết hạn, hủy, lỗi và lưu vết. Đây là phân tích yêu cầu phần mềm và kiểm soát an toàn ở mức nghiệp vụ, không phải hướng dẫn thao tác thiết bị ngoài hiện trường.
+
+### 22.4. Các điểm hiệu chỉnh và lưu ý được chính Phụ lục IV nêu
+
+- Bổ sung nhóm XIII “Điều khiển thiết bị tại TBA phân phối” gồm UC256–UC265 để khép kín phạm vi tín hiệu điều khiển đã nêu trong Thuyết minh; đánh số tiếp theo nhằm giữ nguyên mã UC đã truy vết ở các tài liệu khác.
+- Viết lại giao dịch của 35 UC mobile (UC221–UC255) theo đặc thù ứng dụng di động và phân loại lại độ phức tạp.
+- Phân biệt các cặp/nhóm UC có mô tả gần giống hoặc trùng lặp: UC38, UC42; UC115, UC118, UC119; UC147, UC155; UC146, UC176.
+- Tài liệu nêu các sửa lỗi sao chép ở UC105, UC106, UC118, UC119 và mô tả UC42; đồng thời sửa lỗi chính tả và đánh số giao dịch UC146, UC176.
+- Quy tắc cảnh báo mã AR được dẫn chiếu tới Phụ lục IX, mục II.7.
+- Truy vết UC – màn hình – API – đối tượng dữ liệu – kịch bản kiểm thử – chi phí được dẫn chiếu tới Phụ lục X.
+
+### 22.5. Nhận xét BA và các điểm cần xác nhận
+
+Các nội dung dưới đây là nhận xét phân tích từ bảng UC, không phải kết luận rằng tài liệu đã quy định đầy đủ:
+
+1. **Tác nhân và quyền:** Chuẩn hóa tên vai trò NPC/PC, người quản lý, quản trị hệ thống, người thực hiện và người phê duyệt; xác định quyền theo đơn vị/TBA và quyền xem/sửa/ACK/đóng/xuất dữ liệu.
+2. **Đặc tả giao dịch:** Bổ sung tiền điều kiện, hậu điều kiện, luồng thay thế, ngoại lệ, thông báo lỗi và dữ liệu đầu vào/đầu ra cho các UC quan trọng. Một số mô tả hiện mới liệt kê thao tác chính.
+3. **Đồng bộ và chất lượng dữ liệu:** Xác định nguồn chuẩn, khóa định danh, xử lý trùng, thiếu, sai đơn vị, dữ liệu đến muộn, mất kết nối, đồng bộ bù và đối soát.
+4. **Ngưỡng và quy tắc cảnh báo:** Đối chiếu từng UC với mã AR ở Phụ lục IX; xác nhận điều kiện phát sinh/kết thúc, mức độ, chống lặp, thời gian duy trì, người nhận và cách xử lý.
+5. **Cảnh báo trên Web và App:** Làm rõ trạng thái ACK/đóng có dùng chung giữa hai nền tảng không; xử lý xung đột cập nhật và đồng bộ khi thiết bị di động ngoại tuyến.
+6. **API:** Phân biệt API cấu hình/kiểm tra kết nối với API nghiệp vụ thực sự; cần có schema, ví dụ dữ liệu, bảo mật, giới hạn, retry và tiêu chí kiểm thử.
+7. **Phân loại độ phức tạp:** Kiểm tra tính nhất quán giữa số giao dịch ghi trong UC và nhãn Đơn giản/Trung bình/Phức tạp; đồng thời xem xét các luồng ngoại lệ và tích hợp có thể chưa phản ánh hết độ phức tạp.
+8. **Nhóm điều khiển:** Cần tiêu chí nghiệm thu độc lập cho điểm điều khiển, quyền/phê duyệt, quy tắc liên động, phản hồi, nhật ký và kiểm soát phiên bản. Chỉ đưa vào vận hành khi các điều kiện kiểm định và phê duyệt liên quan đã được xác nhận bởi đơn vị có thẩm quyền.
+9. **Kiểm tra nhất quán nội dung:** Rà soát UC220 vì phần mô tả chi tiết có chỗ nhắc “cảnh báo trạng thái TBA 110 kV” trong UC thuộc TBA phân phối; đối chiếu UC245, UC247, UC249, UC251, UC253, UC255 với các UC mobile cùng nhóm để xác nhận giao dịch rút gọn có chủ đích hay còn thiếu bước chi tiết.
+10. **Truy vết xuyên tài liệu:** Đối chiếu từng UC với Phụ lục III (yêu cầu chức năng), Phụ lục VIII (màn hình), Phụ lục IX (quy tắc cảnh báo/thiết kế Web) và Phụ lục X (RTM, kiểm thử, chi phí); giữ nguyên mã UC kể cả khi sắp xếp lại thứ tự trình bày.
+
+### 22.6. Sản phẩm BA nên lập từ Phụ lục IV
+
+- Use Case Catalogue: mã UC, tên, phân hệ, nhóm chức năng, tác nhân, độ phức tạp, BMT và trạng thái đặc tả.
+- Use Case Specification cho các luồng trọng yếu, có tiền/hậu điều kiện, luồng chính, luồng thay thế, ngoại lệ và dữ liệu.
+- Actor & Permission Matrix: vai trò, quyền chức năng và phạm vi dữ liệu.
+- Business Rules Catalogue: quy tắc cấu hình, thu thập, chất lượng dữ liệu, cảnh báo, ACK và điều kiện điều khiển.
+- Data Dictionary và Data Mapping: danh mục, điểm đo, bản tin, cảnh báo, log, trạng thái và dữ liệu tích hợp.
+- API/Integration Specification: hợp đồng API và kịch bản lỗi.
+- Alert Lifecycle và Control Command Lifecycle: vòng đời cảnh báo và vòng đời yêu cầu/lệnh/phản hồi.
+- RTM: liên kết yêu cầu Phụ lục III ↔ UC Phụ lục IV ↔ màn hình Phụ lục VIII/IX ↔ API ↔ dữ liệu ↔ test case ↔ chi phí Phụ lục X.
+- UAT/Test Scenario: kiểm thử luồng chính, phân quyền, dữ liệu bất thường, mất kết nối, đồng bộ, cảnh báo, mobile offline và các điều kiện kiểm soát đối với nhóm UC điều khiển.
+
+### 22.7. Kết luận dành cho BA
+
+Phụ lục IV là cầu nối giữa danh sách yêu cầu chức năng và phạm vi có thể đặc tả/kiểm thử/nghiệm thu. Giá trị chính không chỉ nằm ở 265 mã UC, mà ở việc xác định tác nhân, chuỗi giao dịch và độ phức tạp. Khi triển khai phân tích chi tiết, cần ưu tiên các luồng xuyên suốt thu thập – kiểm tra dữ liệu – giám sát – cảnh báo – xử lý – báo cáo/tích hợp; đồng thời quản lý riêng nhóm UC256–UC265 do có yêu cầu về ủy quyền, phê duyệt, liên động, phản hồi và nhật ký.
+
+Các điểm nhận xét và sản phẩm BA đề xuất trong mục này cần được xác nhận với chủ đầu tư, đơn vị nghiệp vụ và đơn vị kỹ thuật; không tự động thay thế yêu cầu đã được phê duyệt trong hồ sơ.
+
+## 23. Nhật ký cập nhật
 
 | Phiên bản | Nội dung |
 |---|---|
@@ -1037,3 +1158,4 @@ Các nhận định và sản phẩm BA đề xuất trong mục này là nội 
 | 1.1 | Bổ sung phân tích Phụ lục I: nhóm quy trình, điểm cần làm rõ và sản phẩm BA đề xuất |
 | 1.2 | Bổ sung phân tích Phụ lục II: cấu trúc yêu cầu người dùng, nhóm nghiệp vụ, tác nhân, vấn đề cần xác nhận và sản phẩm BA |
 | 1.3 | Bổ sung phân tích Phụ lục III: thống kê 265 yêu cầu, mức ưu tiên, nhóm Web/Mobile, UC256–UC265, điểm cần xác nhận và sản phẩm BA |
+| 1.4 | Bổ sung phân tích Phụ lục IV: 265 UC, cấu trúc Web/App, tác nhân/giao dịch, độ phức tạp, nhóm điều khiển, điểm cần xác nhận và sản phẩm BA |
