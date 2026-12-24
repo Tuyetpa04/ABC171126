@@ -1150,7 +1150,207 @@ Phụ lục IV là cầu nối giữa danh sách yêu cầu chức năng và ph�
 
 Các điểm nhận xét và sản phẩm BA đề xuất trong mục này cần được xác nhận với chủ đầu tư, đơn vị nghiệp vụ và đơn vị kỹ thuật; không tự động thay thế yêu cầu đã được phê duyệt trong hồ sơ.
 
-## 23. Nhật ký cập nhật
+## 23. Phân tích Phụ lục V – Thiết kế cơ sở dữ liệu
+
+### 23.1. Vai trò và phạm vi của phụ lục
+
+Phụ lục V mô tả thiết kế dữ liệu làm cơ sở triển khai, quản lý, vận hành và nghiệm thu phần mềm. Dưới góc độ BA, tài liệu này giúp xác định các đối tượng nghiệp vụ được quản lý, quan hệ giữa chúng, vòng đời dữ liệu và các yêu cầu về chất lượng, lưu trữ, truy vết.
+
+Các nội dung cần được đọc cùng:
+- Phụ lục I: quy trình nghiệp vụ.
+- Phụ lục II: yêu cầu người sử dụng.
+- Phụ lục III: danh sách yêu cầu chức năng và mức ưu tiên.
+- Phụ lục IV: Use Case và giao dịch.
+- Phụ lục VII: thiết kế tích hợp/API.
+- Phụ lục IX: giao diện Web, từ điển dữ liệu và quy tắc cảnh báo.
+- Phụ lục X: ma trận truy vết và nghiệm thu.
+
+**Lưu ý:** Tên bảng/trường và mô hình dưới đây được tổng hợp theo nội dung Phụ lục V đã phân tích. Khi lập Data Dictionary/ERD chính thức, cần đối chiếu nguyên bản sơ đồ, bảng đặc tả và DDL; không tự xem tên minh họa hoặc nhận xét BA là thay đổi thiết kế đã phê duyệt.
+
+### 23.2. Nguyên tắc và kiến trúc lưu trữ
+
+Phụ lục đề cập các nguyên tắc chính:
+- Tách dữ liệu danh mục/cấu hình, dữ liệu đo, cảnh báo/sự cố, nhật ký và dữ liệu điều khiển theo mục đích sử dụng.
+- Bảo đảm định danh, quan hệ tham chiếu và tính toàn vẹn dữ liệu.
+- Lưu vết nguồn phát sinh và các mốc thời gian liên quan.
+- Hỗ trợ dữ liệu khối lượng lớn, phân vùng và mở rộng lưu trữ.
+- Bảo đảm phân quyền, mã hóa, sao lưu và khả năng phục hồi.
+
+Các nhóm thành phần lưu trữ được mô tả gồm:
+
+| Thành phần | Nhóm dữ liệu/giá trị sử dụng |
+|---|---|
+| CSDL quan hệ | Danh mục, người dùng, phân quyền, cấu hình, cảnh báo, sự cố, nhật ký và dữ liệu giao dịch |
+| Kho dữ liệu chuỗi thời gian/bản tin | Bản tin thô, dữ liệu đo và payload có khối lượng lớn |
+| Cache | Phiên, danh mục hoặc trạng thái truy cập thường xuyên |
+| Hàng đợi sự kiện | Trung chuyển bản tin, sự kiện, cảnh báo và tác vụ đồng bộ |
+| Object/File Storage | Ảnh, tệp eMap, báo cáo, tệp đính kèm và bản sao lưu |
+
+Với dữ liệu tệp, cần phân biệt nội dung tệp với metadata tham chiếu trong CSDL, ví dụ định danh, vị trí lưu, định dạng, dung lượng và checksum.
+
+### 23.3. Các nhóm dữ liệu nghiệp vụ
+
+| Nhóm dữ liệu | Bảng/đối tượng tiêu biểu được đề cập | Ý nghĩa nghiệp vụ |
+|---|---|---|
+| Người dùng và phân quyền | SYS_USER, SYS_ROLE, SYS_PERMISSION | Tài khoản, vai trò và quyền |
+| Danh mục tổ chức/tài sản | SYS_ORG_UNIT, MD_STATION, MD_TRANSFORMER, MD_DEVICE | Đơn vị, TBA, MBA và thiết bị |
+| Điểm đo | MD_MEASURE_POINT | Định nghĩa tín hiệu/điểm đo |
+| Cấu hình | CFG_THRESHOLD, CFG_ALERT_RULE | Ngưỡng và quy tắc cảnh báo |
+| Thu thập và dữ liệu đo | RAW_MESSAGE, TS_MEASUREMENT | Bản tin nguồn và giá trị đo đã xử lý |
+| Cảnh báo/sự cố | ALM_ALERT, ALM_ALERT_HISTORY, ALM_INCIDENT | Cảnh báo, lịch sử trạng thái và quá trình xử lý |
+| Thông báo | ALM_NOTIFICATION, DEV_PUSH_TOKEN | Thông báo và thông tin phục vụ push |
+| Tích hợp | CFG_INTEGRATION, CFG_SYNC_JOB, API_LOG | Cấu hình kết nối, tác vụ đồng bộ và nhật ký API |
+| Sự kiện SCADA | SCADA_EVENT | Sự kiện nhận từ nguồn SCADA theo phạm vi |
+| Kiểm thử E2E | E2E_TEST_SESSION, E2E_TEST_RESULT | Phiên kiểm thử và kết quả đối soát |
+| Điều khiển | CTL_CONTROL_POINT, CTL_AUTHORIZATION, CTL_INTERLOCK_RULE, CTL_COMMAND, CTL_COMMAND_LOG | Điểm điều khiển, ủy quyền, quy tắc, lệnh và nhật ký |
+
+Danh sách này là chỉ mục nhóm đối tượng để BA tra cứu; cần xác nhận tên vật lý, trường, khóa và quan hệ theo bản thiết kế chi tiết.
+
+### 23.4. Quan hệ dữ liệu nghiệp vụ cần hiểu
+
+Chuỗi quan hệ khái niệm:
+
+**Đơn vị quản lý → TBA → MBA/thiết bị → kênh/điểm đo → bản tin/dữ liệu đo → kết quả giám sát/cảnh báo → lịch sử xử lý/báo cáo.**
+
+Ngoài chuỗi chính còn có các quan hệ:
+- Người dùng – vai trò – quyền – phạm vi đơn vị/TBA.
+- Thiết bị – kênh thu thập – điểm đo – cấu hình thu thập.
+- Điểm đo/đối tượng giám sát – ngưỡng – quy tắc cảnh báo – phiên bản hiệu lực.
+- Cảnh báo – thông báo – người nhận – lịch sử ACK/xử lý.
+- Hệ thống nguồn – cấu hình tích hợp – tác vụ đồng bộ – nhật ký giao dịch.
+- Điểm điều khiển – ủy quyền – quy tắc liên động – lệnh – phản hồi – nhật ký.
+
+BA cần xác nhận cardinality và vòng đời của từng quan hệ, ví dụ một thiết bị có nhiều điểm đo hay không; khi thay thiết bị/cảm biến thì lịch sử dữ liệu cũ được liên kết thế nào; cấu hình ngưỡng có kế thừa theo cấp hay không.
+
+### 23.5. Quy tắc dữ liệu quan trọng
+
+Các nguyên tắc nghiệp vụ/kỹ thuật cần đưa vào Data Dictionary và Business Rules Catalog:
+
+1. **Định danh và toàn vẹn:** xác định khóa nghiệp vụ, khóa kỹ thuật, khóa ngoại và quy tắc chống trùng.
+2. **Dấu thời gian:** phân biệt thời điểm thiết bị đo với thời điểm hệ thống nhận dữ liệu; thống nhất quy tắc lưu UTC và xử lý múi giờ nguồn.
+3. **Chất lượng dữ liệu:** phân biệt dữ liệu hợp lệ, thiếu, trễ, trùng, ngoài dải, sai đơn vị và mất kết nối; không tự động coi giá trị vượt ngưỡng là dữ liệu lỗi.
+4. **Lịch sử:** dữ liệu đo, cảnh báo, sự cố và audit cần có chính sách lưu giữ/truy vết phù hợp; xác định rõ trường hợp được hiệu chỉnh và người thực hiện.
+5. **Cấu hình có phiên bản:** thay đổi ngưỡng/quy tắc cần lưu phiên bản, thời điểm hiệu lực, người thay đổi và phê duyệt nếu quy định.
+6. **Tệp đính kèm:** quản lý metadata, quyền truy cập, định dạng, dung lượng và kiểm tra toàn vẹn.
+7. **Đồng bộ:** xác định nguồn chuẩn, khóa đối chiếu, cơ chế idempotency, retry, đồng bộ bù và xử lý xung đột.
+8. **Nhật ký:** ghi nhận người/tác nhân, thời điểm, đối tượng, hành động, kết quả và mã tương quan khi phù hợp.
+
+Đặc biệt, với dữ liệu đo, cần tách tối thiểu:
+- `measured_at`: thời điểm phép đo được tạo tại nguồn.
+- `received_at`: thời điểm hệ thống tiếp nhận.
+
+Hai mốc này hỗ trợ đánh giá độ trễ, dữ liệu đến muộn và kiểm thử end-to-end; không nên dùng thay thế cho nhau.
+
+### 23.6. Dung lượng, hiệu năng và lưu trữ
+
+Các giả định định lượng được nêu trong phần phân tích Phụ lục V:
+
+| Chỉ tiêu | Giá trị tham chiếu |
+|---|---:|
+| Tốc độ dữ liệu đo trung bình | Khoảng 7.389 giá trị/giây |
+| Số bản ghi đo/ngày | Khoảng 638,4 triệu |
+| Dung lượng dữ liệu đo gốc/năm sau nén | Khoảng 2,10 TB |
+| Tổng dung lượng năm thứ 5 cho một bản sao | Khoảng 7,55 TB |
+
+Cơ cấu bản ghi/ngày được nêu:
+- Nhiệt độ TBA 110 kV: khoảng 38,4 triệu.
+- Ắc quy TBA 110 kV: khoảng 24 triệu.
+- TBA phân phối: khoảng 576 triệu.
+
+Thiết kế lưu trữ có đề cập phân vùng dữ liệu chuỗi thời gian theo tháng và khả năng chia nhỏ theo đơn vị/trạm khi cần.
+
+**Góc nhìn BA/kiểm thử:** Đây là giả định thiết kế cần kiểm chứng bằng dữ liệu mẫu và thử tải. Cần làm rõ cách tính bản ghi, kích thước trung bình, hệ số nén, thời gian lưu online/archive, dung lượng bản sao dự phòng và mức tăng trưởng theo năm. Không lấy riêng số liệu dung lượng để kết luận hệ thống đã đáp ứng hiệu năng.
+
+### 23.7. Sao lưu, phục hồi và an toàn dữ liệu
+
+Các chỉ tiêu được tổng hợp từ Phụ lục V:
+
+| Chỉ tiêu | Yêu cầu tham chiếu |
+|---|---|
+| RPO CSDL quan hệ | ≤ 15 phút |
+| RPO dữ liệu chuỗi thời gian | ≤ 1 giờ |
+| RTO | ≤ 4 giờ |
+| Sao lưu toàn bộ | Hằng tuần |
+| Sao lưu gia tăng | Hằng ngày |
+| Thời gian lưu backup | 4 tuần |
+| Kiểm thử phục hồi | 6 tháng/lần |
+
+Các nội dung an toàn được đề cập gồm phân tách tài khoản quản trị/ứng dụng/báo cáo/tích hợp, mã hóa kết nối, mã hóa bản sao lưu và quản lý bí mật ngoài mã nguồn.
+
+BA cần chuyển các yêu cầu này thành tiêu chí nghiệm thu có thể kiểm chứng: phạm vi dữ liệu, kịch bản sự cố, cách đo RPO/RTO, bằng chứng khôi phục và trách nhiệm phê duyệt kết quả.
+
+### 23.8. Kiểm thử End-to-End và chất lượng dữ liệu
+
+Phụ lục nêu các tiêu chí dung sai tham chiếu cho một số loại tín hiệu:
+
+| Loại tín hiệu | Dung sai/tiêu chí tham chiếu |
+|---|---|
+| Nhiệt độ | ±2°C hoặc ±2% giá trị đo, lấy giá trị lớn hơn |
+| Điện áp hạ thế | ±1% |
+| Dòng điện | ±2% khi đáp ứng điều kiện áp dụng |
+| Hệ số công suất | ±0,02 |
+| Điện áp ắc quy | ±0,5% |
+| Nội trở/điện trở kết nối ắc quy | ±5% |
+| Tín hiệu trạng thái số | Đúng 100% lần thử |
+| Timestamp | Sai số không quá 2 giây |
+| Độ trễ tiếp nhận TBA phân phối | ≤ 60 giây |
+| Độ trễ tiếp nhận TBA 110 kV | ≤ 120 giây |
+
+Kết quả kiểm thử được tổ chức theo phiên kiểm thử và kết quả chi tiết (ví dụ E2E_TEST_SESSION, E2E_TEST_RESULT).
+
+BA cần xác nhận với đơn vị kỹ thuật/đo lường: điều kiện thiết bị chuẩn, cách xác định giá trị tham chiếu, cách tính dung sai, số lần thử, cách xử lý mẫu không hợp lệ và bằng chứng nghiệm thu. Các con số trên là tiêu chí trong tài liệu, không phải hướng dẫn thao tác tại hiện trường.
+
+### 23.9. Nhóm dữ liệu điều khiển
+
+Phụ lục bổ sung nhóm đối tượng dữ liệu phục vụ quản lý điều khiển tại TBA phân phối, gồm:
+- Điểm điều khiển và thông tin ánh xạ điểm lệnh/điểm phản hồi.
+- Thông tin ủy quyền và phạm vi quyền.
+- Quy tắc liên động và phiên bản.
+- Cờ/trạng thái liên quan đến điều kiện công tác.
+- Lệnh điều khiển, trạng thái và kết quả.
+- Nhật ký lệnh và phản hồi.
+
+Máy trạng thái được mô tả ở mức khái quát gồm các trạng thái như DRAFT, PENDING_APPROVAL, APPROVED, SELECTED, EXECUTING và các trạng thái kết thúc SUCCESS, FAILED, TIMEOUT, CANCELLED, REJECTED.
+
+BA cần đối chiếu chính xác điều kiện chuyển trạng thái, vai trò được phép, dữ liệu phản hồi, timeout, hủy/từ chối và tính bất biến của nhật ký với Use Case Phụ lục IV. Phải phân biệt “lệnh đã gửi”, “thiết bị đã phản hồi” và “trạng thái thực tế được xác nhận”. Nội dung này chỉ phục vụ đặc tả và kiểm soát phần mềm; các điều kiện vận hành phải do đơn vị có thẩm quyền xác nhận.
+
+### 23.10. Nhận xét BA và các điểm cần xác nhận
+
+1. **Data Dictionary:** Chuẩn hóa tên logic/tên vật lý, mô tả, kiểu dữ liệu, độ dài, đơn vị đo, nullable, default, PK/FK, unique và quy tắc kiểm tra.
+2. **ERD:** Xác nhận cardinality, quan hệ nhiều-nhiều, lịch sử hiệu lực và cách xử lý khi danh mục nguồn thay đổi.
+3. **Nguồn dữ liệu chuẩn:** Lập bảng nguồn chuẩn cho tổ chức, TBA, MBA, thiết bị, điểm đo, người dùng và dữ liệu đo.
+4. **Định danh điểm đo:** Xác định quy tắc mã hóa và ánh xạ giữa thiết bị hiện trường, gateway, SCADA và phần mềm.
+5. **Chất lượng dữ liệu:** Chuẩn hóa mã chất lượng và phân biệt mất kết nối, không có dữ liệu, dữ liệu trễ, dữ liệu sai định dạng và giá trị bất thường.
+6. **Ngưỡng/cảnh báo:** Đối chiếu cấu hình ngưỡng, phiên bản và phạm vi áp dụng với Phụ lục II, III, IV và IX.
+7. **Cảnh báo/sự cố/thông báo:** Làm rõ quan hệ một-nhiều, người nhận, ACK, ghi chú, đóng cảnh báo và lưu lịch sử.
+8. **Lưu trữ:** Xác nhận thời gian lưu từng loại dữ liệu, phân tầng online/archive, chính sách xóa/ẩn và khả năng truy xuất dữ liệu lịch sử.
+9. **Tích hợp:** Đối chiếu bảng mapping, mã lỗi, retry, đồng bộ bù và nhật ký với Phụ lục VII.
+10. **Điều khiển:** Kiểm tra tính nhất quán của CTL data model và máy trạng thái với UC256–UC265; xác định dữ liệu nào bắt buộc lưu vết.
+11. **Dung lượng:** Xác minh công thức tính dung lượng, giả định tăng trưởng, nén, backup và bản sao dự phòng.
+12. **Nghiệm thu:** Chuyển các yêu cầu dữ liệu, E2E, bảo mật, backup/restore và hiệu năng thành test case có đầu vào, bước kiểm tra và kết quả mong đợi.
+
+### 23.11. Sản phẩm BA nên lập từ Phụ lục V
+
+| Sản phẩm | Nội dung |
+|---|---|
+| Business Data Model | Đối tượng dữ liệu nghiệp vụ và quan hệ |
+| Data Dictionary | Định nghĩa bảng/trường, kiểu, đơn vị, khóa và quy tắc |
+| ERD | Quan hệ logic/vật lý và cardinality |
+| Data Mapping | Mapping nguồn – đích, mã định danh và chuyển đổi |
+| Data Quality Rules | Quy tắc hợp lệ, thiếu, trễ, trùng và bất thường |
+| Data Lifecycle | Vòng đời, lưu giữ, archive và truy xuất |
+| Alert Data Model | Quan hệ cảnh báo, thông báo, sự cố và lịch sử |
+| Control Data Model | Điểm điều khiển, ủy quyền, lệnh, phản hồi và audit |
+| NFR/Acceptance Matrix | Dung lượng, hiệu năng, RPO/RTO, backup/restore và E2E |
+| RTM | Truy vết dữ liệu với yêu cầu, UC, API, màn hình và test case |
+
+### 23.12. Kết luận BA từ Phụ lục V
+
+Phụ lục V là nền tảng để hiểu cách hệ thống định danh, lưu trữ, liên kết, truy vết và bảo vệ dữ liệu. BA cần tập trung vào ba lớp: **danh mục/cấu hình** (đối tượng được quản lý và quy tắc áp dụng), **dữ liệu đo/cảnh báo** (nguồn, thời gian, chất lượng và vòng đời), và **dữ liệu điều khiển/nhật ký** (quyền, trạng thái, phản hồi và kiểm toán).
+
+Các nhận xét BA trong mục này là nội dung phân tích cần xác nhận với chủ đầu tư, đơn vị nghiệp vụ, kiến trúc sư và DBA; không thay thế thiết kế dữ liệu đã được phê duyệt.
+
+## 24. Nhật ký cập nhật
 
 | Phiên bản | Nội dung |
 |---|---|
@@ -1159,3 +1359,4 @@ Các điểm nhận xét và sản phẩm BA đề xuất trong mục này cần
 | 1.2 | Bổ sung phân tích Phụ lục II: cấu trúc yêu cầu người dùng, nhóm nghiệp vụ, tác nhân, vấn đề cần xác nhận và sản phẩm BA |
 | 1.3 | Bổ sung phân tích Phụ lục III: thống kê 265 yêu cầu, mức ưu tiên, nhóm Web/Mobile, UC256–UC265, điểm cần xác nhận và sản phẩm BA |
 | 1.4 | Bổ sung phân tích Phụ lục IV: 265 UC, cấu trúc Web/App, tác nhân/giao dịch, độ phức tạp, nhóm điều khiển, điểm cần xác nhận và sản phẩm BA |
+| 1.5 | Bổ sung phân tích Phụ lục V: kiến trúc lưu trữ, nhóm dữ liệu, quy tắc dữ liệu, dung lượng, RPO/RTO, E2E và sản phẩm BA |
