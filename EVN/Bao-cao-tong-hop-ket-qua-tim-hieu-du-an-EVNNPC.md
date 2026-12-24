@@ -1,25 +1,29 @@
-# BÁO CÁO TỔNG HỢP KẾT QUẢ TÌM HIỂU DỰ ÁN
+# BÁO CÁO TỔNG QUAN KẾT QUẢ TÌM HIỂU DỰ ÁN
 
 ## Xây dựng phần mềm Thu thập, giám sát tình trạng vận hành lưới điện của EVNNPC
 
-**Người thực hiện:** [Tên người thực hiện]  
-**Thời gian tìm hiểu:** Từ chiều ngày 23/12/2026 đến ngày 24/12/2026
+| Thông tin | Nội dung |
+|---|---|
+| Dự án | Xây dựng phần mềm Thu thập, giám sát tình trạng vận hành lưới điện của EVNNPC |
+| Phạm vi báo cáo | Tổng hợp thông tin và phân tích sơ bộ từ bộ tài liệu dự án |
+| Thời gian tìm hiểu | 23–24/12/2026 |
+| Phiên bản | 1.0 |
 
 ---
 
-## I. MỤC TIÊU TÌM HIỂU
+## 1. TÓM TẮT ĐIỀU HÀNH
 
-Sau khi tiếp nhận tài liệu dự án, em tập trung tìm hiểu theo các hướng:
+Dự án hướng tới xây dựng phần mềm phục vụ thu thập, quản lý và giám sát tập trung dữ liệu tình trạng vận hành lưới điện của EVNNPC. Phạm vi nghiệp vụ trọng tâm được nhận diện gồm: giám sát trạm biến áp phân phối, giám sát nhiệt độ tại trạm biến áp 110 kV và giám sát hệ thống ắc quy tại trạm biến áp 110 kV.
 
-1. Nắm bắt mục tiêu, phạm vi và bối cảnh triển khai dự án.
-2. Tìm hiểu nghiệp vụ quản lý, thu thập và giám sát tình trạng vận hành lưới điện.
-3. Xác định các nhóm chức năng chính và cách thức hệ thống vận hành.
-4. Tìm hiểu các hệ thống bên ngoài cần tích hợp, các yêu cầu phi chức năng và tiêu chí kiểm thử.
-5. Tổng hợp thông tin thành góc nhìn tổng quan để làm cơ sở cho các bước phân tích nghiệp vụ chi tiết tiếp theo.
+Ở góc độ nghiệp vụ, hệ thống có thể được nhìn nhận theo chuỗi xử lý xuyên suốt: **thiết bị và nguồn dữ liệu tại hiện trường → thu thập và truyền dữ liệu → tiếp nhận, chuẩn hóa và lưu trữ → giám sát và cảnh báo → người dùng khai thác, xử lý và lập báo cáo**. Bên cạnh chức năng giám sát, tài liệu còn đề cập đến tích hợp với các hệ thống liên quan và một số nghiệp vụ điều khiển từ xa theo phạm vi được phê duyệt.
 
-## II. TỔNG QUAN DỰ ÁN
+Bộ tài liệu thể hiện quy mô đáng kể, với 265 Use Case, 54 màn hình Web, 10 màn hình Mobile, 26 API và 35 quy tắc cảnh báo. Các yêu cầu phi chức năng tập trung vào năng lực tiếp nhận dữ liệu lớn, độ trễ xử lý, tính sẵn sàng, khả năng phục hồi và mở rộng hệ thống.
 
-### 1. Thông tin chung
+Báo cáo này hệ thống hóa thông tin ở mức tổng quan, đưa ra sơ đồ khái quát phục vụ trao đổi và xác định các nhóm vấn đề cần tiếp tục phân tích. Các sơ đồ và cách phân nhóm chức năng trong báo cáo là góc nhìn phân tích, không thay thế thiết kế kiến trúc hoặc baseline nghiệp vụ chính thức.
+
+## 2. THÔNG TIN CHUNG VỀ DỰ ÁN
+
+### 2.1. Thông tin dự án
 
 - **Tên dự án:** Xây dựng phần mềm Thu thập, giám sát tình trạng vận hành lưới điện của EVNNPC.
 - **Chủ đầu tư:** NPCIT theo nội dung thuyết minh báo cáo kinh tế - kỹ thuật.
@@ -28,37 +32,36 @@ Sau khi tiếp nhận tài liệu dự án, em tập trung tìm hiểu theo các
 - **Thời gian thực hiện:** 2026–2027.
 - **Tổng mức đầu tư dự kiến:** 10.345.776.145 đồng.
 
-### 2. Bài toán nghiệp vụ
+### 2.2. Bối cảnh và bài toán nghiệp vụ
 
-Qua tìm hiểu, em hiểu rằng dự án hướng đến giải quyết bài toán thu thập và giám sát dữ liệu vận hành lưới điện tập trung.
+Từ nội dung tài liệu, bài toán trọng tâm của dự án là tổ chức thu thập và giám sát dữ liệu vận hành lưới điện theo hướng tập trung. Dữ liệu liên quan đến tình trạng thiết bị được tạo ra từ nhiều loại thiết bị và nguồn thu thập khác nhau; do đó cần có cơ chế tiếp nhận, chuẩn hóa, lưu trữ và khai thác thống nhất.
 
-Các vấn đề nghiệp vụ chính được đặt ra:
+Các nhu cầu nghiệp vụ chính gồm:
 
-- Thông tin tình trạng thiết bị được thu thập từ nhiều nguồn, nhiều loại thiết bị.
-- Việc theo dõi, kiểm tra và tổng hợp thông tin còn cần sự tham gia của con người.
-- Cần có khả năng giám sát tình trạng thiết bị thường xuyên, tập trung.
-- Cần phát hiện và cảnh báo sớm khi thông số vận hành bất thường hoặc vượt ngưỡng.
-- Cần lưu trữ dữ liệu lịch sử để tra cứu, phân tích và phục vụ công tác quản lý vận hành.
+- Theo dõi tập trung tình trạng và thông số vận hành của thiết bị.
+- Hạn chế sự phụ thuộc vào việc kiểm tra, tổng hợp thông tin thủ công.
+- Theo dõi diễn biến thông số và lịch sử vận hành.
+- Phát hiện trường hợp thông số bất thường hoặc vượt ngưỡng cấu hình.
+- Cung cấp thông tin cảnh báo để hỗ trợ người vận hành tiếp nhận và xử lý.
+- Lưu trữ dữ liệu phục vụ tra cứu, thống kê và công tác quản lý vận hành.
 
-### 3. Mục tiêu hệ thống
+### 2.3. Mục tiêu hệ thống
 
-Xây dựng phần mềm có khả năng:
+Hệ thống hướng tới các năng lực chính:
 
-- Thu thập dữ liệu từ thiết bị và các nguồn dữ liệu liên quan.
-- Chuẩn hóa, lưu trữ và quản lý dữ liệu.
-- Hiển thị tình trạng vận hành thiết bị trên giao diện giám sát.
-- Theo dõi thông số, trạng thái và lịch sử vận hành.
-- Cấu hình ngưỡng và phát sinh cảnh báo.
-- Hỗ trợ tra cứu, thống kê và lập báo cáo.
-- Hỗ trợ một số nghiệp vụ điều khiển từ xa theo phạm vi được phê duyệt.
+1. Thu thập dữ liệu từ thiết bị và các nguồn dữ liệu liên quan.
+2. Tiếp nhận, kiểm tra, chuẩn hóa và lưu trữ dữ liệu.
+3. Quản lý thông tin trạm, thiết bị, điểm đo và thông số giám sát.
+4. Hiển thị tình trạng vận hành, thông số và lịch sử trên giao diện giám sát.
+5. Cấu hình ngưỡng, phát sinh và quản lý cảnh báo.
+6. Hỗ trợ tra cứu, thống kê và lập báo cáo.
+7. Hỗ trợ các nghiệp vụ điều khiển từ xa trong phạm vi được phê duyệt và phân quyền.
 
-## III. PHẠM VI NGHIỆP VỤ CHÍNH
+## 3. PHẠM VI NGHIỆP VỤ TRỌNG TÂM
 
-Qua các tài liệu đã tìm hiểu, em xác định được 3 nhóm nghiệp vụ giám sát trọng tâm:
+### 3.1. Giám sát trạm biến áp phân phối
 
-### 1. Giám sát trạm biến áp phân phối
-
-Đối tượng theo dõi gồm các thiết bị như:
+**Đối tượng giám sát** được đề cập gồm:
 
 - Máy biến áp (MBA).
 - RMU.
@@ -66,15 +69,15 @@ Qua các tài liệu đã tìm hiểu, em xác định được 3 nhóm nghiệp
 - LBS.
 - Các thiết bị và điểm đo liên quan.
 
-Thông tin giám sát có thể bao gồm thông số điện, trạng thái thiết bị, nhiệt độ và các thông số khác theo cấu hình thu thập.
+**Nhóm thông tin giám sát** có thể bao gồm thông số điện, trạng thái thiết bị, nhiệt độ và các thông số khác theo cấu hình thu thập.
 
-Mục tiêu là theo dõi tình trạng vận hành, phát hiện các dấu hiệu bất thường như quá tải, mất cân bằng pha, nhiệt độ tăng cao và hỗ trợ cảnh báo.
+**Mục đích nghiệp vụ:** theo dõi tình trạng vận hành, nhận diện các dấu hiệu bất thường như quá tải, mất cân bằng pha hoặc nhiệt độ tăng cao, từ đó hỗ trợ phát cảnh báo và công tác quản lý vận hành.
 
-### 2. Giám sát nhiệt độ tại trạm biến áp 110 kV
+### 3.2. Giám sát nhiệt độ tại trạm biến áp 110 kV
 
-Tập trung vào việc theo dõi nhiệt độ tại các vị trí, thiết bị và điểm kết nối trong trạm.
+Nghiệp vụ tập trung theo dõi nhiệt độ tại các vị trí, thiết bị và điểm kết nối trong trạm.
 
-Các thông tin cần quan tâm:
+Các thông tin cần quản lý, khai thác gồm:
 
 - Giá trị nhiệt độ đo được.
 - Vị trí hoặc đối tượng đo.
@@ -82,9 +85,9 @@ Các thông tin cần quan tâm:
 - Trạng thái kết nối và tình trạng dữ liệu.
 - Cảnh báo khi nhiệt độ vượt ngưỡng cấu hình.
 
-### 3. Giám sát ắc quy tại trạm biến áp 110 kV
+### 3.3. Giám sát hệ thống ắc quy tại trạm biến áp 110 kV
 
-Theo dõi tình trạng hệ thống ắc quy thông qua các thông số như:
+Nghiệp vụ theo dõi tình trạng hệ thống ắc quy thông qua các thông số:
 
 - Điện áp từng cell hoặc chuỗi ắc quy.
 - Dòng điện.
@@ -93,110 +96,114 @@ Theo dõi tình trạng hệ thống ắc quy thông qua các thông số như:
 - Nhiệt độ ắc quy và môi trường.
 - Trạng thái, chất lượng hệ thống ắc quy.
 
-Mục tiêu là hỗ trợ đánh giá tình trạng ắc quy và cảnh báo khi thông số có dấu hiệu bất thường.
+**Mục đích nghiệp vụ:** hỗ trợ đánh giá tình trạng hệ thống ắc quy và nhận biết các trường hợp thông số có dấu hiệu bất thường.
 
-## IV. SƠ ĐỒ HÓA GÓC NHÌN TỔNG QUAN HỆ THỐNG
+## 4. MÔ HÌNH TỔNG QUAN HỆ THỐNG
 
-### 1. Sơ đồ tổng quan luồng dữ liệu
+### 4.1. Sơ đồ luồng dữ liệu tổng quát
 
 ```text
-       THIẾT BỊ TẠI HIỆN TRƯỜNG
-                 |
-       +---------+----------+
-       |         |          |
-    TBA phân   TBA 110kV   Hệ thống
-    phối       - Nhiệt độ  ắc quy
-       |         |          |
-       +---------+----------+
-                 |
-         THU THẬP DỮ LIỆU
-                 |
-       Gateway / Kết nối /
-       Giao thức truyền thông
-                 |
-                 v
-       NỀN TẢNG PHẦN MỀM
-       - Tiếp nhận dữ liệu
-       - Kiểm tra, chuẩn hóa
-       - Xử lý dữ liệu
-       - Lưu trữ dữ liệu
-                 |
-        +--------+---------+
-        |                  |
-        v                  v
-   GIÁM SÁT             CẢNH BÁO
-   - Dashboard          - Kiểm tra ngưỡng
-   - Thông số            - Phát hiện bất thường
-   - Trạng thái          - Ghi nhận cảnh báo
-   - Lịch sử             - Theo dõi xử lý
-        |                  |
-        +--------+---------+
-                 |
-                 v
-          NGƯỜI SỬ DỤNG
-       - Theo dõi vận hành
-       - Tra cứu dữ liệu
-       - Xử lý cảnh báo
-       - Lập báo cáo
-       - Điều khiển (nếu được phân quyền)
+                 NGUỒN DỮ LIỆU HIỆN TRƯỜNG
+       +----------------+----------------+----------------+
+       |                |                |                |
+   TBA phân phối   TBA 110 kV       Hệ thống ắc quy
+                   - Nhiệt độ
+       |                |                |
+       +----------------+----------------+
+                        |
+                        v
+                THU THẬP DỮ LIỆU
+           Gateway / Kết nối / Giao thức
+                        |
+                        v
+               NỀN TẢNG PHẦN MỀM
+          +-------------+--------------+
+          |             |              |
+     Tiếp nhận      Kiểm tra,       Lưu trữ
+      dữ liệu       chuẩn hóa       dữ liệu
+          |             |              |
+          +-------------+--------------+
+                        |
+             +----------+----------+
+             |                     |
+             v                     v
+       GIÁM SÁT TRỰC QUAN       QUẢN LÝ CẢNH BÁO
+       - Dashboard              - Kiểm tra ngưỡng
+       - Thông số               - Phát sinh cảnh báo
+       - Trạng thái             - Ghi nhận, theo dõi
+       - Dữ liệu lịch sử        - Tra cứu lịch sử
+             |                     |
+             +----------+----------+
+                        |
+                        v
+                 NGƯỜI SỬ DỤNG
+          - Theo dõi tình trạng vận hành
+          - Tra cứu dữ liệu
+          - Tiếp nhận, xử lý cảnh báo
+          - Lập và khai thác báo cáo
+          - Thực hiện điều khiển theo quyền
 ```
 
-*Đây là sơ đồ khái quát theo góc nhìn phân tích nghiệp vụ, không phải sơ đồ kiến trúc kỹ thuật chính thức.*
+*Sơ đồ thể hiện góc nhìn luồng nghiệp vụ và dữ liệu ở mức khái quát; không phải sơ đồ kiến trúc kỹ thuật chính thức.*
 
-### 2. Sơ đồ các nhóm chức năng
+### 4.2. Sơ đồ phân rã nhóm chức năng
 
 ```text
 PHẦN MỀM THU THẬP, GIÁM SÁT TÌNH TRẠNG VẬN HÀNH LƯỚI ĐIỆN
 |
 +-- 1. Quản trị hệ thống
 |   +-- Quản lý người dùng
-|   +-- Quản lý vai trò, phân quyền
+|   +-- Quản lý vai trò và phân quyền
 |   +-- Quản lý cấu hình
 |
-+-- 2. Quản lý thiết bị và điểm đo
-|   +-- Danh mục trạm
++-- 2. Quản lý dữ liệu thiết bị
+|   +-- Danh mục đơn vị/trạm
 |   +-- Danh mục thiết bị
-|   +-- Danh mục thông số
+|   +-- Danh mục thông số, điểm đo
 |   +-- Cấu hình thu thập dữ liệu
 |
 +-- 3. Giám sát trạm biến áp phân phối
-+-- 4. Giám sát nhiệt độ trạm 110 kV
-+-- 5. Giám sát ắc quy trạm 110 kV
+|
++-- 4. Giám sát nhiệt độ trạm biến áp 110 kV
+|
++-- 5. Giám sát hệ thống ắc quy trạm biến áp 110 kV
 |
 +-- 6. Quản lý cảnh báo
 |   +-- Cấu hình ngưỡng
 |   +-- Phát sinh cảnh báo
-|   +-- Theo dõi lịch sử cảnh báo
+|   +-- Theo dõi và tra cứu cảnh báo
 |
 +-- 7. Báo cáo và thống kê
+|
 +-- 8. Điều khiển từ xa
-|   +-- Gửi lệnh
-|   +-- Theo dõi kết quả thực hiện
+|   +-- Gửi lệnh điều khiển
+|   +-- Theo dõi phản hồi và kết quả
 |
 +-- 9. Tích hợp hệ thống
+|
 +-- 10. Ứng dụng Web/Mobile
 ```
 
-*Các nhóm trên là cách em phân loại lại để dễ hình dung phạm vi hệ thống; cần đối chiếu với danh mục chức năng chính thức khi xây dựng baseline nghiệp vụ.*
+*Đây là cách phân nhóm chức năng phục vụ phân tích tổng quan. Cần đối chiếu với danh mục chức năng và Use Case chính thức trước khi sử dụng làm baseline.*
 
-### 3. Luồng nghiệp vụ cảnh báo
+### 4.3. Luồng nghiệp vụ cảnh báo khái quát
 
 ```text
 Dữ liệu từ thiết bị
         |
         v
-Phần mềm tiếp nhận dữ liệu
+Tiếp nhận dữ liệu
         |
         v
 Kiểm tra và xử lý dữ liệu
         |
         v
-So sánh với ngưỡng cấu hình
+Đối chiếu ngưỡng cấu hình
         |
         +---- Không vượt ngưỡng
         |          |
         |          v
-        |     Tiếp tục giám sát
+        |    Tiếp tục giám sát
         |
         +---- Vượt ngưỡng
                    |
@@ -216,30 +223,48 @@ So sánh với ngưỡng cấu hình
              Lưu lịch sử cảnh báo
 ```
 
-## V. TÍCH HỢP VÀ KIẾN TRÚC Ở MỨC KHÁI QUÁT
+Luồng trên mô tả chuỗi xử lý tổng quát. Các trạng thái cảnh báo, quy tắc chuyển trạng thái, cơ chế xác nhận và trách nhiệm xử lý cần được làm rõ theo đặc tả nghiệp vụ chi tiết.
 
-Qua tài liệu, em nhận thấy hệ thống không hoạt động độc lập mà có nhu cầu kết nối với các hệ thống và thành phần khác.
+## 5. TÍCH HỢP HỆ THỐNG VÀ CÔNG NGHỆ LIÊN QUAN
 
-Một số hệ thống được đề cập trong nội dung tìm hiểu gồm:
+### 5.1. Các hệ thống được đề cập
 
-- AD/SSO: phục vụ xác thực và quản lý truy cập.
-- HRMS: thông tin nhân sự.
-- PMIS, OMS, QLMBA: các hệ thống nghiệp vụ liên quan.
-- OCC/SCADA: nguồn dữ liệu hoặc hệ thống vận hành cần làm rõ phạm vi kết nối.
-- Data Warehouse: phục vụ khai thác dữ liệu.
-- ECP: hệ thống liên quan được đề cập trong tài liệu.
+Trong tài liệu có đề cập đến các hệ thống/thành phần liên quan sau:
 
-Các giao thức, công nghệ được nhắc đến gồm MQTT, Modbus TCP, IEC 104.
+| Hệ thống/thành phần | Vai trò khái quát cần xác định |
+|---|---|
+| AD/SSO | Xác thực và quản lý truy cập |
+| HRMS | Thông tin nhân sự |
+| PMIS | Hệ thống nghiệp vụ liên quan |
+| OMS | Hệ thống nghiệp vụ liên quan |
+| QLMBA | Hệ thống nghiệp vụ liên quan |
+| OCC/SCADA | Hệ thống vận hành/nguồn dữ liệu cần làm rõ phạm vi kết nối |
+| Data Warehouse | Khai thác, tổng hợp dữ liệu |
+| ECP | Hệ thống liên quan được đề cập trong tài liệu |
 
-**Điểm cần làm rõ:** Với từng hệ thống tích hợp cần xác định dữ liệu trao đổi, chiều kết nối, phương thức kết nối, tần suất, cơ chế xác thực và trách nhiệm xử lý lỗi.
+### 5.2. Giao thức và công nghệ
 
-## VI. MỘT SỐ THÔNG TIN QUY MÔ VÀ YÊU CẦU KỸ THUẬT ĐÁNG CHÚ Ý
+Các giao thức/công nghệ được nhắc đến gồm MQTT, Modbus TCP và IEC 104.
 
-Theo nội dung Phụ lục X đã tìm hiểu:
+### 5.3. Các nội dung cần làm rõ khi phân tích tích hợp
 
-| Hạng mục | Số liệu |
+Đối với từng kết nối, cần xác định tối thiểu:
+
+- Hệ thống nguồn và hệ thống đích.
+- Chiều trao đổi dữ liệu.
+- Danh mục dữ liệu và quy tắc mapping.
+- Giao thức, phương thức kết nối và cơ chế xác thực.
+- Tần suất hoặc điều kiện đồng bộ.
+- Cơ chế xử lý lỗi, mất kết nối và gửi lại dữ liệu.
+- Đơn vị chịu trách nhiệm quản lý, vận hành và hỗ trợ kết nối.
+
+## 6. QUY MÔ VÀ CÁC YÊU CẦU PHI CHỨC NĂNG ĐÁNG CHÚ Ý
+
+### 6.1. Thống kê quy mô theo Phụ lục X
+
+| Hạng mục | Số lượng |
 |---|---:|
-| Tổng số Use Case | 265 |
+| Use Case | 265 |
 | Màn hình Web | 54 |
 | Màn hình Mobile | 10 |
 | API | 26 |
@@ -250,64 +275,77 @@ Theo nội dung Phụ lục X đã tìm hiểu:
 | Use Case phức tạp | 82 |
 | TBF | 2.835 |
 
-Một số yêu cầu phi chức năng đáng chú ý:
+### 6.2. Một số chỉ tiêu phi chức năng
 
-- Độ sẵn sàng hệ thống: tối thiểu 99,5%/tháng.
-- RTO: không quá 4 giờ.
-- RPO: không quá 15 phút đối với cơ sở dữ liệu nghiệp vụ; không quá 1 giờ đối với cơ sở dữ liệu chuỗi thời gian.
-- Năng lực tiếp nhận dữ liệu trung bình: 7.400 giá trị/giây; tải đỉnh tối thiểu 100.000 giá trị/giây.
-- Độ trễ tiếp nhận và lưu trữ dữ liệu p95: không quá 10 giây.
-- Độ trễ cảnh báo p95: không quá 30 giây, tối đa 60 giây.
-- Thời gian phản hồi truy vấn giao diện: không quá 3 giây; dashboard không quá 5 giây.
-- Hỗ trợ tối thiểu 300 người dùng đồng thời.
+| Nhóm yêu cầu | Chỉ tiêu được nêu trong tài liệu |
+|---|---|
+| Độ sẵn sàng | Tối thiểu 99,5%/tháng |
+| Khả năng phục hồi | RTO không quá 4 giờ |
+| RPO cơ sở dữ liệu nghiệp vụ | Không quá 15 phút |
+| RPO cơ sở dữ liệu chuỗi thời gian | Không quá 1 giờ |
+| Năng lực tiếp nhận dữ liệu trung bình | 7.400 giá trị/giây |
+| Năng lực tiếp nhận dữ liệu tải đỉnh | Tối thiểu 100.000 giá trị/giây |
+| Độ trễ tiếp nhận và lưu trữ dữ liệu | p95 không quá 10 giây |
+| Độ trễ cảnh báo | p95 không quá 30 giây; tối đa 60 giây |
+| Thời gian phản hồi truy vấn giao diện | Không quá 3 giây |
+| Thời gian phản hồi dashboard | Không quá 5 giây |
+| Người dùng đồng thời | Tối thiểu 300 |
 
-Các số liệu trên cho thấy hệ thống có yêu cầu đáng kể về khả năng thu thập dữ liệu lớn, xử lý liên tục, độ ổn định và khả năng mở rộng.
+Các chỉ tiêu trên cho thấy hệ thống có yêu cầu đáng kể về năng lực thu thập dữ liệu, xử lý liên tục, độ ổn định, khả năng phục hồi và mở rộng. Đây là các yếu tố cần được liên kết với thiết kế giải pháp, kịch bản kiểm thử và tiêu chí nghiệm thu.
 
-## VII. NHỮNG VẤN ĐỀ EM ĐÃ NHẬN DIỆN CẦN PHÂN TÍCH SÂU HƠN
+## 7. CÁC VẤN ĐỀ NGHIỆP VỤ CẦN PHÂN TÍCH TIẾP
 
-Để chuyển từ góc nhìn tổng quan sang phân tích nghiệp vụ chi tiết, em xác định một số vấn đề cần tiếp tục làm rõ:
+Các nội dung dưới đây là danh sách vấn đề cần làm rõ trong giai đoạn phân tích chi tiết:
 
-1. **Đối tượng sử dụng:** Những nhóm người dùng nào tham gia hệ thống? Vai trò và phạm vi thao tác của từng nhóm ra sao?
-2. **Quản lý thiết bị:** Cấu trúc quản lý từ đơn vị, điện lực, trạm đến thiết bị và điểm đo được tổ chức như thế nào?
-3. **Dữ liệu thu thập:** Mỗi loại thiết bị có những thông số nào? Đơn vị đo, chu kỳ thu thập và quy tắc kiểm tra dữ liệu ra sao?
-4. **Cảnh báo:** Ai được cấu hình ngưỡng? Cảnh báo có những mức độ nào? Quy trình tiếp nhận, xác nhận và xử lý ra sao?
-5. **Điều khiển từ xa:** Thiết bị nào được phép điều khiển? Quy trình xác nhận, phân quyền, ghi nhận lệnh và phản hồi kết quả như thế nào?
-6. **Tích hợp:** Cần làm rõ mapping dữ liệu, chiều trao đổi và trách nhiệm giữa phần mềm với từng hệ thống bên ngoài.
-7. **Báo cáo:** Những báo cáo nào phục vụ quản lý vận hành? Điều kiện lọc, phạm vi dữ liệu và đối tượng sử dụng là gì?
-8. **Yêu cầu phi chức năng:** Cần liên kết các chỉ tiêu hiệu năng, an toàn, bảo mật và khả năng phục hồi với kịch bản kiểm thử, nghiệm thu cụ thể.
+| Nhóm vấn đề | Nội dung cần làm rõ |
+|---|---|
+| Người dùng và phân quyền | Các nhóm người dùng; vai trò; phạm vi dữ liệu được xem; quyền cấu hình, xác nhận và xử lý |
+| Cấu trúc quản lý thiết bị | Quan hệ giữa đơn vị, trạm, thiết bị, thành phần thiết bị và điểm đo |
+| Dữ liệu thu thập | Danh mục thông số; đơn vị đo; chu kỳ thu thập; timestamp; quy tắc kiểm tra chất lượng dữ liệu |
+| Cảnh báo | Điều kiện phát sinh; ngưỡng; mức độ; trạng thái; cơ chế xác nhận; quy trình xử lý và đóng cảnh báo |
+| Điều khiển từ xa | Danh mục thiết bị được điều khiển; điều kiện cho phép; phân quyền; xác nhận; phản hồi và nhật ký lệnh |
+| Tích hợp | Chiều trao đổi; mapping; giao thức; tần suất; xác thực; xử lý lỗi và mất kết nối |
+| Báo cáo | Danh mục báo cáo; đối tượng sử dụng; bộ lọc; phạm vi dữ liệu; cách tổng hợp |
+| Yêu cầu phi chức năng | Cách đo lường; điều kiện kiểm thử; ngưỡng chấp nhận; trách nhiệm đáp ứng |
 
-## VIII. KẾT QUẢ VÀ ĐỊNH HƯỚNG TIẾP THEO
+## 8. KẾT QUẢ TỔNG HỢP VÀ ĐỊNH HƯỚNG TRIỂN KHAI PHÂN TÍCH
 
-### 1. Kết quả đã đạt được
+### 8.1. Kết quả tổng hợp bước đầu
 
-Sau quá trình tìm hiểu bước đầu, em đã:
+Qua rà soát bộ tài liệu, các nội dung đã được hệ thống hóa gồm:
 
-- Nắm được mục tiêu và bối cảnh của dự án.
-- Nhận diện được 3 nhóm nghiệp vụ giám sát trọng tâm.
-- Hệ thống hóa được các nhóm chức năng chính.
-- Phác thảo được luồng dữ liệu, luồng giám sát và luồng cảnh báo.
-- Nhận diện được các hệ thống tích hợp và một số yêu cầu phi chức năng quan trọng.
-- Tổng hợp được quy mô Use Case, màn hình, API và quy tắc cảnh báo theo tài liệu.
+- Mục tiêu, bối cảnh và thông tin chung của dự án.
+- Ba nhóm nghiệp vụ giám sát trọng tâm.
+- Các nhóm chức năng chính ở mức tổng quan.
+- Sơ đồ luồng dữ liệu, sơ đồ phân rã chức năng và luồng cảnh báo.
+- Danh sách hệ thống tích hợp và giao thức được đề cập.
+- Các số liệu quy mô Use Case, màn hình, API, quy tắc cảnh báo.
+- Một số chỉ tiêu phi chức năng và nhóm vấn đề cần phân tích sâu hơn.
 
-### 2. Định hướng tìm hiểu tiếp theo
+### 8.2. Định hướng phân tích tiếp theo
 
-Em dự kiến tiếp tục đi sâu theo thứ tự:
+1. Rà soát và phân loại 265 Use Case theo nhóm nghiệp vụ, actor và chức năng.
+2. Xác định vai trò người dùng, phạm vi dữ liệu và ma trận phân quyền.
+3. Phân tích mô hình tổ chức, trạm, thiết bị, điểm đo và danh mục thông số.
+4. Đặc tả quy trình thu thập, kiểm tra, chuẩn hóa và lưu trữ dữ liệu.
+5. Phân tích quy tắc cảnh báo, vòng đời cảnh báo và trách nhiệm xử lý.
+6. Làm rõ quy trình điều khiển từ xa, điều kiện an toàn và cơ chế ghi nhận kết quả.
+7. Xây dựng ma trận tích hợp cho từng hệ thống liên quan.
+8. Liên kết yêu cầu phi chức năng với kịch bản kiểm thử và tiêu chí nghiệm thu.
 
-1. Phân tích chi tiết từng nhóm nghiệp vụ và quy trình thực tế.
-2. Xác định actor, vai trò và phân quyền.
-3. Đối chiếu danh sách Use Case với nhóm chức năng và màn hình.
-4. Phân tích cấu trúc dữ liệu, danh mục thiết bị, điểm đo và quy tắc cảnh báo.
-5. Làm rõ các luồng tích hợp và điều khiển từ xa.
-6. Xây dựng tài liệu nghiệp vụ chi tiết, sơ đồ quy trình và ma trận truy vết yêu cầu.
+### 8.3. Nhận định tổng quan
 
-### 3. Nhận định tổng quan
+Dự án có thể được nhìn nhận là việc xây dựng nền tảng thu thập và giám sát dữ liệu vận hành lưới điện tập trung. Giá trị nghiệp vụ cốt lõi nằm ở khả năng kết nối dữ liệu từ thiết bị, quản lý thống nhất thông tin vận hành, theo dõi diễn biến, phát hiện tình trạng bất thường, hỗ trợ xử lý cảnh báo và cung cấp dữ liệu phục vụ quản lý.
 
-Theo góc nhìn của em, đây là dự án xây dựng một nền tảng thu thập và giám sát dữ liệu vận hành lưới điện tập trung, trong đó trọng tâm không chỉ là hiển thị thông số mà còn là quản lý dữ liệu thiết bị, theo dõi tình trạng vận hành, cảnh báo bất thường, lưu trữ lịch sử và hỗ trợ công tác quản lý vận hành.
+Trọng tâm phân tích nghiệp vụ là làm rõ mối liên hệ xuyên suốt giữa:
 
-Đối với vai trò BA, phần cần nắm chắc nhất là mối liên hệ giữa **thiết bị thực tế – dữ liệu thu thập – quy tắc xử lý – cảnh báo – người sử dụng – quy trình xử lý nghiệp vụ**.
-
-Em sẽ tiếp tục rà soát chi tiết các Use Case và phụ lục để chuyển phần tổng quan này thành các tài liệu phân tích nghiệp vụ cụ thể hơn.
+**Thiết bị thực tế → Dữ liệu thu thập → Quy tắc xử lý → Thông tin giám sát/cảnh báo → Người sử dụng → Quy trình xử lý nghiệp vụ.**
 
 ---
 
-*Lưu ý: Báo cáo phản ánh kết quả tìm hiểu bước đầu từ bộ tài liệu dự án. Các sơ đồ và cách nhóm chức năng là phần hệ thống hóa theo góc nhìn phân tích nghiệp vụ, không thay thế kiến trúc hoặc baseline chính thức đã được phê duyệt.*
+## 9. PHẠM VI VÀ LƯU Ý SỬ DỤNG BÁO CÁO
+
+1. Báo cáo được tổng hợp từ bộ tài liệu dự án đã rà soát, nhằm cung cấp góc nhìn tổng quan ở thời điểm tìm hiểu.
+2. Các sơ đồ luồng dữ liệu, luồng cảnh báo và cách phân nhóm chức năng là nội dung hệ thống hóa phục vụ trao đổi, không phải thiết kế kiến trúc hoặc đặc tả chức năng đã được phê duyệt.
+3. Các vai trò, quy trình, mapping tích hợp và quy tắc nghiệp vụ chi tiết cần được đối chiếu với phụ lục, Use Case và xác nhận từ các bên liên quan trước khi đưa vào baseline.
+4. Các số liệu và chỉ tiêu kỹ thuật cần được kiểm tra lại trên tài liệu gốc khi sử dụng cho thiết kế, lập kế hoạch kiểm thử hoặc nghiệm thu.
