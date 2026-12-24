@@ -2,18 +2,17 @@
 
 **Xây dựng phần mềm Thu thập, giám sát tình trạng vận hành lưới điện của EVNNPC**
 
-Thời gian tìm hiểu: 23–24/12/2026 · Phiên bản 1.1  
+Thời gian tìm hiểu: 23–24/12/2026 · Phiên bản 1.2  
 Nguồn: Thuyết minh Báo cáo kinh tế – kỹ thuật (BCKTKT) và Phụ lục I–X. Ký hiệu: **TM** = Thuyết minh, **PL** = Phụ lục.
 
 ---
 
 ## 1. Tóm tắt
 
-- **Bài toán:** EVNNPC chưa có phần mềm tập trung giám sát vận hành thời gian thực. Phần mềm của các nhà cung cấp thiết bị hoạt động độc lập, dữ liệu không đồng bộ.
-- **Giải pháp:** phần mềm Web và ứng dụng di động, kiến trúc dịch vụ nhỏ (microservice) trên nền tảng container, triển khai tại Trung tâm dữ liệu EVNNPC.
-- **Trọng tâm:** giám sát TBA phân phối; nhiệt độ TBA 110 kV; ắc quy TBA 110 kV; điều khiển xa có kiểm soát tại TBA phân phối.
-- **Quy mô:** 265 Use Case, 54 màn hình Web, 10 màn hình di động, 26 API, 35 quy tắc cảnh báo.
-- **Dự toán:** 10.345.776.145 đồng.
+- **Bài toán:** EVNNPC chưa có phần mềm tập trung giám sát vận hành thời gian thực; dữ liệu từ các phần mềm thiết bị không đồng bộ.
+- **Công việc:** xây dựng, tích hợp, triển khai và bàn giao phần mềm Web, ứng dụng di động theo thiết kế chi tiết đã phê duyệt (PL I–X).
+- **Khối lượng:** 265 Use Case, 54 màn hình Web, 10 màn hình di động, 26 API, 35 quy tắc cảnh báo.
+- **Ràng buộc chính:** không phân tích, thiết kế chi tiết lại; thay đổi thiết kế phải được Chủ đầu tư chấp thuận và không làm tăng chi phí đã phê duyệt.
 
 ## 2. Thông tin chung
 
@@ -250,47 +249,58 @@ Quá thời gian hoặc phản hồi trái lệnh sẽ phát sinh cảnh báo.
 
 *p95: 95% trường hợp đạt ngưỡng.*
 
-## 10. Triển khai, nghiệm thu và dự toán
+## 10. Triển khai, bàn giao và nghiệm thu
 
-### 10.1. Triển khai
+### 10.1. Các bước triển khai
 
 ```mermaid
 flowchart LR
-    A["Tiếp nhận thiết kế,<br/>khảo sát kết nối"] --> B["Lập trình,<br/>tích hợp"]
+    A["Tiếp nhận thiết kế,<br/>khảo sát kết nối"] --> B["Thiết kế mức lập trình,<br/>lập trình, tích hợp"]
     B --> C["Kiểm thử nội bộ,<br/>đóng gói"]
     C --> D["Cài đặt,<br/>cấu hình"]
     D --> E["Kiểm thử,<br/>vận hành thử"]
     E --> F["Đào tạo, bàn giao,<br/>nghiệm thu"]
 ```
 
-- Đơn vị xây dựng phần mềm **không phân tích, thiết kế chi tiết lại**; thay đổi thiết kế phải được Chủ đầu tư chấp thuận và không làm tăng chi phí.
-- Vận hành thử tại ít nhất một đơn vị thụ hưởng.
+### 10.2. Sản phẩm bàn giao (PL X, mục 4.4)
+
+- Mã nguồn, bộ cài đặt, tệp cấu hình, hướng dẫn triển khai.
+- Thiết kế mức lập trình, ERD vật lý, DDL/migration, OpenAPI 3.x.
+- Kịch bản, kết quả và báo cáo kiểm thử.
+- Tài liệu sử dụng, quản trị, vận hành; bảng kê phần mềm nền tảng và giấy phép.
+- Hồ sơ đề xuất cấp độ an toàn thông tin.
+
+### 10.3. Điều kiện nghiệm thu và bảo hành
+
+- 100% Use Case đạt kịch bản kiểm thử; UC mức ưu tiên 1 đạt trước vận hành thử.
 - Kiểm thử end-to-end trên tối thiểu 3 TBA 110 kV và 10 TBA phân phối.
+- Đạt 15 chỉ tiêu phi chức năng; không còn lỗ hổng mức Nghiêm trọng/Cao.
 - Đào tạo trực tuyến: 2 lớp, 500 người/lớp, 2 ngày/lớp.
-- Bảo hành tối thiểu 12 tháng.
+- Bảo hành tối thiểu 12 tháng, đường dây nóng 24/7.
 
-### 10.2. Dự toán (đồng, sau thuế)
-
-| Nội dung chi phí | Giá trị |
-|---|---:|
-| Chi phí thiết bị | 8.945.820.000 |
-| Quản lý dự án | 143.555.144 |
-| Tư vấn đầu tư | 292.663.400 |
-| Chi phí khác | 471.344.938 |
-| Dự phòng | 492.392.663 |
-| **Tổng cộng** | **10.345.776.145** |
-
-## 11. Điểm cần làm rõ
-
-| STT | Nội dung | Đề xuất |
+| Mức sự cố khi bảo hành | Phản hồi | Khắc phục |
 |---|---|---|
-| 1 | RTO 4 giờ: TM tính từ khi hạ tầng máy chủ sẵn sàng; PL X áp dụng cho sự cố máy chủ/dịch vụ trong Trung tâm dữ liệu | Thống nhất một cách tính |
-| 2 | PMIS, OMS, QLMBA: TM mô tả đồng bộ danh mục từ PMIS, OMS và cấp dữ liệu cho QLMBA; PL VII ghi cả ba là hai chiều theo phê duyệt | Chốt chiều dữ liệu từng hệ thống |
-| 3 | Hạ tầng do EVNNPC bố trí, ngoài chi phí dự án | Xác nhận tài nguyên bằng văn bản trước triển khai |
+| Mức 1: ngừng hệ thống, mất thu thập trên 10% TBA, lỗi điều khiển | ≤ 30 phút | Tạm thời ≤ 4 giờ; triệt để ≤ 3 ngày |
+| Mức 2: lỗi một chức năng chính | ≤ 2 giờ | ≤ 24 giờ |
+| Mức 3: không ảnh hưởng vận hành | ≤ 1 ngày làm việc | ≤ 5 ngày làm việc |
 
-## 12. Bước tìm hiểu tiếp theo
+## 11. Rủi ro cần lưu ý
 
-1. Đọc sâu quy trình nghiệp vụ (PL I) và yêu cầu người sử dụng (PL II).
-2. Nghiên cứu mô hình dữ liệu (PL V) và đặc tả API, bảng ánh xạ tín hiệu (PL VII).
-3. Rà soát màn hình và quy tắc cảnh báo (PL VI, VIII, IX) theo từng phân hệ.
-4. Trao đổi với các bên liên quan về các điểm tại mục 11.
+| Rủi ro | Hướng xử lý đề xuất |
+|---|---|
+| Chi phí bản quyền, thuê bao phát sinh ngoài dự toán | Lập bảng kê phần mềm, giấy phép từ sớm |
+| Nền tảng sẵn có của EVNNPC không đủ điều kiện, phải dùng giải pháp tương đương trong giá trị dự toán | Xác nhận phiên bản, quyền sử dụng, tài nguyên trước khi chốt công nghệ |
+| Tỷ lệ nén dữ liệu thực tế thấp hơn giả định 4:1 | Thử nghiệm sớm trên dữ liệu mẫu |
+| Thông số kết nối thiết bị chưa được xác nhận tại hiện trường | Lên lịch khảo sát ngay đầu dự án |
+
+## 12. Nội dung cần làm rõ
+
+1. RTO 4 giờ: TM tính từ khi hạ tầng máy chủ sẵn sàng; PL X áp dụng cho sự cố máy chủ/dịch vụ trong Trung tâm dữ liệu.
+2. PMIS, OMS, QLMBA: TM mô tả đồng bộ từ PMIS, OMS và cấp dữ liệu cho QLMBA; PL VII ghi cả ba là hai chiều theo phê duyệt.
+3. Xác nhận bằng văn bản tài nguyên máy chủ, lưu trữ, mạng do EVNNPC bố trí.
+
+## 13. Bước tiếp theo
+
+1. Đọc sâu PL I, II và lập danh sách câu hỏi.
+2. Rà soát PL V, VII để chuẩn bị thiết kế mức lập trình.
+3. Lập kế hoạch nhân sự, tiến độ, khảo sát hiện trường.
