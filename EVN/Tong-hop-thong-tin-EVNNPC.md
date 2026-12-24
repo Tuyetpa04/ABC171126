@@ -2032,3 +2032,178 @@ Nội dung mục này là bản tổng hợp và phân tích BA từ Phụ lục
 | Phiên bản | Nội dung |
 |---|---|
 | 1.9 | Bổ sung phân tích Phụ lục IX: 14 nhóm chức năng Web, luồng dữ liệu/giám sát/cảnh báo/điều khiển, quy tắc dùng chung, vấn đề cần xác nhận và sản phẩm BA |
+
+## 30. Phân tích Phụ lục X – Ma trận truy vết yêu cầu và tiêu chí nghiệm thu
+
+### 30.1. Mục đích và vai trò
+
+Phụ lục X thiết lập mối liên kết giữa yêu cầu chức năng, Use Case, màn hình/cơ chế xử lý, API/giao thức, đối tượng dữ liệu, kịch bản kiểm thử và khối lượng tính toán trong dự toán. Đây là căn cứ để kiểm soát phạm vi trong quá trình phát triển, kiểm thử, nghiệm thu và bàn giao.
+
+Các liên kết cần được đối chiếu với:
+- Phụ lục III: yêu cầu chức năng và mức độ ưu tiên.
+- Phụ lục IV: danh mục và đặc tả Use Case.
+- Phụ lục V: mô hình/đối tượng dữ liệu.
+- Phụ lục VII: API và giao thức tích hợp.
+- Phụ lục VIII, IX: giao diện Mobile/Web.
+- Các kịch bản kiểm thử và bảng tính khối lượng trong hồ sơ dự toán.
+
+Mọi thay đổi yêu cầu cần được đánh giá tác động và cập nhật đồng bộ các thành phần liên quan trong ma trận truy vết.
+
+### 30.2. Quy mô truy vết được nêu trong Phụ lục X
+
+| Chỉ tiêu | Giá trị |
+|---|---:|
+| Tổng số Use Case | 265 |
+| UC được truy vết tới màn hình/cơ chế xử lý | 265/265 |
+| Màn hình thuộc Phụ lục IX | 54 |
+| Màn hình thuộc Phụ lục VIII | 10 |
+| UC đơn giản | 45 |
+| UC trung bình | 138 |
+| UC phức tạp | 82 |
+| Tổng điểm TBF | 2.835 |
+| API được đặc tả | 26 (API-197 đến API-222) |
+| Quy tắc cảnh báo | 35 |
+| Chỉ tiêu phi chức năng định lượng | 15 |
+
+Quy ước điểm độ phức tạp UC:
+- Đơn giản: 5 điểm.
+- Trung bình: 10 điểm.
+- Phức tạp: 15 điểm.
+
+Tổng điểm TBF là đầu vào được sử dụng trong bảng tính 4.1.UCP của dự toán. BA cần đối chiếu mã UC, mức độ phức tạp và cách tính điểm với bản gốc/bảng dự toán khi kiểm soát thay đổi phạm vi.
+
+### 30.3. Cấu trúc ma trận truy vết
+
+Các thông tin chính cần theo dõi cho mỗi UC gồm:
+
+| Thành phần | Nội dung kiểm soát |
+|---|---|
+| Mã UC, tên UC | Định danh và nghiệp vụ/chức năng |
+| Ưu tiên | Mức ưu tiên 1, 2 hoặc 3 |
+| Độ phức tạp/điểm UC | Cơ sở phân loại và tính khối lượng |
+| Màn hình/cơ chế xử lý | Nơi người dùng thực hiện hoặc theo dõi nghiệp vụ |
+| API/giao thức | Giao diện tích hợp hoặc cơ chế truyền nhận liên quan |
+| Đối tượng dữ liệu | Các đối tượng/bảng dữ liệu được sử dụng |
+| Kịch bản kiểm thử | Test Case chứng minh UC hoạt động đúng |
+| Điểm UC | Trọng số đóng góp vào TBF |
+
+Quy ước mã Test Case được nêu: `TC-<số UC>.<số thứ tự>`. Ví dụ trong tài liệu: UC1 có các mã TC-001.01 đến TC-001.04; UC14 có TC-014.01 đến TC-014.10; UC260 có TC-260.01 đến TC-260.11.
+
+Theo quy ước của phụ lục, mỗi giao dịch của UC có ít nhất một kịch bản đúng; mỗi UC có ít nhất một kịch bản sai/biên và một kịch bản phân quyền. Cần kiểm tra tính bao phủ thực tế theo từng UC, không chỉ dựa vào số lượng Test Case.
+
+### 30.4. Chỉ tiêu phi chức năng và ngưỡng nghiệm thu
+
+Phụ lục X nêu 15 chỉ tiêu NFR định lượng. Các giá trị đáng chú ý được tổng hợp như sau:
+
+| Mã | Chỉ tiêu | Giá trị yêu cầu được nêu |
+|---|---|---|
+| NFR-01 | Tính sẵn sàng | ≥ 99,5%/tháng |
+| NFR-02 | RTO | ≤ 4 giờ |
+| NFR-03 | RPO | ≤ 15 phút với CSDL nghiệp vụ; ≤ 1 giờ với CSDL chuỗi thời gian |
+| NFR-04 | Năng lực thu thập | Trung bình 7.400 giá trị/giây; đỉnh ≥ 100.000 giá trị/giây |
+| NFR-05 | Độ trễ tiếp nhận – lưu trữ | p95 ≤ 10 giây |
+| NFR-06 | Độ trễ cảnh báo | p95 ≤ 30 giây; tối đa ≤ 60 giây |
+| NFR-07 | Phản hồi giao diện | Tra cứu ≤ 3 giây; dashboard ≤ 5 giây |
+| NFR-08 | Người dùng đồng thời | ≥ 300 |
+| NFR-09 | Gửi lệnh điều khiển | ≤ 3 giây sau xác nhận; tỷ lệ xử lý thành công phía phần mềm ≥ 99% |
+| NFR-10 | Lưu trữ | Dữ liệu đo gốc 12 tháng; dữ liệu tổng hợp theo giờ 5 năm |
+| NFR-11 | Tài nguyên | CPU p95 ≤ 70%; RAM ≤ 80%; lưu trữ ≤ 80% |
+| NFR-12 | Mở rộng | Tăng 50% số TBA bằng bổ sung nút xử lý/lưu trữ |
+| NFR-13 | An toàn thông tin | Không còn lỗ hổng mức Nghiêm trọng/Cao |
+| NFR-14 | IPv6 | Hỗ trợ song song IPv4/IPv6 |
+| NFR-15 | Đồng bộ thời gian | Máy chủ lệch ≤ 1 giây; gateway/thiết bị lệch ≤ 2 giây |
+
+Các quy mô kiểm thử khác được nêu gồm 2.953 tài khoản, tối thiểu 300 người dùng đồng thời, API nghiệp vụ tối thiểu 50 giao dịch/giây và bộ giả lập 20.000 TBA phân phối cùng 500 TBA 110 kV. Tài liệu cũng nêu yêu cầu dữ liệu không bị mất khi mất kết nối tối đa 24 giờ nếu dữ liệu được đệm tại gateway.
+
+BA/QA cần chuyển mỗi NFR thành kịch bản đo có điều kiện đầu vào, môi trường, công cụ, cách lấy mẫu, công thức tính, ngưỡng đạt/không đạt và bằng chứng kết quả. Cần làm rõ phạm vi đo của từng chỉ tiêu, đặc biệt phân biệt năng lực phía phần mềm với khả năng thực thi của thiết bị/đường truyền hiện trường.
+
+### 30.5. Kiểm thử End-to-End dữ liệu giám sát
+
+Phạm vi kiểm thử được nêu:
+- Tối thiểu 03 TBA 110 kV.
+- Tối thiểu 10 TBA phân phối.
+- Mỗi loại tín hiệu tối thiểu 03 lần đo.
+- Phiên kiểm thử đạt khi 100% điểm đo trong phạm vi thử nghiệm đáp ứng dung sai.
+
+Các dung sai được nêu:
+
+| Loại tín hiệu | Dung sai |
+|---|---|
+| Nhiệt độ | ±2°C hoặc ±2% giá trị đo, lấy giá trị lớn hơn |
+| Điện áp hạ thế | ±1% |
+| Dòng điện | ±2% khi I ≥ 10% Iđm |
+| Hệ số công suất cosφ | ±0,02 |
+| Điện áp bình/giàn ắc quy | ±0,5% |
+| Nội trở, điện trở kết nối ắc quy | ±5% |
+| Tín hiệu trạng thái | Đúng 100% các lần tác động thử |
+| Timestamp | Sai số ≤ 2 giây |
+| Độ trễ tiếp nhận | ≤ 60 giây với TBA phân phối; ≤ 120 giây với TBA 110 kV |
+
+BA cần làm rõ nguồn giá trị tham chiếu hiện trường, cách đồng bộ thời gian, công thức tính sai số, quy tắc làm tròn, cách chọn mẫu và cách xử lý trường hợp thiếu dữ liệu hoặc timestamp không hợp lệ.
+
+### 30.6. Các nhóm nghiệm thu
+
+Phụ lục X tổ chức nghiệm thu theo 7 nhóm:
+
+1. **Nghiệm thu chức năng:** 100% UC thuộc các mức ưu tiên 1, 2, 3 phải đạt toàn bộ kịch bản kiểm thử trước nghiệm thu bàn giao; UC ưu tiên 1 phải đạt trước vận hành thử. Không còn lỗi nghiêm trọng/cao; lỗi trung bình còn lại phải có kế hoạch khắc phục được Chủ đầu tư chấp thuận.
+2. **Nghiệm thu cảnh báo:** kiểm tra vượt ngưỡng, duy trì, phục hồi, dao động trạng thái (flapping), nhắc lại và tính đơn điệu của ngưỡng; kết quả phải đúng 100% theo quy tắc cảnh báo.
+3. **Nghiệm thu điều khiển:** thử tại tối thiểu 03 TBA phân phối có thiết bị nhận lệnh; mỗi loại lệnh tối thiểu 05 lần. Các trường hợp hợp lệ phải được xử lý/phản hồi đúng hạn; các trường hợp vi phạm liên động hoặc điều kiện khóa phải bị chặn đúng. Kiểm tra các trường hợp như Đang công tác, chế độ Tại chỗ, lệnh hết hạn, mã lệnh trùng và yêu cầu phê duyệt hai người đối với ATM tổng.
+4. **Nghiệm thu giao diện:** đối chiếu màn hình với wireframe, thành phần, kiểu dữ liệu, miền giá trị và thông báo lỗi; kiểm thử trên Chrome, Edge, Firefox, Safari, Android và iOS theo phạm vi phiên bản quy định trong hồ sơ.
+5. **Nghiệm thu dữ liệu:** đối chiếu ERD vật lý, từ điển dữ liệu, DDL/migration, khả năng chống trùng, toàn vẹn dữ liệu, sao lưu và khôi phục theo RPO/RTO.
+6. **Nghiệm thu tích hợp:** đối chiếu OpenAPI 3.x với Phụ lục VII; kiểm thử từng hệ thống nguồn/đích và lập biên bản, số liệu đối soát. Nguyên tắc đối soát được nêu: `Gửi = Nhận + Từ chối có lý do`.
+7. **Nghiệm thu an toàn thông tin:** không còn lỗ hổng nghiêm trọng/cao; có chứng nhận rà soát bảo mật phần mềm nội bộ; hồ sơ đề xuất cấp độ được phê duyệt trước vận hành chính thức.
+
+Đối với điều khiển, BA phải phân biệt rõ trạng thái yêu cầu, trạng thái truyền lệnh, phản hồi thiết bị và trạng thái thực tế được xác nhận. Không được xem “gửi lệnh thành công” là bằng chứng duy nhất cho thấy thiết bị đã thực hiện thành công. Quy tắc thao tác và liên động phải do đơn vị vận hành/chuyên gia OT phê duyệt.
+
+### 30.7. Sản phẩm bàn giao
+
+Sáu nhóm sản phẩm bàn giao được nêu:
+
+| STT | Nhóm sản phẩm |
+|---:|---|
+| 1 | Mã nguồn, bộ cài đặt, tệp cấu hình đã che bí mật và hướng dẫn triển khai trên nền tảng container |
+| 2 | Thiết kế kỹ thuật mức lập trình, ERD vật lý, DDL/migration và OpenAPI 3.x |
+| 3 | Bộ kịch bản kiểm thử theo ma trận và kết quả thực hiện |
+| 4 | Báo cáo kiểm thử hiệu năng, khôi phục, E2E và điều khiển tại hiện trường |
+| 5 | Tài liệu hướng dẫn sử dụng, quản trị, vận hành; bảng kê phần mềm nền tảng và giấy phép |
+| 6 | Hồ sơ đề xuất cấp độ và phương án bảo đảm an toàn thông tin theo cấp độ |
+
+### 30.8. Công việc BA cần thực hiện từ Phụ lục X
+
+| Nhóm công việc | Việc BA cần làm |
+|---|---|
+| Quản lý yêu cầu | Đối chiếu toàn bộ 265 UC với yêu cầu chức năng, mã và mức ưu tiên |
+| Kiểm soát phạm vi | Kiểm tra UC có màn hình/cơ chế xử lý, API/giao thức và dữ liệu liên quan |
+| Kiểm soát dữ liệu | Đối chiếu trường trên giao diện, đối tượng dữ liệu và từ điển dữ liệu |
+| Truy vết kiểm thử | Kiểm tra mỗi yêu cầu/UC có Test Case và bằng chứng tương ứng |
+| Nghiệm thu | Chuyển tiêu chí định tính/định lượng thành điều kiện kiểm chứng được |
+| Quản lý thay đổi | Đánh giá tác động của thay đổi tới UC, màn hình, API, dữ liệu, Test Case và khối lượng dự toán |
+
+Các câu hỏi rà soát trọng tâm:
+- Có yêu cầu nào chưa được chuyển thành UC hoặc chưa có Test Case?
+- Có UC nào chưa truy vết tới màn hình/cơ chế xử lý, API hoặc dữ liệu phù hợp?
+- Test Case đã bao phủ luồng đúng, luồng sai/biên và phân quyền chưa?
+- NFR có môi trường, cách đo, công thức và bằng chứng nghiệm thu rõ ràng chưa?
+- Tiêu chí nghiệm thu điều khiển có được đơn vị vận hành phê duyệt và phân biệt rõ phản hồi phần mềm với trạng thái thiết bị thực tế không?
+- Thay đổi yêu cầu có làm thay đổi độ phức tạp, điểm TBF hoặc khối lượng dự toán không?
+
+### 30.9. Liên kết Phụ lục X với các phụ lục khác
+
+- Phụ lục III cung cấp yêu cầu và mức ưu tiên để làm đầu vào truy vết.
+- Phụ lục IV cung cấp UC, actor, luồng nghiệp vụ và điều kiện hậu xử lý.
+- Phụ lục V cung cấp đối tượng dữ liệu để đối chiếu với từng UC.
+- Phụ lục VII cung cấp API/giao thức và nội dung tích hợp.
+- Phụ lục VIII, IX cung cấp màn hình để đối chiếu với UC và tiêu chí giao diện.
+- Phụ lục X liên kết các thành phần trên với Test Case, NFR, bằng chứng và điều kiện nghiệm thu.
+
+### 30.10. Kết luận BA từ Phụ lục X
+
+Phụ lục X là tài liệu kiểm soát tính đầy đủ và khả năng nghiệm thu của phạm vi phần mềm. Giá trị lớn nhất đối với BA không chỉ nằm ở danh sách 265 UC mà ở khả năng truy vết xuyên suốt từ yêu cầu đến thiết kế, dữ liệu, tích hợp, kiểm thử và bàn giao.
+
+BA nên duy trì ma trận truy vết như một tài liệu sống trong suốt dự án; mỗi thay đổi cần xác định rõ các UC, màn hình, API, đối tượng dữ liệu, Test Case, NFR và sản phẩm bàn giao bị ảnh hưởng. Các con số, ngưỡng và quy tắc trong phần tổng hợp này cần được kiểm tra lại với bản gốc Phụ lục X và các tài liệu được phê duyệt trước khi dùng làm baseline hợp đồng hoặc nghiệm thu.
+
+## 31. Nhật ký cập nhật
+
+| Phiên bản | Nội dung |
+|---|---|
+| 2.0 | Bổ sung phân tích Phụ lục X: ma trận truy vết 265 UC, phân loại/điểm TBF, NFR, kiểm thử E2E, 7 nhóm nghiệm thu, sản phẩm bàn giao và đầu việc BA |
