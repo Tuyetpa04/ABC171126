@@ -26,37 +26,23 @@
 
 ### 2.1. SYNC-UC-001 — Tiếp nhận yêu cầu đồng bộ
 
-- **Actor**: Module nghiệp vụ.
-- **Preconditions**: Với yêu cầu thủ công, module nghiệp vụ đã kiểm tra các điều kiện nghiệp vụ trước khi gọi SYNC, gồm quyền trên MST, khoảng ngày hợp lệ, luồng đang bật, phiên kết nối và tình trạng thiếu dữ liệu hóa đơn nếu yêu cầu theo tập khóa. Với yêu cầu tự động, Scheduler đã xác định đối tượng và phạm vi cần đồng bộ theo cấu hình, trạng thái tài khoản và flow.
-- **Main Flow — Tiếp nhận yêu cầu thủ công**:
-  1. Sau thao tác của người dùng, module nghiệp vụ gửi yêu cầu đồng bộ thủ công qua API.
-  2. SYNC xác định pipeline và flow tương ứng với yêu cầu.
+- **Actor**: Module nghiệp vụ, Scheduler, TAXACC.
+- **Preconditions**: Yêu cầu đồng bộ được gửi đến SYNC qua cơ chế tích hợp; các thông tin cần thiết để xác định pipeline, flow, tài khoản và phạm vi đồng bộ được cung cấp trong yêu cầu.
+- **Main Flow**:
+  1. SYNC tiếp nhận yêu cầu đồng bộ qua API/tích hợp.
+  2. SYNC đọc và xác định pipeline, flow, tài khoản, phương thức kích hoạt và phạm vi đồng bộ từ thông tin yêu cầu.
   3. SYNC kiểm tra pipeline/flow có được hỗ trợ hay không; các tham số bắt buộc có đầy đủ và đúng kiểu dữ liệu hay không.
-  4. SYNC kiểm tra yêu cầu trùng theo tài khoản + flow + khoảng ngày với job đang chạy hoặc đang chờ.
-  5. Nếu yêu cầu hợp lệ và không trùng, SYNC tạo job, ghi nhận trigger với phương thức Thủ công và gắn mức ưu tiên theo loại yêu cầu.
-  6. SYNC trả mã job cùng trạng thái Đã tiếp nhận ngay; job được đưa vào hàng đợi, không chờ batch hoàn tất.
-- **Các kịch bản tiếp nhận độc lập**:
-  - **Yêu cầu đồng bộ tự động**:
-    1. Đến lượt chạy, Scheduler gửi yêu cầu đồng bộ tự động cho tài khoản/flow đủ điều kiện.
-    2. SYNC xác định pipeline và flow; kiểm tra kỹ thuật và kiểm tra trùng lặp như đối với yêu cầu tiếp nhận.
-    3. Nếu yêu cầu hợp lệ và không trùng, SYNC tạo job, ghi nhận trigger với phương thức Tự động.
-    4. Nếu tài khoản/flow đang có job chạy hoặc chờ, yêu cầu tự động được xử lý theo chính sách bỏ lượt; không đưa vào hàng đợi thủ công.
-  - **Yêu cầu đồng bộ bổ sung theo tập khóa**:
-    1. Module nghiệp vụ gửi yêu cầu gồm tài khoản, flow, tập khóa hóa đơn và loại tài nguyên cần tải bổ sung.
-    2. SYNC kiểm tra tính hợp lệ của yêu cầu và tập khóa; không yêu cầu khoảng ngày nếu yêu cầu được xác định theo tập khóa.
-    3. Nếu hợp lệ, SYNC tạo job bổ sung, ghi nhận phương thức Thủ công và áp dụng mức ưu tiên cao trong hàng đợi.
-  - **Yêu cầu bù do TAXACC**:
-    1. Sau khi lưu thay đổi cấu hình flow, TAXACC gửi thông báo cho SYNC về tài khoản, flow và phạm vi thay đổi.
-    2. SYNC xác định khoảng dữ liệu cần bù.
-    3. Nếu có dữ liệu cần bù, SYNC tạo yêu cầu bù, ghi nhận phương thức Thủ công và áp dụng chính sách hàng đợi của yêu cầu thủ công; yêu cầu không bị bỏ lượt theo chính sách dành cho yêu cầu tự động.
-    4. Nếu thay đổi không làm phát sinh khoảng dữ liệu cần bù, SYNC không tạo job.
+  4. SYNC kiểm tra yêu cầu có trùng với job đang chạy hoặc đang chờ theo quy tắc chống trùng tương ứng hay không.
+  5. Nếu yêu cầu hợp lệ và không trùng, SYNC tạo job, ghi nhận trigger và phương thức kích hoạt; đồng thời xác định mức ưu tiên theo loại yêu cầu.
+  6. SYNC đưa job vào hàng đợi theo chính sách tương ứng.
+  7. SYNC trả mã job và trạng thái Đã tiếp nhận cho bên gửi; không chờ job thực thi hoàn tất.
 - **Alternative Flow**:
-  - **AF-01 — Flow đang có job khác nhưng không trùng:** Nếu tài khoản + flow đang có job khác nhưng yêu cầu thủ công hiện tại không trùng, SYNC vẫn tiếp nhận và xếp job vào hàng đợi theo mức ưu tiên; giới hạn một job chạy tại một thời điểm được áp dụng khi thực thi.
+  - **AF-01 — Có job khác cùng tài khoản/flow:** Nếu tài khoản/flow đang có job chạy hoặc chờ nhưng yêu cầu hiện tại không trùng, SYNC vẫn tiếp nhận và xếp job vào hàng đợi theo mức ưu tiên; giới hạn một job chạy tại một thời điểm được áp dụng khi thực thi.
 - **Exceptions**:
   - **EX-01:** Nếu pipeline/flow không được hỗ trợ, SYNC từ chối yêu cầu và trả mã lỗi.
   - **EX-02:** Nếu thiếu tham số bắt buộc hoặc tham số sai kiểu, SYNC từ chối yêu cầu và nêu tham số lỗi; không tạo job.
-  - **EX-03:** Nếu yêu cầu trùng tài khoản + flow + khoảng ngày với job đang chạy hoặc đang chờ, SYNC chặn tạo job mới và trả mã job hiện có.
-- **Postconditions**: Yêu cầu hợp lệ được ghi nhận thành job với đúng phương thức kích hoạt và chính sách hàng đợi tương ứng; yêu cầu không hợp lệ hoặc trùng bị từ chối/không tạo job với nguyên nhân rõ ràng. SYNC không thay đổi dữ liệu hóa đơn tại bước tiếp nhận.
+  - **EX-03:** Nếu yêu cầu trùng với job đang chạy hoặc đang chờ theo quy tắc chống trùng, SYNC không tạo job mới và trả mã job hiện có hoặc thông tin nhận diện job trùng.
+- **Postconditions**: Yêu cầu hợp lệ được ghi nhận thành job, có trigger, phương thức kích hoạt, phạm vi và mức ưu tiên tương ứng; bên gửi nhận được mã job cùng trạng thái tiếp nhận. Yêu cầu không hợp lệ hoặc trùng không tạo job mới. SYNC không thay đổi dữ liệu nghiệp vụ tại bước tiếp nhận.
 
 ### 2.2. SYNC-UC-002 — Đồng bộ dữ liệu hóa đơn
 
