@@ -28,8 +28,6 @@
 
 ## 2. Kịch bản Gherkin Chi tiết
 
-> Các Scenario được tách theo từng điều kiện có thể kiểm thử độc lập. Dữ liệu kiểm thử sử dụng tài khoản, luồng, khoảng ngày, tập khóa và cấu hình được tạo trong môi trường kiểm thử; kết quả được đối chiếu qua phản hồi API, trạng thái job, dữ liệu lưu và màn hình lịch sử. Phần ánh xạ FR tại mục 1 được giữ nguyên.
-
 ### SYNC-AC-001: Tiếp nhận yêu cầu đồng bộ thủ công (SYNC-FR-001)
 
 ~~~gherkin
