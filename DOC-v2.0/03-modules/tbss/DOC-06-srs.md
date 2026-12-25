@@ -2,7 +2,7 @@
 
 | **Phiên bản** | **Ngày**   | **Tác giả** | **Trạng thái** |
 | ------------- | ---------- | ----------- | -------------- |
-| 0.1           | 2026-12-22 | BA          | Draft          |
+| 0.1           | 2026-12-25 | BA          | Draft          |
 
 > **Phân hệ:** `TBSS` — Quản lý Thông báo Hóa đơn Sai sót (Mẫu 04/SS-HĐĐT)
 > **Căn cứ tài liệu:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.  
@@ -17,7 +17,7 @@
 | **TBSS-FR-001** | Tra cứu danh sách 04/SS theo từng hóa đơn | Tra cứu theo tài khoản thuế, chiều Mua vào/Bán ra, nhóm phiên bản và điều kiện lọc; mỗi dòng kết quả tương ứng một hóa đơn trong `dshdon`. | Must | TBSS-UC-001; TBSS-BR-001, TBSS-BR-003, TBSS-BR-004, TBSS-BR-007, TBSS-BR-009, TBSS-BR-010 |
 | **TBSS-FR-002** | Xem bản thể hiện thông báo 04/SS | Hiển thị bản thể hiện theo phiên bản XML; cho phép mở hóa đơn gốc tại INVOIC từ số hóa đơn trong bảng chi tiết. | Must | TBSS-UC-002; TBSS-BR-008, TBSS-BR-009, TBSS-BR-011, TBSS-BR-012 |
 | **TBSS-FR-003** | Tải bản in/XML thông báo 04/SS | Tải bản in được kết xuất theo phiên bản XML hoặc XML gốc do SYNC lưu. | Should | TBSS-UC-003; TBSS-BR-011, TBSS-BR-012 |
-| **TBSS-FR-004** | Khởi tạo đồng bộ thủ công thông báo 04/SS | Tiếp nhận tài khoản và khoảng thời gian do người dùng chọn, gửi yêu cầu đồng bộ sang SYNC. | Must | TBSS-UC-004 |
+| **TBSS-FR-004** | Khởi tạo đồng bộ thủ công thông báo 04/SS | Tiếp nhận tài khoản và khoảng thời gian do người dùng chọn, gửi yêu cầu đồng bộ sang SYNC. | Must | TBSS-UC-004; TBSS-BR-013 |
 | **TBSS-FR-005** | Phân loại và liên kết thông báo 04/SS mới | Tiếp nhận thông báo từ SYNC, phân loại chiều và liên kết các hóa đơn đã tồn tại khi tìm thấy theo bộ khóa. | Must | TBSS-UC-005; TBSS-BR-001, TBSS-BR-002, TBSS-BR-003, TBSS-BR-005, TBSS-BR-007 |
 | **TBSS-FR-006** | Liên kết thông báo 04/SS với hóa đơn mới | Khi hóa đơn mới được đồng bộ về, tìm thông báo đã tồn tại và ghi nhận/bổ sung liên kết phù hợp. | Must | TBSS-UC-005; TBSS-BR-002, TBSS-BR-003, TBSS-BR-006, TBSS-BR-007 |
 
@@ -110,7 +110,7 @@
 6. Khi dữ liệu hợp lệ, gửi yêu cầu đồng bộ gồm tài khoản thuế và khoảng thời gian sang SYNC.
 7. Tiếp nhận phản hồi từ SYNC và hiển thị trạng thái/kết quả tương ứng. Nếu SYNC cung cấp số lượng thông báo mới, hiển thị số lượng này.
 8. Nếu SYNC phản hồi không có thông báo mới, hiển thị kết quả không có dữ liệu mới. Nếu SYNC/CQT phát sinh lỗi hoặc timeout, hiển thị trạng thái/lỗi do SYNC phản hồi.
-9. Không thực hiện kết nối API CQT, quản lý phiên/token hoặc retry kết nối tại TBSS. Các công việc này, cùng việc tiếp nhận dữ liệu, lưu XML/PBan và xử lý trùng thông báo, thuộc SYNC.
+9. Không thực hiện kết nối API CQT, quản lý phiên/token hoặc retry kết nối tại TBSS. Các công việc này, cùng việc tiếp nhận dữ liệu, lưu XML/PBan và xử lý trùng thông báo, thuộc SYNC. Tuân thủ TBSS-BR-013.
 
 **Đầu ra:** Yêu cầu đồng bộ được gửi sang SYNC và trạng thái/kết quả phản hồi được hiển thị cho người dùng.
 

@@ -11,6 +11,17 @@
 
 ---
 
+## 0. Tác nhân
+
+| Actor ID | Tên | Vai trò trên INVOIC |
+| -------- | --- | ------------------- |
+| **ACT-001** | Kế toán viên | Tra cứu, xem, tải, in hóa đơn và thao tác nghiệp vụ trên hóa đơn trong phạm vi tài khoản thuế được phân quyền. |
+| **ACT-003** | Đại lý / Kế toán Dịch vụ | Thực hiện cùng nhóm thao tác INVOIC trên các tài khoản thuế/MST được gán. |
+
+Nguồn mã actor: DOC-02.
+
+---
+
 ## 1. Danh sách Ca sử dụng (Use Cases Register)
 
 | **UC ID** | **Tên** | **Actor chính** | **Priority** | **Trace (BR/FR)** |

@@ -2,7 +2,7 @@
 
 | **Phiên bản** | **Ngày**   | **Tác giả** | **Trạng thái** |
 | ------------- | ---------- | ----------- | -------------- |
-| 0.1           | 2026-12-22 | BA          | Draft          |
+| 0.1           | 2026-12-25 | BA          | Draft          |
 
 > **Phân hệ:** `TBSS` — Quản lý Thông báo Hóa đơn Sai sót (Mẫu 04/SS-HĐĐT)  
 > **Căn cứ tài liệu:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.  
@@ -15,17 +15,18 @@
 | **ID** | **Tên Quy tắc** | **Mô tả Tóm tắt Rule** | **Loại Rule** | **Mức ưu tiên** | **Trace (UC / FR)** |
 |:---:|---|---|:---:|:---:|:---:|
 | **TBSS-BR-001** | Phân loại Chiều Thông báo 04/SS | Phân loại thông báo thành Mua vào hoặc Bán ra theo chiều nghiệp vụ của hóa đơn được thông báo, phục vụ tra cứu và hiển thị. | Classification | Must | TBSS-UC-001, TBSS-UC-005<br>TBSS-FR-001, TBSS-FR-005 |
-| **TBSS-BR-002** | Xác định Thông báo Mua vào | Chỉ phân loại thông báo thuộc chiều Mua vào khi MST tài khoản khác MST gửi/lập thông báo và tồn tại ít nhất một hóa đơn mua vào khớp bộ khóa định danh. | Classification | Must | TBSS-UC-005<br>TBSS-FR-005 |
-| **TBSS-BR-003** | Bảo toàn Thông báo chưa xác định chiều | Bảo toàn thông báo khi chưa đủ căn cứ phân loại; không tự gán chiều và không đưa vào danh sách Mua vào/Bán ra. | Data Integrity | Must | TBSS-UC-001, TBSS-UC-005<br>TBSS-FR-001, TBSS-FR-005 |
+| **TBSS-BR-002** | Xác định Thông báo Mua vào | Chỉ phân loại thông báo thuộc chiều Mua vào khi MST tài khoản khác MST gửi/lập thông báo và tồn tại ít nhất một hóa đơn mua vào khớp bộ khóa định danh. | Classification | Must | TBSS-UC-005<br>TBSS-FR-005, TBSS-FR-006 |
+| **TBSS-BR-003** | Bảo toàn Thông báo chưa xác định chiều | Bảo toàn thông báo khi chưa đủ căn cứ phân loại; không tự gán chiều và không đưa vào danh sách Mua vào/Bán ra. | Data Integrity | Must | TBSS-UC-001, TBSS-UC-005<br>TBSS-FR-001, TBSS-FR-005, TBSS-FR-006 |
 | **TBSS-BR-004** | Giới hạn hiển thị theo Chiều thông báo | Chỉ hiển thị trong danh sách Mua vào/Bán ra các thông báo đã được phân loại theo chiều tương ứng; thông báo đã phân loại vẫn được hiển thị dù chưa liên kết được hóa đơn. | Presentation | Must | TBSS-UC-001<br>TBSS-FR-001 |
 | **TBSS-BR-005** | Liên kết hóa đơn khi tiếp nhận Thông báo 04/SS | Đối chiếu độc lập từng dòng hóa đơn trong thông báo với hóa đơn đã có trong hệ thống theo bộ khóa 4 thành phần và ghi nhận quan hệ khi tìm thấy kết quả phù hợp. | Integrity | Must | TBSS-UC-005<br>TBSS-FR-005 |
 | **TBSS-BR-006** | Bổ sung liên kết khi Hóa đơn mới được đồng bộ | Khi hóa đơn mới được đồng bộ, tìm các dòng thông báo 04/SS đã tồn tại theo bộ khóa; phân loại nếu cần và bổ sung quan hệ liên kết còn thiếu, không tạo liên kết trùng. | Integrity | Must | TBSS-UC-005<br>TBSS-FR-006 |
-| **TBSS-BR-007** | Quản lý quan hệ liên kết Thông báo – Hóa đơn | Quản lý liên kết ở cấp dòng hóa đơn trong thông báo; một thông báo có thể liên kết nhiều hóa đơn và một hóa đơn có thể liên kết nhiều thông báo. Cung cấp dữ liệu liên quan để INVOIC truy xuất. | Integrity | Must | TBSS-UC-001, TBSS-UC-005<br>TBSS-FR-001, TBSS-FR-005 |
+| **TBSS-BR-007** | Quản lý quan hệ liên kết Thông báo – Hóa đơn | Quản lý liên kết ở cấp dòng hóa đơn trong thông báo; một thông báo có thể liên kết nhiều hóa đơn và một hóa đơn có thể liên kết nhiều thông báo. Cung cấp dữ liệu liên quan để INVOIC truy xuất. | Integrity | Must | TBSS-UC-001, TBSS-UC-005<br>TBSS-FR-001, TBSS-FR-005, TBSS-FR-006 |
 | **TBSS-BR-008** | Diễn giải dữ liệu theo Phiên bản thông điệp | Nhận diện phiên bản theo PBan và diễn giải các trường tính chất/loại thông báo theo đúng cấu trúc của từng phiên bản 2.0.0, 2.1.0 và 2.1.1. | Data Interpretation | Must | TBSS-UC-002<br>TBSS-FR-002 |
-| **TBSS-BR-009** | Hiển thị Trạng thái phản hồi CQT | Hiển thị trạng thái phản hồi CQT theo dữ liệu trạng thái SYNC cung cấp và quy tắc ánh xạ trạng thái đã được xác nhận của hệ thống. | Presentation | Must | TBSS-UC-001<br>TBSS-FR-001 |
+| **TBSS-BR-009** | Hiển thị Trạng thái phản hồi CQT | Hiển thị trạng thái phản hồi CQT theo dữ liệu trạng thái SYNC cung cấp và quy tắc ánh xạ trạng thái đã được xác nhận của hệ thống. | Presentation | Must | TBSS-UC-001, TBSS-UC-002<br>TBSS-FR-001, TBSS-FR-002 |
 | **TBSS-BR-010** | Tổ chức Danh sách 04/SS theo từng Hóa đơn | Mỗi dòng danh sách tương ứng một hóa đơn trong dshdon; thông tin cấp thông báo được lặp lại trên các dòng tương ứng để phục vụ tra cứu. | Presentation | Must | TBSS-UC-001<br>TBSS-FR-001 |
-| **TBSS-BR-011** | Bảo toàn và kết xuất Bản thể hiện theo Phiên bản | Bảo toàn XML gốc cùng PBan và kết xuất bản thể hiện theo đúng phiên bản thông điệp; thông báo đã lưu tiếp tục xem/in được sau thời điểm chuyển đổi phiên bản. | Presentation / Data Integrity | Must | TBSS-UC-002<br>TBSS-FR-002 |
-| **TBSS-BR-012** | Điều hướng từ Thông báo đến Hóa đơn gốc | Cho phép mở hóa đơn gốc tại INVOIC từ số hóa đơn trong bảng chi tiết thông báo; thao tác in/tải bản in hoặc XML được thực hiện bằng chức năng tải riêng. | Navigation | Must | TBSS-UC-002<br>TBSS-FR-002 |
+| **TBSS-BR-011** | Bảo toàn và kết xuất Bản thể hiện theo Phiên bản | Bảo toàn XML gốc cùng PBan và kết xuất bản thể hiện theo đúng phiên bản thông điệp; thông báo đã lưu tiếp tục xem/in được sau thời điểm chuyển đổi phiên bản. | Presentation / Data Integrity | Must | TBSS-UC-002, TBSS-UC-003<br>TBSS-FR-002, TBSS-FR-003 |
+| **TBSS-BR-012** | Điều hướng từ Thông báo đến Hóa đơn gốc | Cho phép mở hóa đơn gốc tại INVOIC từ số hóa đơn trong bảng chi tiết thông báo; thao tác in/tải bản in hoặc XML được thực hiện bằng chức năng tải riêng. | Navigation | Must | TBSS-UC-002, TBSS-UC-003<br>TBSS-FR-002, TBSS-FR-003 |
+| **TBSS-BR-013** | Điều kiện gửi yêu cầu đồng bộ thủ công 04/SS | TBSS chỉ gửi yêu cầu sang SYNC khi đã chọn tài khoản, khoảng ngày hợp lệ và tài khoản đủ điều kiện kết nối; TBSS không kết nối CQT và không retry. | Validation / Integration | Must | TBSS-UC-004<br>TBSS-FR-004 |
 
 ---
 
@@ -272,5 +273,23 @@
   5. Không cung cấp thao tác in trực tiếp hoặc tải tệp tại cửa sổ xem. Người dùng thực hiện tải bản in và/hoặc XML gốc bằng chức năng riêng tại TBSS-FR-003.
 
 * **Exception:** Không điều hướng sang hóa đơn thay thế.
+
+* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx* (Mục 6.16 – Thông báo 04SS).
+
+### 2.13. TBSS-BR-013: Điều kiện gửi yêu cầu đồng bộ thủ công 04/SS
+
+* **Statement:** TBSS chỉ gửi yêu cầu đồng bộ thủ công 04/SS sang SYNC khi người dùng đã chọn tài khoản thuế, khoảng ngày hợp lệ và tài khoản đủ điều kiện kết nối theo dữ liệu TAXACC. TBSS không kết nối CQT và không retry.
+
+* **Condition:** Người dùng khởi tạo đồng bộ thủ công thông báo 04/SS tại TBSS.
+
+* **Action:**
+
+  1. Bắt buộc chọn tài khoản thuế và nhập đủ khoảng thời gian.
+  2. Từ ngày không được lớn hơn Đến ngày.
+  3. Tài khoản phải đủ điều kiện kết nối theo thông tin lưu tại TAXACC.
+  4. Khi đủ điều kiện, TBSS gửi yêu cầu gồm tài khoản và khoảng ngày sang SYNC.
+  5. Kết nối CQT, quản lý phiên và retry thuộc SYNC.
+
+* **Exception:** Thiếu dữ liệu bắt buộc, khoảng ngày không hợp lệ hoặc tài khoản chưa đủ điều kiện kết nối: không gửi yêu cầu sang SYNC.
 
 * **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx* (Mục 6.16 – Thông báo 04SS).

@@ -15,13 +15,13 @@
 
 | **UC ID** | **Tên** | **Actor chính** | **Priority** | **Trace (BR/FR)** |
 | --------- | ------- | --------------- | ------------ | ----------------- |
-| **TAXACC-UC-001** | Quản lý danh sách tài khoản CQT | Admin, Agent, Kế toán viên | Must | TAXACC-BR-004<br>TAXACC-FR-001 |
-| **TAXACC-UC-002** | Khai báo và cập nhật tài khoản CQT | Admin, Agent | Must | TAXACC-BR-001, BR-002, BR-008, BR-009<br>TAXACC-FR-002 |
-| **TAXACC-UC-003** | Quản lý kết nối tài khoản CQT | Admin, Agent, Kế toán viên | Must | TAXACC-BR-006, BR-007, BR-008<br>TAXACC-FR-003, FR-004, FR-007 |
+| **TAXACC-UC-001** | Quản lý danh sách tài khoản CQT | Admin, Agent, Kế toán viên | Must | TAXACC-BR-004, BR-005<br>TAXACC-FR-001 |
+| **TAXACC-UC-002** | Khai báo và cập nhật tài khoản CQT | Admin, Agent | Must | TAXACC-BR-001, BR-002, BR-003, BR-007, BR-008, BR-009<br>TAXACC-FR-002 |
+| **TAXACC-UC-003** | Quản lý kết nối tài khoản CQT | Admin, Agent, Kế toán viên | Must | TAXACC-BR-001, BR-002, BR-003, BR-004, BR-006, BR-007, BR-008<br>TAXACC-FR-003, FR-004, FR-007 |
 | **TAXACC-UC-004** | Cấu hình hiển thị tài khoản CQT | Admin, Agent | Should | TAXACC-BR-005<br>TAXACC-FR-005 |
-| **TAXACC-UC-005** | Theo dõi cảnh báo kết nối | Admin, Agent, Kế toán viên | Should | TAXACC-BR-004<br>TAXACC-FR-006 |
+| **TAXACC-UC-005** | Theo dõi cảnh báo kết nối | Admin, Agent, Kế toán viên | Should | TAXACC-BR-004, BR-005<br>TAXACC-FR-006 |
 | **TAXACC-UC-006** | Khai báo ngày kê khai | Admin đơn vị, Agent | Must | TAXACC-BR-010, BR-011<br>TAXACC-FR-008, FR-009 |
-| **TAXACC-UC-007** | Cung cấp thông tin tài khoản và phiên CQT cho SYNC | SYNC | Must | TAXACC-BR-002, BR-003, BR-008<br>TAXACC-FR-010 |
+| **TAXACC-UC-007** | Cung cấp thông tin tài khoản và phiên CQT cho SYNC | SYNC | Must | TAXACC-BR-002, BR-003, BR-004, BR-005, BR-007, BR-008<br>TAXACC-FR-010 |
 
 ---
 

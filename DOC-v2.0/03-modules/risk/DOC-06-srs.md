@@ -95,7 +95,7 @@
   4. Nếu MST khớp với danh sách có hiệu lực tại ngày lập hóa đơn, ghi nhận vi phạm và nội dung cảnh báo “Doanh nghiệp thuộc danh mục rủi ro cao 1.500 DN của Tổng cục Thuế”.
   5. Nếu MST không khớp, tiêu chí không phát sinh vi phạm.
   6. Không đánh giá hồi tố hóa đơn có ngày lập trước thời điểm hiệu lực của danh sách mới, kể cả khi hóa đơn được đồng bộ sau thời điểm danh sách có hiệu lực.
-  7. Lưu thông tin căn cứ danh sách dùng để đối chiếu nếu dữ liệu nguồn có cung cấp. Cảnh báo không chặn thao tác gán hóa đơn vào kỳ kê khai.
+  7. Lưu thông tin căn cứ danh sách dùng để đối chiếu nếu dữ liệu nguồn có cung cấp. RISK không chặn Gán kê khai (Gán ngày kê khai).
 - **Đầu ra:** Kết quả đối chiếu; nội dung vi phạm và thông tin căn cứ danh sách (nếu có).
 
 ### 2.5. RISK-FR-005: Kiểm tra trạng thái nghiệp vụ hóa đơn

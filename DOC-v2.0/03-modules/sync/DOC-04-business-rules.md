@@ -2,7 +2,7 @@
 
 | **Phiên bản** | **Ngày**   | **Tác giả** | **Trạng thái** |
 | ------------- | ---------- | ----------- | -------------- |
-| 0.1           | 2026-12-22 | BA          | Draft          |
+| 0.1           | 2026-12-25 | BA          | Draft          |
 
 > **Phân hệ:** `SYNC` — Đồng bộ dữ liệu từ cơ quan thuế  
 > **Căn cứ tài liệu:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.  
@@ -14,22 +14,22 @@
 
 | **ID** | **Tên Quy tắc** | **Mô tả Tóm tắt Rule** | **Loại Rule** | **Mức ưu tiên** | **Trace (UC / FR)** |
 |:---:|---|---|:---:|:---:|---|
-| **SYNC-BR-001** | Phân định trách nhiệm kiểm tra điều kiện đồng bộ | Module nghiệp vụ kiểm tra điều kiện nghiệp vụ; SYNC kiểm tra điều kiện kỹ thuật và tiếp nhận job. | Validation | Must | SYNC-UC-001<br>SYNC-FR-001 |
-| **SYNC-BR-002** | Kiểm soát và điều phối job đồng bộ | Kiểm soát yêu cầu trùng lặp, tiếp nhận, xếp hàng, ưu tiên và điều phối thực thi job. | Process / Validation | Must | SYNC-UC-001, SYNC-UC-004<br>SYNC-FR-001, SYNC-FR-004, SYNC-FR-005, SYNC-FR-008 |
+| **SYNC-BR-001** | Phân định trách nhiệm kiểm tra điều kiện đồng bộ | Module nghiệp vụ kiểm tra điều kiện nghiệp vụ; SYNC kiểm tra điều kiện kỹ thuật và tiếp nhận job. | Validation | Must | SYNC-UC-001<br>SYNC-FR-001, SYNC-FR-002 |
+| **SYNC-BR-002** | Kiểm soát và điều phối job đồng bộ | Kiểm soát yêu cầu trùng lặp, tiếp nhận, xếp hàng, ưu tiên và điều phối thực thi job. | Process / Validation | Must | SYNC-UC-001, SYNC-UC-002, SYNC-UC-004<br>SYNC-FR-001, SYNC-FR-002, SYNC-FR-004, SYNC-FR-005, SYNC-FR-008, SYNC-FR-009 |
 | **SYNC-BR-003** | Ghi nhận và cập nhật dữ liệu hóa đơn | Định danh, chống trùng, giới hạn quyền ghi, lưu liên kết hóa đơn và ngày kê khai. | Data / Validation | Must | SYNC-UC-002<br>SYNC-FR-003, SYNC-FR-004, SYNC-FR-005 |
 | **SYNC-BR-004** | Phạm vi dữ liệu của pipeline hóa đơn | Pipeline hóa đơn gồm tải danh sách/tiêu đề, chi tiết dòng hàng và XML. | Process | Must | SYNC-UC-002<br>SYNC-FR-003, SYNC-FR-004, SYNC-FR-005 |
-| **SYNC-BR-005** | Quản lý tiến trình đồng bộ | Quản lý chunk, kết quả từng chunk, checkpoint và cửa sổ quét lùi. | Process / Data | Must | SYNC-UC-002, SYNC-UC-004<br>SYNC-FR-003, SYNC-FR-004, SYNC-FR-005, SYNC-FR-008 |
+| **SYNC-BR-005** | Quản lý tiến trình đồng bộ | Quản lý chunk, kết quả từng chunk, checkpoint và cửa sổ quét lùi. | Process / Data | Must | SYNC-UC-002, SYNC-UC-004<br>SYNC-FR-003, SYNC-FR-004, SYNC-FR-005, SYNC-FR-008, SYNC-FR-009 |
 | **SYNC-BR-006** | Quản lý hạn mức đồng bộ | Hạn mức tính theo hóa đơn; quy định cách xử lý khi hết hạn mức. | Validation | Must | SYNC-UC-002<br>SYNC-FR-003, SYNC-FR-004, SYNC-FR-005 |
-| **SYNC-BR-007** | Cấu hình và thực thi lịch đồng bộ tự động | Lịch cấu hình theo đối tượng và điều kiện lựa chọn tài khoản/luồng chạy. | Process | Must | SYNC-UC-004<br>SYNC-FR-007 |
+| **SYNC-BR-007** | Cấu hình và thực thi lịch đồng bộ tự động | Lịch cấu hình theo đối tượng và điều kiện lựa chọn tài khoản/luồng chạy. | Process | Must | SYNC-UC-004<br>SYNC-FR-007, SYNC-FR-008 |
 | **SYNC-BR-008** | Chạy bù khi thay đổi cấu hình đồng bộ | Tạo job bù khi thay đổi cấu hình làm phát sinh khoảng dữ liệu cần đồng bộ. | Process | Must | SYNC-UC-004<br>SYNC-FR-009 |
 | **SYNC-BR-009** | Đồng bộ dữ liệu thông báo 04/SS | Quy định kích hoạt, lưu trữ và chống trùng dữ liệu 04/SS. | Process / Data | Must | SYNC-UC-003<br>SYNC-FR-006 |
-| **SYNC-BR-010** | Sử dụng phiên kết nối CQT | SYNC lấy phiên hợp lệ từ TAXACC và xử lý khi phiên hết hạn. | Integration / Validation | Must | SYNC-UC-002<br>SYNC-FR-003, SYNC-FR-004, SYNC-FR-005, SYNC-FR-008 |
-| **SYNC-BR-011** | Chính sách thử lại theo nhóm lỗi | Quy định thử lại theo loại lỗi và phân biệt LIMIT với QUOTA_EXCEEDED. | Process | Must | SYNC-UC-002<br>SYNC-FR-003, SYNC-FR-004, SYNC-FR-005 |
-| **SYNC-BR-012** | Phát sự kiện sau khi ghi nhận dữ liệu thành công | Chỉ phát event sau commit; event hóa đơn gửi RISK và TBSS; module nhận tự quyết định xử lý tiếp. | Integration | Must | SYNC-UC-002<br>SYNC-FR-003, SYNC-FR-004, SYNC-FR-005 |
-| **SYNC-BR-013** | Ghi nhận lịch sử và nhật ký đồng bộ | Ghi nhận trigger, kết quả chunk/pha và không lưu thông tin xác thực nhạy cảm. | Audit | Must | SYNC-UC-001<br>SYNC-FR-001 |
-| **SYNC-BR-014** | Phân quyền sử dụng và quản trị SYNC | Quy định quyền cấu hình, giám sát và tra cứu theo vai trò/phạm vi tài khoản. | Security | Must | SYNC-UC-004<br>SYNC-FR-007, SYNC-FR-010 |
-| **SYNC-BR-015** | Vòng đời và trạng thái job | Quy định trạng thái và điều kiện kết thúc job. | Process | Must | SYNC-UC-001<br>SYNC-FR-001, SYNC-FR-008 |
-| **SYNC-BR-016** | Ghi nhận và phân loại lỗi đồng bộ | Ghi nhận mã lỗi, nhóm lỗi, nguyên nhân, thời điểm và số lần thử. | Process / Audit | Must | SYNC-UC-001<br>SYNC-FR-001, SYNC-FR-008 |
+| **SYNC-BR-010** | Sử dụng phiên kết nối CQT | SYNC lấy phiên hợp lệ từ TAXACC và xử lý khi phiên hết hạn. | Integration / Validation | Must | SYNC-UC-002, SYNC-UC-003, SYNC-UC-004<br>SYNC-FR-003, SYNC-FR-004, SYNC-FR-005, SYNC-FR-006, SYNC-FR-008 |
+| **SYNC-BR-011** | Chính sách thử lại theo nhóm lỗi | Quy định thử lại theo loại lỗi và phân biệt LIMIT với QUOTA_EXCEEDED. | Process | Must | SYNC-UC-002, SYNC-UC-003<br>SYNC-FR-003, SYNC-FR-004, SYNC-FR-005, SYNC-FR-006 |
+| **SYNC-BR-012** | Phát sự kiện sau khi ghi nhận dữ liệu thành công | Chỉ phát event sau commit; event hóa đơn gửi RISK và TBSS; module nhận tự quyết định xử lý tiếp. | Integration | Must | SYNC-UC-002, SYNC-UC-003<br>SYNC-FR-003, SYNC-FR-004, SYNC-FR-005, SYNC-FR-006 |
+| **SYNC-BR-013** | Ghi nhận lịch sử và nhật ký đồng bộ | Ghi nhận trigger, kết quả chunk/pha và không lưu thông tin xác thực nhạy cảm. | Audit | Must | SYNC-UC-001, SYNC-UC-002, SYNC-UC-003, SYNC-UC-004, SYNC-UC-005<br>SYNC-FR-001, SYNC-FR-002, SYNC-FR-003, SYNC-FR-004, SYNC-FR-005, SYNC-FR-006, SYNC-FR-007, SYNC-FR-008, SYNC-FR-009, SYNC-FR-010 |
+| **SYNC-BR-014** | Phân quyền sử dụng và quản trị SYNC | Quy định quyền cấu hình, giám sát và tra cứu theo vai trò/phạm vi tài khoản. | Security | Must | SYNC-UC-004, SYNC-UC-005<br>SYNC-FR-007, SYNC-FR-010 |
+| **SYNC-BR-015** | Vòng đời và trạng thái job | Quy định trạng thái và điều kiện kết thúc job. | Process | Must | SYNC-UC-001, SYNC-UC-002, SYNC-UC-003, SYNC-UC-004, SYNC-UC-005<br>SYNC-FR-001, SYNC-FR-002, SYNC-FR-003, SYNC-FR-004, SYNC-FR-005, SYNC-FR-006, SYNC-FR-008, SYNC-FR-009, SYNC-FR-010 |
+| **SYNC-BR-016** | Ghi nhận và phân loại lỗi đồng bộ | Ghi nhận mã lỗi, nhóm lỗi, nguyên nhân, thời điểm và số lần thử. | Process / Audit | Must | SYNC-UC-001, SYNC-UC-002, SYNC-UC-003, SYNC-UC-004, SYNC-UC-005<br>SYNC-FR-001, SYNC-FR-002, SYNC-FR-003, SYNC-FR-004, SYNC-FR-005, SYNC-FR-006, SYNC-FR-008, SYNC-FR-009, SYNC-FR-010 |
 
 ---
 

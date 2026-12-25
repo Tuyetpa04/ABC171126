@@ -2,7 +2,7 @@
 
 | **Phiên bản** | **Ngày**   | **Tác giả** | **Trạng thái** |
 | ------------- | ---------- | ----------- | -------------- |
-| 0.1           | 2026-12-22 | BA          | Draft          |
+| 0.1           | 2026-12-25 | BA          | Draft          |
 
 > **Tiêu chuẩn tham khảo:** Gherkin BDD (Given / When / Then)  
 > **Phân hệ:** `SYNC` — Đồng bộ dữ liệu từ cơ quan thuế  
@@ -179,11 +179,33 @@ Feature: Đồng bộ danh sách và thông tin hóa đơn
     Then SYNC vẫn lưu thông tin định danh và quan hệ lấy được từ nguồn
     And thông tin quan hệ có thể được đối chiếu khi hóa đơn liên quan được đồng bộ sau
 
-  Scenario: Xác định và lưu ngày kê khai
-    Given dữ liệu hóa đơn có thông tin cần thiết và có căn cứ hoặc cấu hình ngày kê khai được cung cấp
-    When SYNC xử lý dữ liệu hóa đơn
+  Scenario: Gán ngày kê khai cho hóa đơn mới
+    Given dữ liệu nguồn có hóa đơn chưa tồn tại theo bộ khóa định danh
+    And có căn cứ hoặc cấu hình ngày kê khai được cung cấp
+    And hóa đơn mới có dữ liệu của trường ngày được chọn làm căn cứ
+    When SYNC ghi nhận hóa đơn mới
     Then SYNC xác định ngày kê khai theo căn cứ hoặc cấu hình được cung cấp
-    And giá trị ngày kê khai được chuẩn hóa và lưu cùng dữ liệu hóa đơn
+    And giá trị ngày kê khai được chuẩn hóa và lưu cùng bản ghi hóa đơn mới
+
+  Scenario: Đồng bộ lại không ghi đè ngày kê khai đã có
+    Given hóa đơn đã tồn tại và trường ngày kê khai đang có giá trị
+    When SYNC đồng bộ lại hóa đơn đó
+    Then ngày kê khai hiện có được giữ nguyên
+    And SYNC không ghi đè ngày kê khai
+
+  Scenario: Đồng bộ lại không bổ sung ngày kê khai đang trống
+    Given hóa đơn đã tồn tại và trường ngày kê khai đang trống
+    When SYNC đồng bộ lại hóa đơn đó
+    Then trường ngày kê khai vẫn trống
+    And SYNC không gán, không bổ sung và không khôi phục ngày kê khai
+
+  Scenario: Hóa đơn mới thiếu trường ngày căn cứ
+    Given dữ liệu nguồn có hóa đơn chưa tồn tại theo bộ khóa định danh
+    And cấu hình chọn một trường ngày làm căn cứ ngày kê khai
+    And hóa đơn mới không có dữ liệu của trường ngày đó
+    When SYNC ghi nhận hóa đơn mới
+    Then SYNC không thay bằng trường ngày còn lại
+    And SYNC không tự suy đoán ngày kê khai
 
   Scenario: Từ chối riêng hóa đơn thiếu thông tin định danh bắt buộc
     Given dữ liệu danh sách có một hóa đơn thiếu MST người bán hoặc số hóa đơn

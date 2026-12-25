@@ -2,7 +2,7 @@
 
 | **Phiên bản** | **Ngày**   | **Tác giả** | **Trạng thái** |
 | ------------- | ---------- | ----------- | -------------- |
-| 0.1           | 2026-12-22 | BA          | Draft          |
+| 0.1           | 2026-12-25 | BA          | Draft          |
 
 > **Tiêu chuẩn tham khảo:** Gherkin BDD (Given / When / Then)  
 > **Phân hệ:** `TAXACC` — Kết nối Cơ quan Thuế  
@@ -410,6 +410,30 @@ Feature: Cung cấp dữ liệu tài khoản và phiên CQT cho SYNC
     When SYNC yêu cầu phiên CQT
     Then TAXACC trả phiên hiện tại cho SYNC
     And TAXACC không đăng nhập lại CQT chỉ để thay thế phiên đang hợp lệ
+
+  Scenario: Chưa có phiên và tự đăng nhập của tài khoản đang bật
+    Given Tài khoản được yêu cầu chưa có phiên CQT hợp lệ
+    And Cờ tự đăng nhập của chính tài khoản đó đang bật
+    And Tài khoản đủ điều kiện thử lại theo TAXACC-BR-007
+    When SYNC yêu cầu phiên CQT
+    Then TAXACC thực hiện đăng nhập CQT cho tài khoản đó
+    And TAXACC trả phiên hợp lệ cho SYNC nếu đăng nhập thành công
+    And TAXACC không trả mật khẩu hoặc thông tin xác thực thô
+
+  Scenario: Chưa có phiên và tự đăng nhập của tài khoản đang tắt
+    Given Tài khoản được yêu cầu chưa có phiên CQT hợp lệ
+    And Cờ tự đăng nhập của chính tài khoản đó đang tắt
+    When SYNC yêu cầu phiên CQT
+    Then TAXACC không gửi yêu cầu đăng nhập CQT cho tài khoản đó
+    And TAXACC trả kết quả không có phiên kèm trạng thái phù hợp
+
+  Scenario: Chưa có phiên và lỗi sai mật khẩu hoặc tài khoản bị khóa
+    Given Tài khoản được yêu cầu chưa có phiên CQT hợp lệ
+    And Cờ tự đăng nhập của chính tài khoản đó đang bật
+    And Lần đăng nhập gần nhất thất bại do sai mật khẩu hoặc tài khoản bị khóa
+    When SYNC yêu cầu phiên CQT
+    Then TAXACC không tự động thử lại đăng nhập CQT
+    And TAXACC trả kết quả không có phiên kèm trạng thái phù hợp
 ```
 
 ### TAXACC-AC-012: Thông báo cho SYNC khi thay đổi cấu hình luồng làm mở rộng phạm vi dữ liệu cần đồng bộ (TAXACC-FR-002)

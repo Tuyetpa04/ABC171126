@@ -2,7 +2,7 @@
 
 | **Phiên bản** | **Ngày**   | **Tác giả** | **Trạng thái** |
 | ------------- | ---------- | ----------- | -------------- |
-| 0.1           | 2026-12-22 | BA          | Draft          |
+| 0.1           | 2026-12-25 | BA          | Draft          |
 
 > **Tiêu chuẩn tham khảo:** Gherkin BDD (Given / When / Then)  
 > **Phân hệ:** `RISK` — Kiểm soát & Cảnh báo Rủi ro Thuế  
@@ -18,7 +18,7 @@
 | **RISK-AC-002** | RISK-FR-001 | Không kiểm tra hóa đơn bán ra; sự kiện lặp không tạo kết quả trùng | Must |
 | **RISK-AC-003** | RISK-FR-002 | Lưu tình trạng MST người bán để hiển thị, không đưa vào tổng hợp rủi ro | Must |
 | **RISK-AC-004** | RISK-FR-003 | Ghi nhận vi phạm khi ngày lập nằm ngoài thời gian hoạt động của MST người bán | Must |
-| **RISK-AC-005** | RISK-FR-004 | Cảnh báo người bán thuộc danh sách 1.500 DN, không chặn gán kỳ kê khai | Must |
+| **RISK-AC-005** | RISK-FR-004 | Cảnh báo người bán thuộc danh sách 1.500 DN, không chặn Gán kê khai (Gán ngày kê khai) | Must |
 | **RISK-AC-006** | RISK-FR-005 | Xử lý thay đổi tthai: mã 4/5 cảnh báo thông tin, mã 6 ghi một vi phạm | Must |
 | **RISK-AC-007** | RISK-FR-006 | Kiểm tra XML, chữ ký số và độ tương đồng tên/địa chỉ | Must |
 | **RISK-AC-008** | RISK-FR-007 | Ghi nhận vi phạm khi ngày ký khác ngày lập hóa đơn | Must |
@@ -97,24 +97,63 @@ Feature: Đối chiếu ngày lập hóa đơn với mốc thời gian pháp lý
     When Hóa đơn mua vào có ngày lập 15/03/2026 được kiểm tra
     Then Hệ thống ghi nhận vi phạm "Hóa đơn lập trong thời gian doanh nghiệp người bán đang đăng ký tạm ngừng kinh doanh"
 
+  Scenario: Ngày lập bằng ngày bắt đầu tạm ngừng kinh doanh
+    Given Người bán có thời gian tạm ngừng từ 01/01/2026 đến 30/06/2026
+    When Hóa đơn mua vào có ngày lập 01/01/2026 được kiểm tra
+    Then Hệ thống ghi nhận vi phạm "Hóa đơn lập trong thời gian doanh nghiệp người bán đang đăng ký tạm ngừng kinh doanh"
+
+  Scenario: Ngày lập bằng ngày kết thúc tạm ngừng kinh doanh
+    Given Người bán có thời gian tạm ngừng từ 01/01/2026 đến 30/06/2026
+    When Hóa đơn mua vào có ngày lập 30/06/2026 được kiểm tra
+    Then Hệ thống ghi nhận vi phạm "Hóa đơn lập trong thời gian doanh nghiệp người bán đang đăng ký tạm ngừng kinh doanh"
+
+  Scenario: Ngày lập trước ngày thành lập doanh nghiệp người bán
+    Given Người bán có ngày thành lập là 01/06/2026
+    When Hóa đơn mua vào có ngày lập 15/05/2026 được kiểm tra
+    Then Hệ thống ghi nhận vi phạm "Hóa đơn lập trước ngày doanh nghiệp người bán được cấp phép thành lập"
+
+  Scenario: Ngày lập bằng ngày thành lập doanh nghiệp người bán
+    Given Người bán có ngày thành lập là 01/06/2026
+    When Hóa đơn mua vào có ngày lập 01/06/2026 được kiểm tra
+    Then Hệ thống không ghi nhận vi phạm theo điều kiện ngày lập trước ngày thành lập
+
+  Scenario: Ngày lập sau ngày đóng MST
+    Given Người bán có ngày đóng MST là 30/06/2026
+    When Hóa đơn mua vào có ngày lập 01/07/2026 được kiểm tra
+    Then Hệ thống ghi nhận vi phạm "Hóa đơn lập sau ngày người bán đã hoàn tất thủ tục đóng mã số thuế"
+
   Scenario: Ngày lập bằng ngày đóng MST
     Given Người bán có ngày đóng MST là 30/06/2026
     When Hóa đơn mua vào có ngày lập 30/06/2026 được kiểm tra
     Then Hệ thống không ghi nhận vi phạm theo điều kiện ngày lập sau ngày đóng MST
+
+  Scenario: Ngày lập trong thời gian hoạt động hợp lệ
+    Given Người bán có ngày thành lập là 01/01/2025
+    And Người bán không có thời gian tạm ngừng đang hiệu lực
+    And Người bán chưa có ngày đóng MST
+    When Hóa đơn mua vào có ngày lập 15/03/2026 được kiểm tra
+    Then Tiêu chí không phát sinh vi phạm
+
+  Scenario: Thiếu dữ liệu mốc thời gian cần đối chiếu
+    Given Hóa đơn mua vào có ngày lập
+    And Dữ liệu mốc thời gian pháp lý của người bán bị thiếu để đối chiếu
+    When RISK thực hiện RISK-FR-003
+    Then Hệ thống ghi nhận lý do thiếu dữ liệu
+    And Hệ thống không kết luận tiêu chí hợp lệ chỉ vì thiếu dữ liệu
 ```
 
-### RISK-AC-005: Cảnh báo người bán thuộc danh sách 1.500 DN, không chặn gán kỳ kê khai (RISK-FR-004)
+### RISK-AC-005: Cảnh báo người bán thuộc danh sách 1.500 DN, không chặn Gán kê khai (Gán ngày kê khai) (RISK-FR-004)
 ```gherkin
 Feature: Đối chiếu MST người bán với danh sách doanh nghiệp rủi ro cao
   As a RISK
   I want to Ghi nhận vi phạm khi người bán thuộc danh sách 1.500 DN tại ngày lập hóa đơn
-  So that Kết quả rủi ro được lưu mà không khóa thao tác gán kỳ kê khai
+  So that Kết quả rủi ro được lưu mà RISK không chặn Gán kê khai (Gán ngày kê khai)
 
   Scenario: MST thuộc danh sách có hiệu lực tại ngày lập
     Given Danh sách 1.500 DN rủi ro cao đang hiệu lực chứa MST "0101234567"
     When Hóa đơn mua vào có MST người bán "0101234567" và ngày lập thuộc thời điểm hiệu lực được kiểm tra
     Then Hệ thống ghi nhận vi phạm và nội dung "Doanh nghiệp thuộc danh mục rủi ro cao 1.500 DN của Tổng cục Thuế"
-    And RISK không chặn thao tác gán hóa đơn vào kỳ kê khai
+    And RISK không chặn Gán kê khai (Gán ngày kê khai)
 
   Scenario: Ngày lập trước thời điểm hiệu lực của danh sách
     Given Danh sách 1.500 DN mới có hiệu lực sau ngày lập hóa đơn
@@ -172,6 +211,48 @@ Feature: Kiểm tra XML, chữ ký số và thông tin người bán/người mu
     And Tên người bán trên hóa đơn có độ tương đồng dưới 95% so với tên doanh nghiệp tra cứu theo MST
     When RISK đối chiếu tên người bán
     Then Hệ thống ghi nhận vi phạm "Sai tên đơn vị bán hàng"
+
+  Scenario: XML sai cú pháp hoặc thiếu cây thẻ
+    Given Hóa đơn mua vào có file XML sai cú pháp hoặc thiếu cây thẻ
+    When RISK thực hiện RISK-FR-006
+    Then Hệ thống ghi nhận vi phạm độc lập "Lỗi XML"
+    And Các nội dung kiểm tra độc lập khác vẫn được thực hiện nếu đủ dữ liệu
+
+  Scenario: DigestValue không khớp nội dung đã ký
+    Given Hóa đơn có XML và dữ liệu chữ ký số
+    And Mã băm SHA-256 trên khối DLHDon không khớp giá trị DigestValue
+    When RISK kiểm tra tính toàn vẹn dữ liệu sau ký
+    Then Hệ thống ghi nhận vi phạm "Dữ liệu hóa đơn đã bị can thiệp, chỉnh sửa trái phép sau khi ký số"
+
+  Scenario: Chứng thư số hết hiệu lực tại thời điểm ký
+    Given Hóa đơn có signingTime nằm ngoài khoảng validFrom đến validTo của chứng thư số
+    When RISK kiểm tra hiệu lực chứng thư số
+    Then Hệ thống ghi nhận vi phạm "Chữ ký số đã hết hiệu lực tại thời điểm ký"
+
+  Scenario: Độ tương đồng địa chỉ người bán dưới 95%
+    Given Hóa đơn có XML hợp lệ
+    And Địa chỉ người bán trên hóa đơn có độ tương đồng dưới 95% so với địa chỉ doanh nghiệp tra cứu theo MST
+    When RISK đối chiếu địa chỉ người bán
+    Then Hệ thống ghi nhận vi phạm "Sai địa chỉ đơn vị bán hàng"
+
+  Scenario: Độ tương đồng tên người mua dưới 95%
+    Given Hóa đơn có XML hợp lệ
+    And Tên người mua trên hóa đơn có độ tương đồng dưới 95% so với tên đăng ký của tài khoản doanh nghiệp
+    When RISK đối chiếu tên người mua
+    Then Hệ thống ghi nhận vi phạm "Sai tên đơn vị mua hàng"
+
+  Scenario: Độ tương đồng địa chỉ người mua dưới 95%
+    Given Hóa đơn có XML hợp lệ
+    And Địa chỉ người mua trên hóa đơn có độ tương đồng dưới 95% so với địa chỉ đăng ký của tài khoản doanh nghiệp
+    When RISK đối chiếu địa chỉ người mua
+    Then Hệ thống ghi nhận vi phạm "Sai địa chỉ đơn vị mua hàng"
+
+  Scenario: Hóa đơn MTT thiếu chữ ký số
+    Given Hóa đơn mua vào máy tính tiền thiếu chữ ký số
+    When RISK thực hiện RISK-FR-006
+    Then Hệ thống bỏ qua kiểm tra tính toàn vẹn dữ liệu và hiệu lực chứng thư số
+    And Việc thiếu chữ ký số không tự làm kết quả tổng thể thành Cảnh báo
+    And Các kiểm tra độc lập còn đủ dữ liệu vẫn được thực hiện
 ```
 
 ### RISK-AC-008: Ghi nhận vi phạm khi ngày ký khác ngày lập hóa đơn (RISK-FR-007)
@@ -238,5 +319,28 @@ Feature: Tra cứu MST hoặc CCCD
     When Người dùng chọn xuất Excel
     Then Hệ thống xuất toàn bộ dòng đang hiển thị, giữ nguyên nội dung và thứ tự
     And Việc tra cứu và xuất Excel không làm thay đổi kết quả kiểm tra rủi ro của hóa đơn
+
+  Scenario: Tra cứu Excel bỏ dòng trống và mã trùng
+    Given Người dùng chọn file Excel có dòng trống và có mã bị lặp trong phạm vi cột và dòng đã khai báo
+    When Người dùng thực hiện tra cứu nhiều mã
+    Then Hệ thống bỏ qua dòng trống và loại giá trị trùng trước khi gửi yêu cầu tra cứu
+
+  Scenario: File Excel hoặc phạm vi không có giá trị để tra cứu
+    Given File Excel hoặc phạm vi dữ liệu được chọn không có giá trị để tra cứu
+    When Người dùng thực hiện tra cứu nhiều mã
+    Then Hệ thống thông báo "Không tìm thấy dữ liệu"
+    And Hệ thống không thực hiện tra cứu
+
+  Scenario: Mã sai định dạng vẫn được gửi tra cứu
+    Given Người dùng tra cứu một mã có dữ liệu nhưng sai định dạng
+    When Hệ thống gửi yêu cầu tra cứu
+    Then Hệ thống không loại mã chỉ vì sai định dạng
+    And Nếu nguồn không tìm thấy thông tin, cột tình trạng hiển thị "Không tìm thấy thông tin"
+
+  Scenario: Xuất Excel khi không có dòng kết quả
+    Given Màn hình tra cứu không có dòng kết quả
+    When Người dùng chọn xuất Excel
+    Then Hệ thống thông báo "Không tìm thấy dữ liệu"
+    And Hệ thống không tải file
 ```
 

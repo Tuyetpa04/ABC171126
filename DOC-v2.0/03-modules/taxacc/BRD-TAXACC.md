@@ -1,4 +1,4 @@
-# BRD\-TAXACC v0\.2
+# BRD-TAXACC v0.3
 
 # BRD\-TAXACC
 
@@ -17,6 +17,7 @@
 |**Ngày**|**M, S, X**|**Nội dung sửa đổi**|**Người sửa đổi**|**Phiên bản**|
 |22/11/2026|M|Tạo mới BRD module TAXACC|BA|V0\.1 – Draft|
 |11/12/2026|S|- Chuyển đồng bộ tự động/thủ công, lịch sử đồng bộ, quản trị job, throttle, bảng thử lại đồng bộ sang SYNC\. <br>- Thêm UC\-008 Khai báo ngày kê khai<br>- Thêm UC\-009 Tích hợp với SYNC|BA|V0\.2 – Draft|
+|25/12/2026|S|- Remap UC-001–007 và BR-001–011 theo DOC-04–07<br>- FR giữ TAXACC-FR-001–010<br>- Tự đăng nhập theo từng tài khoản, Admin/Agent<br>- Sửa ưu tiên FR-006/FR-007 và tham chiếu SYNC|BA|v0.3 – Draft|
 
 ---
 
@@ -35,7 +36,7 @@
 |**Yếu tố**|**Nội dung chi tiết**|
 |---|---|
 |**Bối cảnh \(Context\)**|Trong mSMI, TAXACC quản lý thông tin tài khoản và phiên xác thực; cung cấp thông tin xác thực cần thiết cho SYNC thực hiện đồng bộ dữ liệu hóa đơn theo quyền của người dùng\.|
-|**Nhu cầu của Doanh nghiệp \(Business Needs\)**|**1\. Kết nối tài khoản CQT:** khai báo, kiểm soát và kết nối lại tài khoản Cổng HĐĐT, theo dõi trạng thái kết nối\.<br>**2\. Cấu hình luồng trên từng tài khoản:** 5 luồng bán ra, bán ra MTT, mua vào, mua vào MTT và chứng từ TNCN; mỗi luồng một cờ và một ngày bắt đầu\. <br>**3\. Cảnh báo sớm:** cảnh báo khi mất kết nối hoặc mật khẩu hết hạn\.<br>**4\. Quản lý nhiều tài khoản và phân quyền:** đại lý/kế toán dịch vụ quản lý nhiều MST; kế toán viên chỉ thấy MST được gán\.<br>**5\. Khai báo ngày kê khai:** thiết lập cấu hình ngày kê khai tự động cho hóa đơn đồng bộ về, theo từng tài khoản thuế, để thống kê và báo cáo đúng kỳ kê khai\.<br>**6\. Vận hành kết nối:** Admin bật/tắt chính sách tự đăng nhập\.|
+|**Nhu cầu của Doanh nghiệp \(Business Needs\)**|**1\. Kết nối tài khoản CQT:** khai báo, kiểm soát và kết nối lại tài khoản Cổng HĐĐT, theo dõi trạng thái kết nối\.<br>**2\. Cấu hình luồng trên từng tài khoản:** 5 luồng bán ra, bán ra MTT, mua vào, mua vào MTT và chứng từ TNCN; mỗi luồng một cờ và một ngày bắt đầu\. <br>**3\. Cảnh báo sớm:** cảnh báo khi mất kết nối hoặc mật khẩu hết hạn\.<br>**4\. Quản lý nhiều tài khoản và phân quyền:** đại lý/kế toán dịch vụ quản lý nhiều MST; kế toán viên chỉ thấy MST được gán\.<br>**5\. Khai báo ngày kê khai:** thiết lập cấu hình ngày kê khai tự động cho hóa đơn đồng bộ về, theo từng tài khoản thuế, để thống kê và báo cáo đúng kỳ kê khai\.<br>**6\. Vận hành kết nối:** Admin/Agent bật/tắt tự đăng nhập riêng cho từng tài khoản CQT\.|
 |**Giá trị mang lại \(Values\)**|**1\. Nền tảng cho tự động hóa thu thập hóa đơn:** cung cấp phiên và cấu hình chính xác cho SYNC\.<br>**2\. Giảm bỏ sót dữ liệu:** phát hiện mất kết nối, hết hạn mật khẩu ngay trên màn hình\.<br>**3\. Kê khai đúng kỳ:** hóa đơn đồng bộ về được gán ngày kê khai tự động theo quy tắc đơn vị chọn, không phải gán tay từng hóa đơn\.<br>**4\. Rõ ranh giới trách nhiệm:** TAXACC sở hữu tài khoản/phiên/cấu hình, SYNC sở hữu thực thi đồng bộ\.|
 
 ---
@@ -50,7 +51,7 @@
 |2|**Cảnh báo kết nối**|\- Cảnh báo tài khoản mất kết nối<br>\- Cảnh báo mật khẩu hết hạn|Người dùng xử lý kịp thời để không gián đoạn đồng bộ|
 |3|**Khai báo ngày kê khai** |\- Danh sách cấu hình ngày kê khai theo tài khoản thuế; tìm kiếm, xem trước<br>\- Khai báo/chỉnh sửa cấu hình cho một hoặc nhiều tài khoản; khôi phục mặc định|Hóa đơn đồng bộ về được tự động gán ngày kê khai theo quy tắc của đơn vị|
 |4|**Tích hợp với SYNC** |\- Cung cấp phiên hợp lệ, danh sách tài khoản và cấu hình 5 luồng cho SYNC<br>\- Thông báo SYNC khi cấu hình luồng thay đổi \(để tạo job bù\)|TAXACC là nguồn sự thật về tài khoản/phiên/cấu hình; SYNC thực thi|
-|5|**Quản trị kết nối**|\- Bật/tắt chính sách tự đăng nhập|Kiểm soát việc tự đăng nhập lại khi phiên hết hạn|
+|5|**Quản trị kết nối**|\- Bật/tắt tự đăng nhập theo từng tài khoản CQT|Kiểm soát việc tự đăng nhập lại khi phiên hết hạn|
 
 ### 2\.2 Ngoài phạm vi triển khai \(Out of Scope\)
 
@@ -121,7 +122,7 @@ flowchart TD
     E --> G[Cung cấp phiên và cấu hình cho SYNC qua API]
     G --> H[SYNC tạo job, thực thi đồng bộ]
     H --> I[Hóa đơn về INVOIC / RISK]
-    E -.->|Phiên hết hạn| S{Có bật tự đăng nhập?}
+    E -.->|Phiên hết hạn| S{Tài khoản có bật tự đăng nhập?}
     S -->|Có| T[Thực hiện chính sách tự đăng nhập]
     S -->|Không| F
     T --> D
@@ -151,16 +152,16 @@ stateDiagram-v2
 
 |**Mã UC**|**Use Case**|**Mã FR**|**Yêu cầu chức năng \(FR\)**|**Mô tả**|**Ưu tiên**|**Ảnh hưởng đến hệ thống**|
 |---|---|---|---|---|---|---|
-|TAXACC\-UC\-001|Quản lý danh sách tài khoản CQT|TAXACC\-FR\-001|Hiển thị danh sách tài khoản CQT|Hiển thị tài khoản trong phạm vi phân quyền, trạng thái kết nối và cấu hình 5 luồng; thông tin đồng bộ gần đây đọc từ SYNC; tài khoản ẩn không xuất hiện trong danh sách thông thường|Must|Màn hình danh sách, phân quyền, quy tắc trạng thái|
-|TAXACC\-UC\-002|Khai báo và cập nhật tài khoản CQT|TAXACC\-FR\-002|Thêm mới/Sửa tài khoản và cấu hình 5 luồng|Chỉ Admin/Agent được thêm và sửa tài khoản\. Form có mật khẩu, cờ và ngày bắt đầu riêng cho 5 luồng\. Form không có lịch đồng bộ\. Khi cấu hình luồng thay đổi, thông báo SYNC\. Kế toán viên không thêm và không sửa tài khoản|Must|Form, validation, lưu thông tin bảo mật, cấu hình luồng, thông báo SYNC|
-|TAXACC\-UC\-003|Kết nối lại tài khoản CQT|TAXACC\-FR\-003|Đăng nhập lại tài khoản CQT|Cho phép người có quyền yêu cầu đăng nhập lại bằng mật khẩu đã lưu; chỉ Admin/Agent được cập nhật mật khẩu mới; áp dụng chính sách thử lại đăng nhập và ghi nhận lỗi|Must|Đăng nhập CQT, quản lý phiên, chính sách retry đăng nhập|
-|TAXACC\-UC\-004|Ngắt kết nối tài khoản CQT|TAXACC\-FR\-004|Đăng xuất tài khoản CQT|Chỉ Admin/Agent được đăng xuất CQT\. Ngắt phiên CQT; tắt tự đăng nhập và tắt cờ 5 luồng trên tài khoản; không ảnh hưởng phiên đăng nhập mSMI; không đổi cấu hình đồng bộ của SYNC|Must|Xác nhận, cập nhật phiên và cờ cấu hình|
-|TAXACC\-UC\-005|Cấu hình hiển thị tài khoản CQT|TAXACC\-FR\-005|Sắp xếp và ẩn/hiện tài khoản|Chỉ Admin/Agent được sắp xếp, ẩn/hiện tài khoản; ẩn chỉ ảnh hưởng hiển thị, không dừng đồng bộ hoặc tính bản quyền|Should|Cấu hình hiển thị, phân quyền|
-|TAXACC\-UC\-006|Theo dõi cảnh báo kết nối|TAXACC\-FR\-006|Hiển thị cảnh báo trạng thái kết nối|Cảnh báo tài khoản mất kết nối/hết hạn mật khẩu, kể cả tài khoản đang ẩn; hỗ trợ điều hướng xử lý theo quyền|Must|Dashboard, popup/cảnh báo|
-|TAXACC\-UC\-007|Quản trị tự đăng nhập|TAXACC\-FR\-007|Bật/tắt chính sách tự đăng nhập|Admin bật/tắt tự đăng nhập\. |Should|Màn Admin, cấu hình tự đăng nhập|
-|TAXACC\-UC\-008|Khai báo ngày kê khai|TAXACC\-FR\-008|Hiển thị danh sách cấu hình ngày kê khai|Danh sách tài khoản thuế kèm tên cấu hình, cờ tự động; tìm kiếm theo MST, tên công ty, tên cấu hình; xem trước; chọn các tài khoản cùng cấu hình|Must|Màn hình danh sách, tìm kiếm, phân quyền|
-|||TAXACC\-FR\-009|Khai báo/Chỉnh sửa cấu hình ngày kê khai|Thiết lập cờ Tự động thêm ngày kê khai, Tên cấu hình, bảng "Ngày kê khai theo" cho một hoặc nhiều tài khoản; khôi phục mặc định|Must|Form cấu hình, validation, lưu cấu hình; INVOIC áp dụng khi nhận hóa đơn mới|
-|TAXACC\-UC\-009|Tích hợp với SYNC|TAXACC\-FR\-010|Cung cấp phiên, cấu hình luồng và thông báo thay đổi cấu hình|API cho SYNC: lấy phiên hợp lệ, danh sách tài khoản đủ điều kiện kèm cấu hình 5 luồng; thông báo thay đổi cấu hình luồng để SYNC tạo job bù|Must|API nội bộ, sự kiện thay đổi cấu hình|
+|TAXACC-UC-001|Quản lý danh sách tài khoản CQT|TAXACC-FR-001|Quản lý danh sách tài khoản CQT|Hiển thị tài khoản trong phạm vi phân quyền, trạng thái kết nối và cấu hình 5 luồng; thông tin đồng bộ gần đây đọc từ SYNC; tài khoản ẩn không xuất hiện trong danh sách thông thường|Must|Màn hình danh sách, phân quyền, quy tắc trạng thái|
+|TAXACC-UC-002|Khai báo và cập nhật tài khoản CQT|TAXACC-FR-002|Khai báo và cập nhật tài khoản CQT|Chỉ Admin/Agent được thêm và sửa tài khoản\. Form có mật khẩu, cờ và ngày bắt đầu riêng cho 5 luồng\. Khi cấu hình luồng mở rộng phạm vi dữ liệu, thông báo SYNC\. TAXACC không tạo job\. Kế toán viên không thêm và không sửa tài khoản|Must|Form, validation, lưu thông tin bảo mật, cấu hình luồng, thông báo SYNC|
+|TAXACC-UC-003|Quản lý kết nối tài khoản CQT|TAXACC-FR-003|Đăng nhập lại tài khoản CQT|Cho phép người có quyền yêu cầu đăng nhập lại bằng mật khẩu đã lưu; chỉ Admin/Agent được cập nhật mật khẩu mới; chỉ xác nhận kết nối khi có phiên hợp lệ|Must|Đăng nhập CQT, quản lý phiên, chính sách retry đăng nhập|
+|| |TAXACC-FR-004|Ngắt kết nối tài khoản CQT|Chỉ Admin/Agent được đăng xuất CQT\. Hủy phiên CQT; tắt tự đăng nhập và tắt cờ 5 luồng; không ảnh hưởng phiên đăng nhập mSMI; không đổi cấu hình đồng bộ của SYNC|Must|Xác nhận, cập nhật phiên và cờ cấu hình|
+|| |TAXACC-FR-007|Bật/tắt tự đăng nhập cho tài khoản CQT|Admin/Agent bật hoặc tắt tự đăng nhập riêng cho từng tài khoản\. Thay đổi một tài khoản không đổi tài khoản khác|Must|Cấu hình tự đăng nhập theo tài khoản|
+|TAXACC-UC-004|Cấu hình hiển thị tài khoản CQT|TAXACC-FR-005|Cấu hình hiển thị tài khoản CQT|Chỉ Admin/Agent được sắp xếp, ẩn/hiện tài khoản; ẩn chỉ ảnh hưởng hiển thị, không dừng đồng bộ hoặc tính bản quyền|Should|Cấu hình hiển thị, phân quyền|
+|TAXACC-UC-005|Theo dõi cảnh báo kết nối|TAXACC-FR-006|Theo dõi cảnh báo kết nối|Cảnh báo tài khoản chưa có phiên/hết hạn mật khẩu, kể cả tài khoản đang ẩn; hỗ trợ điều hướng xử lý theo quyền|Should|Dashboard, popup/cảnh báo|
+|TAXACC-UC-006|Khai báo ngày kê khai|TAXACC-FR-008|Xem danh sách cấu hình ngày kê khai|Danh sách tài khoản thuế kèm tên cấu hình, cờ tự động; tìm kiếm theo MST, tên công ty, tên cấu hình; xem trước; chọn các tài khoản cùng cấu hình|Must|Màn hình danh sách, tìm kiếm, phân quyền|
+|| |TAXACC-FR-009|Khai báo và cập nhật cấu hình ngày kê khai|Thiết lập cờ Tự động thêm ngày kê khai, Tên cấu hình, bảng "Ngày kê khai theo" cho một hoặc nhiều tài khoản; khôi phục mặc định\. Cấu hình chỉ áp hóa đơn đồng bộ về sau|Must|Form cấu hình, validation, lưu cấu hình; SYNC gán ngày kê khai cho hóa đơn mới|
+|TAXACC-UC-007|Cung cấp thông tin tài khoản và phiên CQT cho SYNC|TAXACC-FR-010|Cung cấp thông tin tài khoản và phiên CQT cho SYNC|API cho SYNC: lấy phiên hợp lệ, danh sách tài khoản kèm cấu hình 5 luồng; không trả mật khẩu\. Thông báo thay đổi cấu hình luồng thuộc FR-002 / BR-009|Must|API nội bộ, sự kiện thay đổi cấu hình|
 
 ---
 
@@ -168,17 +169,17 @@ stateDiagram-v2
 
 |**Mã BR**|**Quy tắc nghiệp vụ**|
 |---|---|
-|TAXACC\-BR\-001|Username tài khoản CQT được cắt khoảng trắng đầu/cuối; không được rỗng và không được chứa khoảng trắng\.|
-|TAXACC\-BR\-002|Mỗi tài khoản có 5 luồng: bán ra, bán ra MTT, mua vào, mua vào MTT và TNCN\. Mỗi luồng một cờ và một ngày bắt đầu\. Bật luồng nào thì bắt buộc có ngày bắt đầu của luồng đó\. Ngày bắt đầu đồng bộ không được lớn hơn ngày hiện tại\. Khi sửa cấu hình, ngày bắt đầu chỉ được giữ nguyên hoặc điều chỉnh về trước ngày đã lưu của chính luồng đó, không được đẩy về sau\. |
-|TAXACC\-BR\-003|Lưu tài khoản và đăng nhập Cổng HĐĐT là hai bước\. Lưu thành công không đồng nghĩa đã kết nối\. Hệ thống đăng nhập sau khi tạo mới, đổi mật khẩu, hoặc khi tài khoản chưa có token\. Đăng nhập thành công khi có phiên hợp lệ\. Thất bại thì ghi lỗi và cập nhật trạng thái\. Thử lại theo TAXACC\-BR\-007\.|
-|TAXACC\-BR\-004|Trạng thái hiển thị theo thứ tự ưu tiên: Mật khẩu hết hạn, rồi Đã kết nối, rồi Chưa kết nối\. Trạng thái được suy từ thông tin tài khoản, không phải kiểm tra phiên CQT theo thời gian thực\.|
-|TAXACC\-BR\-005|Cấu hình hiển thị phải có số thứ tự cho mọi dòng và phải còn ít nhất một MST hiển thị\. Ẩn chỉ loại tài khoản khỏi danh sách thông thường, thông báo rõ tài khoản vẫn đồng bộ và vẫn tính bản quyền\. Tài khoản ẩn vẫn đồng bộ nếu đủ điều kiện \(SYNC\-BR\-013\), vẫn tính bản quyền và vẫn thuộc phạm vi cảnh báo mất kết nối hoặc mật khẩu hết hạn\.|
-|TAXACC\-BR\-006|Đăng xuất CQT cần xác nhận\. Người được đăng xuất theo mục 8\.1\. Thao tác chỉ hủy phiên CQT, không ảnh hưởng phiên đăng nhập mSMI\. Khi đăng xuất CQT, hệ thống tắt `auto_login` và tắt cờ 5 luồng trên tài khoản, cấu hình đồng bộ của SYNC không đổi\. Khi kết nối lại phải bật lại luồng nếu có nhu cầu\. Job SYNC đang chạy của tài khoản chuyển sang trạng thái Chờ phiên theo SYNC\-BR\-016\.|
-|TAXACC\-BR\-007|Tự đăng nhập và đăng nhập lại áp dụng bảng mục 8\.2\.A: số lượt, loại lỗi được thử lại, Captcha nhận diện tự động và việc không dùng Proxy để vượt giới hạn truy cập CQT\.|
-|TAXACC\-BR\-008|Mật khẩu CQT phải được mã hóa đối xứng khi lưu\. Khóa mã hóa đặt trong kho bí mật riêng\. Không trả mật khẩu qua API và không ghi mật khẩu vào log\. Đăng nhập lại dùng mật khẩu đã lưu\. Người được nhập hoặc cập nhật mật khẩu mới theo mục 8\.1\.|
-|TAXACC\-BR\-009|Sau khi lưu thành công thêm mới/thay đổi cấu hình luồng, gửi yêu cầu đồng bộ cho SYNC kèm dữ liệu trong các trường hợp:<br>- Thay đổi Bật luồng đang tắt: tài khoản, luồng và ngày bắt đầu luồng<br>- Thay đổi Lùi ngày bắt đầu của luồng đang bật: tài khoản, luồng và ngày bắt đầu cũ/mới<br>- Thêm mới tài khoản có luồng bật: tài khoản, luồng và ngày bắt đầu\.<br>Lưu cấu hình không bị hủy nếu thông báo SYNC lỗi\.|
-|TAXACC\-BR\-010|**Cấu hình ngày kê khai\.** Mỗi tài khoản có tối đa một cấu hình ngày kê khai hiện hành\. Tài khoản chưa khai báo hiển thị tên cấu hình trống\. Các cấu hình không được trùng tên\. Một cấu hình được sử dụng bởi nhiều tài khoản\. Tích chọn một tên cấu hình trong danh sách thì hệ thống tự tích chọn mọi tài khoản khác có cùng cấu hình\.|
-|TAXACC\-BR\-011|**Bảng quy tắc "Ngày kê khai theo"\.** <br>- Mỗi dòng ứng với một tổ hợp: Loại hóa đơn \(mã và tên theo 8\.3\) × Có mã hay không \(C/K\) × Hóa đơn mua vào/Hóa đơn bán ra\. <br>- Mỗi dòng chọn một căn cứ: <br>    - Hóa đơn có mã CQT: Ngày lập, Ngày cấp mã\. <br>    - Hóa đơn không có mã CQT: Ngày lập, Ngày ký\.<br>- Giá trị cấu hình mặc định<br>    - Hóa đơn mua vào có mã: Ngày lập<br>    - Hóa đơn mua vào không mã: Ngày ký<br>    - Hóa đơn bán ra có mã: Ngày cấp mã<br>    - Hóa đơn bán ra không mã: Ngày lập<br>Khôi phục mặc định chỉ đổi giá trị trên form, chỉ có hiệu lực sau khi Lưu\.|
+|TAXACC-BR-001|**Bảng mã lỗi đăng nhập CQT.** Phân loại phản hồi xác thực theo mã `00` đến `07` để hiển thị thông báo đúng cho người dùng. Chi tiết tại mục 8.4.|
+|TAXACC-BR-002|**Mã hóa mật khẩu tài khoản thuế.** Mật khẩu được mã hóa đối xứng AES-256-CBC trước khi lưu; chỉ giải mã trong RAM khi gửi yêu cầu đăng nhập sang CQT. Không ghi mật khẩu dạng rõ vào nhật ký.|
+|TAXACC-BR-003|**Điều kiện đăng nhập và kết nối CQT.** Chỉ xác định kết nối thành công khi CQT trả phiên hợp lệ. Lưu tài khoản không đồng nghĩa đã kết nối. Đăng nhập dùng thông tin đã lưu hoặc mật khẩu mới do người có quyền cung cấp. Thử lại theo TAXACC-BR-007.|
+|TAXACC-BR-004|**Xác định trạng thái tài khoản CQT.** Thứ tự ưu tiên: Mật khẩu hết hạn, Đã kết nối, Chưa kết nối. Suy từ dữ liệu đã lưu; không kiểm tra phiên CQT thời gian thực khi tải danh sách hoặc cảnh báo.|
+|TAXACC-BR-005|**Phạm vi ảnh hưởng của cấu hình ẩn/hiện.** Ẩn/hiện và thứ tự chỉ điều khiển danh sách thông thường. Tài khoản ẩn vẫn thuộc phạm vi đồng bộ, tính bản quyền và cảnh báo kết nối.|
+|TAXACC-BR-006|**Ngắt kết nối tài khoản CQT.** Khi Admin/Agent xác nhận đăng xuất CQT, hủy phiên CQT, tắt tự đăng nhập và cả 5 cờ luồng. Dữ liệu đã đồng bộ và cấu hình đồng bộ do SYNC quản lý được giữ nguyên. Job đang chạy xử lý Chờ phiên theo SYNC-BR-010 và SYNC-BR-015.|
+|TAXACC-BR-007|**Chính sách tự đăng nhập và thử lại.** Tự đăng nhập phụ thuộc cờ của từng tài khoản. Admin/Agent bật/tắt riêng từng tài khoản. Tôn trọng Retry-After. Không tự động thử lại khi sai thông tin đăng nhập hoặc tài khoản bị khóa. Chi tiết lượt thử tại mục 8.2.A.|
+|TAXACC-BR-008|**Quản lý và bảo vệ thông tin xác thực CQT.** Không hiển thị lại, không trả qua API, không ghi nhật ký. Chỉ dùng nội bộ để đăng nhập CQT. Mã hóa khi lưu theo TAXACC-BR-002.|
+|TAXACC-BR-009|**Điều kiện thông báo thay đổi cấu hình luồng cho SYNC.** Thông báo khi thêm tài khoản có luồng bật, bật một luồng đang tắt, hoặc lùi ngày bắt đầu của luồng đang bật. Thay đổi không mở rộng phạm vi dữ liệu thì không yêu cầu đồng bộ bù. TAXACC không tạo job. Gửi thông báo lỗi thì không hoàn tác cấu hình đã lưu; ghi nhận và gửi lại.|
+|TAXACC-BR-010|**Quản lý cấu hình ngày kê khai.** Mỗi tài khoản tối đa một cấu hình hiện hành. Tên bắt buộc, không trùng trong cùng đơn vị. Một cấu hình dùng được cho nhiều tài khoản. Bảng căn cứ theo tổ hợp loại hóa đơn × có mã/không mã × mua vào/bán ra; mỗi dòng chọn Ngày lập, Ngày cấp mã hoặc Ngày ký. Mặc định: có mã mua vào = Ngày lập; có mã bán ra = Ngày cấp mã; không mã mua vào = Ngày ký; không mã bán ra = Ngày lập. Khôi phục mặc định chỉ đổi form, có hiệu lực sau khi Lưu.|
+|TAXACC-BR-011|**Hiệu lực áp dụng cấu hình ngày kê khai.** Cấu hình đã lưu là căn cứ gán ngày kê khai cho hóa đơn mới. Thay đổi không cập nhật hồi tố hóa đơn đã tồn tại, kể cả khi đồng bộ lại. Tắt tự động thêm thì hóa đơn mới không được gán ngày kê khai tự động.|
 
 ---
 
@@ -186,13 +187,13 @@ stateDiagram-v2
 
 |**Tài liệu**|**Ghi chú**|
 |---|---|
-|`TAXACC-FS.md`|Đặc tả chức năng \(FS\) chi tiết của module, v0\.2|
-|`BRD-SYNC.md`, `FS-SYNC.md`|Nơi tiếp nhận FR\-007…009, BR\-007…018 chuyển từ TAXACC|
-|`BRD-INVOIC.md`, `FS-INVOIC.md`|INVOIC\-BR\-002, BR\-010, BR\-011, FR\-006: gán/hủy kê khai; điểm cần đồng bộ với BR\-027|
-|HDSD "Khai báo ngày kê khai" \(docx\)|Nguồn của UC\-011|
-|FE as\-is: `frontend-mSMI-docs-as-is`|CQT\-01…05, R\-ACC, state\-09…12\. Màn khai báo ngày kê khai chưa đối chiếu **\[CẦN XÁC NHẬN – Q\-20\]**|
+|FS-TAXACC v0.3|Đặc tả chức năng chi tiết của module|
+|DOC-04–07 TAXACC|Quy tắc, UC, FR, AC hiện tại|
+|BRD-SYNC v0.2, FS-SYNC v0.2|Điều phối đồng bộ, job, lịch sử SYNC-FR-010, Chờ phiên SYNC-BR-010 / SYNC-BR-015|
+|BRD-INVOIC v0.3, FS-INVOIC v0.3|Gán/hủy ngày kê khai thủ công; TAXACC chỉ sở hữu cấu hình tự động|
+|HDSD "Khai báo ngày kê khai" \(docx\)|Nguồn hiện trạng TAXACC-UC-006|
 |HDSD mSMI v1|Mục Kết nối cơ quan thuế, Quản lý tài khoản, Tổng quan|
-|GitHub DOC\-01…DOC\-07|Tầm nhìn, Stakeholder, BRD tổng thể|
+|DOC-01–DOC-03|Tầm nhìn, stakeholder, BRD tổng thể|
 
 ---
 
@@ -209,7 +210,7 @@ stateDiagram-v2
 |Sửa cấu hình, gồm cờ và ngày bắt đầu 5 luồng|✓|✓|✗|
 |Nhập/cập nhật mật khẩu CQT|✓|✓|✗|
 |Đăng xuất CQT|✓|✓|✗|
-|Bật/tắt chính sách tự đăng nhập \(toàn hệ thống\)|✓|✗|✗|
+|Bật/tắt tự đăng nhập theo từng tài khoản|✓|✓|✗|
 |Xem danh sách và xem trước cấu hình ngày kê khai|✓<br>|✓|✗|
 |Khai báo/sửa cấu hình ngày kê khai|✓|✓|✗|
 
@@ -242,4 +243,25 @@ stateDiagram-v2
 |7|Hóa đơn thương mại điện tử|
 |8|Hóa đơn điện tử giá trị gia tăng tích hợp biên lai thu thuế, phí, lệ phí|
 |9|Hóa đơn điện tử bán hàng tích hợp biên lai thu thuế, phí, lệ phí|
+
+### 8.4 Bảng mã lỗi đăng nhập CQT (TAXACC-BR-001)
+
+| Mã lỗi | Thông điệp hiển thị | Hướng xử lý |
+|---|---|---|
+| `00` | Thành công | Lưu tài khoản; chỉ xác nhận kết nối khi có phiên hợp lệ |
+| `01` | Bạn chưa nhập đủ thông tin username/password | Bắt buộc điền đủ tài khoản và mật khẩu |
+| `02` | Username không đúng định dạng mã số thuế | Kiểm tra MST 10 chữ số hoặc 13 chữ số có gạch nối |
+| `03` | Mật khẩu phải bao gồm chữ hoa, chữ thường, chữ số, ký tự đặc biệt | Kiểm tra lại quy chuẩn mật khẩu CQT |
+| `04` | Không lấy được captcha từ CQT | Thử lại có giới hạn hoặc kiểm tra đường truyền CQT |
+| `05` | Trang web của CQT gián đoạn, vui lòng thử lại sau | Ghi nhận tạm dừng và thử lại theo chính sách |
+| `06` | Không xác thực được Captcha, vui lòng thử lại | Lấy Captcha mới và giải mã lại phía server |
+| `07` | Tên đăng nhập hoặc mật khẩu không đúng | Người dùng kiểm tra đăng nhập trên cổng HĐĐT |
+
+### 8.5 Quy tắc form tài khoản (TAXACC-FR-002)
+
+- Username được cắt khoảng trắng đầu/cuối; không được rỗng và không được chứa khoảng trắng.
+- Mỗi tài khoản có 5 luồng: bán ra, bán ra MTT, mua vào, mua vào MTT và TNCN. Mỗi luồng một cờ và một ngày bắt đầu.
+- Bật luồng nào thì bắt buộc có ngày bắt đầu của luồng đó. Ngày bắt đầu không được lớn hơn ngày hiện tại.
+- Khi sửa cấu hình, ngày bắt đầu chỉ được giữ nguyên hoặc lùi về trước ngày đã lưu của chính luồng đó.
+- Không cho thêm/sửa ngày bắt đầu của luồng đang tắt.
 

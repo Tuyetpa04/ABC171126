@@ -1,4 +1,4 @@
-# BRD\-INVOIC v0\.2 
+# BRD\-INVOIC v0\.3 
 
 # BRD\-INVOIC 
 
@@ -15,6 +15,7 @@
 |---|---|---|---|---|
 |20/11/2026|M|Dựng BRD phân hệ INVOIC|BA|v0\.1|
 ||S|- Cập nhật căn cứ pháp lý; 9 mẫu số ký hiệu theo TT91/2026<br>- Quy định hiển thị màu sắc theo RISK\.<br>- Thêm chức năng xem nhanh 04/SS và hóa đơn liên quan<br>- Đồng bộ dữ liệu gọi qua SYNC|BA|v0\.2<br>|
+|25/12/2026|S|- Đối chiếu INVOIC-BR-001–INVOIC-BR-017 với DOC\-04<br>- Thêm Đồng bộ hóa đơn ngay vào in-scope<br>- Sửa mã BR bản hiển thị trên luồng xem<br>- Cập nhật tham chiếu DOC\-04–07 và SYNC v0\.2<br>- Giữ số hóa đơn 8 ký tự theo DOC hiện tại|BA|v0\.3|
 
 ## 1\. Căn cứ pháp lý \& Bối cảnh kinh doanh
 
@@ -46,6 +47,7 @@
 |4|Phân loại hóa đơn|Gán nhãn; quản lý danh mục nhãn|Phân loại chi phí, lọc/báo cáo quản trị|
 |5|Nghiệp vụ kế toán|Gán/hủy ngày kê khai; ẩn/hiện cảnh báo; xem thông tin liên quan \(04/SS, hóa đơn liên quan\)|Đối chiếu, kiểm soát hóa đơn, chốt kỳ kê khai|
 |6|Hồ sơ đi kèm|Đính kèm file chứng từ; ghi chú nội bộ|Lưu hồ sơ, trao đổi nội bộ|
+|7|Đồng bộ|Đồng bộ hóa đơn ngay \(INVOIC-FR-013\)|Chủ động yêu cầu SYNC theo tài khoản, luồng, khoảng ngày và phạm vi|
 
 ### 2\.2\. Ngoài phạm vi \(Out of Scope\)
 
@@ -125,7 +127,7 @@ flowchart TD
     E -->|Không| X["Thông báo lỗi"]
     E -->|Có| F["Mở màn hình hóa đơn"]
     C -->|Có| F
-    F --> G{"Có PDF phù hợp BR-017?"}
+    F --> G{"Có PDF phù hợp BR-016?"}
     G -->|Có| H["Hiển thị PDF"]
     G -->|Không| I["Hiển thị HTML"]
     H --> K([Kết thúc])
@@ -178,48 +180,49 @@ flowchart TD
 
 |UC|FR|Tên chức năng|Mô tả ngắn gọn|
 |---|---|---|---|
-|INVOIC\-UC\-001|INVOIC\-FR\-001|Tra cứu và lọc danh sách hóa đơn|Xem danh sách theo chiều mua vào, bán ra, máy tính tiền, tài khoản thuế; lọc đa tiêu chí, phân trang\.|
-|INVOIC\-UC\-002|INVOIC\-FR\-002|Xem chi tiết bản thể hiện hóa đơn|Hiển thị mẫu in, thông tin bán/mua/thanh toán, kết quả kiểm tra, tình trạng MST; tra cứu CQT bằng CAPTCHA; in kết quả kiểm tra; cập nhật PDF NCC\. Hóa đơn thiếu chi tiết thì yêu cầu SYNC đồng bộ bổ sung trước khi mở\.|
-|INVOIC\-UC\-003|INVOIC\-FR\-003|Xem XML gốc|Hiển thị cấu trúc XML gốc ở chế độ chỉ đọc; thiếu XML thì yêu cầu SYNC bổ sung\.|
-|INVOIC\-UC\-004|INVOIC\-FR\-004|Tải hóa đơn đơn lẻ và hàng loạt|Tải XML hoặc PDF của một hóa đơn\. Tải hàng loạt tối đa 100 hóa đơn thành ZIP; dòng thiếu dữ liệu được đồng bộ bổ sung qua SYNC\.|
-|INVOIC\-UC\-005|INVOIC\-FR\-005|Gán nhãn hóa đơn|Gán hoặc gỡ một hoặc nhiều nhãn cho một hoặc nhiều hóa đơn\.|
-|INVOIC\-UC\-006|INVOIC\-FR\-006|Gán / Hủy ngày kê khai|Gán/hủy ngày kê khai để đưa hoặc bỏ hóa đơn ra khỏi kỳ kê khai thuế\.|
-|INVOIC\-UC\-007|INVOIC\-FR\-007|Quản lý File đính kèm chứng từ|Thêm, xem/tải, sửa, xóa tệp chứng từ đính kèm hóa đơn \(gồm PDF NCC\)\.|
-|INVOIC\-UC\-008|INVOIC\-FR\-008|Ghi chú nội bộ|Thêm, sửa, xóa một ghi chú trên hóa đơn\. Tối đa 500 ký tự\.|
-|INVOIC\-UC\-009|INVOIC\-FR\-009|In một hoặc nhiều hóa đơn|Xem trước bản in và in\. Tối đa 100 hóa đơn/lần\.|
-|INVOIC\-UC\-010|INVOIC\-FR\-010|Quản lý danh mục nhãn|Thêm, sửa, xóa nhãn phục vụ gán nhãn\.|
-|INVOIC\-UC\-011|INVOIC\-FR\-011|Ẩn / Hiện cảnh báo|Ẩn cảnh báo một hoặc nhiều hóa đơn \(kết quả hiển thị từ *Cảnh báo* sang *Hợp lệ*\) sau khi người dùng xác minh; hiện lại cảnh báo đã ẩn theo kết quả đánh giá RISK hiện có, không yêu cầu đánh giá lại\.|
-|INVOIC\-UC\-012|INVOIC\-FR\-012|Xem thông tin liên quan của hóa đơn|Xem nhanh thông tin 04/SS của hóa đơn và danh sách các hóa đơn liên quan\.|
-|INVOIC\-UC\-013|INVOIC\-FR\-013|Đồng bộ hóa đơn ngay<br>|Chọn tài khoản, chiều, loại hóa đơn, khoảng ngày, phạm vi; INVOIC kiểm tra điều kiện rồi gọi SYNC; theo dõi tiến độ và thống kê thiếu\.|
+|INVOIC-UC-001|INVOIC-FR-001|Tra cứu và lọc danh sách hóa đơn|Xem danh sách theo chiều mua vào, bán ra, máy tính tiền, tài khoản thuế; lọc đa tiêu chí, phân trang\.|
+|INVOIC-UC-002|INVOIC-FR-002|Xem chi tiết bản thể hiện hóa đơn|Hiển thị mẫu in, thông tin bán/mua/thanh toán, kết quả kiểm tra, tình trạng MST; tra cứu CQT bằng CAPTCHA; in kết quả kiểm tra; cập nhật PDF NCC\. Hóa đơn thiếu chi tiết thì yêu cầu SYNC đồng bộ bổ sung trước khi mở\.|
+|INVOIC-UC-003|INVOIC-FR-003|Xem XML gốc|Hiển thị cấu trúc XML gốc ở chế độ chỉ đọc; thiếu XML thì yêu cầu SYNC bổ sung\.|
+|INVOIC-UC-004|INVOIC-FR-004|Tải hóa đơn đơn lẻ và hàng loạt|Tải XML hoặc PDF của một hóa đơn\. Tải hàng loạt tối đa 100 hóa đơn thành ZIP; dòng thiếu dữ liệu được đồng bộ bổ sung qua SYNC\.|
+|INVOIC-UC-005|INVOIC-FR-005|Gán nhãn hóa đơn|Gán hoặc gỡ một hoặc nhiều nhãn cho một hoặc nhiều hóa đơn\.|
+|INVOIC-UC-006|INVOIC-FR-006|Gán / Hủy ngày kê khai|Gán/hủy ngày kê khai để đưa hoặc bỏ hóa đơn ra khỏi kỳ kê khai thuế\.|
+|INVOIC-UC-007|INVOIC-FR-007|Quản lý File đính kèm chứng từ|Thêm, xem/tải, sửa, xóa tệp chứng từ đính kèm hóa đơn \(gồm PDF NCC\)\.|
+|INVOIC-UC-008|INVOIC-FR-008|Ghi chú nội bộ|Thêm, sửa, xóa một ghi chú trên hóa đơn\. Tối đa 500 ký tự\.|
+|INVOIC-UC-009|INVOIC-FR-009|In một hoặc nhiều hóa đơn|Xem trước bản in và in\. Tối đa 100 hóa đơn/lần\.|
+|INVOIC-UC-010|INVOIC-FR-010|Quản lý danh mục nhãn|Thêm, sửa, xóa nhãn phục vụ gán nhãn\.|
+|INVOIC-UC-011|INVOIC-FR-011|Ẩn / Hiện cảnh báo|Ẩn cảnh báo một hoặc nhiều hóa đơn \(kết quả hiển thị từ *Cảnh báo* sang *Hợp lệ*\) sau khi người dùng xác minh; hiện lại cảnh báo đã ẩn theo kết quả đánh giá RISK hiện có, không yêu cầu đánh giá lại\.|
+|INVOIC-UC-012|INVOIC-FR-012|Xem thông tin liên quan của hóa đơn|Xem nhanh thông tin 04/SS của hóa đơn và danh sách các hóa đơn liên quan\.|
+|INVOIC-UC-013|INVOIC-FR-013|Đồng bộ hóa đơn ngay<br>|Chọn tài khoản, chiều, loại hóa đơn, khoảng ngày, phạm vi; INVOIC kiểm tra điều kiện rồi gọi SYNC; theo dõi tiến độ và thống kê thiếu\.|
 
 ## 6\. Quy tắc nghiệp vụ \(Business Rules\)
 
 |Mã BR|Quy tắc nghiệp vụ|
 |---|---|
-|INVOIC\-BR\-001|**Khóa định danh hóa đơn:** MST người bán \+ ký hiệu mẫu số \+ ký hiệu hóa đơn \+ số hóa đơn \(chuẩn hóa, bỏ số 0 đầu\)\.|
-|INVOIC\-BR\-002|**Phân luồng hóa đơn theo `type`:** INVOIC sử dụng trường `type` do SYNC cung cấp để phân biệt `purchase`, `purchase_sco`, `sold`, `sold_sco` khi hiển thị, lọc và xử lý nghiệp vụ\. INVOIC không tự nhận diện MTT từ Ký hiệu hóa đơn hoặc `ttxly`; việc nhận diện và gán `type` thuộc trách nhiệm SYNC\.|
-|INVOIC\-BR\-003|**Phạm vi dữ liệu:** người dùng chỉ thấy hóa đơn của các tài khoản thuế mình được quyền quản lý; nhân viên chỉ thấy tài khoản thuế được admin phân quyền\.|
-|INVOIC\-BR\-004|**Điều kiện lọc hợp lệ\.** <br>\(a\) Ngày lập: *từ ngày* không lớn hơn *đến ngày*\. <br>\(b\) Số hóa đơn không quá 8 ký tự\.<br>\(c\) MST người bán/người mua, nếu nhập, phải qua kiểm tra định dạng MST\. <br>\(d\) Điều kiện trống = lấy tất cả\. <br>\(e\) Lọc hợp lệ → làm mới lựa chọn dòng và tổng tiền đã tính trước đó\. <br>\(f\) Lọc Nhãn hóa đơn: "chưa gán nhãn" là điều kiện đặc biệt\. <br>\(g\) Lọc *Kết quả kiểm tra*: hóa đơn đã ẩn cảnh báo được lọc là "Hợp lệ"\. <br>Vi phạm \(a\)–\(c\) thì không truy vấn\.|
-|INVOIC\-BR\-005|**Đồng bộ bổ sung theo nhu cầu\.** Khi EU xem, in hoặc tải hóa đơn chưa có `detail_id`/danh sách hàng hóa chi tiết \(hoặc chưa có XML khi tải/xem XML\), INVOIC xác nhận hóa đơn thực sự thiếu, kiểm tra trạng thái kết nối CQT dựa trên cảnh báo sớm của TAXACC, rồi gửi yêu cầu bổ sung tới SYNC kèm bộ khóa theo quy trình tiếp nhận yêu cầu đồng bộ qua SYNC được mô tả tại INVOIC-FR-013\. INVOIC chỉ mở màn hình xem hoặc tài liệu in khi SYNC báo hóa đơn đó thành công\. INVOIC không tự gọi CQT\. Yêu cầu bổ sung chi tiết/XML không bị chặn bởi hạn mức hóa đơn\.|
-|INVOIC\-BR\-006|**XML\.** Hóa đơn không mã gửi bảng tổng hợp \(`!nky` và `hthdon = 2`\) không có XML riêng: thao tác **Tải XML** bị chặn kèm thông báo ngay tại INVOIC, không gửi yêu cầu sang SYNC\. XML chỉ đọc\. *Xem XML* và *Tải XML* là hai thao tác khác nhau\. Khi hóa đơn có nhiều nguồn XML, **ưu tiên XML của CQT** cho cả *Xem XML* và *Tải XML*\. Nếu SYNC trả trạng thái "không có tệp" \(CQT không có XML\) thì hiển thị "không có XML", không thử lại\.|
-|INVOIC\-BR\-007|**Tải hóa đơn:** mỗi lần tải chỉ một loại tệp \(XML hoặc PDF\)\. Hóa đơn đủ dữ liệu thì tải thẳng; có hóa đơn thiếu dữ liệu thì mở cửa sổ xử lý từng dòng, trong đó dòng thiếu được đồng bộ bằng một yêu cầu bổ sung tới SYNC \(INVOIC-BR-005 và quy trình tích hợp tại INVOIC-FR-013\), trạng thái từng dòng lấy từ API SYNC\. Phần tải được là các dòng đủ và các dòng thiếu đã đồng bộ thành công\. Với XML, nhóm BTH bị bỏ qua và không được tính là tải thành công\. Tối đa 100 hóa đơn/lần; tên tệp chuẩn MST\_bán\_MST\_mua\_Ký\_hiệu\_Số\_HĐ; hóa đơn thiếu tệp vẫn nằm trong gói nén phần còn lại và kèm file log `DanhSachHoaDonChuaTaiDuoc.txt`\.|
-|INVOIC\-BR\-008|**In hóa đơn\.** In một hóa đơn mở tài liệu ở tab/cửa sổ mới để EU dùng lệnh in của trình duyệt: quyết định bản thể hiện theo thứ tự ưu tiên BR\-016\. Nếu thiếu chi tiết thì gửi yêu cầu bổ sung tới SYNC trước; SYNC báo lỗi hoặc Chờ phiên thì bỏ qua hóa đơn lỗi và thông báo tổng hợp danh sách hóa đơn lỗi\. In tối đa 100 hóa đơn/lần\.|
-|INVOIC\-BR\-009|**Kê khai\.** Gán ngày kê khai cho hóa đơn qua hộp thoại cấu hình ngày kê khai, chỉ có hai tiêu chí: **Ngày cấp mã** hoặc **Ngày lập**\. Hóa đơn không có mã CQT không áp dụng tiêu chí **Ngày cấp mã**\. Hủy kê khai cần xác nhận, đưa ngày kê khai về rỗng\. Gán hoặc hủy kê khai không làm thay đổi tờ khai 01/GTGT đã lưu\. Hóa đơn có ngày kê khai rỗng không xuất hiện trong bảng kê/tờ khai lập mới theo ngày kê khai, nhưng vẫn xuất hiện khi lập theo ngày lập hóa đơn\.|
-|INVOIC\-BR\-010|**Cảnh báo khi kê khai hóa đơn bị hủy hoặc thay thế:** hệ thống hiện cảnh báo rủi ro loại trừ chi phí và chờ người dùng đang thao tác xác nhận rồi mới gán\.|
-|INVOIC\-BR\-011|**Tệp đính kèm:** định dạng PDF, PNG, JPG, DOCX, XLSX; tối đa 5 MB/tệp; tối đa 10 tệp/hóa đơn; chặn tệp thực thi/mã lệnh; lưu trữ mã hóa; chỉ người có quyền mới xem/tải\. Giới hạn này áp dụng chung cho tệp chứng từ và PDF NCC; tệp chứng từ tách bạch với tệp XML/PDF gắn từ email\.|
-|INVOIC\-BR\-012|**Ghi chú:** một ghi chú nội bộ trên mỗi hóa đơn; tối đa 500 ký tự; xóa trắng và lưu để gỡ ghi chú\.|
-|INVOIC\-BR\-013|**Nhãn\.** Danh mục nhãn dùng chung cho các hóa đơn của tài khoản; một hóa đơn gán được nhiều nhãn; có thể tạo nhãn mới ngay trong hộp thoại gán\. Tên nhãn bắt buộc, không trùng, tối đa 50 ký tự, có màu mặc định\. Gán hàng loạt phải giữ nguyên nhãn cũ và bổ sung nhãn mới\.|
-|INVOIC\-BR\-014|**Xóa nhãn:** nếu nhãn đang được dùng, hệ thống cảnh báo và yêu cầu xác nhận; khi xóa sẽ gỡ nhãn khỏi toàn bộ hóa đơn, không ảnh hưởng dữ liệu gốc hóa đơn\. Đổi tên nhãn tự cập nhật trên các hóa đơn đang gắn\.|
-|INVOIC\-BR\-015|**PDF nhà cung cấp:** người dùng được tải lên nhiều lần PDF NCC cho một hóa đơn, mỗi lần một tệp, dung lượng tối đa 5 MB; tệp tính vào giới hạn của BR\-011 \(đủ 10 tệp thì không tải thêm\)\. Bản **tải lên mới nhất** được dùng hiển thị \(ưu tiên 1 của BR\-016\)\. Xóa bản mới nhất thì dùng bản tải lên trước đó\. SYNC không tự lấy hay ghi đè PDF NCC\.|
-|INVOIC\-BR\-016|**Quyết định bản hiển thị khi xem\.** Chọn nguồn PDF đầu tiên khả dụng theo thứ tự: <br>\(1\) PDF NCC người dùng tải lên – bản mới nhất; <br>\(2\) PDF từ email; <br>\(3\) PDF trong kho lưu trữ hệ thống \(metadata PDF đủ dùng; gồm PDF CQT đã lấy trước đó\); <br>\(4\) PDF khác trong tệp chứng từ; <br>\(5\) Tự tra cứu PDF: chỉ chạy khi \(1\)–\(4\) không có PDF; thực hiện khi có mã tra cứu và MST TCGP thuộc danh sách cố định \(4 MST: `0106026495`, `0101243150`, `0309478306`, `0401486901`\) hoặc link tra cứu thuộc 4 nhóm đã hỗ trợ: <br>- `tracuuhoadon.minvoice.com.vn`, <br>- `meinvoice.vn`, <br>- `racuu.xuathoadon.vn`, <br>- `in-hoadon.com`; \(<br>6\) Không có PDF → hiển thị HTML hóa đơn \(không sinh PDF\)\. Việc tự tra cứu PDF thuộc INVOIC, không thuộc SYNC\.|
-|INVOIC\-BR\-017|**Ẩn / Hiện cảnh báo** \(INVOIC sở hữu `hide_status`; kết quả kiểm tra do RISK tạo\)\. <br>\(a\) Ẩn: đặt `hide_status = true`; **không** đổi `tthai`, `ttxly`, không xóa dữ liệu vi phạm; hóa đơn hiển thị *Hợp lệ*\. Chỉ áp dụng cho hóa đơn đang *Cảnh báo* và chưa ẩn\. <br>\(b\) Ẩn nhiều hóa đơn từ danh sách: tối đa 100 hóa đơn/lần, có hộp xác nhận\. Ẩn một hóa đơn từ màn chi tiết: thực hiện ngay, không xác nhận\. <br>\(c\) Hiện: bỏ cờ ẩn chỉ bỏ cờ ẩn và hiển thị lại theo kết quả đánh giá hiện có \(*Cảnh báo* hoặc *Hợp lệ*\)\. Nếu đánh giá lại lỗi: hiển thị kết quả kiểm tra gần nhất, không tự chuyển sang *Hợp lệ*\. <br>\(d\) `hide_status` được giữ nguyên khi SYNC đồng bộ lại; SYNC không ghi trường này\.|
+|INVOIC-BR-001|**Khóa định danh hóa đơn:** MST người bán \+ ký hiệu mẫu số \+ ký hiệu hóa đơn \+ số hóa đơn \(chuẩn hóa, bỏ số 0 đầu\)\.|
+|INVOIC-BR-002|**Phân luồng hóa đơn theo `type`:** INVOIC sử dụng trường `type` do SYNC cung cấp để phân biệt `purchase`, `purchase_sco`, `sold`, `sold_sco` khi hiển thị, lọc và xử lý nghiệp vụ\. INVOIC không tự nhận diện MTT từ Ký hiệu hóa đơn hoặc `ttxly`; việc nhận diện và gán `type` thuộc trách nhiệm SYNC\.|
+|INVOIC-BR-003|**Phạm vi dữ liệu:** người dùng chỉ thấy hóa đơn của các tài khoản thuế mình được quyền quản lý; nhân viên chỉ thấy tài khoản thuế được admin phân quyền\.|
+|INVOIC-BR-004|**Điều kiện lọc hợp lệ\.** <br>\(a\) Ngày lập: *từ ngày* không lớn hơn *đến ngày*\. <br>\(b\) Số hóa đơn không quá 8 ký tự\.<br>\(c\) MST người bán/người mua, nếu nhập, phải qua kiểm tra định dạng MST\. <br>\(d\) Điều kiện trống = lấy tất cả\. <br>\(e\) Lọc hợp lệ → làm mới lựa chọn dòng và tổng tiền đã tính trước đó\. <br>\(f\) Lọc Nhãn hóa đơn: "chưa gán nhãn" là điều kiện đặc biệt\. <br>\(g\) Lọc *Kết quả kiểm tra*: hóa đơn đã ẩn cảnh báo được lọc là "Hợp lệ"\. <br>Vi phạm \(a\)–\(c\) thì không truy vấn\.|
+|INVOIC-BR-005|**Đồng bộ bổ sung theo nhu cầu\.** Khi EU xem, in hoặc tải hóa đơn chưa có `detail_id`/danh sách hàng hóa chi tiết \(hoặc chưa có XML khi tải/xem XML\), INVOIC xác nhận hóa đơn thực sự thiếu, kiểm tra trạng thái kết nối CQT dựa trên cảnh báo sớm của TAXACC, rồi gửi yêu cầu bổ sung tới SYNC kèm bộ khóa theo quy trình tiếp nhận yêu cầu đồng bộ qua SYNC được mô tả tại INVOIC-FR-013\. INVOIC chỉ mở màn hình xem hoặc tài liệu in khi SYNC báo hóa đơn đó thành công\. INVOIC không tự gọi CQT\. Yêu cầu bổ sung chi tiết/XML không bị chặn bởi hạn mức hóa đơn\.|
+|INVOIC-BR-006|**XML\.** Hóa đơn không mã gửi bảng tổng hợp \(`!nky` và `hthdon = 2`\) không có XML riêng: thao tác **Tải XML** bị chặn kèm thông báo ngay tại INVOIC, không gửi yêu cầu sang SYNC\. XML chỉ đọc\. *Xem XML* và *Tải XML* là hai thao tác khác nhau\. Khi hóa đơn có nhiều nguồn XML, **ưu tiên XML của CQT** cho cả *Xem XML* và *Tải XML*\. Nếu SYNC trả trạng thái "không có tệp" \(CQT không có XML\) thì hiển thị "không có XML", không thử lại\.|
+|INVOIC-BR-007|**Tải hóa đơn:** mỗi lần tải chỉ một loại tệp \(XML hoặc PDF\)\. Hóa đơn đủ dữ liệu thì tải thẳng; có hóa đơn thiếu dữ liệu thì mở cửa sổ xử lý từng dòng, trong đó dòng thiếu được đồng bộ bằng một yêu cầu bổ sung tới SYNC \(INVOIC-BR-005 và quy trình tích hợp tại INVOIC-FR-013\), trạng thái từng dòng lấy từ API SYNC\. Phần tải được là các dòng đủ và các dòng thiếu đã đồng bộ thành công\. Với XML, nhóm BTH bị bỏ qua và không được tính là tải thành công\. Tối đa 100 hóa đơn/lần; tên tệp chuẩn MST\_bán\_MST\_mua\_Ký\_hiệu\_Số\_HĐ; hóa đơn thiếu tệp vẫn nằm trong gói nén phần còn lại và kèm file log `DanhSachHoaDonChuaTaiDuoc.txt`\.|
+|INVOIC-BR-008|**In hóa đơn\.** In một hóa đơn mở tài liệu ở tab/cửa sổ mới để EU dùng lệnh in của trình duyệt: quyết định bản thể hiện theo thứ tự ưu tiên BR-016\. Nếu thiếu chi tiết thì gửi yêu cầu bổ sung tới SYNC trước; SYNC báo lỗi hoặc Chờ phiên thì bỏ qua hóa đơn lỗi và thông báo tổng hợp danh sách hóa đơn lỗi\. In tối đa 100 hóa đơn/lần\.|
+|INVOIC-BR-009|**Kê khai\.** Gán ngày kê khai cho hóa đơn qua hộp thoại cấu hình ngày kê khai, chỉ có hai tiêu chí: **Ngày cấp mã** hoặc **Ngày lập**\. Hóa đơn không có mã CQT không áp dụng tiêu chí **Ngày cấp mã**\. Hủy kê khai cần xác nhận, đưa ngày kê khai về rỗng\. Gán hoặc hủy kê khai không làm thay đổi tờ khai 01/GTGT đã lưu\. Hóa đơn có ngày kê khai rỗng không xuất hiện trong bảng kê/tờ khai lập mới theo ngày kê khai, nhưng vẫn xuất hiện khi lập theo ngày lập hóa đơn\.|
+|INVOIC-BR-010|**Cảnh báo khi kê khai hóa đơn bị hủy hoặc thay thế:** hệ thống hiện cảnh báo rủi ro loại trừ chi phí và chờ người dùng đang thao tác xác nhận rồi mới gán\.|
+|INVOIC-BR-011|**Tệp đính kèm:** định dạng PDF, PNG, JPG, DOCX, XLSX; tối đa 5 MB/tệp; tối đa 10 tệp/hóa đơn; chặn tệp thực thi/mã lệnh; lưu trữ mã hóa; chỉ người có quyền mới xem/tải\. Giới hạn này áp dụng chung cho tệp chứng từ và PDF NCC; tệp chứng từ tách bạch với tệp XML/PDF gắn từ email\.|
+|INVOIC-BR-012|**Ghi chú:** một ghi chú nội bộ trên mỗi hóa đơn; tối đa 500 ký tự; xóa trắng và lưu để gỡ ghi chú\.|
+|INVOIC-BR-013|**Nhãn\.** Danh mục nhãn dùng chung cho các hóa đơn của tài khoản; một hóa đơn gán được nhiều nhãn; có thể tạo nhãn mới ngay trong hộp thoại gán\. Tên nhãn bắt buộc, không trùng, tối đa 50 ký tự, có màu mặc định\. Gán hàng loạt phải giữ nguyên nhãn cũ và bổ sung nhãn mới\.|
+|INVOIC-BR-014|**Xóa nhãn:** nếu nhãn đang được dùng, hệ thống cảnh báo và yêu cầu xác nhận; khi xóa sẽ gỡ nhãn khỏi toàn bộ hóa đơn, không ảnh hưởng dữ liệu gốc hóa đơn\. Đổi tên nhãn tự cập nhật trên các hóa đơn đang gắn\.|
+|INVOIC-BR-015|**PDF nhà cung cấp:** người dùng được tải lên nhiều lần PDF NCC cho một hóa đơn, mỗi lần một tệp, dung lượng tối đa 5 MB; tệp tính vào giới hạn của BR-011 \(đủ 10 tệp thì không tải thêm\)\. Bản **tải lên mới nhất** được dùng hiển thị \(ưu tiên 1 của BR-016\)\. Xóa bản mới nhất thì dùng bản tải lên trước đó\. SYNC không tự lấy hay ghi đè PDF NCC\.|
+|INVOIC-BR-016|**Quyết định bản hiển thị khi xem\.** Chọn nguồn PDF đầu tiên khả dụng theo thứ tự: <br>\(1\) PDF NCC người dùng tải lên – bản mới nhất; <br>\(2\) PDF từ email; <br>\(3\) PDF trong kho lưu trữ hệ thống \(metadata PDF đủ dùng; gồm PDF CQT đã lấy trước đó\); <br>\(4\) PDF khác trong tệp chứng từ; <br>\(5\) Tự tra cứu PDF: chỉ chạy khi \(1\)–\(4\) không có PDF; thực hiện khi có mã tra cứu và MST TCGP thuộc danh sách cố định \(4 MST: `0106026495`, `0101243150`, `0309478306`, `0401486901`\) hoặc link tra cứu thuộc 4 nhóm đã hỗ trợ: <br>- `tracuuhoadon.minvoice.com.vn`, <br>- `meinvoice.vn`, <br>- `racuu.xuathoadon.vn`, <br>- `in-hoadon.com`; \(<br>6\) Không có PDF → hiển thị HTML hóa đơn \(không sinh PDF\)\. Việc tự tra cứu PDF thuộc INVOIC, không thuộc SYNC\.|
+|INVOIC-BR-017|**Ẩn / Hiện cảnh báo** \(INVOIC sở hữu `hide_status`; kết quả kiểm tra do RISK tạo\)\. <br>\(a\) Ẩn: đặt `hide_status = true`; **không** đổi `tthai`, `ttxly`, không xóa dữ liệu vi phạm; hóa đơn hiển thị *Hợp lệ*\. Chỉ áp dụng cho hóa đơn đang *Cảnh báo* và chưa ẩn\. <br>\(b\) Ẩn nhiều hóa đơn từ danh sách: tối đa 100 hóa đơn/lần, có hộp xác nhận\. Ẩn một hóa đơn từ màn chi tiết: thực hiện ngay, không xác nhận\. <br>\(c\) Hiện: bỏ cờ ẩn chỉ bỏ cờ ẩn và hiển thị lại theo kết quả đánh giá hiện có \(*Cảnh báo* hoặc *Hợp lệ*\)\. Nếu đánh giá lại lỗi: hiển thị kết quả kiểm tra gần nhất, không tự chuyển sang *Hợp lệ*\. <br>\(d\) `hide_status` được giữ nguyên khi SYNC đồng bộ lại; SYNC không ghi trường này\.|
 
 ## 7\. Tài liệu liên quan
 
 |Tài liệu|Ghi chú|
 |---|---|
 |HDSD phần mềm quản lý hóa đơn mSMI|Hiện trạng v1 – mục 6 Quản lý hóa đơn|
-|BRD/FS\-SYNC v0\.1|Điều phối đồng bộ, job, chunk, checkpoint, hạn mức, API trạng thái, event|
+|DOC\-04–07 INVOIC|Quy tắc, UC, FR, AC hiện tại của module|
+|BRD/FS\-SYNC v0\.2|Điều phối đồng bộ, job, chunk, checkpoint, hạn mức, API trạng thái, event|
 |BRD/FS\-TAXACC|Phiên CQT, cấu hình luồng, ngày bắt đầu, cấu hình ngày kê khai|
 |BRD/FS\-TBSS, BRD/FS\-RISK|04/SS liên kết hóa đơn; kết quả kiểm tra và đánh giá lại|
 

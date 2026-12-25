@@ -23,7 +23,7 @@
 | **RISK-BR-007** | Đối chiếu ngày ký với ngày lập hóa đơn | Ngày ký khác ngày lập hóa đơn thì ghi nhận cảnh báo và một vi phạm. | Temporal / Validation | Must | RISK-UC-001<br>RISK-FR-007 |
 | **RISK-BR-008** | Phạm vi kiểm tra rủi ro | Chỉ kiểm tra hóa đơn mua vào, gồm hóa đơn thông thường và hóa đơn MTT; không kiểm tra hóa đơn bán ra. | Scope | Must | RISK-UC-001<br>RISK-FR-001 |
 | **RISK-BR-009** | Tổng hợp kết quả kiểm tra rủi ro | Xác định kết quả tổng thể Cảnh báo/Hợp lệ dựa trên vi phạm, thiếu dữ liệu ảnh hưởng kết luận và cảnh báo thông tin ảnh hưởng kết quả. | Aggregation | Must | RISK-UC-001<br>RISK-FR-008 |
-| **RISK-BR-010** | Xử lý thiếu dữ liệu và ngoại lệ kiểm tra | Phân biệt trường hợp thiếu XML, thiếu dữ liệu kiểm chứng, hóa đơn MTT thiếu thông tin và hóa đơn BTH thiếu ngày ký để xác định bước kiểm tra được bỏ qua và kết quả tương ứng. | Exception / Data | Must | RISK-UC-001<br>RISK-FR-003, RISK-FR-006 |
+| **RISK-BR-010** | Xử lý thiếu dữ liệu và ngoại lệ kiểm tra | Phân biệt trường hợp thiếu XML, thiếu dữ liệu kiểm chứng, hóa đơn MTT thiếu thông tin và hóa đơn BTH thiếu ngày ký để xác định bước kiểm tra được bỏ qua và kết quả tương ứng. | Exception / Data | Must | RISK-UC-001<br>RISK-FR-003, RISK-FR-006, RISK-FR-007, RISK-FR-008 |
 | **RISK-BR-011** | Kích hoạt và kiểm tra lại rủi ro | Thực hiện kiểm tra khi hóa đơn mua vào đồng bộ thành công hoặc đến lịch định kỳ; retry khi kiểm tra/truy vấn thất bại và đánh giá lại kết quả sau khi retry thành công. | Event / Retry | Must | RISK-UC-001<br>RISK-FR-001 |
 | **RISK-BR-012** | Tra cứu hàng loạt bằng Excel | Quy định xử lý dòng trống, giá trị trùng, dữ liệu tra cứu không có hoặc không tìm thấy và xuất kết quả tra cứu. | Lookup / Data | Must | RISK-UC-002<br>RISK-FR-009 |
 | **RISK-BR-013** | Trạng thái ẩn cảnh báo | Trạng thái ẩn chỉ ảnh hưởng hiển thị; không dừng kiểm tra và không tự động bỏ ẩn khi cảnh báo thay đổi. | Display / State | Must | RISK-UC-001<br>RISK-FR-001, RISK-FR-008 |
@@ -70,7 +70,7 @@
   4. Nếu MST người bán thuộc danh sách có hiệu lực tại ngày lập hóa đơn, ghi nhận vi phạm và nội dung cảnh báo: "Doanh nghiệp thuộc danh mục rủi ro cao 1.500 DN của Tổng cục Thuế".
   5. Nếu ngày lập hóa đơn trước thời điểm hiệu lực của danh sách, không ghi nhận vi phạm theo danh sách đó, kể cả khi hóa đơn được đồng bộ về hệ thống sau thời điểm danh sách có hiệu lực.
   6. Lưu thông tin căn cứ danh sách dùng để đối chiếu, gồm thông tin văn bản/danh sách và thời điểm hiệu lực nếu dữ liệu nguồn có cung cấp.
-  7. Kết quả đối chiếu chỉ được lưu làm dữ liệu rủi ro; RISK không khóa thao tác gán hóa đơn vào kỳ kê khai. Việc đưa hóa đơn vào tờ khai không thuộc phạm vi RISK.
+  7. Kết quả đối chiếu chỉ được lưu làm dữ liệu rủi ro; RISK không chặn Gán kê khai (Gán ngày kê khai). Việc đưa hóa đơn vào tờ khai không thuộc phạm vi RISK.
 * **Schema / Fields**: `taxcodeclassificationappls.{mst, name, dispatch_no, dispatch_date, reason}`, ngày lập hóa đơn.
 
 * **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Luật Quản lý thuế số 108/2025/QH15; Nghị định số 252/2026/NĐ-CP; Thông tư số 94/2026/TT-BTC.
