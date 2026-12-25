@@ -61,10 +61,6 @@
   10. Khi chunk hoàn tất, SYNC cập nhật kết quả chunk ngay; với đồng bộ tự động, cập nhật checkpoint theo chunk thành công liên tục.
   11. Khi hết các chunk, SYNC tổng hợp kết quả job và thống kê số hóa đơn thiếu chi tiết, thiếu XML hoặc không tải được.
   12. Sau khi dữ liệu commit thành công, SYNC phát event theo cơ chế tích hợp.
-- **Kịch bản đồng bộ bổ sung theo tập khóa**:
-  1. Worker SYNC nhận job bổ sung đã được tiếp nhận với tập khóa hóa đơn và loại tài nguyên cần tải.
-  2. Với từng hóa đơn trong tập khóa, SYNC chỉ tải loại tài nguyên được yêu cầu (chi tiết hoặc XML); không truy vấn lại danh sách/tiêu đề và không mở rộng tập khóa.
-  3. Nếu yêu cầu gồm nhiều hóa đơn, SYNC xử lý từng hóa đơn và ghi nhận trạng thái riêng cho từng dòng.
 - **Alternative Flow**:
   - **AF-01 — Đồng bộ thủ công:** Nếu job được tạo từ yêu cầu thủ công, SYNC không cập nhật `last_sync_date`.
   - **AF-02 — Hóa đơn liên quan chưa tồn tại:** Nếu hóa đơn liên quan chưa có trong hệ thống, SYNC vẫn lưu thông tin định danh và quan hệ lấy được từ dữ liệu nguồn để đối chiếu khi hóa đơn liên quan được đồng bộ sau.
