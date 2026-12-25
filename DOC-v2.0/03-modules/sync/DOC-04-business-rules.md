@@ -46,7 +46,6 @@
 
 * **Exception:** Nếu pipeline/flow không được hỗ trợ, hoặc tham số bắt buộc bị thiếu/sai kiểu, SYNC từ chối yêu cầu và trả mã lỗi/nêu tham số lỗi. SYNC không từ chối thay module nghiệp vụ dựa trên các điều kiện nghiệp vụ thuộc trách nhiệm của module gọi.
 
-* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.
 
 ### 2.2. SYNC-BR-002 — Kiểm soát và điều phối job đồng bộ
 
@@ -87,7 +86,6 @@
   - **Job thủ công hoặc tải chi tiết/tải bổ sung khi luồng đang bận:** Không bị bỏ lượt chỉ vì luồng đang có job chạy hoặc đang chờ; job được giữ trong hàng đợi để thực thi khi luồng đủ điều kiện.
   - **Thực thi đồng thời:** Job khác thuộc cùng luồng không được thực thi đồng thời với job đang chạy; phải chờ đến khi luồng đủ điều kiện tiếp nhận lượt thực thi tiếp theo.
 
-* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.
 
 ### 2.3. SYNC-BR-003 — Ghi nhận và cập nhật dữ liệu hóa đơn
 
@@ -140,7 +138,6 @@
   - Nếu yêu cầu tải bổ sung chứa khóa hóa đơn không xác định được bản ghi tương ứng, SYNC ghi nhận kết quả cho hóa đơn đó và không tự thay bằng hóa đơn khác.
   - Nếu CQT không cung cấp XML cho hóa đơn được yêu cầu tải bổ sung, SYNC ghi nhận kết quả không có XML; không ghi nhận là tải XML thành công.
 
-* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
 
 ### 2.5. SYNC-BR-005 — Quản lý tiến trình đồng bộ
 
@@ -162,7 +159,6 @@
 
 * **Exception:** Nếu một chunk lỗi nhưng lỗi không thuộc trường hợp buộc dừng job, SYNC ghi nhận lỗi và tiếp tục các chunk tiếp theo; chunk lỗi vẫn được giữ là chưa hoàn tất và checkpoint không được vượt qua chunk đó. Nếu lỗi thuộc trường hợp phải dừng job theo SYNC-BR-011, SYNC dừng chuỗi request và ghi nhận trạng thái job tương ứng. Nếu job bị gián đoạn, SYNC giữ kết quả các chunk đã hoàn tất và tiếp tục phần chưa xử lý theo tiến trình đã lưu. Nếu khoảng thời gian không hợp lệ hoặc `ge` lớn hơn `le`, SYNC không thực hiện request và ghi nhận lỗi tham số.
 
-* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.
 
 ### 2.6. SYNC-BR-006 — Quản lý hạn mức đồng bộ
 
@@ -222,7 +218,6 @@
   - Nếu cấu hình được thêm hoặc sửa nhưng chưa lưu thành công, Scheduler tiếp tục sử dụng cấu hình đã lưu trước đó; không áp dụng các giá trị chưa được lưu.
   - Nếu job hóa đơn thất bại hoàn toàn, Scheduler không kích hoạt job 04/SS tự động theo kết quả của job hóa đơn đó.
 
-* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.
 
 ### 2.8. SYNC-BR-008 — Chạy bù khi thay đổi cấu hình đồng bộ
 
@@ -237,7 +232,6 @@
 
 * **Exception:** Nếu TAXACC không xác nhận thay đổi cấu hình thuộc trường hợp cần bù, SYNC không tự tạo job bù và không tự thay đổi cấu hình. Khi thay đổi được xác nhận nhưng không phát sinh khoảng dữ liệu cần đồng bộ bù, không tạo job bù.
 
-* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.
 
 ### 2.9. SYNC-BR-009 — Đồng bộ dữ liệu thông báo 04/SS
 
@@ -253,7 +247,7 @@
 
 * **Exception:** Nếu job hóa đơn thất bại hoàn toàn, điều kiện kích hoạt tự động 04/SS sau job hóa đơn không được đáp ứng nên SYNC không tạo job 04/SS tự động. Nếu thông báo đã tồn tại theo khóa MST + mã thông báo, SYNC không tạo bản ghi trùng mà cập nhật trạng thái CQT khi có thay đổi.
 
-* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026; Quyết định số 1450/QĐ-TCT và các văn bản sửa đổi, bổ sung liên quan.
+* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
 
 ### 2.10. SYNC-BR-010 — Sử dụng phiên kết nối CQT
 
@@ -269,7 +263,6 @@
 
 * **Exception:** Nếu phiên CQT hết hạn trong khi job đang chạy, job chuyển sang Chờ phiên và tạm dừng truy cập CQT; chỉ tiếp tục khi TAXACC cung cấp phiên hợp lệ. SYNC không tự đăng nhập hoặc tự xử lý thông tin xác thực. Việc xác thực và đăng nhập lại thuộc TAXACC.
 
-* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.
 
 ### 2.11. SYNC-BR-011 — Chính sách thử lại theo nhóm lỗi
 
@@ -283,7 +276,6 @@
 
 * **Exception:** Với lỗi LIMIT, SYNC chờ theo thời gian CQT trả về rồi mới thực hiện lại theo chính sách. Với lỗi QUOTA_EXCEEDED, SYNC không tự động thử lại. Với lỗi nội bộ xử lý/lưu dữ liệu, SYNC không tự động thử lại mà ghi log và cho phép thử lại thủ công nếu đủ điều kiện. Các lỗi phiên chỉ được thử lại sau khi có phiên hợp lệ.
 
-* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.
 
 ### 2.12. SYNC-BR-012 — Phát sự kiện sau khi ghi nhận dữ liệu thành công
 
@@ -298,7 +290,6 @@
 
 * **Exception:** Nếu dữ liệu chưa commit thành công, SYNC không phát event. Event chỉ được phát sau commit; module nhận tự quyết định việc đọc lại dữ liệu và xử lý tiếp, do đó SYNC không thay module nhận thực hiện nghiệp vụ phía sau.
 
-* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.
 
 ### 2.13. SYNC-BR-013 — Ghi nhận lịch sử và nhật ký đồng bộ
 
@@ -313,7 +304,7 @@
 
 * **Exception:** Nếu log có chứa hoặc có nguy cơ chứa thông tin xác thực, SYNC không ghi mật khẩu hoặc token vào nhật ký. Lỗi xử lý nghiệp vụ vẫn phải được ghi nhận theo mã lỗi, nhóm lỗi, nguyên nhân hiển thị được, thời điểm và số lần thử tại SYNC-BR-016.
 
-* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.
+* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx* (nội dung về lịch sử đồng bộ).
 
 ### 2.14. SYNC-BR-014 — Phân quyền sử dụng và quản trị SYNC
 
@@ -328,7 +319,7 @@
 
 * **Exception:** Nếu người dùng không có vai trò hoặc phạm vi quyền tương ứng, không cho phép thực hiện chức năng quản trị/cấu hình/giám sát ngoài quyền được cấp. Agent và kế toán viên không được sử dụng chức năng cấu hình đồng bộ theo đối tượng hoặc giám sát toàn hệ thống dành riêng cho Admin SYNC.
 
-* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.
+* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx* (nội dung về phân quyền người dùng trong phạm vi được HDSD mô tả).
 
 ### 2.15. SYNC-BR-015 — Vòng đời và trạng thái job
 
@@ -343,7 +334,6 @@
 
 * **Exception:** Nếu còn chunk hoặc pha lỗi/chưa hoàn tất, job không được chuyển sang Hoàn tất mà phải phản ánh trạng thái Hoàn tất một phần, Chờ thử lại, Chờ phiên hoặc Thất bại theo kết quả thực tế. Job bị gián đoạn không được đánh dấu hoàn tất khi còn dữ liệu chưa xử lý.
 
-* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx*.
 
 ### 2.16. SYNC-BR-016 — Ghi nhận và phân loại lỗi đồng bộ
 
