@@ -6,8 +6,6 @@
 
 > **Tiêu chuẩn tham khảo:** Gherkin BDD (Given / When / Then)  
 > **Phân hệ:** `SYNC` — Đồng bộ dữ liệu từ cơ quan thuế  
-> **Căn cứ tài liệu gốc:** Tiêu chí chấp nhận của từng FR trong `FS-SYNC.md`.  
-> **Ánh xạ FR:** DOC-07 theo 10 FR của DOC-06. FS-SYNC còn 9 FR.
 
 ---
 
