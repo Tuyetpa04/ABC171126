@@ -26,25 +26,37 @@
 
 ### 2.1. SYNC-UC-001 — Tiếp nhận yêu cầu đồng bộ
 
-- **Actor**: Module nghiệp vụ, Scheduler, hệ thống.
-- **Preconditions**: Module nghiệp vụ đã kiểm tra các điều kiện nghiệp vụ trước khi gọi SYNC, gồm quyền trên MST, khoảng ngày hợp lệ, luồng đang bật, phiên kết nối và tình trạng thiếu dữ liệu hóa đơn nếu yêu cầu theo tập khóa.
-- **Main Flow**:
-  1. Module nghiệp vụ gửi yêu cầu đồng bộ thủ công qua API sau thao tác của người dùng.
+- **Actor**: Module nghiệp vụ.
+- **Preconditions**: Với yêu cầu thủ công, module nghiệp vụ đã kiểm tra các điều kiện nghiệp vụ trước khi gọi SYNC, gồm quyền trên MST, khoảng ngày hợp lệ, luồng đang bật, phiên kết nối và tình trạng thiếu dữ liệu hóa đơn nếu yêu cầu theo tập khóa. Với yêu cầu tự động, Scheduler đã xác định đối tượng và phạm vi cần đồng bộ theo cấu hình, trạng thái tài khoản và flow.
+- **Main Flow — Tiếp nhận yêu cầu thủ công**:
+  1. Sau thao tác của người dùng, module nghiệp vụ gửi yêu cầu đồng bộ thủ công qua API.
   2. SYNC xác định pipeline và flow tương ứng với yêu cầu.
-  3. SYNC kiểm tra kỹ thuật: pipeline/flow có được hỗ trợ hay không; các tham số bắt buộc có đầy đủ và đúng kiểu dữ liệu hay không.
+  3. SYNC kiểm tra pipeline/flow có được hỗ trợ hay không; các tham số bắt buộc có đầy đủ và đúng kiểu dữ liệu hay không.
   4. SYNC kiểm tra yêu cầu trùng theo tài khoản + flow + khoảng ngày với job đang chạy hoặc đang chờ.
   5. Nếu yêu cầu hợp lệ và không trùng, SYNC tạo job, ghi nhận trigger với phương thức Thủ công và gắn mức ưu tiên theo loại yêu cầu.
   6. SYNC trả mã job cùng trạng thái Đã tiếp nhận ngay; job được đưa vào hàng đợi, không chờ batch hoàn tất.
+- **Các kịch bản tiếp nhận độc lập**:
+  - **Yêu cầu đồng bộ tự động**:
+    1. Đến lượt chạy, Scheduler gửi yêu cầu đồng bộ tự động cho tài khoản/flow đủ điều kiện.
+    2. SYNC xác định pipeline và flow; kiểm tra kỹ thuật và kiểm tra trùng lặp như đối với yêu cầu tiếp nhận.
+    3. Nếu yêu cầu hợp lệ và không trùng, SYNC tạo job, ghi nhận trigger với phương thức Tự động.
+    4. Nếu tài khoản/flow đang có job chạy hoặc chờ, yêu cầu tự động được xử lý theo chính sách bỏ lượt; không đưa vào hàng đợi thủ công.
+  - **Yêu cầu đồng bộ bổ sung theo tập khóa**:
+    1. Module nghiệp vụ gửi yêu cầu gồm tài khoản, flow, tập khóa hóa đơn và loại tài nguyên cần tải bổ sung.
+    2. SYNC kiểm tra tính hợp lệ của yêu cầu và tập khóa; không yêu cầu khoảng ngày nếu yêu cầu được xác định theo tập khóa.
+    3. Nếu hợp lệ, SYNC tạo job bổ sung, ghi nhận phương thức Thủ công và áp dụng mức ưu tiên cao trong hàng đợi.
+  - **Yêu cầu bù do TAXACC**:
+    1. Sau khi lưu thay đổi cấu hình flow, TAXACC gửi thông báo cho SYNC về tài khoản, flow và phạm vi thay đổi.
+    2. SYNC xác định khoảng dữ liệu cần bù.
+    3. Nếu có dữ liệu cần bù, SYNC tạo yêu cầu bù, ghi nhận phương thức Thủ công và áp dụng chính sách hàng đợi của yêu cầu thủ công; yêu cầu không bị bỏ lượt theo chính sách dành cho yêu cầu tự động.
+    4. Nếu thay đổi không làm phát sinh khoảng dữ liệu cần bù, SYNC không tạo job.
 - **Alternative Flow**:
-  - **AF-01 — Yêu cầu bổ sung theo tập khóa:** Nếu yêu cầu tải bổ sung không có khoảng ngày mà có tập khóa hóa đơn, SYNC định tuyến sang luồng đồng bộ bổ sung dữ liệu hóa đơn theo FR-004 và áp dụng mức ưu tiên cao.
-  - **AF-02 — Flow đang có job khác nhưng không trùng:** Nếu tài khoản + flow đang có job khác nhưng yêu cầu hiện tại không trùng, SYNC vẫn tiếp nhận và xếp job vào hàng đợi theo mức ưu tiên; giới hạn một job chạy tại một thời điểm được áp dụng khi thực thi.
-  - **AF-03 — Yêu cầu tự động:** Khi Scheduler hoặc tác nhân tự động gửi yêu cầu, SYNC thực hiện kiểm tra kỹ thuật và trùng lặp, tạo trigger phương thức Tự động; nếu flow đang bận thì xử lý theo cơ chế bỏ lượt tại FR-002.
-  - **AF-04 — Yêu cầu bù do TAXACC:** Nếu TAXACC gửi yêu cầu bù sau khi thay đổi cấu hình flow, SYNC phân loại yêu cầu theo phương thức Thủ công và áp dụng chính sách hàng đợi của yêu cầu thủ công; không áp dụng cơ chế bỏ lượt tự động.
+  - **AF-01 — Flow đang có job khác nhưng không trùng:** Nếu tài khoản + flow đang có job khác nhưng yêu cầu thủ công hiện tại không trùng, SYNC vẫn tiếp nhận và xếp job vào hàng đợi theo mức ưu tiên; giới hạn một job chạy tại một thời điểm được áp dụng khi thực thi.
 - **Exceptions**:
   - **EX-01:** Nếu pipeline/flow không được hỗ trợ, SYNC từ chối yêu cầu và trả mã lỗi.
   - **EX-02:** Nếu thiếu tham số bắt buộc hoặc tham số sai kiểu, SYNC từ chối yêu cầu và nêu tham số lỗi; không tạo job.
   - **EX-03:** Nếu yêu cầu trùng tài khoản + flow + khoảng ngày với job đang chạy hoặc đang chờ, SYNC chặn tạo job mới và trả mã job hiện có.
-- **Postconditions**: Có job mới ở trạng thái Đã tiếp nhận hoặc yêu cầu bị từ chối với nguyên nhân rõ ràng. SYNC không thay đổi dữ liệu hóa đơn tại bước tiếp nhận.
+- **Postconditions**: Yêu cầu hợp lệ được ghi nhận thành job với đúng phương thức kích hoạt và chính sách hàng đợi tương ứng; yêu cầu không hợp lệ hoặc trùng bị từ chối/không tạo job với nguyên nhân rõ ràng. SYNC không thay đổi dữ liệu hóa đơn tại bước tiếp nhận.
 
 ### 2.2. SYNC-UC-002 — Đồng bộ dữ liệu hóa đơn
 
@@ -63,12 +75,14 @@
   10. Khi chunk hoàn tất, SYNC cập nhật kết quả chunk ngay; với đồng bộ tự động, cập nhật checkpoint theo chunk thành công liên tục.
   11. Khi hết các chunk, SYNC tổng hợp kết quả job và thống kê số hóa đơn thiếu chi tiết, thiếu XML hoặc không tải được.
   12. Sau khi dữ liệu commit thành công, SYNC phát event theo cơ chế tích hợp.
+- **Kịch bản đồng bộ bổ sung theo tập khóa**:
+  1. Worker SYNC nhận job bổ sung đã được tiếp nhận với tập khóa hóa đơn và loại tài nguyên cần tải.
+  2. Với từng hóa đơn trong tập khóa, SYNC chỉ tải loại tài nguyên được yêu cầu (chi tiết hoặc XML); không truy vấn lại danh sách/tiêu đề và không mở rộng tập khóa.
+  3. Nếu yêu cầu gồm nhiều hóa đơn, SYNC xử lý từng hóa đơn và ghi nhận trạng thái riêng cho từng dòng.
 - **Alternative Flow**:
   - **AF-01 — Đồng bộ thủ công:** Nếu job được tạo từ yêu cầu thủ công, SYNC không cập nhật `last_sync_date`.
   - **AF-02 — Hóa đơn liên quan chưa tồn tại:** Nếu hóa đơn liên quan chưa có trong hệ thống, SYNC vẫn lưu thông tin định danh và quan hệ lấy được từ dữ liệu nguồn để đối chiếu khi hóa đơn liên quan được đồng bộ sau.
-  - **AF-03 — Yêu cầu đồng bộ bổ sung:** Nếu job được tạo theo tập khóa hóa đơn, SYNC chỉ tải loại tài nguyên được yêu cầu (chi tiết hoặc XML) cho từng hóa đơn; không truy vấn lại danh sách/tiêu đề và không mở rộng tập khóa.
-  - **AF-04 — Xử lý nhiều hóa đơn bổ sung:** Nếu yêu cầu bổ sung gồm nhiều hóa đơn, SYNC xử lý từng hóa đơn và ghi nhận trạng thái riêng cho từng dòng.
-  - **AF-05 — CQT không có XML:** Nếu CQT không cung cấp XML cho hóa đơn, SYNC ghi nhận trạng thái không có tệp và không tự động thử lại tài nguyên này.
+  - **AF-03 — CQT không có XML:** Nếu CQT không cung cấp XML cho hóa đơn, SYNC ghi nhận trạng thái không có tệp và không tự động thử lại tài nguyên này.
 - **Exceptions**:
   - **EX-01:** Nếu một chunk lỗi, SYNC ghi nhận lỗi chunk và tiếp tục các chunk khác; checkpoint không được vượt qua chunk lỗi.
   - **EX-02:** Nếu phiên CQT hết hạn, job chuyển sang Chờ phiên và chỉ tiếp tục khi có phiên hợp lệ.
@@ -99,23 +113,30 @@
 
 ### 2.4. SYNC-UC-004 — Quản lý cấu hình và lịch đồng bộ
 
-- **Actor**: Admin SYNC, Scheduler, TAXACC.
-- **Preconditions**: Với thao tác cấu hình, người dùng có quyền Admin SYNC. Với hoạt động lập lịch, đối tượng đã có cấu hình lịch; các điều kiện tài khoản, phiên và flow do TAXACC cung cấp.
-- **Main Flow**:
+- **Actor**: Admin SYNC.
+- **Preconditions**: Người dùng đã đăng nhập và có quyền Admin SYNC.
+- **Main Flow — Quản lý cấu hình đồng bộ**:
   1. Admin SYNC mở màn hình cấu hình; hệ thống hiển thị danh sách cấu hình đồng bộ hiện tại theo từng đối tượng dữ liệu.
   2. Admin SYNC chọn thêm mới hoặc chọn cấu hình cần chỉnh sửa và nhập các tham số cấu hình.
   3. Admin SYNC yêu cầu lưu; hệ thống kiểm tra các tham số bắt buộc và giá trị hợp lệ.
-  4. Nếu hợp lệ, hệ thống lưu cấu hình và thông báo kết quả; Scheduler sử dụng cấu hình mới từ lần lập lịch kế tiếp.
-  5. Đến thời điểm chạy theo cấu hình, Scheduler đọc cấu hình của đối tượng; nếu đối tượng được bật tự động, Scheduler lấy từ TAXACC danh sách tài khoản còn phiên hợp lệ và flow đang bật, bao gồm cả tài khoản đang ẩn.
-  6. Scheduler xác định khoảng ngày cho từng flow: lần đầu từ ngày bắt đầu flow; các lần sau theo `last_sync_date` của đúng tài khoản/flow/pha và lùi theo cửa sổ quét lùi.
-  7. Scheduler gửi từng yêu cầu tự động qua cơ chế tiếp nhận FR-002.
-  8. Khi job hóa đơn của tài khoản hoàn tất hoặc hoàn tất một phần, Scheduler gửi yêu cầu đồng bộ 04/SS qua FR-002.
-  9. Khi TAXACC thông báo thay đổi cấu hình flow đã lưu thành công, SYNC xác định khoảng dữ liệu cần bù và gửi yêu cầu bù qua cơ chế tiếp nhận; yêu cầu bù được phân loại Thủ công và áp dụng chính sách hàng đợi của FR-001.
+  4. Nếu hợp lệ, hệ thống lưu cấu hình và thông báo kết quả.
+  5. Cấu hình đã lưu được Scheduler sử dụng từ lần lập lịch kế tiếp; việc lưu cấu hình không làm thay đổi cờ bật flow hoặc ngày bắt đầu flow do TAXACC quản lý.
+- **Các kịch bản hệ thống độc lập**:
+  - **Lập lịch và khởi tạo job đồng bộ tự động**:
+    1. Đến thời điểm chạy theo cấu hình của đối tượng, Scheduler đọc cấu hình và xác định đối tượng có bật đồng bộ tự động hay không.
+    2. Nếu được bật, Scheduler lấy từ TAXACC danh sách tài khoản còn phiên hợp lệ và flow đang bật, bao gồm cả tài khoản đang ẩn.
+    3. Với từng tài khoản/flow, Scheduler xác định khoảng ngày: lần đầu từ ngày bắt đầu flow; các lần sau theo `last_sync_date` của đúng tài khoản/flow/pha và lùi theo cửa sổ quét lùi.
+    4. Scheduler gửi yêu cầu đồng bộ tự động cho từng tài khoản/flow đủ điều kiện.
+    5. Khi job hóa đơn của tài khoản hoàn tất hoặc hoàn tất một phần, Scheduler gửi yêu cầu đồng bộ 04/SS.
+    6. Nếu tài khoản/flow đã có job chạy hoặc chờ, lượt tự động tương ứng bị bỏ qua và được ghi log; lượt sau được xem xét theo checkpoint.
+  - **Bù đồng bộ khi TAXACC thay đổi cấu hình flow**:
+    1. TAXACC thông báo cho SYNC sau khi thay đổi cấu hình flow đã được lưu thành công, kèm tài khoản, flow, ngày bắt đầu cũ và mới.
+    2. SYNC xác định khoảng ngày cần bù: khi bật flow, tính từ `last_sync_date` đến ngày hiện tại; khi lùi ngày bắt đầu, tính từ ngày bắt đầu mới đến ngày ngay trước ngày bắt đầu cũ.
+    3. Nếu có khoảng dữ liệu cần bù, SYNC gửi yêu cầu bù qua cơ chế tiếp nhận và áp dụng chính sách hàng đợi của yêu cầu thủ công; job bù được giữ trong hàng đợi khi flow đang bận.
+    4. Nếu thay đổi không mở rộng khoảng dữ liệu cần đồng bộ, SYNC không tạo job bù.
 - **Alternative Flow**:
   - **AF-01 — Tắt đồng bộ tự động:** Nếu Admin SYNC tắt đồng bộ tự động của một đối tượng, Scheduler không tạo job tự động cho đối tượng đó.
-  - **AF-02 — Chỉnh sửa cấu hình:** Admin SYNC chọn cấu hình cần sửa, cập nhật tham số và lưu; cấu hình mới được áp dụng từ lần lập lịch kế tiếp.
-  - **AF-03 — Flow đang bận:** Nếu tài khoản/flow đã có job chạy hoặc chờ, yêu cầu tự động bị bỏ lượt và được ghi log; lượt sau được xem xét theo checkpoint.
-  - **AF-04 — Thay đổi không phát sinh dữ liệu cần bù:** Nếu thay đổi cấu hình flow không mở rộng khoảng dữ liệu cần đồng bộ, SYNC không tạo job bù.
+  - **AF-02 — Hủy thao tác cấu hình:** Nếu Admin SYNC đóng màn hình trước khi lưu, hệ thống không ghi nhận thay đổi.
 - **Exceptions**:
   - **EX-01:** Nếu người thao tác không có quyền Admin SYNC, hệ thống từ chối xem hoặc thay đổi cấu hình.
   - **EX-02:** Nếu thiếu tham số bắt buộc hoặc giá trị cấu hình không hợp lệ, hệ thống từ chối lưu và nêu nguyên nhân; cấu hình đã lưu trước đó tiếp tục được áp dụng.
