@@ -107,19 +107,6 @@
   3. Admin SYNC yêu cầu lưu; hệ thống kiểm tra các tham số bắt buộc và giá trị hợp lệ.
   4. Nếu hợp lệ, hệ thống lưu cấu hình và thông báo kết quả.
   5. Cấu hình đã lưu được Scheduler sử dụng từ lần lập lịch kế tiếp; việc lưu cấu hình không làm thay đổi cờ bật flow hoặc ngày bắt đầu flow do TAXACC quản lý.
-- **Các kịch bản hệ thống độc lập**:
-  - **Lập lịch và khởi tạo job đồng bộ tự động**:
-    1. Đến thời điểm chạy theo cấu hình của đối tượng, Scheduler đọc cấu hình và xác định đối tượng có bật đồng bộ tự động hay không.
-    2. Nếu được bật, Scheduler lấy từ TAXACC danh sách tài khoản còn phiên hợp lệ và flow đang bật, bao gồm cả tài khoản đang ẩn.
-    3. Với từng tài khoản/flow, Scheduler xác định khoảng ngày: lần đầu từ ngày bắt đầu flow; các lần sau theo `last_sync_date` của đúng tài khoản/flow/pha và lùi theo cửa sổ quét lùi.
-    4. Scheduler gửi yêu cầu đồng bộ tự động cho từng tài khoản/flow đủ điều kiện.
-    5. Khi job hóa đơn của tài khoản hoàn tất hoặc hoàn tất một phần, Scheduler gửi yêu cầu đồng bộ 04/SS.
-    6. Nếu tài khoản/flow đã có job chạy hoặc chờ, lượt tự động tương ứng bị bỏ qua và được ghi log; lượt sau được xem xét theo checkpoint.
-  - **Bù đồng bộ khi TAXACC thay đổi cấu hình flow**:
-    1. TAXACC thông báo cho SYNC sau khi thay đổi cấu hình flow đã được lưu thành công, kèm tài khoản, flow, ngày bắt đầu cũ và mới.
-    2. SYNC xác định khoảng ngày cần bù: khi bật flow, tính từ `last_sync_date` đến ngày hiện tại; khi lùi ngày bắt đầu, tính từ ngày bắt đầu mới đến ngày ngay trước ngày bắt đầu cũ.
-    3. Nếu có khoảng dữ liệu cần bù, SYNC gửi yêu cầu bù qua cơ chế tiếp nhận và áp dụng chính sách hàng đợi của yêu cầu thủ công; job bù được giữ trong hàng đợi khi flow đang bận.
-    4. Nếu thay đổi không mở rộng khoảng dữ liệu cần đồng bộ, SYNC không tạo job bù.
 - **Alternative Flow**:
   - **AF-01 — Tắt đồng bộ tự động:** Nếu Admin SYNC tắt đồng bộ tự động của một đối tượng, Scheduler không tạo job tự động cho đối tượng đó.
   - **AF-02 — Hủy thao tác cấu hình:** Nếu Admin SYNC đóng màn hình trước khi lưu, hệ thống không ghi nhận thay đổi.
@@ -130,7 +117,7 @@
   - **EX-04:** Nếu không lấy được danh sách tài khoản hoặc cấu hình flow từ TAXACC, Scheduler ghi lỗi, không tạo job cho phạm vi chưa xác định được và chờ lượt sau.
   - **EX-05:** Nếu tài khoản không có phiên hợp lệ hoặc flow không bật, Scheduler không tạo job cho tài khoản/flow đó.
   - **EX-06:** Nếu job hóa đơn thất bại hoàn toàn hoặc chưa kết thúc, Scheduler không kích hoạt 04/SS theo kết quả job đó.
-- **Postconditions**: Cấu hình đồng bộ theo đối tượng được lưu độc lập; Scheduler sử dụng cấu hình đã lưu để lập lịch. Các job tự động hoặc job bù được tạo theo điều kiện tương ứng; SYNC không thay đổi cờ bật flow hoặc ngày bắt đầu flow do TAXACC quản lý, và không hủy job đang chạy khi cấu hình lịch thay đổi.
+- **Postconditions**: Cấu hình đồng bộ theo đối tượng được lưu độc lập; Scheduler sử dụng cấu hình đã lưu để lập lịch. SYNC không thay đổi cờ bật flow hoặc ngày bắt đầu flow do TAXACC quản lý, và không hủy job đang chạy khi cấu hình lịch thay đổi.
 
 ### 2.5. SYNC-UC-005 — Theo dõi và xử lý lỗi đồng bộ
 
