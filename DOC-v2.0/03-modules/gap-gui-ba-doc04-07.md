@@ -12,7 +12,7 @@
 | 5 | **TAXACC phiên:** FS gộp FR-010; DOC-06 tách FR-010 (phiên cho SYNC) và FR-011 (báo đổi luồng). | Giữ TAXACC-FR-010 về cung cấp thông tin tài khoản/phiên CQT cho SYNC; bỏ TAXACC-FR-011. Gộp nội dung thông báo thay đổi cấu hình luồng vào TAXACC-FR-002. DOC-07 AC-012 trace về TAXACC-FR-002. |
 | 6 | **Event:** TBSS-FR-006 (từ INVOIC) vs SYNC-BR-013 (sau commit SYNC); RISK cùng nhánh commit. | SYNC phát event sau khi commit thành công theo SYNC-BR-012. TBSS-FR-006 và RISK nhận event từ SYNC; INVOIC không phát event riêng cho luồng liên kết 04/SS. Module nhận event tự quyết định xử lý nghiệp vụ tiếp theo. |
 | 7 | **Ngày kê khai:** INVOIC-BR-009 (tay: ngày cấp mã / ngày lập) vs TAXACC-BR-010/011 (sync, thêm ngày ký). SYNC-BR-003: không ghi đè field INVOIC (hide_status, nhãn…). | Tách hai luồng: SYNC tự động gán ngày kê khai khi đồng bộ hóa đơn mới theo cấu hình tài khoản thuế, với các lựa chọn Ngày ký, Ngày lập, Ngày cấp mã; INVOIC cho phép người dùng chủ động gán ngày kê khai cho một hoặc nhiều hóa đơn đã có trong hệ thống, với các lựa chọn Ngày lập, Ngày cấp mã. Theo SYNC-BR-003, chỉ gán ngày khi tạo hóa đơn mới; khi đồng bộ lại không ghi đè `nkekhai`, `hide_status`, nhãn và dữ liệu do người dùng quản lý. |
-| 8 | **INVOIC / TBSS:** Số FR trùng FS; không lệch nghĩa lớn ngoài mục 6–7. | Xác nhận hoặc ghi ngoại lệ |
+| 8 | **INVOIC / TBSS:** Số FR trùng FS; không lệch nghĩa lớn ngoài mục 6–7. | Giữ nguyên số lượng, ID và chủ đề FR hiện có: INVOIC-FR-001–013 và TBSS-FR-001–006. Chỉ cập nhật nội dung mô tả liên quan đến các quyết định tại Gap 6 và Gap 7; không đổi ID hoặc chủ đề của các FR. |
 
 ## SYNC — ánh xạ FR (nếu chốt theo DOC-06)
 
