@@ -15,6 +15,7 @@
 
 | FR ID | Tên yêu cầu | Mô tả | Mức ưu tiên | Truy xuất (UC / BR) |
 |:---:|---|---|:---:|---|
+| **RISK-FR-001** | Tiếp nhận sự kiện và kích hoạt kiểm tra rủi ro | Tiếp nhận sự kiện hóa đơn đồng bộ/cập nhật thành công từ SYNC và kích hoạt các tiêu chí kiểm tra tương ứng. | Must | RISK-UC-001; RISK-BR-008, RISK-BR-011, RISK-BR-013 |
 | **RISK-FR-002** | Kiểm tra tình trạng pháp lý MST người bán | Tra cứu tình trạng MST người bán của hóa đơn mua vào, lưu nội dung và màu sắc tình trạng để hiển thị. Không ghi nhận vi phạm và không tham gia tổng hợp kết quả rủi ro. | Must | RISK-UC-001; RISK-BR-001 |
 | **RISK-FR-003** | Kiểm tra ngày lập hóa đơn với thời gian hoạt động của MST người bán | Đối chiếu ngày lập hóa đơn với ngày thành lập, thời gian tạm ngừng kinh doanh và ngày đóng MST của người bán; ghi nhận vi phạm hoặc lý do thiếu dữ liệu. | Must | RISK-UC-001; RISK-BR-004, RISK-BR-010 |
 | **RISK-FR-004** | Kiểm tra MST người bán thuộc danh sách doanh nghiệp rủi ro | Đối chiếu MST người bán với danh sách 1.500 doanh nghiệp rủi ro do CQT công bố, căn cứ thời điểm hiệu lực tại ngày lập hóa đơn. | Must | RISK-UC-001; RISK-BR-002 |
@@ -23,8 +24,6 @@
 | **RISK-FR-007** | Kiểm tra ngày ký so với ngày lập hóa đơn | Đối chiếu ngày ký với ngày lập hóa đơn; ngày khác nhau được ghi nhận là một vi phạm. | Must | RISK-UC-001; RISK-BR-007, RISK-BR-010 |
 | **RISK-FR-008** | Tổng hợp và lưu kết quả kiểm tra rủi ro | Tổng hợp kết quả của năm nhóm tiêu chí RISK-FR-003 đến RISK-FR-007, xác định Cảnh báo/Hợp lệ và lưu kết quả chi tiết. | Must | RISK-UC-001; RISK-BR-009, RISK-BR-010, RISK-BR-013 |
 | **RISK-FR-009** | Tra cứu một mã hoặc nhiều mã | Cho phép tra cứu một hoặc nhiều MST/CMND/CCCD, hiển thị kết quả và xuất Excel. | Must | RISK-UC-002; RISK-BR-012 |
-| **RISK-FR-001** | Tiếp nhận sự kiện và kích hoạt kiểm tra rủi ro | Tiếp nhận sự kiện hóa đơn đồng bộ/cập nhật thành công từ SYNC và kích hoạt các tiêu chí kiểm tra tương ứng. | Must | RISK-UC-001; RISK-BR-008, RISK-BR-011, RISK-BR-013 |
-
 ---
 
 ## 2. Đặc tả Chi tiết Yêu cầu Chức năng
