@@ -240,18 +240,3 @@ Feature: Tra cứu MST hoặc CCCD
     And Việc tra cứu và xuất Excel không làm thay đổi kết quả kiểm tra rủi ro của hóa đơn
 ```
 
----
-
-## 3. Phạm vi bao phủ
-
-| FR | AC |
-|---|---|
-| RISK-FR-001 | RISK-AC-001, RISK-AC-002 |
-| RISK-FR-002 | RISK-AC-003 |
-| RISK-FR-003 | RISK-AC-004 |
-| RISK-FR-004 | RISK-AC-005 |
-| RISK-FR-005 | RISK-AC-006 |
-| RISK-FR-006 | RISK-AC-007 |
-| RISK-FR-007 | RISK-AC-008 |
-| RISK-FR-008 | RISK-AC-009 |
-| RISK-FR-009 | RISK-AC-010 |
