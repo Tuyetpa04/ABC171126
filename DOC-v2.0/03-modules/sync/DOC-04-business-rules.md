@@ -14,8 +14,8 @@
 
 | **ID** | **Tên Quy tắc** | **Mô tả Tóm tắt Rule** | **Loại Rule** | **Mức ưu tiên** | **Trace (UC / FR)** |
 |:---:|---|---|:---:|:---:|---|
-| **SYNC-BR-001** | Phân định trách nhiệm kiểm tra điều kiện đồng bộ | Module nghiệp vụ kiểm tra điều kiện nghiệp vụ; SYNC kiểm tra điều kiện kỹ thuật và tiếp nhận job. | Validation | Must | SYNC-UC-001<br>SYNC-FR-001, SYNC-FR-002 |
-| **SYNC-BR-002** | Kiểm soát và điều phối job đồng bộ | Kiểm soát yêu cầu trùng lặp, tiếp nhận, xếp hàng, ưu tiên và điều phối thực thi job. | Process / Validation | Must | SYNC-UC-001, SYNC-UC-002, SYNC-UC-004<br>SYNC-FR-001, SYNC-FR-002, SYNC-FR-004, SYNC-FR-005, SYNC-FR-008, SYNC-FR-009 |
+| **SYNC-BR-001** | Phân định trách nhiệm kiểm tra điều kiện đồng bộ | Module nghiệp vụ kiểm tra điều kiện nghiệp vụ; SYNC kiểm tra điều kiện kỹ thuật và tiếp nhận job. | Validation | Must | SYNC-UC-001, SYNC-UC-006<br>SYNC-FR-001, SYNC-FR-002, SYNC-FR-011, SYNC-FR-012, SYNC-FR-013 |
+| **SYNC-BR-002** | Kiểm soát và điều phối job đồng bộ | Kiểm soát yêu cầu trùng lặp, tiếp nhận, xếp hàng, ưu tiên và điều phối thực thi job. | Process / Validation | Must | SYNC-UC-001, SYNC-UC-002, SYNC-UC-004, SYNC-UC-006<br>SYNC-FR-001, SYNC-FR-002, SYNC-FR-004, SYNC-FR-005, SYNC-FR-008, SYNC-FR-009, SYNC-FR-011, SYNC-FR-012, SYNC-FR-013 |
 | **SYNC-BR-003** | Ghi nhận và cập nhật dữ liệu hóa đơn | Định danh, chống trùng, giới hạn quyền ghi, lưu liên kết hóa đơn và ngày kê khai. | Data / Validation | Must | SYNC-UC-002<br>SYNC-FR-003, SYNC-FR-004, SYNC-FR-005 |
 | **SYNC-BR-004** | Phạm vi dữ liệu của pipeline hóa đơn | Pipeline hóa đơn gồm tải danh sách/tiêu đề, chi tiết dòng hàng và XML. | Process | Must | SYNC-UC-002<br>SYNC-FR-003, SYNC-FR-004, SYNC-FR-005 |
 | **SYNC-BR-005** | Quản lý tiến trình đồng bộ | Quản lý chunk, kết quả từng chunk, checkpoint và cửa sổ quét lùi. | Process / Data | Must | SYNC-UC-002, SYNC-UC-004<br>SYNC-FR-003, SYNC-FR-004, SYNC-FR-005, SYNC-FR-008, SYNC-FR-009 |
@@ -23,13 +23,13 @@
 | **SYNC-BR-007** | Cấu hình và thực thi lịch đồng bộ tự động | Lịch cấu hình theo đối tượng và điều kiện lựa chọn tài khoản/luồng chạy. | Process | Must | SYNC-UC-004<br>SYNC-FR-007, SYNC-FR-008 |
 | **SYNC-BR-008** | Chạy bù khi thay đổi cấu hình đồng bộ | Tạo job bù khi thay đổi cấu hình làm phát sinh khoảng dữ liệu cần đồng bộ. | Process | Must | SYNC-UC-004<br>SYNC-FR-009 |
 | **SYNC-BR-009** | Đồng bộ dữ liệu thông báo 04/SS | Quy định kích hoạt, lưu trữ và chống trùng dữ liệu 04/SS. | Process / Data | Must | SYNC-UC-003<br>SYNC-FR-006 |
-| **SYNC-BR-010** | Sử dụng phiên kết nối CQT | SYNC lấy phiên hợp lệ từ TAXACC và xử lý khi phiên hết hạn. | Integration / Validation | Must | SYNC-UC-002, SYNC-UC-003, SYNC-UC-004<br>SYNC-FR-003, SYNC-FR-004, SYNC-FR-005, SYNC-FR-006, SYNC-FR-008 |
-| **SYNC-BR-011** | Chính sách thử lại theo nhóm lỗi | Quy định thử lại theo loại lỗi và phân biệt LIMIT với QUOTA_EXCEEDED. | Process | Must | SYNC-UC-002, SYNC-UC-003<br>SYNC-FR-003, SYNC-FR-004, SYNC-FR-005, SYNC-FR-006 |
-| **SYNC-BR-012** | Phát sự kiện sau khi ghi nhận dữ liệu thành công | Chỉ phát event sau commit; event hóa đơn gửi RISK và TBSS; module nhận tự quyết định xử lý tiếp. | Integration | Must | SYNC-UC-002, SYNC-UC-003<br>SYNC-FR-003, SYNC-FR-004, SYNC-FR-005, SYNC-FR-006 |
-| **SYNC-BR-013** | Ghi nhận lịch sử và nhật ký đồng bộ | Ghi nhận trigger, kết quả chunk/pha và không lưu thông tin xác thực nhạy cảm. | Audit | Must | SYNC-UC-001, SYNC-UC-002, SYNC-UC-003, SYNC-UC-004, SYNC-UC-005<br>SYNC-FR-001, SYNC-FR-002, SYNC-FR-003, SYNC-FR-004, SYNC-FR-005, SYNC-FR-006, SYNC-FR-007, SYNC-FR-008, SYNC-FR-009, SYNC-FR-010 |
+| **SYNC-BR-010** | Sử dụng phiên kết nối CQT | SYNC lấy phiên hợp lệ từ TAXACC và xử lý khi phiên hết hạn. | Integration / Validation | Must | SYNC-UC-002, SYNC-UC-003, SYNC-UC-006, SYNC-UC-004<br>SYNC-FR-003, SYNC-FR-004, SYNC-FR-005, SYNC-FR-006, SYNC-FR-012, SYNC-FR-013, SYNC-FR-008 |
+| **SYNC-BR-011** | Chính sách thử lại theo nhóm lỗi | Quy định thử lại theo loại lỗi và phân biệt LIMIT với QUOTA_EXCEEDED. | Process | Must | SYNC-UC-002, SYNC-UC-003, SYNC-UC-006<br>SYNC-FR-003, SYNC-FR-004, SYNC-FR-005, SYNC-FR-006, SYNC-FR-012, SYNC-FR-013 |
+| **SYNC-BR-012** | Phát sự kiện sau khi ghi nhận dữ liệu thành công | Chỉ phát event sau commit; event hóa đơn gửi RISK và TBSS; module nhận tự quyết định xử lý tiếp. | Integration | Must | SYNC-UC-002, SYNC-UC-003, SYNC-UC-006<br>SYNC-FR-003, SYNC-FR-004, SYNC-FR-005, SYNC-FR-006, SYNC-FR-012, SYNC-FR-013 |
+| **SYNC-BR-013** | Ghi nhận lịch sử và nhật ký đồng bộ | Ghi nhận trigger, kết quả chunk/pha và không lưu thông tin xác thực nhạy cảm. | Audit | Must | SYNC-UC-001, SYNC-UC-002, SYNC-UC-003, SYNC-UC-006, SYNC-UC-004, SYNC-UC-005<br>SYNC-FR-001, SYNC-FR-002, SYNC-FR-003, SYNC-FR-004, SYNC-FR-005, SYNC-FR-006, SYNC-FR-007, SYNC-FR-008, SYNC-FR-009, SYNC-FR-010, SYNC-FR-011, SYNC-FR-012, SYNC-FR-013 |
 | **SYNC-BR-014** | Phân quyền sử dụng và quản trị SYNC | Quy định quyền cấu hình, giám sát và tra cứu theo vai trò/phạm vi tài khoản. | Security | Must | SYNC-UC-004, SYNC-UC-005<br>SYNC-FR-007, SYNC-FR-010 |
-| **SYNC-BR-015** | Vòng đời và trạng thái job | Quy định trạng thái và điều kiện kết thúc job. | Process | Must | SYNC-UC-001, SYNC-UC-002, SYNC-UC-003, SYNC-UC-004, SYNC-UC-005<br>SYNC-FR-001, SYNC-FR-002, SYNC-FR-003, SYNC-FR-004, SYNC-FR-005, SYNC-FR-006, SYNC-FR-008, SYNC-FR-009, SYNC-FR-010 |
-| **SYNC-BR-016** | Ghi nhận và phân loại lỗi đồng bộ | Ghi nhận mã lỗi, nhóm lỗi, nguyên nhân, thời điểm và số lần thử. | Process / Audit | Must | SYNC-UC-001, SYNC-UC-002, SYNC-UC-003, SYNC-UC-004, SYNC-UC-005<br>SYNC-FR-001, SYNC-FR-002, SYNC-FR-003, SYNC-FR-004, SYNC-FR-005, SYNC-FR-006, SYNC-FR-008, SYNC-FR-009, SYNC-FR-010 |
+| **SYNC-BR-015** | Vòng đời và trạng thái job | Quy định trạng thái và điều kiện kết thúc job. | Process | Must | SYNC-UC-001, SYNC-UC-002, SYNC-UC-003, SYNC-UC-006, SYNC-UC-004, SYNC-UC-005<br>SYNC-FR-001, SYNC-FR-002, SYNC-FR-003, SYNC-FR-004, SYNC-FR-005, SYNC-FR-006, SYNC-FR-008, SYNC-FR-009, SYNC-FR-010, SYNC-FR-011, SYNC-FR-012, SYNC-FR-013 |
+| **SYNC-BR-016** | Ghi nhận và phân loại lỗi đồng bộ | Ghi nhận mã lỗi, nhóm lỗi, nguyên nhân, thời điểm và số lần thử. | Process / Audit | Must | SYNC-UC-001, SYNC-UC-002, SYNC-UC-003, SYNC-UC-006, SYNC-UC-004, SYNC-UC-005<br>SYNC-FR-001, SYNC-FR-002, SYNC-FR-003, SYNC-FR-004, SYNC-FR-005, SYNC-FR-006, SYNC-FR-008, SYNC-FR-009, SYNC-FR-010, SYNC-FR-011, SYNC-FR-012, SYNC-FR-013 |
 
 ---
 
@@ -40,7 +40,7 @@
 * **Condition:** Khi module nghiệp vụ yêu cầu SYNC thực hiện một tác vụ đồng bộ.
 
 * **Action:**
-  1. Module nghiệp vụ (INVOIC, TBSS) kiểm tra các điều kiện nghiệp vụ trước khi gọi SYNC, gồm quyền trên MST, khoảng ngày hợp lệ, trạng thái luồng, phiên kết nối và điều kiện phát sinh nhu cầu tải dữ liệu.
+  1. Module nghiệp vụ (INVOIC, TBSS, TNCN) kiểm tra các điều kiện nghiệp vụ trước khi gọi SYNC, gồm quyền trên MST, khoảng ngày hợp lệ, trạng thái luồng, phiên kết nối và điều kiện phát sinh nhu cầu tải dữ liệu.
   2. Cấu hình luồng và ngày bắt đầu do TAXACC sở hữu; module nghiệp vụ đọc thông tin này thông qua TAXACC.
   3. SYNC chỉ kiểm tra các điều kiện thuộc phạm vi kỹ thuật như pipeline được hỗ trợ, cấu trúc tham số, yêu cầu trùng lặp và khóa job; không thực hiện lại việc kiểm tra điều kiện nghiệp vụ.
 
@@ -60,12 +60,12 @@
      - Nếu không có job trùng lặp, SYNC tiếp nhận yêu cầu và tạo job theo quy định.
 
   2. **Tiếp nhận và xếp hàng job:**
-     - Job thủ công và job tải chi tiết/tải bổ sung sau khi được tiếp nhận sẽ được đưa vào hàng đợi để chờ thực thi nếu luồng tương ứng đang có job chạy hoặc đang chờ.
+     - Job thủ công và job tải chi tiết/tải bổ sung của các module nghiệp vụ sau khi được tiếp nhận sẽ được đưa vào hàng đợi để chờ thực thi nếu luồng tương ứng đang có job chạy hoặc đang chờ.
      - Job tự động được tiếp nhận và đưa vào hàng đợi khi luồng tương ứng chưa có job chạy hoặc đang chờ.
      - Job đã được tiếp nhận phải được duy trì trong hàng đợi cho đến khi đủ điều kiện thực thi hoặc được xử lý theo quy tắc ngoại lệ tương ứng.
 
   3. **Xác định thứ tự ưu tiên thực thi:** Khi lựa chọn job tiếp theo, SYNC áp dụng thứ tự ưu tiên từ cao xuống thấp:
-     - (i) Tải chi tiết hoặc tải bổ sung theo nhu cầu người dùng.
+     - (i) Tải chi tiết hoặc tải bổ sung theo nhu cầu người dùng, bao gồm yêu cầu từ TNCN.
      - (ii) Đồng bộ thủ công.
      - (iii) Đồng bộ tự động theo job.
      - (iv) Quét lại bản ghi lỗi.
@@ -347,5 +347,28 @@
   3. Lỗi không phân loại được được xếp vào nhóm lỗi nội bộ.
 
 * **Exception:** Nếu lỗi không khớp nhóm lỗi đã định nghĩa, SYNC xếp lỗi vào nhóm lỗi nội bộ. Lỗi LIMIT, QUOTA_EXCEEDED và lỗi phiên phải được phân loại riêng, không gộp thành lỗi tạm thời chung; chính sách xử lý tương ứng thực hiện theo SYNC-BR-011.
+
+### 2.17. SYNC-BR-017 — Phạm vi và xử lý pipeline đồng bộ chứng từ TNCN
+
+* **Statement:** SYNC tiếp nhận và thực hiện các yêu cầu đồng bộ chứng từ TNCN theo đúng loại tác vụ và phạm vi dữ liệu được module TNCN yêu cầu; SYNC quản lý job, tiến trình, kết quả và lịch sử thực thi.
+
+* **Condition:** Khi TNCN gửi yêu cầu đồng bộ danh sách chứng từ, đồng bộ chi tiết/XML hoặc đồng bộ bổ sung theo nhu cầu.
+
+* **Action:**
+  1. **Đồng bộ danh sách chứng từ:** SYNC truy vấn danh sách chứng từ TNCN từ CQT theo tài khoản và khoảng thời gian của job; xử lý phân trang, ghi nhận dữ liệu danh sách và thông tin định danh chứng từ vào vùng dữ liệu nguồn phục vụ TNCN.
+  2. **Đồng bộ chi tiết/XML:** SYNC tải chi tiết và/hoặc XML cho các chứng từ thuộc phạm vi job được yêu cầu; ghi nhận độc lập kết quả chi tiết và XML theo từng chứng từ. Thành công của một loại tài nguyên không được suy diễn thành thành công của loại còn lại.
+  3. **Đồng bộ bổ sung theo nhu cầu:** SYNC tiếp nhận tập khóa chứng từ và loại tài nguyên cần tải do TNCN gửi; chỉ xử lý đúng các chứng từ và loại tài nguyên được chỉ định. Job bổ sung không truy vấn lại danh sách và không tự mở rộng tập khóa hoặc loại tài nguyên.
+  4. Mỗi loại yêu cầu được ghi nhận thành job/trigger riêng, có loại tác vụ, nguồn yêu cầu, tài khoản và phạm vi xử lý tương ứng; kết quả được ghi nhận theo job, pha và từng chứng từ khi phù hợp.
+  5. SYNC sử dụng phiên CQT do TAXACC cung cấp; áp dụng chính sách hàng đợi, ưu tiên, retry, trạng thái và lịch sử dùng chung của SYNC. TNCN không trực tiếp truy cập CQT và không quản lý job hoặc lịch sử đồng bộ.
+  6. Sau khi dữ liệu được ghi nhận thành công và commit, SYNC phát sự kiện theo cơ chế tích hợp để TNCN có thể cập nhật trạng thái/đọc dữ liệu tương ứng.
+
+* **Exception:**
+  - Nếu yêu cầu thiếu/sai tham số kỹ thuật, SYNC từ chối tiếp nhận và nêu tham số lỗi; không tạo job.
+  - Nếu một chứng từ hoặc một loại tài nguyên tải thất bại, SYNC ghi nhận kết quả riêng và tiếp tục xử lý các chứng từ/tài nguyên khác khi lỗi cho phép tiếp tục.
+  - Nếu phiên CQT hết hạn, job chuyển sang Chờ phiên và chỉ tiếp tục khi TAXACC cung cấp phiên hợp lệ.
+  - Nếu CQT không có XML cho chứng từ được yêu cầu, SYNC ghi nhận trạng thái không có XML; không ghi nhận là tải thành công.
+  - Với job bổ sung, khóa chứng từ không xác định được được ghi nhận kết quả riêng; SYNC không thay bằng chứng từ khác.
+
+* **Source:** *mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn.docx* (phạm vi tích hợp và nguyên tắc vận hành SYNC); yêu cầu nghiệp vụ đồng bộ chứng từ TNCN được đặc tả tại module TNCN.
 
 ---
