@@ -1,7 +1,5 @@
 ### 1\.1\. Căn cứ pháp lý
 
-- **Luật Quản lý thuế số 108/2025/QH15:** Quy định về quản lý thuế, quyền và nghĩa vụ của người nộp thuế, trách nhiệm của tổ chức, cá nhân trong việc thực hiện các thủ tục thuế điện tử.
-
 - **Nghị định 254/2026/NĐ-CP:** Quy định chi tiết về hóa đơn điện tử, chứng từ điện tử; trong đó có quy định về loại chứng từ, nội dung, thời điểm lập, phương thức lập, kết nối, truyền dữ liệu và trách nhiệm quản lý, sử dụng chứng từ khấu trừ thuế thu nhập cá nhân điện tử.
 
 - **Thông tư 91/2026/TT-BTC:** Quy định về đăng ký sử dụng, định dạng, xử lý chứng từ điện tử; ký hiệu mẫu, ký hiệu chứng từ và mẫu chứng từ điện tử tham khảo. Làm căn cứ xác định mẫu số 03/TNCN, quy tắc ký hiệu, đánh số và các nội dung liên quan đến chứng từ khấu trừ thuế TNCN điện tử.
