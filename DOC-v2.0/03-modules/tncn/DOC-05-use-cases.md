@@ -70,8 +70,6 @@ Trong các luồng đặc tả, **EU** là người dùng trực tiếp thao tá
   - **EX-02:** Không có dữ liệu phù hợp; hệ thống hiển thị bảng trống kèm thông báo.
   - **EX-03:** Lỗi truy vấn danh sách hoặc tổng tiền; hệ thống hiển thị thông báo lỗi, không cập nhật tổng tiền sai.
 - **Postconditions**: Danh sách phản ánh dữ liệu trong Kho chứng từ tại thời điểm truy vấn gần nhất; lựa chọn dòng và tổng tiền cũ không còn hiệu lực sau một lần tìm kiếm mới.
-- **Business Rules**: TNCN-BR-001, TNCN-BR-002, TNCN-BR-003, TNCN-BR-004.
-- **Functional Requirement**: TNCN-FR-001.
 
 ### 2.2. TNCN-UC-002 — Xem chi tiết chứng từ TNCN
 
@@ -93,8 +91,6 @@ Trong các luồng đặc tả, **EU** là người dùng trực tiếp thao tá
   - **EX-01:** Chưa có dữ liệu chi tiết; hệ thống yêu cầu bổ sung dữ liệu trước khi mở màn hình. Nếu việc bổ sung thất bại, hệ thống không mở màn hình chi tiết và thông báo lỗi.
   - **EX-02:** Không truy xuất được bản thể hiện; hệ thống thông báo lỗi và không hiển thị nội dung không đầy đủ như một bản thể hiện hoàn chỉnh.
 - **Postconditions**: Nội dung chứng từ được hiển thị theo đúng thứ tự ưu tiên; thao tác xem không làm thay đổi dữ liệu gốc trong Kho chứng từ.
-- **Business Rules**: TNCN-BR-005, TNCN-BR-007, TNCN-BR-008.
-- **Functional Requirement**: TNCN-FR-002.
 
 ### 2.3. TNCN-UC-003 — Xem XML chứng từ TNCN
 
@@ -110,8 +106,6 @@ Trong các luồng đặc tả, **EU** là người dùng trực tiếp thao tá
   - **EX-01:** XML không thể bổ sung hoặc yêu cầu bổ sung thất bại/timeout; hệ thống hiển thị thông báo lỗi và không mở màn hình XML.
   - **EX-02:** Không truy xuất được XML sau khi dữ liệu đã sẵn sàng; hệ thống thông báo lỗi, không tạo nội dung XML thay thế.
 - **Postconditions**: XML được hiển thị trên tab mới nếu đã sẵn sàng; thao tác **Xem XML** không tự động tải tệp về thiết bị.
-- **Business Rules**: TNCN-BR-001, TNCN-BR-007.
-- **Functional Requirement**: TNCN-FR-003.
 
 ### 2.4. TNCN-UC-004 — Tải XML/PDF chứng từ TNCN (đơn lẻ và hàng loạt)
 
@@ -137,8 +131,6 @@ Trong các luồng đặc tả, **EU** là người dùng trực tiếp thao tá
   - **EX-03:** Sau xử lý không còn dòng nào sẵn sàng; hệ thống không tạo ZIP dữ liệu và thông báo cho EU.
   - **EX-04:** Yêu cầu bổ sung dữ liệu thất bại hoặc timeout; hệ thống cập nhật trạng thái/lý do tương ứng cho dòng chứng từ, không tạo tệp giả định.
 - **Postconditions**: Tệp đơn lẻ hoặc gói ZIP được tải về khi có dữ liệu hợp lệ; các dòng không tải được được thông báo và ghi nhận theo quy định.
-- **Business Rules**: TNCN-BR-001, TNCN-BR-006, TNCN-BR-007.
-- **Functional Requirement**: TNCN-FR-004.
 
 ### 2.5. TNCN-UC-005 — In chứng từ TNCN (đơn lẻ và hàng loạt)
 
@@ -165,8 +157,6 @@ Trong các luồng đặc tả, **EU** là người dùng trực tiếp thao tá
   - **EX-03:** Không có chứng từ nào đủ điều kiện in; hệ thống thông báo không có dữ liệu hợp lệ để in và dừng thao tác.
   - **EX-04:** Không thể bổ sung dữ liệu còn thiếu; hệ thống thông báo trạng thái/lỗi và không tạo bản thể hiện giả định.
 - **Postconditions**: Bản thể hiện được mở để in hoặc lưu PDF; dữ liệu gốc trong hệ thống không thay đổi.
-- **Business Rules**: TNCN-BR-005, TNCN-BR-006, TNCN-BR-007.
-- **Functional Requirement**: TNCN-FR-005.
 
 ### 2.6. TNCN-UC-006 — Quản lý tệp đính kèm chứng từ
 
@@ -190,8 +180,6 @@ Trong các luồng đặc tả, **EU** là người dùng trực tiếp thao tá
   - **EX-03:** Đã đạt giới hạn 10 tệp trên một chứng từ; hệ thống từ chối thêm tệp.
   - **EX-04:** Tệp thực thi/mã lệnh; hệ thống chặn tiếp nhận.
 - **Postconditions**: Tệp được lưu và liên kết với đúng chứng từ khi thêm; mô tả được cập nhật khi sửa; tệp được gỡ khỏi chứng từ khi xóa thành công.
-- **Business Rules**: TNCN-BR-008.
-- **Functional Requirement**: TNCN-FR-006.
 
 ### 2.7. TNCN-UC-007 — Quản lý ghi chú nội bộ chứng từ
 
@@ -210,8 +198,6 @@ Trong các luồng đặc tả, **EU** là người dùng trực tiếp thao tá
   - **EX-01:** Nội dung vượt quá 500 ký tự; hệ thống không cho lưu và thông báo giới hạn.
   - **EX-02:** Lưu ghi chú thất bại; hệ thống thông báo lỗi và giữ nội dung người dùng đang nhập để có thể thao tác lại.
 - **Postconditions**: Ghi chú mới nhất được lưu cho chứng từ; mỗi chứng từ có tối đa một ghi chú nội bộ.
-- **Business Rules**: TNCN-BR-010.
-- **Functional Requirement**: TNCN-FR-007.
 
 ### 2.8. TNCN-UC-008 — Yêu cầu đồng bộ chứng từ TNCN ngay
 
@@ -237,6 +223,4 @@ Trong các luồng đặc tả, **EU** là người dùng trực tiếp thao tá
   - **EX-04:** Token/kết nối không đáp ứng hoặc cấu hình đồng bộ chưa bật; TNCN thông báo lý do và không gửi yêu cầu sang SYNC.
   - **EX-05:** SYNC không tiếp nhận yêu cầu hoặc trả về lỗi; TNCN hiển thị trạng thái/lỗi theo phản hồi, không thông báo yêu cầu đã tiếp nhận thành công.
 - **Postconditions**: Nếu SYNC tiếp nhận thành công, yêu cầu đồng bộ được chuyển sang SYNC xử lý. TNCN không trực tiếp thực hiện đồng bộ, tạo/quản lý job hoặc quản lý lịch sử đồng bộ.
-- **Business Rules**: TNCN-BR-001, TNCN-BR-009.
-- **Functional Requirement**: TNCN-FR-008.
 
