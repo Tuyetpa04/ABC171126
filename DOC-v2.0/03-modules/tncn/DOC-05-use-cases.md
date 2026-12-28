@@ -112,23 +112,25 @@ Trong các luồng đặc tả, **EU** là người dùng trực tiếp thao tá
 - **Actor**: ACT-001 (Kế toán viên), ACT-003 (Đại lý/Kế toán Dịch vụ).
 - **Preconditions**: EU đang ở màn hình danh sách hoặc màn hình xem chi tiết và có quyền truy cập chứng từ cần tải.
 - **Main Flow**:
-  1. EU chọn **Tải nhiều XML** hoặc **Tải nhiều PDF** tại màn hình danh sách chứng từ.
+  1. EU chọn **Tải nhiều XML** tại màn hình danh sách chứng từ.
   2. EU chọn từ 1 đến 100 chứng từ và nhấn **Tải hàng loạt**.
-  3. Hệ thống kiểm tra số lượng chứng từ được chọn và trạng thái sẵn sàng của từng tệp tương ứng.
-  4. Nếu các tệp đã sẵn sàng, hệ thống đóng gói ZIP và tải về thiết bị.
+  3. Hệ thống kiểm tra trạng thái XML của từng chứng từ trong Kho chứng từ.
+  4. Với các chứng từ chưa có XML hoặc XML còn thiếu dữ liệu, TNCN tự động gửi yêu cầu đồng bộ bổ sung XML sang SYNC.
+  5. TNCN chờ SYNC thực hiện xong yêu cầu đồng bộ bổ sung.
+  6. Sau khi SYNC hoàn tất, TNCN kiểm tra lại trạng thái XML của các chứng từ được yêu cầu bổ sung.
+  7. Hệ thống đóng gói và tải về các XML đã có đủ dữ liệu.
+  8. Hệ thống liệt kê các chứng từ vẫn thiếu XML hoặc XML chưa đủ dữ liệu vào tệp `DanhSachChungTuChuaTaiDuoc.txt` riêng trong kết quả tải.
 - **Alternative Flow**:
-  - **AF-01 — Tải một chứng từ:** EU chọn **Tải XML**, **Tải PDF** hoặc **Tải xuống** tại chứng từ cần tải. Hệ thống kiểm tra tệp tương ứng đã sẵn sàng trong Kho chứng từ; nếu đã sẵn sàng, hệ thống tải tệp về thiết bị theo quy tắc đặt tên của tài khoản CQT và ký hiệu/số chứng từ được FS quy định.
-  - **AF-02 — Có chứng từ thiếu XML hoặc PDF:**
-    - **Nhánh XML:** Khi một hoặc nhiều chứng từ chưa có tệp XML trong Kho chứng từ, hệ thống phân loại các dòng đã có XML và chưa có XML, mở cửa sổ danh sách tải và hiển thị trạng thái từng dòng. EU có thể chọn yêu cầu bổ sung XML cho các dòng còn thiếu. TNCN gửi yêu cầu bổ sung XML sang SYNC; SYNC thực hiện xử lý bổ sung. TNCN cập nhật trạng thái từng dòng theo kết quả xử lý và chỉ xác định dòng sẵn sàng tải khi XML đã có trong Kho chứng từ.
-    - **Nhánh PDF:** Hệ thống kiểm tra trạng thái dữ liệu chi tiết `assets.detail.done` và metadata PDF hiện có để xác định các dòng đủ điều kiện tải. Với dòng thiếu dữ liệu/bản thể hiện, EU có thể yêu cầu bổ sung dữ liệu; TNCN gửi yêu cầu sang SYNC và cập nhật trạng thái từng dòng theo kết quả xử lý.
-  - **AF-03 — Tải phần đã sẵn sàng:** EU chọn **Tải phần đã sẵn sàng**. Nếu vẫn còn dòng chưa hoàn tất (bao gồm dòng XML chưa được bổ sung thành công), hệ thống yêu cầu xác nhận; sau khi EU xác nhận, hệ thống chỉ đóng gói các dòng đã có tệp XML hoặc bản thể hiện PDF hợp lệ. Các dòng chưa sẵn sàng được bỏ qua và ghi nhận theo AF-04.
-  - **AF-04 — Dòng không tải được:** Hệ thống ghi nhận chứng từ không tải được trong tệp `DanhSachChungTuChuaTaiDuoc.txt` đặt kèm gói ZIP chứa các tệp tải thành công.
+  - **AF-01 — Tải một XML:** EU chọn **Tải XML** tại chứng từ cần tải. Hệ thống kiểm tra trạng thái XML; nếu XML chưa có hoặc còn thiếu dữ liệu, TNCN tự động gửi yêu cầu đồng bộ bổ sung XML sang SYNC và chờ SYNC thực hiện xong. Sau đó, TNCN kiểm tra lại trạng thái XML. Nếu XML đã đủ dữ liệu, hệ thống tải XML về thiết bị; nếu XML vẫn thiếu hoặc chưa đủ dữ liệu, hệ thống thông báo và ghi nhận chứng từ trong tệp `DanhSachChungTuChuaTaiDuoc.txt`.
+  - **AF-02 — Tải PDF:** EU chọn **Tải PDF** hoặc **Tải nhiều PDF**. Hệ thống kiểm tra trạng thái dữ liệu chi tiết `assets.detail.done` và metadata PDF hiện có để xác định bản thể hiện đủ điều kiện tải. Với chứng từ thiếu dữ liệu/bản thể hiện, TNCN gửi yêu cầu bổ sung dữ liệu sang SYNC và xử lý kết quả trước khi tải PDF.
+  - **AF-03 — Chỉ một phần chứng từ tải được:** Sau khi SYNC hoàn tất và hệ thống kiểm tra lại, nếu chỉ một phần chứng từ có XML đủ dữ liệu, hệ thống chỉ tải các XML hợp lệ; các chứng từ còn thiếu được ghi vào tệp `DanhSachChungTuChuaTaiDuoc.txt`. Việc một chứng từ không tải được không làm dừng tải các chứng từ hợp lệ khác.
 - **Exceptions**:
   - **EX-01:** Chưa chọn chứng từ khi thực hiện tải hàng loạt; hệ thống cảnh báo yêu cầu chọn ít nhất một chứng từ.
   - **EX-02:** Chọn quá 100 chứng từ; hệ thống chặn và thông báo giới hạn.
-  - **EX-03:** Sau xử lý không còn dòng nào sẵn sàng; hệ thống không tạo ZIP dữ liệu và thông báo cho EU.
-  - **EX-04:** Yêu cầu bổ sung dữ liệu thất bại hoặc timeout; hệ thống cập nhật trạng thái/lý do tương ứng cho dòng chứng từ, không tạo tệp giả định.
-- **Postconditions**: Tệp đơn lẻ hoặc gói ZIP được tải về khi có dữ liệu hợp lệ; các dòng không tải được được thông báo và ghi nhận theo quy định.
+  - **EX-03:** SYNC không tiếp nhận hoặc thực hiện yêu cầu bổ sung thất bại/timeout; hệ thống ghi nhận chứng từ tương ứng là chưa tải được và không tải XML chưa đủ dữ liệu.
+  - **EX-04:** Sau khi SYNC hoàn tất, không có XML nào đủ dữ liệu; hệ thống không tạo gói ZIP XML và thông báo cho EU; danh sách chứng từ chưa tải được được ghi nhận trong tệp riêng.
+  - **EX-05:** Không truy xuất được tệp XML đã được xác định là sẵn sàng; hệ thống thông báo lỗi và ghi nhận chứng từ tương ứng trong danh sách chưa tải được.
+- **Postconditions**: Chỉ XML đã có đủ dữ liệu mới được tải về; các chứng từ không tải được được liệt kê riêng trong tệp `DanhSachChungTuChuaTaiDuoc.txt`. TNCN gửi yêu cầu bổ sung và kiểm tra kết quả, không trực tiếp thực hiện đồng bộ hoặc quản lý job/lịch sử đồng bộ.
 
 ### 2.5. TNCN-UC-005 — In chứng từ TNCN (đơn lẻ và hàng loạt)
 
