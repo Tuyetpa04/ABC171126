@@ -14,7 +14,11 @@
 
 | **Actor ID** | **Tên** | **Vai trò trên TNCN** |
 | ------------ | ------- | --------------------- |
-| **ACT-001** | Người dùng cuối (EU) | Kế toán viên, nhân sự phụ trách thuế TNCN hoặc kế toán trưởng; tra cứu, xem, tải, in và quản lý hồ sơ chứng từ trong phạm vi tài khoản CQT được phân quyền. |
+| **ACT-001** | Kế toán viên | Thực hiện các thao tác nghiệp vụ TNCN hằng ngày: tra cứu, xem, tải, in chứng từ; quản lý tệp đính kèm và ghi chú; khởi tạo yêu cầu đồng bộ trong phạm vi tài khoản CQT được phân quyền. |
+| **ACT-002** | Kế toán trưởng / Chủ DN | Chịu trách nhiệm quản lý, giám sát hoạt động đồng bộ và tra cứu chứng từ TNCN; theo dõi việc thực hiện nghiệp vụ trong phạm vi doanh nghiệp. |
+| **ACT-003** | Đại lý / Kế toán Dịch vụ | Thực hiện tra cứu, xem, tải, in và quản lý hồ sơ chứng từ TNCN cho các doanh nghiệp/MST được phân công, trong phạm vi tài khoản CQT được phân quyền. |
+
+Trong các luồng đặc tả, **EU** là người dùng trực tiếp thao tác, tương ứng ACT-001 (Kế toán viên) hoặc ACT-003 (Đại lý/Kế toán Dịch vụ). ACT-002 là bên chịu trách nhiệm quản lý/giám sát theo ma trận RACI; không được gán làm tác nhân trực tiếp cho thao tác giao diện nếu không có luồng tương tác riêng được mô tả trong FS.
 
 **Tác nhân hệ thống liên quan:**
 
@@ -27,13 +31,13 @@
 
 | **UC ID** | **Tên** | **Actor chính** | **Priority** | **Trace (BR / FR)** |
 | --------- | ------- | --------------- | ------------ | ------------------- |
-| **TNCN-UC-001** | Tra cứu và lọc danh sách chứng từ TNCN | ACT-001 | Must | TNCN-BR-001, BR-002, BR-003, BR-004, BR-009; TNCN-FR-001 |
-| **TNCN-UC-002** | Xem chi tiết chứng từ TNCN | ACT-001 | Must | TNCN-BR-001, BR-005, BR-007; TNCN-FR-002 |
-| **TNCN-UC-003** | Xem XML chứng từ TNCN | ACT-001 | Must | TNCN-BR-001, BR-007; TNCN-FR-003 |
-| **TNCN-UC-004** | Tải XML/PDF chứng từ TNCN (đơn lẻ và hàng loạt) | ACT-001 | Must | TNCN-BR-001, BR-006, BR-007; TNCN-FR-004 |
-| **TNCN-UC-005** | In chứng từ TNCN (đơn lẻ và hàng loạt) | ACT-001 | Must | TNCN-BR-005, BR-006, BR-007; TNCN-FR-005 |
-| **TNCN-UC-006** | Quản lý tệp đính kèm chứng từ | ACT-001 | Could | TNCN-BR-008; TNCN-FR-006 |
-| **TNCN-UC-007** | Quản lý ghi chú nội bộ chứng từ | ACT-001 | Could | TNCN-BR-010; TNCN-FR-007 |
+| **TNCN-UC-001** | Tra cứu và lọc danh sách chứng từ TNCN | ACT-001, ACT-003 | Must | TNCN-BR-001, BR-002, BR-003, BR-004, BR-009; TNCN-FR-001 |
+| **TNCN-UC-002** | Xem chi tiết chứng từ TNCN | ACT-001, ACT-003 | Must | TNCN-BR-001, BR-005, BR-007; TNCN-FR-002 |
+| **TNCN-UC-003** | Xem XML chứng từ TNCN | ACT-001, ACT-003 | Must | TNCN-BR-001, BR-007; TNCN-FR-003 |
+| **TNCN-UC-004** | Tải XML/PDF chứng từ TNCN (đơn lẻ và hàng loạt) | ACT-001, ACT-003 | Must | TNCN-BR-001, BR-006, BR-007; TNCN-FR-004 |
+| **TNCN-UC-005** | In chứng từ TNCN (đơn lẻ và hàng loạt) | ACT-001, ACT-003 | Must | TNCN-BR-005, BR-006, BR-007; TNCN-FR-005 |
+| **TNCN-UC-006** | Quản lý tệp đính kèm chứng từ | ACT-001, ACT-003 | Could | TNCN-BR-008; TNCN-FR-006 |
+| **TNCN-UC-007** | Quản lý ghi chú nội bộ chứng từ | ACT-001, ACT-003 | Could | TNCN-BR-010; TNCN-FR-007 |
 
 ---
 
@@ -75,7 +79,7 @@ flowchart LR
 
 ### 3.1. TNCN-UC-001 — Tra cứu và lọc danh sách chứng từ TNCN
 
-- **Actor**: ACT-001 (Người dùng cuối).
+- **Actor**: ACT-001 (Kế toán viên), ACT-003 (Đại lý/Kế toán Dịch vụ).
 - **Preconditions**:
   1. EU đã đăng nhập hệ thống và có quyền truy cập phân hệ TNCN.
   2. EU có ít nhất một tài khoản CQT được phân quyền tại TNCN.
@@ -107,7 +111,7 @@ flowchart LR
 
 ### 3.2. TNCN-UC-002 — Xem chi tiết chứng từ TNCN
 
-- **Actor**: ACT-001 (Người dùng cuối).
+- **Actor**: ACT-001 (Kế toán viên), ACT-003 (Đại lý/Kế toán Dịch vụ).
 - **Preconditions**: Chứng từ tồn tại trong Kho chứng từ; EU có quyền truy cập chứng từ thuộc tài khoản CQT tương ứng.
 - **Main Flow**:
   1. EU nhấn **Xem** tại một dòng chứng từ trên danh sách.
@@ -130,7 +134,7 @@ flowchart LR
 
 ### 3.3. TNCN-UC-003 — Xem XML chứng từ TNCN
 
-- **Actor**: ACT-001 (Người dùng cuối).
+- **Actor**: ACT-001 (Kế toán viên), ACT-003 (Đại lý/Kế toán Dịch vụ).
 - **Preconditions**: Chứng từ tồn tại trong Kho chứng từ và EU có quyền thao tác.
 - **Main Flow**:
   1. EU chọn **Xem XML** tại menu chức năng của một chứng từ trên danh sách.
@@ -147,7 +151,7 @@ flowchart LR
 
 ### 3.4. TNCN-UC-004 — Tải XML/PDF chứng từ TNCN (đơn lẻ và hàng loạt)
 
-- **Actor**: ACT-001 (Người dùng cuối).
+- **Actor**: ACT-001 (Kế toán viên), ACT-003 (Đại lý/Kế toán Dịch vụ).
 - **Preconditions**: EU đang ở màn hình danh sách hoặc màn hình xem chi tiết và có quyền truy cập chứng từ cần tải.
 - **Main Flow A — Tải đơn lẻ**:
   1. EU chọn **Tải XML**, **Tải PDF** hoặc **Tải xuống** tại chứng từ cần tải.
@@ -174,7 +178,7 @@ flowchart LR
 
 ### 3.5. TNCN-UC-005 — In chứng từ TNCN (đơn lẻ và hàng loạt)
 
-- **Actor**: ACT-001 (Người dùng cuối).
+- **Actor**: ACT-001 (Kế toán viên), ACT-003 (Đại lý/Kế toán Dịch vụ).
 - **Preconditions**: EU đang ở màn hình danh sách hoặc chi tiết chứng từ và có quyền truy cập chứng từ cần in.
 - **Main Flow A — In một chứng từ**:
   1. EU nhấn **In** tại một chứng từ trên danh sách hoặc trong cửa sổ xem chi tiết.
@@ -202,7 +206,7 @@ flowchart LR
 
 ### 3.6. TNCN-UC-006 — Quản lý tệp đính kèm chứng từ
 
-- **Actor**: ACT-001 (Người dùng cuối).
+- **Actor**: ACT-001 (Kế toán viên), ACT-003 (Đại lý/Kế toán Dịch vụ).
 - **Preconditions**: EU đang ở màn hình chi tiết chứng từ và có quyền quản lý tệp đính kèm của chứng từ.
 - **Main Flow**:
   1. EU mở khu vực **File đính kèm** trong màn hình chi tiết chứng từ.
@@ -227,7 +231,7 @@ flowchart LR
 
 ### 3.7. TNCN-UC-007 — Quản lý ghi chú nội bộ chứng từ
 
-- **Actor**: ACT-001 (Người dùng cuối).
+- **Actor**: ACT-001 (Kế toán viên), ACT-003 (Đại lý/Kế toán Dịch vụ).
 - **Preconditions**: EU đang ở màn hình danh sách hoặc màn hình chi tiết chứng từ và có quyền thao tác trên chứng từ.
 - **Main Flow**:
   1. EU nhấn **Ghi chú** tại dòng chứng từ trên danh sách hoặc tại màn hình chi tiết.
