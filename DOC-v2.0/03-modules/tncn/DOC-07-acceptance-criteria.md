@@ -22,6 +22,7 @@
 | **TNCN-AC-005** | TNCN-FR-005 | In một hoặc nhiều chứng từ TNCN | Must |
 | **TNCN-AC-006** | TNCN-FR-006 | Quản lý PDF đơn vị và tệp đính kèm chứng từ | Could |
 | **TNCN-AC-007** | TNCN-FR-007 | Tạo, cập nhật và xóa ghi chú nội bộ | Could |
+| **TNCN-AC-008** | TNCN-FR-008 | Yêu cầu đồng bộ chứng từ TNCN ngay | Must |
 
 ---
 
@@ -333,15 +334,90 @@ Feature: Quản lý ghi chú nội bộ chứng từ TNCN
 
 ---
 
+
+
+### TNCN-AC-008: Yêu cầu đồng bộ chứng từ TNCN ngay (TNCN-FR-008)
+
+```gherkin
+Feature: Yêu cầu đồng bộ chứng từ TNCN ngay
+  As a Kế toán viên (ACT-001)
+  I want to gửi yêu cầu đồng bộ chứng từ theo tài khoản CQT và khoảng ngày
+  So that dữ liệu chứng từ được SYNC tiếp nhận để đồng bộ
+
+  Scenario: Gửi yêu cầu đồng bộ với dữ liệu hợp lệ
+    Given người dùng có quyền thao tác trên tài khoản CQT "0101234567"
+    And tài khoản có token/kết nối đáp ứng điều kiện và cấu hình đồng bộ đang bật
+    When người dùng chọn tài khoản "0101234567"
+    And nhập Từ ngày "01/09/2026" và Đến ngày "15/09/2026"
+    And xác nhận Đồng bộ ngay
+    Then TNCN kiểm tra dữ liệu và điều kiện đồng bộ hợp lệ
+    And TNCN gửi yêu cầu sang SYNC với đúng tài khoản và khoảng ngày
+    And TNCN hiển thị trạng thái tiếp nhận theo phản hồi của SYNC
+
+  Scenario: Từ ngày lớn hơn Đến ngày
+    Given người dùng đang tạo yêu cầu đồng bộ ngay
+    When người dùng nhập Từ ngày "15/09/2026" và Đến ngày "01/09/2026"
+    And xác nhận yêu cầu
+    Then TNCN thông báo khoảng ngày không hợp lệ
+    And TNCN không gửi yêu cầu sang SYNC
+
+  Scenario: Đến ngày nằm trong tương lai
+    Given người dùng đang tạo yêu cầu đồng bộ ngay
+    When người dùng nhập Đến ngày là ngày sau ngày hiện tại
+    And xác nhận yêu cầu
+    Then TNCN thông báo ngày đồng bộ không hợp lệ
+    And TNCN không gửi yêu cầu sang SYNC
+
+  Scenario: Khoảng ngày vượt quá 31 ngày
+    Given người dùng đang tạo yêu cầu đồng bộ ngay
+    When người dùng nhập khoảng ngày dài hơn 31 ngày
+    And xác nhận yêu cầu
+    Then TNCN thông báo khoảng ngày vượt giới hạn
+    And TNCN không gửi yêu cầu sang SYNC
+
+  Scenario: Tài khoản không thuộc phạm vi được phân quyền
+    Given người dùng không có quyền thao tác trên tài khoản CQT "0109999999"
+    When người dùng chọn tài khoản "0109999999" để đồng bộ
+    Then TNCN từ chối thao tác
+    And TNCN không gửi yêu cầu sang SYNC
+
+  Scenario: Token hoặc kết nối không đáp ứng điều kiện
+    Given tài khoản CQT được chọn không có token/kết nối đáp ứng điều kiện đồng bộ
+    When người dùng xác nhận yêu cầu đồng bộ
+    Then TNCN thông báo điều kiện tài khoản không đáp ứng
+    And TNCN không gửi yêu cầu sang SYNC
+
+  Scenario: Cấu hình đồng bộ chưa bật
+    Given tài khoản CQT được chọn có cấu hình `account.sync_chung_tu.sync = false`
+    When người dùng xác nhận yêu cầu đồng bộ
+    Then TNCN thông báo cấu hình đồng bộ chưa được bật
+    And TNCN không gửi yêu cầu sang SYNC
+
+  Scenario: SYNC không tiếp nhận yêu cầu
+    Given dữ liệu đầu vào và điều kiện đồng bộ đều hợp lệ
+    And SYNC trả về lỗi hoặc không tiếp nhận yêu cầu
+    When TNCN nhận phản hồi
+    Then TNCN hiển thị trạng thái/lỗi theo phản hồi của SYNC
+    And TNCN không thông báo yêu cầu đã được tiếp nhận thành công
+
+  Scenario: Phân định trách nhiệm xử lý đồng bộ
+    Given TNCN đã gửi yêu cầu đồng bộ hợp lệ sang SYNC
+    When SYNC tiếp nhận yêu cầu
+    Then SYNC chịu trách nhiệm tạo và thực hiện job đồng bộ
+    And SYNC quản lý lịch sử đồng bộ
+    And TNCN không tự tạo job hoặc quản lý lịch sử đồng bộ
+```
+
 ## 3. Ma trận truy vết AC – FR – BR
 
 | AC | FR | BR liên quan |
 |---|---|---|
-| TNCN-AC-001 | TNCN-FR-001 | TNCN-BR-001, 002, 003, 004, 009 |
+| TNCN-AC-001 | TNCN-FR-001 | TNCN-BR-001, 002, 003, 004 |
 | TNCN-AC-002 | TNCN-FR-002 | TNCN-BR-005, 007, 008 |
 | TNCN-AC-003 | TNCN-FR-003 | TNCN-BR-001, 007 |
 | TNCN-AC-004 | TNCN-FR-004 | TNCN-BR-001, 006, 007, 008 |
 | TNCN-AC-005 | TNCN-FR-005 | TNCN-BR-005, 006, 007 |
 | TNCN-AC-006 | TNCN-FR-006 | TNCN-BR-008 |
 | TNCN-AC-007 | TNCN-FR-007 | TNCN-BR-010 |
+| TNCN-AC-008 | TNCN-FR-008 | TNCN-BR-001, 009 |
 
