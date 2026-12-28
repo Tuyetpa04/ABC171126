@@ -30,6 +30,7 @@
 | **SYNC-BR-014** | Phân quyền sử dụng và quản trị SYNC | Quy định quyền cấu hình, giám sát và tra cứu theo vai trò/phạm vi tài khoản. | Security | Must | SYNC-UC-004, SYNC-UC-005<br>SYNC-FR-007, SYNC-FR-010 |
 | **SYNC-BR-015** | Vòng đời và trạng thái job | Quy định trạng thái và điều kiện kết thúc job. | Process | Must | SYNC-UC-001, SYNC-UC-002, SYNC-UC-003, SYNC-UC-006, SYNC-UC-004, SYNC-UC-005<br>SYNC-FR-001, SYNC-FR-002, SYNC-FR-003, SYNC-FR-004, SYNC-FR-005, SYNC-FR-006, SYNC-FR-008, SYNC-FR-009, SYNC-FR-010, SYNC-FR-011, SYNC-FR-012, SYNC-FR-013 |
 | **SYNC-BR-016** | Ghi nhận và phân loại lỗi đồng bộ | Ghi nhận mã lỗi, nhóm lỗi, nguyên nhân, thời điểm và số lần thử. | Process / Audit | Must | SYNC-UC-001, SYNC-UC-002, SYNC-UC-003, SYNC-UC-006, SYNC-UC-004, SYNC-UC-005<br>SYNC-FR-001, SYNC-FR-002, SYNC-FR-003, SYNC-FR-004, SYNC-FR-005, SYNC-FR-006, SYNC-FR-008, SYNC-FR-009, SYNC-FR-010, SYNC-FR-011, SYNC-FR-012, SYNC-FR-013 |
+| **SYNC-BR-017** | Phạm vi và xử lý pipeline đồng bộ chứng từ TNCN | Quy định phạm vi đồng bộ danh sách, chi tiết/XML và đồng bộ bổ sung theo đúng loại tác vụ, tập chứng từ và tài nguyên được yêu cầu. | Process / Integration / Data | Must | SYNC-UC-006<br>SYNC-FR-011, SYNC-FR-012, SYNC-FR-013 |
 
 ---
 
