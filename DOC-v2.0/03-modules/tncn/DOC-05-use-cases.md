@@ -5,8 +5,9 @@
 | 0.1 | 2026-12-28 | BA | Draft |
 
 > **Phân hệ:** `TNCN` — Quản lý Chứng từ Khấu trừ Thuế Thu nhập Cá nhân Điện tử  
-> **Căn cứ tài liệu:** `BRD-TNCN.md`; `FS-TNCN.md).  
-> **Căn cứ pháp lý:** Nghị định số 123/2020/NĐ-CP; Thông tư số 78/2021/TT-BTC; Luật Quản lý thuế số 38/2019/QH14; Thông tư số 80/2021/TT-BTC; Quyết định số 1450/QĐ-TCT.
+> **Căn cứ tài liệu:** `mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn` (tháng 6/2023).  
+> **Căn cứ tác nhân:** `DOC-02-stakeholder-analysis.md`.  
+> **Căn cứ pháp lý:** Nghị định 254/2026/NĐ-CP; Thông tư 91/2026/TT-BTC; Quyết định 1233/QĐ-CT ngày 27/08/2026.
 
 ---
 
