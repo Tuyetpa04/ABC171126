@@ -31,13 +31,14 @@ Trong các luồng đặc tả, **EU** là người dùng trực tiếp thao tá
 
 | **UC ID** | **Tên** | **Actor chính** | **Priority** | **Trace (BR / FR)** |
 | --------- | ------- | --------------- | ------------ | ------------------- |
-| **TNCN-UC-001** | Tra cứu và lọc danh sách chứng từ TNCN | ACT-001, ACT-003 | Must | TNCN-BR-001, BR-002, BR-003, BR-004, BR-009; TNCN-FR-001 |
+| **TNCN-UC-001** | Tra cứu và lọc danh sách chứng từ TNCN | ACT-001, ACT-003 | Must | TNCN-BR-001, BR-002, BR-003, BR-004; TNCN-FR-001 |
 | **TNCN-UC-002** | Xem chi tiết chứng từ TNCN | ACT-001, ACT-003 | Must | TNCN-BR-001, BR-005, BR-007; TNCN-FR-002 |
 | **TNCN-UC-003** | Xem XML chứng từ TNCN | ACT-001, ACT-003 | Must | TNCN-BR-001, BR-007; TNCN-FR-003 |
 | **TNCN-UC-004** | Tải XML/PDF chứng từ TNCN (đơn lẻ và hàng loạt) | ACT-001, ACT-003 | Must | TNCN-BR-001, BR-006, BR-007; TNCN-FR-004 |
 | **TNCN-UC-005** | In chứng từ TNCN (đơn lẻ và hàng loạt) | ACT-001, ACT-003 | Must | TNCN-BR-005, BR-006, BR-007; TNCN-FR-005 |
 | **TNCN-UC-006** | Quản lý tệp đính kèm chứng từ | ACT-001, ACT-003 | Could | TNCN-BR-008; TNCN-FR-006 |
 | **TNCN-UC-007** | Quản lý ghi chú nội bộ chứng từ | ACT-001, ACT-003 | Could | TNCN-BR-010; TNCN-FR-007 |
+| **TNCN-UC-008** | Yêu cầu đồng bộ chứng từ TNCN ngay | ACT-001, ACT-003 | Must | TNCN-BR-001, BR-009; TNCN-FR-008 |
 
 ---
 
@@ -62,17 +63,14 @@ Trong các luồng đặc tả, **EU** là người dùng trực tiếp thao tá
 - **Alternative Flow**:
   - **AF-01 — Bỏ tìm kiếm:** EU nhấn **Bỏ tìm kiếm**; hệ thống xóa các điều kiện lọc về mặc định, làm mới lựa chọn dòng và tổng tiền, sau đó tải lại danh sách khởi tạo.
   - **AF-02 — Tìm theo MST/CCCD:** Hệ thống tìm kiếm theo điều kiện chứa (contains) đồng thời trên hai trường `mst_nnt` và `cccd`.
-  - **AF-03 — Đồng bộ ngay:** EU nhấn **Đồng bộ ngay**; hệ thống hiển thị hộp thoại để EU chọn tài khoản CQT và khoảng thời gian đồng bộ. EU xác nhận yêu cầu. TNCN kiểm tra dữ liệu nhập và điều kiện được nêu tại TNCN-BR-009; nếu hợp lệ, TNCN gửi yêu cầu đồng bộ sang SYNC. SYNC tiếp nhận và thực hiện đồng bộ; việc quản lý tài khoản/phiên CQT thuộc TAXACC, việc thực hiện đồng bộ và lịch sử đồng bộ thuộc SYNC.
   - **AF-04 — Cấu hình cột hiển thị:** EU thay đổi trạng thái ẩn/hiện, độ rộng hoặc thứ tự cột; hệ thống lưu cấu hình tại localStorage của trình duyệt.
   - **AF-05 — Giữ bộ lọc khi quay lại:** Sau khi EU mở chi tiết và quay lại danh sách, hệ thống giữ nguyên bộ lọc đã sử dụng.
 - **Exceptions**:
   - **EX-01:** Từ ngày lớn hơn Đến ngày; hệ thống thông báo khoảng ngày không hợp lệ và không thực hiện truy vấn.
   - **EX-02:** Không có dữ liệu phù hợp; hệ thống hiển thị bảng trống kèm thông báo.
   - **EX-03:** Lỗi truy vấn danh sách hoặc tổng tiền; hệ thống hiển thị thông báo lỗi, không cập nhật tổng tiền sai.
-  - **EX-04:** Yêu cầu đồng bộ ngay không đủ điều kiện (thiếu token, cấu hình đồng bộ không bật, khoảng ngày vượt giới hạn hoặc có ngày tương lai); hệ thống chặn gửi yêu cầu và thông báo lý do.
-  - **EX-05:** SYNC không tiếp nhận được yêu cầu hoặc trả về lỗi; TNCN hiển thị thông tin trạng thái/lỗi do SYNC trả về.
-- **Postconditions**: Danh sách phản ánh dữ liệu trong Kho chứng từ tại thời điểm truy vấn gần nhất; lựa chọn dòng và tổng tiền cũ không còn hiệu lực sau một lần tìm kiếm mới. Nếu yêu cầu đồng bộ được gửi hợp lệ, SYNC tiếp nhận yêu cầu để xử lý.
-- **Business Rules**: TNCN-BR-001, TNCN-BR-002, TNCN-BR-003, TNCN-BR-004, TNCN-BR-009.
+- **Postconditions**: Danh sách phản ánh dữ liệu trong Kho chứng từ tại thời điểm truy vấn gần nhất; lựa chọn dòng và tổng tiền cũ không còn hiệu lực sau một lần tìm kiếm mới.
+- **Business Rules**: TNCN-BR-001, TNCN-BR-002, TNCN-BR-003, TNCN-BR-004.
 - **Functional Requirement**: TNCN-FR-001.
 
 ### 2.2. TNCN-UC-002 — Xem chi tiết chứng từ TNCN
@@ -214,4 +212,31 @@ Trong các luồng đặc tả, **EU** là người dùng trực tiếp thao tá
 - **Postconditions**: Ghi chú mới nhất được lưu cho chứng từ; mỗi chứng từ có tối đa một ghi chú nội bộ.
 - **Business Rules**: TNCN-BR-010.
 - **Functional Requirement**: TNCN-FR-007.
+
+### 2.8. TNCN-UC-008 — Yêu cầu đồng bộ chứng từ TNCN ngay
+
+- **Actor**: ACT-001 (Kế toán viên), ACT-003 (Đại lý/Kế toán Dịch vụ).
+- **Preconditions**:
+  1. EU đã đăng nhập hệ thống và có quyền truy cập phân hệ TNCN.
+  2. EU có quyền thao tác trên tài khoản CQT được chọn.
+- **Main Flow**:
+  1. EU chọn chức năng **Đồng bộ ngay** tại phân hệ TNCN.
+  2. Hệ thống hiển thị hộp thoại yêu cầu đồng bộ.
+  3. EU chọn tài khoản CQT, nhập **Từ ngày** và **Đến ngày**.
+  4. EU xác nhận yêu cầu đồng bộ.
+  5. TNCN kiểm tra tài khoản thuộc phạm vi được phân quyền; kiểm tra Từ ngày không lớn hơn Đến ngày, Đến ngày không ở tương lai và khoảng thời gian không vượt quá 31 ngày.
+  6. TNCN kiểm tra điều kiện token/kết nối và cấu hình cho phép đồng bộ của tài khoản, bao gồm `account.sync_chung_tu.sync = true`.
+  7. Nếu các điều kiện hợp lệ, TNCN gửi yêu cầu đồng bộ sang SYNC với tài khoản và khoảng ngày đã chọn.
+  8. TNCN tiếp nhận phản hồi từ SYNC và thông báo kết quả tiếp nhận yêu cầu cho EU.
+- **Alternative Flow**:
+  - Không có luồng thay thế; các trường hợp không đáp ứng điều kiện được xử lý tại Exceptions.
+- **Exceptions**:
+  - **EX-01:** Tài khoản CQT không thuộc phạm vi được phân quyền; TNCN từ chối thao tác và không gửi yêu cầu.
+  - **EX-02:** Thiếu thông tin tài khoản hoặc khoảng ngày; TNCN yêu cầu bổ sung thông tin và không gửi yêu cầu.
+  - **EX-03:** Từ ngày lớn hơn Đến ngày, Đến ngày nằm trong tương lai hoặc khoảng thời gian vượt quá 31 ngày; TNCN thông báo điều kiện không hợp lệ và không gửi yêu cầu.
+  - **EX-04:** Token/kết nối không đáp ứng hoặc cấu hình đồng bộ chưa bật; TNCN thông báo lý do và không gửi yêu cầu sang SYNC.
+  - **EX-05:** SYNC không tiếp nhận yêu cầu hoặc trả về lỗi; TNCN hiển thị trạng thái/lỗi theo phản hồi, không thông báo yêu cầu đã tiếp nhận thành công.
+- **Postconditions**: Nếu SYNC tiếp nhận thành công, yêu cầu đồng bộ được chuyển sang SYNC xử lý. TNCN không trực tiếp thực hiện đồng bộ, tạo/quản lý job hoặc quản lý lịch sử đồng bộ.
+- **Business Rules**: TNCN-BR-001, TNCN-BR-009.
+- **Functional Requirement**: TNCN-FR-008.
 
