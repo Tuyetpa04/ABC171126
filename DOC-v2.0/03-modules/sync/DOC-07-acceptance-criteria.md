@@ -18,14 +18,14 @@
 | **SYNC-AC-003** | SYNC-FR-003 | Đồng bộ danh sách và thông tin hóa đơn | Must |
 | **SYNC-AC-004** | SYNC-FR-004 | Đồng bộ chi tiết và XML hóa đơn theo pipeline | Must |
 | **SYNC-AC-005** | SYNC-FR-005 | Đồng bộ bổ sung dữ liệu hóa đơn | Must |
-| **SYNC-AC-011** | SYNC-FR-011 | Đồng bộ danh sách chứng từ TNCN | Must |
-| **SYNC-AC-012** | SYNC-FR-012 | Đồng bộ chi tiết/XML chứng từ TNCN | Must |
-| **SYNC-AC-013** | SYNC-FR-013 | Đồng bộ bổ sung chứng từ TNCN theo nhu cầu | Must |
 | **SYNC-AC-006** | SYNC-FR-006 | Đồng bộ dữ liệu thông báo 04/SS | Must |
 | **SYNC-AC-007** | SYNC-FR-007 | Quản lý cấu hình đồng bộ theo đối tượng | Must |
 | **SYNC-AC-008** | SYNC-FR-008 | Lập lịch và khởi tạo yêu cầu đồng bộ tự động | Must |
 | **SYNC-AC-009** | SYNC-FR-009 | Bù đồng bộ khi thay đổi cấu hình luồng | Should |
 | **SYNC-AC-010** | SYNC-FR-010 | Tra cứu lịch sử và nhật ký đồng bộ | Must |
+| **SYNC-AC-011** | SYNC-FR-011 | Đồng bộ danh sách chứng từ TNCN | Must |
+| **SYNC-AC-012** | SYNC-FR-012 | Đồng bộ chi tiết/XML chứng từ TNCN | Must |
+| **SYNC-AC-013** | SYNC-FR-013 | Đồng bộ bổ sung chứng từ TNCN theo nhu cầu | Must |
 
 ---
 
