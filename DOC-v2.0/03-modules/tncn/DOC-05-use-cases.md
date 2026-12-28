@@ -111,22 +111,20 @@ Trong các luồng đặc tả, **EU** là người dùng trực tiếp thao tá
 
 - **Actor**: ACT-001 (Kế toán viên), ACT-003 (Đại lý/Kế toán Dịch vụ).
 - **Preconditions**: EU đang ở màn hình danh sách hoặc màn hình xem chi tiết và có quyền truy cập chứng từ cần tải.
-- **Main Flow A — Tải đơn lẻ**:
+- **Main Flow A — Tải một chứng từ**:
   1. EU chọn **Tải XML**, **Tải PDF** hoặc **Tải xuống** tại chứng từ cần tải.
-  2. Hệ thống kiểm tra tệp tương ứng đã sẵn sàng trong Kho chứng từ hay chưa.
-  3. Nếu tệp đã sẵn sàng, hệ thống tải tệp của chứng từ về thiết bị. Tệp tải đơn lẻ được đóng gói theo quy tắc đặt tên của tài khoản CQT và ký hiệu/số chứng từ được FS quy định.
-- **Main Flow B — Tải hàng loạt**:
+  2. Hệ thống tải tệp tương ứng của chứng từ về thiết bị. Tệp tải đơn lẻ được đóng gói theo quy tắc đặt tên của tài khoản CQT và ký hiệu/số chứng từ được FS quy định.
+- **Main Flow B — Tải nhiều chứng từ**:
   1. EU chọn **Tải nhiều XML** hoặc **Tải nhiều PDF**.
   2. EU chọn từ 1 đến 100 chứng từ và nhấn **Tải hàng loạt**.
   3. Hệ thống kiểm tra số lượng chứng từ được chọn.
-  4. Hệ thống phân nhóm chứng từ theo trạng thái sẵn sàng: nhánh XML kiểm tra trạng thái XML; nhánh PDF phân nhóm theo `assets.detail.done` và metadata PDF hiện có.
-  5. Nếu các tệp đã sẵn sàng, hệ thống đóng gói ZIP và tải về thiết bị.
+  4. Hệ thống đóng gói các tệp tương ứng của các chứng từ được chọn thành ZIP và tải về thiết bị.
 - **Alternative Flow**:
-  - **AF-01 — Có chứng từ thiếu dữ liệu:** Hệ thống mở cửa sổ danh sách chứng từ tải, hiển thị trạng thái từng dòng. EU có thể yêu cầu bổ sung dữ liệu còn thiếu; TNCN gửi yêu cầu sang SYNC. Trạng thái từng dòng được cập nhật theo kết quả xử lý.
+  - **AF-01 — Có chứng từ thiếu dữ liệu:** Khi một hoặc nhiều chứng từ chưa có đủ tệp/dữ liệu tương ứng, hệ thống kiểm tra trạng thái sẵn sàng (nhánh XML kiểm tra trạng thái XML; nhánh PDF kiểm tra `assets.detail.done` và metadata PDF hiện có), mở cửa sổ danh sách chứng từ tải và hiển thị trạng thái từng dòng. EU có thể yêu cầu bổ sung dữ liệu còn thiếu; TNCN gửi yêu cầu sang SYNC. Trạng thái từng dòng được cập nhật theo kết quả xử lý.
   - **AF-02 — Tải phần đã sẵn sàng:** EU chọn **Tải phần đã sẵn sàng**. Nếu vẫn còn dòng chưa hoàn tất, hệ thống yêu cầu xác nhận; sau khi EU xác nhận, hệ thống chỉ đóng gói các dòng đủ dữ liệu và các dòng đã bổ sung thành công.
   - **AF-03 — Dòng không tải được:** Hệ thống ghi nhận chứng từ không tải được trong tệp `DanhSachChungTuChuaTaiDuoc.txt` đặt kèm gói ZIP chứa các tệp tải thành công.
 - **Exceptions**:
-  - **EX-01:** Chưa chọn chứng từ; hệ thống cảnh báo yêu cầu chọn ít nhất một chứng từ.
+  - **EX-01:** Chưa chọn chứng từ khi thực hiện tải hàng loạt; hệ thống cảnh báo yêu cầu chọn ít nhất một chứng từ.
   - **EX-02:** Chọn quá 100 chứng từ; hệ thống chặn và thông báo giới hạn.
   - **EX-03:** Sau xử lý không còn dòng nào sẵn sàng; hệ thống không tạo ZIP dữ liệu và thông báo cho EU.
   - **EX-04:** Yêu cầu bổ sung dữ liệu thất bại hoặc timeout; hệ thống cập nhật trạng thái/lý do tương ứng cho dòng chứng từ, không tạo tệp giả định.
