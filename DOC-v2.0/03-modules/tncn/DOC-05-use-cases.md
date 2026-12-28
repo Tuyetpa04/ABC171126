@@ -111,14 +111,11 @@ Trong các luồng đặc tả, **EU** là người dùng trực tiếp thao tá
 
 - **Actor**: ACT-001 (Kế toán viên), ACT-003 (Đại lý/Kế toán Dịch vụ).
 - **Preconditions**: EU đang ở màn hình danh sách hoặc màn hình xem chi tiết và có quyền truy cập chứng từ cần tải.
-- **Main Flow A — Tải một chứng từ**:
-  1. EU chọn **Tải XML**, **Tải PDF** hoặc **Tải xuống** tại chứng từ cần tải.
-  2. Hệ thống tải tệp tương ứng của chứng từ về thiết bị. Tệp tải đơn lẻ được đóng gói theo quy tắc đặt tên của tài khoản CQT và ký hiệu/số chứng từ được FS quy định.
-- **Main Flow B — Tải nhiều chứng từ**:
-  1. EU chọn **Tải nhiều XML** hoặc **Tải nhiều PDF**.
-  2. EU chọn từ 1 đến 100 chứng từ và nhấn **Tải hàng loạt**.
-  3. Hệ thống kiểm tra số lượng chứng từ được chọn.
-  4. Hệ thống đóng gói các tệp tương ứng của các chứng từ được chọn thành ZIP và tải về thiết bị.
+- **Main Flow**:
+  1. EU chọn chức năng tải XML hoặc PDF cho chứng từ cần tải: chọn **Tải XML**, **Tải PDF** hoặc **Tải xuống** tại một chứng từ; hoặc chọn **Tải nhiều XML**/**Tải nhiều PDF**, chọn từ 1 đến 100 chứng từ và nhấn **Tải hàng loạt**.
+  2. Hệ thống xác định hình thức tải và kiểm tra dữ liệu/tệp tương ứng của chứng từ được chọn.
+  3. Với một chứng từ, hệ thống tải tệp tương ứng về thiết bị theo quy tắc đặt tên của tài khoản CQT và ký hiệu/số chứng từ được FS quy định.
+  4. Với nhiều chứng từ, hệ thống đóng gói các tệp tương ứng thành ZIP và tải về thiết bị.
 - **Alternative Flow**:
   - **AF-01 — Có chứng từ thiếu dữ liệu:** Khi một hoặc nhiều chứng từ chưa có đủ tệp/dữ liệu tương ứng, hệ thống kiểm tra trạng thái sẵn sàng (nhánh XML kiểm tra trạng thái XML; nhánh PDF kiểm tra `assets.detail.done` và metadata PDF hiện có), mở cửa sổ danh sách chứng từ tải và hiển thị trạng thái từng dòng. EU có thể yêu cầu bổ sung dữ liệu còn thiếu; TNCN gửi yêu cầu sang SYNC. Trạng thái từng dòng được cập nhật theo kết quả xử lý.
   - **AF-02 — Tải phần đã sẵn sàng:** EU chọn **Tải phần đã sẵn sàng**. Nếu vẫn còn dòng chưa hoàn tất, hệ thống yêu cầu xác nhận; sau khi EU xác nhận, hệ thống chỉ đóng gói các dòng đủ dữ liệu và các dòng đã bổ sung thành công.
