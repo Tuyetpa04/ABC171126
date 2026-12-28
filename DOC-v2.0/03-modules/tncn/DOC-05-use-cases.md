@@ -139,23 +139,19 @@ Trong các luồng đặc tả, **EU** là người dùng trực tiếp thao tá
 - **Main Flow**:
   1. EU chọn chức năng **In nhiều** tại danh sách chứng từ.
   2. EU chọn từ 1 đến 100 chứng từ và nhấn **In nhiều**.
-  3. Hệ thống kiểm tra trạng thái dữ liệu chi tiết và bản thể hiện của từng chứng từ.
-  4. Với các chứng từ chưa đủ dữ liệu/bản thể hiện để in, TNCN tự động gửi yêu cầu bổ sung dữ liệu sang SYNC.
-  5. TNCN chờ SYNC thực hiện xong yêu cầu bổ sung dữ liệu.
-  6. Sau khi SYNC hoàn tất, TNCN kiểm tra lại trạng thái dữ liệu và bản thể hiện của các chứng từ được yêu cầu bổ sung.
-  7. Hệ thống tổng hợp các bản thể hiện đủ điều kiện, ghép nối tiếp theo từng trang; mỗi chứng từ bắt đầu trên một trang mới.
-  8. Hệ thống mở tab xem trước bản in và hộp thoại in của trình duyệt.
-  9. Hệ thống thông báo các chứng từ vẫn chưa đủ dữ liệu/bản thể hiện để in; các chứng từ này không được đưa vào bản in.
+  3. Hệ thống tìm bản thể hiện của từng chứng từ theo thứ tự ưu tiên: **PDF đơn vị → PDF khác → HTML**.
+  4. Hệ thống tổng hợp các bản thể hiện tìm được, ghép nối tiếp theo từng trang; mỗi chứng từ bắt đầu trên một trang mới.
+  5. Hệ thống mở tab xem trước bản in và hộp thoại in của trình duyệt.
+  6. Nếu có chứng từ không tìm được bản thể hiện, hệ thống thông báo danh sách chứng từ tương ứng trên giao diện và không đưa các chứng từ đó vào bản in.
 - **Alternative Flow**:
-  - **AF-01 — In một chứng từ:** EU nhấn **In** tại một chứng từ trên danh sách hoặc trong cửa sổ xem chi tiết. Hệ thống kiểm tra dữ liệu chi tiết và bản thể hiện; nếu chưa đủ, TNCN tự động gửi yêu cầu bổ sung dữ liệu sang SYNC và chờ SYNC thực hiện xong. Sau đó, TNCN kiểm tra lại. Nếu bản thể hiện đã sẵn sàng, hệ thống xác định nguồn theo thứ tự ưu tiên **PDF đơn vị → PDF khác → HTML** và mở tài liệu để in; nếu vẫn chưa sẵn sàng, hệ thống thông báo không thể in chứng từ.
-  - **AF-02 — Chỉ một phần chứng từ đủ điều kiện:** Sau khi SYNC hoàn tất và hệ thống kiểm tra lại, nếu chỉ một phần chứng từ có dữ liệu/bản thể hiện hợp lệ, hệ thống chỉ đưa các chứng từ đủ điều kiện vào bản in; các chứng từ còn thiếu được thông báo riêng trên giao diện. Việc một chứng từ không đủ điều kiện không làm dừng in các chứng từ hợp lệ khác.
+  - **AF-01 — In một chứng từ:** EU nhấn **In** tại một chứng từ trên danh sách hoặc trong cửa sổ xem chi tiết. Hệ thống tìm bản thể hiện theo thứ tự ưu tiên: **PDF đơn vị → PDF khác → HTML**. Nếu tìm được, hệ thống mở bản thể hiện để EU in; nếu không tìm được, hệ thống thông báo và không thực hiện in chứng từ đó.
+  - **AF-02 — Chỉ một phần chứng từ có bản thể hiện:** Khi in nhiều, nếu chỉ một phần chứng từ tìm được bản thể hiện, hệ thống chỉ đưa các chứng từ tìm được bản thể hiện vào bản in; các chứng từ còn lại được thông báo riêng trên giao diện. Việc không tìm được bản thể hiện của một chứng từ không làm dừng in các chứng từ còn lại.
 - **Exceptions**:
   - **EX-01:** Chưa chọn chứng từ khi thực hiện In nhiều; hệ thống cảnh báo yêu cầu chọn ít nhất một chứng từ.
   - **EX-02:** Chọn vượt quá 100 chứng từ; hệ thống cảnh báo giới hạn và không mở tab in.
-  - **EX-03:** SYNC không tiếp nhận hoặc thực hiện yêu cầu bổ sung thất bại/timeout; hệ thống ghi nhận trạng thái/lý do tương ứng, không đưa chứng từ chưa đủ dữ liệu vào bản in.
-  - **EX-04:** Sau khi SYNC hoàn tất, không có chứng từ nào đủ điều kiện in; hệ thống thông báo không có dữ liệu hợp lệ để in và không mở tab in.
-  - **EX-05:** Không truy xuất được bản thể hiện đã được xác định là sẵn sàng; hệ thống thông báo lỗi và loại chứng từ tương ứng khỏi bản in.
-- **Postconditions**: Chỉ các chứng từ có dữ liệu và bản thể hiện hợp lệ mới được đưa vào bản in; các chứng từ không đủ điều kiện được thông báo riêng. TNCN gửi yêu cầu bổ sung và kiểm tra kết quả, không trực tiếp thực hiện đồng bộ hoặc quản lý job/lịch sử đồng bộ.
+  - **EX-03:** Không tìm được bản thể hiện cho bất kỳ chứng từ nào; hệ thống thông báo không có dữ liệu hợp lệ để in và không mở tab in.
+  - **EX-04:** Không truy xuất được bản thể hiện đã tìm thấy; hệ thống thông báo lỗi và loại chứng từ tương ứng khỏi bản in.
+- **Postconditions**: Chỉ các chứng từ tìm được bản thể hiện theo thứ tự ưu tiên **PDF đơn vị → PDF khác → HTML** mới được đưa vào bản in. UC-005 không gửi yêu cầu đồng bộ hoặc yêu cầu bổ sung dữ liệu sang SYNC.
 
 ### 2.6. TNCN-UC-006 — Quản lý tệp đính kèm chứng từ
 
