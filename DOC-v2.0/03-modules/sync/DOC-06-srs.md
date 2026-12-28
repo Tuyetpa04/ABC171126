@@ -21,6 +21,9 @@
 | **SYNC-FR-004** | Đồng bộ chi tiết và XML hóa đơn theo pipeline | Tải và lưu chi tiết dòng hàng, XML cho các hóa đơn đã được xác định trong pipeline đồng bộ theo khoảng ngày; ghi nhận kết quả độc lập theo hóa đơn và loại tài nguyên. | Must | SYNC-UC-002; SYNC-BR-002, SYNC-BR-003, SYNC-BR-004, SYNC-BR-005, SYNC-BR-006, SYNC-BR-010, SYNC-BR-011, SYNC-BR-012, SYNC-BR-013, SYNC-BR-015, SYNC-BR-016 |
 | **SYNC-FR-005** | Đồng bộ bổ sung dữ liệu hóa đơn | Tải bổ sung riêng chi tiết hoặc XML cho tập hóa đơn được chỉ định bằng bộ khóa; không truy vấn lại danh sách/tiêu đề và không mở rộng sang hóa đơn ngoài tập yêu cầu. | Must | SYNC-UC-002; SYNC-BR-002, SYNC-BR-003, SYNC-BR-004, SYNC-BR-005, SYNC-BR-006, SYNC-BR-010, SYNC-BR-011, SYNC-BR-012, SYNC-BR-013, SYNC-BR-015, SYNC-BR-016 |
 | **SYNC-FR-006** | Đồng bộ dữ liệu thông báo 04/SS | Lấy thông báo 04/SS từ CQT, lưu dữ liệu thông báo và XML gốc, chống trùng theo khóa thông báo, ghi nhận kết quả và phát sự kiện sau commit. | Must | SYNC-UC-003; SYNC-BR-009, SYNC-BR-010, SYNC-BR-011, SYNC-BR-012, SYNC-BR-013, SYNC-BR-015, SYNC-BR-016 |
+| **SYNC-FR-011** | Đồng bộ danh sách chứng từ TNCN | Truy vấn danh sách chứng từ TNCN từ CQT theo tài khoản và khoảng thời gian; phân trang, phân tích, định danh và lưu dữ liệu danh sách phục vụ TNCN. | Must | SYNC-UC-006; SYNC-BR-001, SYNC-BR-002, SYNC-BR-010, SYNC-BR-011, SYNC-BR-012, SYNC-BR-013, SYNC-BR-015, SYNC-BR-016, SYNC-BR-017 |
+| **SYNC-FR-012** | Đồng bộ chi tiết/XML chứng từ TNCN | Tải và lưu chi tiết và/hoặc XML cho các chứng từ thuộc phạm vi job; ghi nhận độc lập kết quả theo từng chứng từ và loại tài nguyên. | Must | SYNC-UC-006; SYNC-BR-001, SYNC-BR-002, SYNC-BR-010, SYNC-BR-011, SYNC-BR-012, SYNC-BR-013, SYNC-BR-015, SYNC-BR-016, SYNC-BR-017 |
+| **SYNC-FR-013** | Đồng bộ bổ sung chứng từ TNCN theo nhu cầu | Tải bổ sung loại tài nguyên được chỉ định cho tập khóa chứng từ do TNCN gửi; không truy vấn lại danh sách và không mở rộng tập khóa hoặc loại tài nguyên. | Must | SYNC-UC-006; SYNC-BR-001, SYNC-BR-002, SYNC-BR-010, SYNC-BR-011, SYNC-BR-012, SYNC-BR-013, SYNC-BR-015, SYNC-BR-016, SYNC-BR-017 |
 | **SYNC-FR-007** | Quản lý cấu hình đồng bộ theo đối tượng | Cho phép Admin SYNC tạo, xem và cập nhật cấu hình lịch tự động độc lập theo từng đối tượng dữ liệu; không quản lý thay cấu hình tài khoản/luồng thuộc TAXACC. | Must | SYNC-UC-004; SYNC-BR-007, SYNC-BR-013, SYNC-BR-014 |
 | **SYNC-FR-008** | Lập lịch và khởi tạo yêu cầu đồng bộ tự động | Scheduler căn cứ cấu hình đối tượng, điều kiện tài khoản/luồng do TAXACC cung cấp, ngày bắt đầu hoặc checkpoint để xác định phạm vi và gửi yêu cầu đồng bộ tự động. | Must | SYNC-UC-004; SYNC-BR-002, SYNC-BR-005, SYNC-BR-007, SYNC-BR-010, SYNC-BR-013, SYNC-BR-015, SYNC-BR-016 |
 | **SYNC-FR-009** | Bù đồng bộ khi thay đổi cấu hình luồng | Tiếp nhận thông báo thay đổi cấu hình luồng đã lưu từ TAXACC; xác định khoảng dữ liệu phát sinh cần bù và tạo yêu cầu bù được xếp hàng theo chính sách yêu cầu thủ công. | Should | SYNC-UC-004; SYNC-BR-002, SYNC-BR-005, SYNC-BR-008, SYNC-BR-013, SYNC-BR-015, SYNC-BR-016 |
@@ -286,6 +289,80 @@
   - Chi tiết chunk/pha, số lượng/kết quả xử lý, mã lỗi, nhóm lỗi và nguyên nhân.
   - Danh sách rỗng khi không có dữ liệu phù hợp hoặc thông báo lỗi khi truy vấn thất bại.
   - Không phát sinh thay đổi dữ liệu hoặc trạng thái job từ thao tác tra cứu.
+### 2.11. SYNC-FR-011: Đồng bộ danh sách chứng từ TNCN
+
+* **Mục tiêu:** Lấy danh sách chứng từ TNCN từ CQT theo phạm vi tài khoản và khoảng thời gian của job; phân tích, định danh và lưu dữ liệu danh sách phục vụ TNCN.
+
+* **Đầu vào:**
+  - Mã job và mã module gửi yêu cầu (TNCN).
+  - Mã tài khoản CQT.
+  - Khoảng thời gian cần đồng bộ (ngày bắt đầu, ngày kết thúc).
+  - Phiên CQT hợp lệ do TAXACC cung cấp khi thực thi.
+
+* **Xử lý:**
+  1. Tiếp nhận job danh sách chứng từ TNCN theo cơ chế chung tại SYNC-FR-001.
+  2. Lấy phiên CQT hợp lệ thông qua TAXACC.
+  3. Truy vấn danh sách chứng từ TNCN theo tài khoản và khoảng thời gian được yêu cầu; xử lý các trang dữ liệu theo phản hồi CQT.
+  4. Phân tích dữ liệu trả về, xác định định danh chứng từ và ghi nhận dữ liệu danh sách vào vùng dữ liệu nguồn phục vụ TNCN.
+  5. Ghi nhận kết quả truy vấn, số lượng chứng từ nhận được và lỗi theo job/pha.
+  6. Sau khi dữ liệu commit thành công, phát sự kiện theo cơ chế tích hợp.
+
+* **Đầu ra:**
+  - Dữ liệu danh sách chứng từ TNCN được ghi nhận trong phạm vi SYNC quản lý.
+  - Kết quả job/pha, số lượng chứng từ nhận được và thông tin lỗi (nếu có).
+  - Sự kiện thông báo dữ liệu đã được ghi nhận sau commit.
+  
+### 2.12. SYNC-FR-012: Đồng bộ chi tiết/XML chứng từ TNCN
+
+* **Mục tiêu:** Tải và lưu chi tiết và/hoặc XML cho các chứng từ TNCN thuộc phạm vi job; ghi nhận riêng kết quả từng loại tài nguyên theo từng chứng từ.
+
+* **Đầu vào:**
+  - Mã job và mã module gửi yêu cầu (TNCN).
+  - Mã tài khoản CQT.
+  - Tập chứng từ thuộc phạm vi job, được xác định theo thông tin yêu cầu hoặc dữ liệu danh sách đã đồng bộ.
+  - Loại tài nguyên cần tải: chi tiết, XML hoặc cả hai.
+  - Phiên CQT hợp lệ do TAXACC cung cấp khi thực thi.
+
+* **Xử lý:**
+  1. Tiếp nhận job chi tiết/XML theo cơ chế chung tại SYNC-FR-001.
+  2. Lấy phiên CQT hợp lệ thông qua TAXACC.
+  3. Xác định tập chứng từ thuộc phạm vi job và loại tài nguyên cần tải.
+  4. Với từng chứng từ, tải loại tài nguyên được yêu cầu từ CQT; không tự mở rộng sang chứng từ ngoài phạm vi job.
+  5. Lưu chi tiết và XML theo vùng dữ liệu nguồn tương ứng; kết quả tải chi tiết và XML được ghi nhận độc lập.
+  6. Ghi nhận kết quả theo từng chứng từ/tài nguyên; lỗi của một chứng từ không làm mất dữ liệu đã lưu thành công của chứng từ khác.
+  7. Sau khi dữ liệu commit thành công, phát sự kiện theo cơ chế tích hợp.
+
+* **Đầu ra:**
+  - Chi tiết và/hoặc XML chứng từ TNCN được lưu theo phạm vi yêu cầu.
+  - Trạng thái riêng cho từng chứng từ và loại tài nguyên.
+  - Kết quả job/pha, thống kê thành công/thất bại và nguyên nhân lỗi nếu có.
+
+### 2.13. SYNC-FR-013: Đồng bộ bổ sung chứng từ TNCN theo nhu cầu
+
+* **Mục tiêu:** Thực hiện yêu cầu tải bổ sung từ TNCN cho tập chứng từ và loại tài nguyên cụ thể, không truy vấn lại danh sách hoặc mở rộng phạm vi yêu cầu.
+
+* **Đầu vào:**
+  - Mã job và mã module gửi yêu cầu (TNCN).
+  - Mã tài khoản CQT.
+  - Tập khóa định danh chứng từ cần tải bổ sung.
+  - Loại tài nguyên cần tải bổ sung: chi tiết, XML hoặc cả hai.
+  - Phiên CQT hợp lệ do TAXACC cung cấp khi thực thi.
+
+* **Xử lý:**
+  1. Tiếp nhận yêu cầu bổ sung theo cơ chế chung tại SYNC-FR-001; kiểm tra cấu trúc tập khóa và loại tài nguyên.
+  2. Tạo job/trigger bổ sung riêng, ghi nhận nguồn yêu cầu TNCN và đưa vào hàng đợi theo chính sách ưu tiên của SYNC-BR-002.
+  3. Lấy phiên CQT hợp lệ thông qua TAXACC.
+  4. Với từng khóa chứng từ, chỉ tải loại tài nguyên được chỉ định trong yêu cầu.
+  5. Không truy vấn lại danh sách chứng từ; không tự bổ sung khóa hoặc loại tài nguyên khác.
+  6. Ghi nhận độc lập kết quả theo từng khóa và loại tài nguyên. Khóa không xác định được hoặc tài nguyên không có từ CQT được ghi nhận trạng thái tương ứng.
+  7. Sau khi dữ liệu commit thành công, phát sự kiện theo cơ chế tích hợp.
+
+* **Đầu ra:**
+  - Dữ liệu bổ sung được lưu cho các chứng từ/tài nguyên hợp lệ thuộc tập yêu cầu.
+  - Trạng thái xử lý riêng theo từng khóa và loại tài nguyên.
+  - Kết quả job/trigger, lỗi và trường hợp không có tài nguyên (nếu có).
+  - Không phát sinh tải dữ liệu ngoài tập khóa và loại tài nguyên được yêu cầu.
+
 ---
 
 ## 3. Yêu cầu Phi chức năng và Chính sách xử lý
@@ -294,10 +371,10 @@
 
 |**Mã**|**Yêu cầu / ràng buộc**|**Phạm vi áp dụng**|
 |---|---|---|
-|NFR\-01|Tiếp nhận yêu cầu trả mã job ngay, không chờ batch hoàn tất\. Mục tiêu ưu tiên đồng bộ chi tiết một hóa đơn ≤ 5 giây \(theo INVOIC NFR\-01\); chỉ tiêu cho các tác vụ khác chưa xác định\.|FR\-001, FR\-005|
-|NFR\-02|Chạy lại, retry, event lặp không tạo bản ghi trùng; job gián đoạn chạy tiếp được, không bỏ sót phần chưa xử lý\.|FR\-003 đến FR\-006, FR\-009|
+|NFR\-01|Tiếp nhận yêu cầu trả mã job ngay, không chờ batch hoàn tất\. Mục tiêu ưu tiên đồng bộ chi tiết một hóa đơn ≤ 5 giây \(theo INVOIC NFR\-01\); chỉ tiêu cho các tác vụ khác chưa xác định\.|FR\-001, FR\-005, FR\-011, FR\-012, FR\-013|
+|NFR\-02|Chạy lại, retry, event lặp không tạo bản ghi trùng; job gián đoạn chạy tiếp được, không bỏ sót phần chưa xử lý\.|FR\-003 đến FR\-006, FR\-009, FR\-011 đến FR\-013|
 |NFR\-03|Lỗi một chunk không làm mất kết quả chunk khác; checkpoint không nhảy qua chunk lỗi\.|FR\-003, FR\-004|
-|NFR\-04|Có cơ chế giới hạn đồng thời, khóa phiên, khóa chunk, throttle khi gọi Cổng HĐĐT|FR\-003 đến FR\-006|
+|NFR\-04|Có cơ chế giới hạn đồng thời, khóa phiên, khóa chunk, throttle khi gọi Cổng HĐĐT|FR\-003 đến FR\-006, FR\-011 đến FR\-013|
 |NFR\-05|Quyền truy cập kiểm tra phía server theo vai trò và phạm vi tài khoản, không chỉ ẩn thao tác trên giao diện\.|FR\-001, FR\-007, FR\-010|
 |NFR\-06|Không ghi mật khẩu, token vào log; có log theo trigger, đối tượng, chunk, pha\.|Toàn module|
 |NFR\-07|Truy vấn lịch sử phân trang, đối chiếu bộ khóa dùng truy vấn có chỉ mục\.|FR\-003, FR\-006, FR\-010|
