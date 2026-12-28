@@ -19,6 +19,7 @@
 | **SYNC-UC-003** | Đồng bộ dữ liệu thông báo 04/SS | Worker SYNC; TBSS là module yêu cầu/nhận dữ liệu | Must | SYNC-BR-009, SYNC-BR-010, SYNC-BR-011, SYNC-BR-012, SYNC-BR-013, SYNC-BR-015, SYNC-BR-016<br>SYNC-FR-006 |
 | **SYNC-UC-004** | Quản lý cấu hình và lịch đồng bộ | Admin SYNC, Scheduler, TAXACC | Must | SYNC-BR-002, SYNC-BR-005, SYNC-BR-007, SYNC-BR-008, SYNC-BR-010, SYNC-BR-013, SYNC-BR-014, SYNC-BR-015, SYNC-BR-016<br>SYNC-FR-007, SYNC-FR-008, SYNC-FR-009 |
 | **SYNC-UC-005** | Theo dõi và xử lý lỗi đồng bộ | Admin SYNC, Agent, Kế toán viên | Must | SYNC-BR-013, SYNC-BR-014, SYNC-BR-015, SYNC-BR-016<br>SYNC-FR-010 |
+| **SYNC-UC-006** | Đồng bộ chứng từ TNCN | Worker SYNC; TNCN là module yêu cầu/nhận dữ liệu | Must | SYNC-BR-001, SYNC-BR-002, SYNC-BR-010, SYNC-BR-011, SYNC-BR-012, SYNC-BR-013, SYNC-BR-015, SYNC-BR-016, SYNC-BR-017<br>SYNC-FR-011, SYNC-FR-012, SYNC-FR-013 |
 
 ---
 
@@ -137,3 +138,26 @@
   - **EX-05:** Nếu bản ghi trigger/job không còn tồn tại hoặc không thuộc phạm vi truy cập tại thời điểm mở chi tiết, hệ thống không hiển thị dữ liệu và thông báo phù hợp.
   - **EX-06:** Nhật ký không hiển thị mật khẩu hoặc token; chỉ hiển thị mã lỗi, nhóm lỗi và nguyên nhân được phép.
 - **Postconditions**: Không thay đổi dữ liệu hoặc trạng thái job; kết quả tra cứu chỉ được hiển thị trong phạm vi quyền của người dùng.
+
+
+### 2.6. SYNC-UC-006 — Đồng bộ chứng từ TNCN
+
+- **Actor**: Worker SYNC; TNCN là module yêu cầu/nhận dữ liệu.
+- **Preconditions**: TNCN đã kiểm tra điều kiện nghiệp vụ và gửi yêu cầu đồng bộ đến SYNC; yêu cầu có tài khoản CQT, loại tác vụ và phạm vi dữ liệu tương ứng. Với yêu cầu bổ sung, TNCN cung cấp tập khóa chứng từ và loại tài nguyên cần tải.
+- **Main Flow — Đồng bộ danh sách chứng từ (SYNC-FR-011)**:
+  1. SYNC tiếp nhận job đồng bộ danh sách chứng từ TNCN đã được tạo theo quy trình tiếp nhận yêu cầu chung.
+  2. Worker lấy phiên CQT hợp lệ thông qua TAXACC.
+  3. SYNC truy vấn danh sách chứng từ TNCN theo tài khoản và khoảng thời gian của job; xử lý phân trang theo phản hồi CQT.
+  4. SYNC phân tích dữ liệu nhận được, xác định định danh chứng từ và ghi nhận dữ liệu danh sách vào vùng dữ liệu nguồn phục vụ TNCN.
+  5. SYNC ghi nhận kết quả xử lý, số lượng chứng từ nhận được và lỗi phát sinh (nếu có).
+  6. Sau khi dữ liệu được commit, SYNC phát sự kiện theo cơ chế tích hợp.
+- **Alternative Flow**:
+  - **AF-01 — Đồng bộ chi tiết/XML (SYNC-FR-012):** Khi nhận job yêu cầu tải chi tiết và/hoặc XML, SYNC lấy phiên CQT hợp lệ; xác định tập chứng từ thuộc phạm vi job; tải từng loại tài nguyên được yêu cầu và lưu kết quả độc lập theo từng chứng từ. SYNC không coi tải thành công chi tiết là XML đã thành công hoặc ngược lại.
+  - **AF-02 — Đồng bộ bổ sung theo nhu cầu (SYNC-FR-013):** Khi nhận job bổ sung có tập khóa chứng từ và loại tài nguyên cụ thể, SYNC chỉ tải đúng tài nguyên được yêu cầu cho các khóa đã nhận; không truy vấn lại danh sách, không mở rộng tập khóa và không tải loại tài nguyên khác.
+  - **AF-03 — Một phần chứng từ/tài nguyên lỗi:** SYNC ghi nhận trạng thái và nguyên nhân riêng cho chứng từ/tài nguyên lỗi; tiếp tục các phần còn lại nếu lỗi không yêu cầu dừng job.
+- **Exceptions**:
+  - **EX-01:** Nếu yêu cầu thiếu hoặc sai tham số kỹ thuật, SYNC từ chối tiếp nhận và không tạo job.
+  - **EX-02:** Nếu phiên CQT hết hạn trong khi xử lý, job chuyển sang Chờ phiên; chỉ tiếp tục khi TAXACC cung cấp phiên hợp lệ.
+  - **EX-03:** Nếu CQT không cung cấp XML cho chứng từ được yêu cầu, SYNC ghi nhận trạng thái không có XML, không ghi nhận tải thành công.
+  - **EX-04:** Nếu khóa chứng từ trong yêu cầu bổ sung không xác định được bản ghi tương ứng, SYNC ghi nhận kết quả riêng và không thay bằng chứng từ khác.
+- **Postconditions**: Job và trigger được ghi nhận theo loại yêu cầu; dữ liệu chứng từ được lưu trong phạm vi SYNC quản lý; kết quả được ghi nhận theo job/pha và từng chứng từ, tài nguyên tương ứng; lịch sử đồng bộ do SYNC quản lý. TNCN nhận được trạng thái/kết quả thông qua cơ chế tích hợp và không trực tiếp truy cập CQT.
