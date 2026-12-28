@@ -118,8 +118,10 @@ Trong các luồng đặc tả, **EU** là người dùng trực tiếp thao tá
   4. Nếu các tệp đã sẵn sàng, hệ thống đóng gói ZIP và tải về thiết bị.
 - **Alternative Flow**:
   - **AF-01 — Tải một chứng từ:** EU chọn **Tải XML**, **Tải PDF** hoặc **Tải xuống** tại chứng từ cần tải. Hệ thống kiểm tra tệp tương ứng đã sẵn sàng trong Kho chứng từ; nếu đã sẵn sàng, hệ thống tải tệp về thiết bị theo quy tắc đặt tên của tài khoản CQT và ký hiệu/số chứng từ được FS quy định.
-  - **AF-02 — Có chứng từ thiếu dữ liệu:** Khi một hoặc nhiều chứng từ chưa có đủ tệp/dữ liệu tương ứng, hệ thống kiểm tra trạng thái sẵn sàng (nhánh XML kiểm tra trạng thái XML; nhánh PDF kiểm tra `assets.detail.done` và metadata PDF hiện có), mở cửa sổ danh sách chứng từ tải và hiển thị trạng thái từng dòng. EU có thể yêu cầu bổ sung dữ liệu còn thiếu; TNCN gửi yêu cầu sang SYNC. Trạng thái từng dòng được cập nhật theo kết quả xử lý.
-  - **AF-03 — Tải phần đã sẵn sàng:** EU chọn **Tải phần đã sẵn sàng**. Nếu vẫn còn dòng chưa hoàn tất, hệ thống yêu cầu xác nhận; sau khi EU xác nhận, hệ thống chỉ đóng gói các dòng đủ dữ liệu và các dòng đã bổ sung thành công.
+  - **AF-02 — Có chứng từ thiếu XML hoặc PDF:**
+    - **Nhánh XML:** Khi một hoặc nhiều chứng từ chưa có tệp XML trong Kho chứng từ, hệ thống phân loại các dòng đã có XML và chưa có XML, mở cửa sổ danh sách tải và hiển thị trạng thái từng dòng. EU có thể chọn yêu cầu bổ sung XML cho các dòng còn thiếu. TNCN gửi yêu cầu bổ sung XML sang SYNC; SYNC thực hiện xử lý bổ sung. TNCN cập nhật trạng thái từng dòng theo kết quả xử lý và chỉ xác định dòng sẵn sàng tải khi XML đã có trong Kho chứng từ.
+    - **Nhánh PDF:** Hệ thống kiểm tra trạng thái dữ liệu chi tiết `assets.detail.done` và metadata PDF hiện có để xác định các dòng đủ điều kiện tải. Với dòng thiếu dữ liệu/bản thể hiện, EU có thể yêu cầu bổ sung dữ liệu; TNCN gửi yêu cầu sang SYNC và cập nhật trạng thái từng dòng theo kết quả xử lý.
+  - **AF-03 — Tải phần đã sẵn sàng:** EU chọn **Tải phần đã sẵn sàng**. Nếu vẫn còn dòng chưa hoàn tất (bao gồm dòng XML chưa được bổ sung thành công), hệ thống yêu cầu xác nhận; sau khi EU xác nhận, hệ thống chỉ đóng gói các dòng đã có tệp XML hoặc bản thể hiện PDF hợp lệ. Các dòng chưa sẵn sàng được bỏ qua và ghi nhận theo AF-04.
   - **AF-04 — Dòng không tải được:** Hệ thống ghi nhận chứng từ không tải được trong tệp `DanhSachChungTuChuaTaiDuoc.txt` đặt kèm gói ZIP chứa các tệp tải thành công.
 - **Exceptions**:
   - **EX-01:** Chưa chọn chứng từ khi thực hiện tải hàng loạt; hệ thống cảnh báo yêu cầu chọn ít nhất một chứng từ.
