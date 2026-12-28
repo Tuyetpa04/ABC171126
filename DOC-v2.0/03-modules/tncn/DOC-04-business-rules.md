@@ -14,7 +14,7 @@
 
 | **ID** | **Tên Quy tắc** | **Mô tả Tóm tắt Rule** | **Loại Rule** | **Mức ưu tiên** | **Trace (UC / FR)** |
 |:---:|---|---|:---:|:---:|:---:|
-| **TNCN-BR-001** | Phạm vi dữ liệu và phân quyền TNCN | Chỉ truy cập chứng từ thuộc tài khoản CQT trong phạm vi người dùng được phân quyền tại TNCN; không dùng chung quyền với TAXACC. | Authorization | Must | TNCN-UC-001–007; TNCN-FR-001–007 |
+| **TNCN-BR-001** | Phạm vi dữ liệu và phân quyền TNCN | Chỉ truy cập chứng từ thuộc tài khoản CQT trong phạm vi người dùng được phân quyền tại TNCN; không dùng chung quyền với TAXACC. | Authorization | Must | TNCN-UC-001–008; TNCN-FR-001–008 |
 | **TNCN-BR-002** | Điều kiện tìm kiếm và lọc chứng từ | Kiểm tra khoảng ngày; chuẩn hóa MST/CCCD và áp dụng điều kiện tìm kiếm theo quy tắc đã xác định; làm mới lựa chọn và tổng tiền khi tìm kiếm mới. | Validation | Must | TNCN-UC-001; TNCN-FR-001 |
 | **TNCN-BR-003** | Phân biệt trạng thái chứng từ và trạng thái tài sản | Trạng thái pháp lý của chứng từ độc lập với trạng thái sẵn sàng của XML, PDF và dữ liệu chi tiết trong Kho chứng từ. | Classification | Must | TNCN-UC-001–005; TNCN-FR-001–005 |
 | **TNCN-BR-004** | Tổng hợp chỉ tiêu tiền | Tổng tiền được tính theo tập chứng từ thuộc bộ lọc hiện tại, gồm tổng thu nhập chịu thuế, tổng thu nhập tính thuế và tổng thuế TNCN đã khấu trừ. | Computation | Must | TNCN-UC-001; TNCN-FR-001 |
@@ -22,7 +22,7 @@
 | **TNCN-BR-006** | Giới hạn tải và in hàng loạt | Mỗi lượt tải hoặc in hàng loạt xử lý từ 1 đến 100 chứng từ; kết quả chỉ gồm các chứng từ đủ điều kiện. | Validation / Output | Must | TNCN-UC-004, TNCN-UC-005; TNCN-FR-004, TNCN-FR-005 |
 | **TNCN-BR-007** | Bổ sung dữ liệu/XML còn thiếu | TNCN gửi yêu cầu bổ sung XML hoặc dữ liệu cần thiết sang SYNC; SYNC thực hiện đồng bộ và quản lý job/lịch sử, TNCN xử lý theo kết quả trả về. | Integration | Must | TNCN-UC-002, TNCN-UC-003, TNCN-UC-004, TNCN-UC-005; TNCN-FR-002–005 |
 | **TNCN-BR-008** | Quản lý PDF đơn vị và tệp đính kèm | Kiểm soát định dạng, dung lượng, số lượng và thao tác quản lý tệp; bảo toàn tệp gốc từ CQT. | File Management / Security | Should | TNCN-UC-002, TNCN-UC-006; TNCN-FR-002, TNCN-FR-006 |
-| **TNCN-BR-009** | Đồng bộ ngay từ TNCN | Kiểm tra tài khoản, khoảng ngày, điều kiện token/cấu hình trước khi gửi yêu cầu đồng bộ sang SYNC; khoảng ngày tối đa 31 ngày và chia chunk tối đa 7 ngày. | Integration / Validation | Must | TNCN-UC-001; TNCN-FR-001 |
+| **TNCN-BR-009** | Đồng bộ ngay từ TNCN | Kiểm tra tài khoản, khoảng ngày, điều kiện token/cấu hình trước khi gửi yêu cầu đồng bộ sang SYNC; khoảng ngày tối đa 31 ngày và chia chunk tối đa 7 ngày. | Integration / Validation | Must | TNCN-UC-008; TNCN-FR-008 |
 | **TNCN-BR-010** | Ghi chú nội bộ chứng từ | Mỗi chứng từ có tối đa một ghi chú nội bộ, không quá 500 ký tự; xóa trắng và lưu để gỡ ghi chú. | Data Management | Should | TNCN-UC-007; TNCN-FR-007 |
 
 ---
