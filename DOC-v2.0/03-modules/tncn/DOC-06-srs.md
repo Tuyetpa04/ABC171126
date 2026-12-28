@@ -84,27 +84,27 @@
 
 ### 2.4. TNCN-FR-004: Tải XML/PDF chứng từ TNCN
 
-- **Mục tiêu:** Cho phép tải XML hoặc PDF của một chứng từ hoặc nhiều chứng từ; hỗ trợ xử lý dữ liệu thiếu và thông báo kết quả từng dòng.
+- **Mục tiêu:** Cho phép tải XML hoặc PDF của một chứng từ hoặc nhiều chứng từ; tự động yêu cầu SYNC bổ sung XML khi XML chưa có hoặc chưa đủ dữ liệu và chỉ tải XML đã đủ dữ liệu.
 - **Đầu vào:**
   - Một hoặc nhiều chứng từ được chọn.
   - Loại tệp cần tải: XML hoặc PDF.
   - Phạm vi tải: đơn lẻ hoặc hàng loạt; hàng loạt tối đa 100 chứng từ/lần.
 - **Xử lý:**
-  1. Người dùng chọn loại tệp và chứng từ cần tải.
-  2. Với tải đơn lẻ, hệ thống kiểm tra tệp tương ứng đã sẵn sàng trong Kho chứng từ; nếu sẵn sàng thì tải tệp của chứng từ đó.
-  3. Với tải hàng loạt, hệ thống kiểm tra số lượng được chọn từ 1 đến 100 chứng từ.
-  4. Hệ thống phân nhóm chứng từ đủ dữ liệu và thiếu dữ liệu. Nhánh XML kiểm tra trạng thái XML; nhánh PDF phân nhóm theo `assets.detail.done` và metadata PDF hiện có.
-  5. Với dữ liệu thiếu, TNCN gửi yêu cầu bổ sung sang SYNC; trạng thái từng dòng được cập nhật theo kết quả xử lý.
-  6. Người dùng có thể chọn tải phần đã sẵn sàng. Nếu còn dòng chưa hoàn tất, hệ thống yêu cầu xác nhận và chỉ xuất các chứng từ đủ điều kiện.
-  7. Hệ thống đóng gói các tệp tải hàng loạt thành ZIP. Tên gói theo tài khoản CQT; tệp đơn lẻ theo tài khoản CQT và ký hiệu/số chứng từ.
-  8. Chứng từ không tải được được ghi nhận trong `DanhSachChungTuChuaTaiDuoc.txt` đặt kèm gói ZIP nếu có các tệp tải thành công.
-  9. Nếu không có chứng từ nào tải được, hệ thống không tạo ZIP rỗng và thông báo cho người dùng.
-- **Đầu ra:** Tệp đơn lẻ hoặc gói ZIP chứa các tệp XML/PDF tải được và danh sách dòng không tải được; hoặc thông báo không có dữ liệu tải.
+  1. Người dùng chọn chứng từ và loại tệp cần tải.
+  2. Với tải XML hàng loạt, hệ thống kiểm tra trạng thái XML của từng chứng từ trong Kho chứng từ.
+  3. Với chứng từ chưa có XML hoặc XML còn thiếu dữ liệu, TNCN tự động gửi yêu cầu đồng bộ bổ sung XML sang SYNC.
+  4. TNCN chờ SYNC thực hiện xong yêu cầu bổ sung; sau đó kiểm tra lại trạng thái XML của các chứng từ được yêu cầu bổ sung.
+  5. Hệ thống chỉ đóng gói và tải về các XML đã có đủ dữ liệu. Chứng từ vẫn thiếu XML hoặc XML chưa đủ dữ liệu được liệt kê trong tệp `DanhSachChungTuChuaTaiDuoc.txt` riêng trong kết quả tải.
+  6. Với tải XML đơn lẻ, hệ thống áp dụng cùng quy trình kiểm tra, tự động yêu cầu bổ sung qua SYNC khi cần, chờ SYNC hoàn tất và kiểm tra lại; chỉ tải XML khi đã đủ dữ liệu. Nếu vẫn thiếu hoặc chưa đủ dữ liệu, hệ thống thông báo và ghi nhận chứng từ trong tệp `DanhSachChungTuChuaTaiDuoc.txt`.
+  7. Với tải PDF đơn lẻ hoặc hàng loạt, hệ thống kiểm tra trạng thái dữ liệu chi tiết `assets.detail.done` và metadata PDF hiện có để xác định bản thể hiện đủ điều kiện tải. Với chứng từ thiếu dữ liệu/bản thể hiện, TNCN gửi yêu cầu bổ sung dữ liệu sang SYNC và xử lý kết quả trước khi tải PDF.
+  8. Khi tải hàng loạt, hệ thống đóng gói các tệp tải thành công thành ZIP; các chứng từ không tải được được ghi nhận trong tệp danh sách riêng đặt kèm gói ZIP nếu có tệp tải thành công.
+  9. Nếu không có tệp nào đủ điều kiện tải, hệ thống không tạo ZIP rỗng và thông báo cho người dùng.
+- **Đầu ra:** Tệp đơn lẻ hoặc gói ZIP chứa các XML/PDF tải được và danh sách chứng từ không tải được; hoặc thông báo không có dữ liệu tải.
 - **Quy tắc nghiệp vụ:** TNCN-BR-001, TNCN-BR-006, TNCN-BR-007, TNCN-BR-008.
 
 ### 2.5. TNCN-FR-005: In chứng từ TNCN
 
-- **Mục tiêu:** Cho phép người dùng xem trước và in bản thể hiện của một hoặc nhiều chứng từ bằng chức năng in của trình duyệt.
+- **Mục tiêu:** Cho phép người dùng xem trước và in bản thể hiện của một hoặc nhiều chứng từ bằng chức năng in của trình duyệt; tự động bổ sung dữ liệu qua SYNC khi chưa đủ thông tin để tạo bản thể hiện HTML.
 - **Đầu vào:**
   - Một hoặc nhiều chứng từ được chọn.
   - Dữ liệu chi tiết và nguồn bản thể hiện PDF/HTML hiện có.
@@ -112,12 +112,14 @@
 - **Xử lý:**
   1. Người dùng chọn **In** tại một chứng từ hoặc chọn **In nhiều** trên danh sách.
   2. Với in nhiều, hệ thống kiểm tra số lượng chứng từ được chọn; từ chối nếu không thuộc giới hạn 1–100.
-  3. Hệ thống kiểm tra dữ liệu chi tiết và bản thể hiện của từng chứng từ. Nếu thiếu dữ liệu, thực hiện luồng yêu cầu bổ sung; không tạo bản thể hiện giả định.
-  4. Hệ thống chọn bản thể hiện theo thứ tự ưu tiên: PDF đơn vị → PDF khác → HTML.
-  5. Với in nhiều, hệ thống tổng hợp các bản thể hiện đủ điều kiện, ghép nối tiếp theo từng trang; mỗi chứng từ bắt đầu trên trang mới.
-  6. Hệ thống mở tab/cửa sổ xem trước và hộp thoại in của trình duyệt.
-  7. Nếu còn chứng từ thiếu dữ liệu, người dùng có thể yêu cầu bổ sung hoặc xác nhận chỉ in các chứng từ đã sẵn sàng.
-- **Đầu ra:** Bản thể hiện đủ điều kiện được mở để in; chứng từ không đủ điều kiện được thông báo và không được đưa vào bản in.
+  3. Với từng chứng từ, hệ thống tìm bản thể hiện theo thứ tự ưu tiên: **PDF đơn vị → PDF khác → HTML**.
+  4. Nếu đã tìm được PDF đơn vị hoặc PDF khác, hệ thống sử dụng bản thể hiện tìm được và không gửi yêu cầu đồng bộ bổ sung cho chứng từ đó.
+  5. Nếu chưa có HTML và dữ liệu chưa đủ thông tin cần thiết để tạo HTML, TNCN tự động gửi yêu cầu đồng bộ bổ sung dữ liệu sang SYNC.
+  6. TNCN chờ SYNC thực hiện xong yêu cầu bổ sung; sau đó kiểm tra lại dữ liệu và tạo/tìm bản thể hiện HTML cho chứng từ đã đủ thông tin.
+  7. Với in nhiều, hệ thống tổng hợp các bản thể hiện hợp lệ, ghép nối tiếp theo từng trang; mỗi chứng từ bắt đầu trên một trang mới.
+  8. Hệ thống mở tab/cửa sổ xem trước và hộp thoại in của trình duyệt.
+  9. Nếu một hoặc nhiều chứng từ vẫn không tìm/tạo được bản thể hiện, hệ thống thông báo riêng các chứng từ đó trên giao diện và không đưa chúng vào bản in. Việc một chứng từ không có bản thể hiện không làm dừng in các chứng từ còn lại.
+- **Đầu ra:** Bản thể hiện hợp lệ được mở để in; chứng từ không tìm/tạo được bản thể hiện được thông báo và không đưa vào bản in. Nếu không có chứng từ nào có bản thể hiện hợp lệ, hệ thống thông báo và không mở tab in.
 - **Quy tắc nghiệp vụ:** TNCN-BR-005, TNCN-BR-006, TNCN-BR-007.
 
 ### 2.6. TNCN-FR-006: Quản lý tệp đính kèm chứng từ
