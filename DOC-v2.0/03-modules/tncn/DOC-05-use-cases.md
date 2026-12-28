@@ -20,11 +20,6 @@
 
 Trong các luồng đặc tả, **EU** là người dùng trực tiếp thao tác, tương ứng ACT-001 (Kế toán viên) hoặc ACT-003 (Đại lý/Kế toán Dịch vụ). ACT-002 là bên chịu trách nhiệm quản lý/giám sát theo ma trận RACI; không được gán làm tác nhân trực tiếp cho thao tác giao diện nếu không có luồng tương tác riêng được mô tả trong FS.
 
-**Tác nhân hệ thống liên quan:**
-
-- **SYNC:** Tiếp nhận và thực hiện yêu cầu đồng bộ dữ liệu; quản lý job và lịch sử đồng bộ. TNCN gửi yêu cầu đồng bộ ngay hoặc yêu cầu bổ sung XML sang SYNC.
-- **TAXACC:** Quản lý tài khoản CQT và phiên/kết nối CQT; cung cấp thông tin điều kiện tài khoản, phiên cho luồng đồng bộ. TAXACC không thực hiện các chức năng tra cứu, xem, tải, in và quản lý hồ sơ chứng từ của TNCN.
-
 ---
 
 ## 1. Danh sách Ca sử dụng (Use Cases Register)
@@ -52,60 +47,49 @@ Trong các luồng đặc tả, **EU** là người dùng trực tiếp thao tá
   2. EU có ít nhất một tài khoản CQT được phân quyền tại TNCN.
 - **Main Flow**:
   1. EU truy cập **Quản lý hóa đơn → Chứng từ khấu trừ thuế TNCN**.
-  2. Hệ thống hiển thị khu vực bộ lọc và danh sách chứng từ theo trạng thái khởi tạo của tài khoản mặc định.
-  3. EU chọn **Tài khoản thuế đang quản lý** và nhập/chọn các điều kiện tìm kiếm.
-  4. EU nhấn **Tìm kiếm**.
-  5. Hệ thống kiểm tra điều kiện đầu vào: **Từ ngày không lớn hơn Đến ngày**; tự động loại bỏ khoảng trắng đầu/cuối của giá trị MST/CCCD.
-  6. Hệ thống xóa lựa chọn dòng cũ và kết quả tổng tiền đã tính trước đó.
-  7. Hệ thống truy vấn Kho chứng từ theo điều kiện và hiển thị danh sách có phân trang/lazy load.
-  8. Danh sách hiển thị thông tin chứng từ gồm MST/CCCD người nộp thuế, mẫu số, ký hiệu, số chứng từ, ngày lập, ngày ký, họ tên người nộp thuế, các chỉ tiêu tiền, tiền tệ, kết quả đồng bộ, ghi chú và chức năng thao tác.
-  9. EU có thể nhấn **Xem tổng tiền**; hệ thống tính và hiển thị tổng của ba chỉ tiêu: tổng thu nhập chịu thuế phải khấu trừ, tổng thu nhập tính thuế và số thuế thu nhập đã khấu trừ theo bộ lọc hiện tại.
+  2. EU chọn **Tài khoản thuế đang quản lý** và nhập/chọn các điều kiện tìm kiếm.
+  3. EU nhấn **Tìm kiếm**.
+  4. EU xem danh sách chứng từ và thông tin được hiển thị.
+  5. EU có thể nhấn **Xem tổng tiền** để xem tổng các chỉ tiêu tiền theo kết quả tìm kiếm hiện tại.
 - **Alternative Flow**:
-  - **AF-01 — Bỏ tìm kiếm:** EU nhấn **Bỏ tìm kiếm**; hệ thống xóa các điều kiện lọc về mặc định, làm mới lựa chọn dòng và tổng tiền, sau đó tải lại danh sách khởi tạo.
-  - **AF-02 — Tìm theo MST/CCCD:** Hệ thống tìm kiếm theo điều kiện chứa (contains) đồng thời trên hai trường `mst_nnt` và `cccd`.
-  - **AF-04 — Cấu hình cột hiển thị:** EU thay đổi trạng thái ẩn/hiện, độ rộng hoặc thứ tự cột; hệ thống lưu cấu hình tại localStorage của trình duyệt.
-  - **AF-05 — Giữ bộ lọc khi quay lại:** Sau khi EU mở chi tiết và quay lại danh sách, hệ thống giữ nguyên bộ lọc đã sử dụng.
+  - **AF-01 — Bỏ tìm kiếm:** EU nhấn **Bỏ tìm kiếm** để trở về danh sách theo điều kiện mặc định.
+  - **AF-02 — Cấu hình cột hiển thị:** EU thay đổi trạng thái ẩn/hiện, độ rộng hoặc thứ tự cột.
+  - **AF-03 — Quay lại danh sách:** Sau khi xem chi tiết chứng từ, EU quay lại danh sách.
 - **Exceptions**:
-  - **EX-01:** Từ ngày lớn hơn Đến ngày; hệ thống thông báo khoảng ngày không hợp lệ và không thực hiện truy vấn.
-  - **EX-02:** Không có dữ liệu phù hợp; hệ thống hiển thị bảng trống kèm thông báo.
-  - **EX-03:** Lỗi truy vấn danh sách hoặc tổng tiền; hệ thống hiển thị thông báo lỗi, không cập nhật tổng tiền sai.
-- **Postconditions**: Danh sách phản ánh dữ liệu trong Kho chứng từ tại thời điểm truy vấn gần nhất; lựa chọn dòng và tổng tiền cũ không còn hiệu lực sau một lần tìm kiếm mới.
+  - **EX-01:** EU nhập khoảng ngày không hợp lệ; EU nhận thông báo yêu cầu điều chỉnh điều kiện tìm kiếm.
+  - **EX-02:** Không có chứng từ phù hợp; EU nhận thông báo không có dữ liệu.
+  - **EX-03:** Không thể tải danh sách hoặc tổng tiền; EU nhận thông báo lỗi.
+- **Postconditions**: EU xem được danh sách chứng từ và/hoặc tổng tiền theo điều kiện tìm kiếm đã chọn.
 
 ### 2.2. TNCN-UC-002 — Xem chi tiết chứng từ TNCN
 
 - **Actor**: ACT-001 (Kế toán viên), ACT-003 (Đại lý/Kế toán Dịch vụ).
-- **Preconditions**: Chứng từ tồn tại trong Kho chứng từ; EU có quyền truy cập chứng từ thuộc tài khoản CQT tương ứng.
+- **Preconditions**: Chứng từ nằm trong phạm vi tài khoản CQT mà EU được phân quyền.
 - **Main Flow**:
   1. EU nhấn **Xem** tại một dòng chứng từ trên danh sách.
-  2. Hệ thống kiểm tra dữ liệu chi tiết của chứng từ.
-  3. Nếu dữ liệu chi tiết đã sẵn sàng, hệ thống mở cửa sổ xem chi tiết.
-  4. Nếu dữ liệu chi tiết chưa sẵn sàng, hệ thống thực hiện luồng bổ sung dữ liệu trước khi mở màn hình chi tiết.
-  5. Hệ thống hiển thị bản thể hiện chứng từ theo thứ tự ưu tiên: **PDF đơn vị → PDF khác (CQT/hệ thống) → HTML**.
-  6. Hệ thống hiển thị các nhóm thông tin: thông tin đơn vị trả thu nhập; thông tin người nộp thuế; thông tin thu nhập và thuế TNCN.
-  7. EU có thể sử dụng các chức năng **Tải xuống**, **In**, **Cập nhật PDF đơn vị**, **File đính kèm** và **Ghi chú**.
+  2. EU xem nội dung chi tiết chứng từ được hiển thị.
+  3. EU có thể chọn **Tải xuống**, **In**, **Cập nhật PDF đơn vị**, **File đính kèm** hoặc **Ghi chú**.
 - **Alternative Flow**:
-  - **AF-01 — Thực hiện chức năng từ màn hình chi tiết:** EU chọn Tải xuống, In, File đính kèm hoặc Ghi chú; hệ thống chuyển sang UC tương ứng (TNCN-UC-004, UC-005, UC-006 hoặc UC-007).
-  - **AF-02 — Cập nhật PDF đơn vị:** EU chọn tệp PDF chứng từ từ thiết bị và nhấn **Lưu**; khi tải lên thành công, hệ thống ưu tiên hiển thị PDF đơn vị thay cho bản thể hiện khác. Tệp PDF gốc của CQT được giữ nguyên.
-  - **AF-03 — Không có PDF:** Nếu không có PDF đơn vị và PDF khác, hệ thống hiển thị bản thể hiện HTML.
+  - **AF-01 — Thực hiện chức năng từ màn hình chi tiết:** EU chọn **Tải xuống**, **In**, **File đính kèm** hoặc **Ghi chú** để thực hiện UC tương ứng (TNCN-UC-004, UC-005, UC-006 hoặc UC-007).
+  - **AF-02 — Cập nhật PDF đơn vị:** EU chọn tệp PDF chứng từ từ thiết bị và nhấn **Lưu**.
 - **Exceptions**:
-  - **EX-01:** Chưa có dữ liệu chi tiết; hệ thống yêu cầu bổ sung dữ liệu trước khi mở màn hình. Nếu việc bổ sung thất bại, hệ thống không mở màn hình chi tiết và thông báo lỗi.
-  - **EX-02:** Không truy xuất được bản thể hiện; hệ thống thông báo lỗi và không hiển thị nội dung không đầy đủ như một bản thể hiện hoàn chỉnh.
-- **Postconditions**: Nội dung chứng từ được hiển thị theo đúng thứ tự ưu tiên; thao tác xem không làm thay đổi dữ liệu gốc trong Kho chứng từ.
+  - **EX-01:** Không thể mở nội dung chi tiết; EU nhận thông báo lỗi.
+  - **EX-02:** Không có bản thể hiện để xem; EU nhận thông báo tương ứng.
+  - **EX-03:** Tệp PDF đơn vị không được chấp nhận hoặc không thể cập nhật; EU nhận thông báo lỗi.
+- **Postconditions**: EU xem được nội dung chi tiết chứng từ hoặc nhận thông báo lý do không thể xem.
 
 ### 2.3. TNCN-UC-003 — Xem XML chứng từ TNCN
 
 - **Actor**: ACT-001 (Kế toán viên), ACT-003 (Đại lý/Kế toán Dịch vụ).
-- **Preconditions**: Chứng từ tồn tại trong Kho chứng từ và EU có quyền thao tác.
+- **Preconditions**: Chứng từ nằm trong phạm vi tài khoản CQT mà EU được phân quyền.
 - **Main Flow**:
   1. EU chọn **Xem XML** tại menu chức năng của một chứng từ trên danh sách.
-  2. TNCN kiểm tra và truy xuất tệp XML của chứng từ từ Kho chứng từ.
-  3. Khi XML đã sẵn sàng, hệ thống nhận dữ liệu XML và mở tab trình duyệt mới để hiển thị nội dung ở chế độ chỉ đọc.
+  2. EU xem nội dung XML được mở trên tab trình duyệt mới.
 - **Alternative Flow**:
-  - **AF-01 — XML chưa có trong kho:** TNCN gửi yêu cầu bổ sung XML sang SYNC và thông báo yêu cầu đang được xử lý. Sau khi SYNC hoàn tất và XML có trong Kho chứng từ, TNCN truy xuất và hiển thị XML.
+  - Không có luồng thay thế do người dùng khởi tạo.
 - **Exceptions**:
-  - **EX-01:** XML không thể bổ sung hoặc yêu cầu bổ sung thất bại/timeout; hệ thống hiển thị thông báo lỗi và không mở màn hình XML.
-  - **EX-02:** Không truy xuất được XML sau khi dữ liệu đã sẵn sàng; hệ thống thông báo lỗi, không tạo nội dung XML thay thế.
-- **Postconditions**: XML được hiển thị trên tab mới nếu đã sẵn sàng; thao tác **Xem XML** không tự động tải tệp về thiết bị.
+  - **EX-01:** XML chưa thể hiển thị; EU nhận thông báo yêu cầu đang được xử lý hoặc không thể xem XML.
+- **Postconditions**: EU xem được XML ở chế độ chỉ đọc; thao tác không tự động tải tệp về thiết bị.
 
 ### 2.4. TNCN-UC-004 — Tải XML/PDF chứng từ TNCN (đơn lẻ và hàng loạt)
 
@@ -141,7 +125,7 @@ Trong các luồng đặc tả, **EU** là người dùng trực tiếp thao tá
   - **EX-01:** EU chưa chọn chứng từ khi thực hiện **In nhiều**.
   - **EX-02:** EU chọn quá 100 chứng từ.
   - **EX-03:** Không có chứng từ nào có thể in; EU nhận thông báo và không có bản xem trước để in.
-- **Postconditions**: EU đã thực hiện thao tác in hoặc lưu PDF đối với các chứng từ có bản xem thể hiện hợp lệ; các chứng từ không thể in được thông báo riêng.
+- **Postconditions**: EU đã thực hiện thao tác in hoặc lưu PDF đối với các chứng từ có bản thể hiện hợp lệ; các chứng từ không thể in được thông báo riêng.
 
 ### 2.6. TNCN-UC-006 — Quản lý tệp đính kèm chứng từ
 
@@ -149,22 +133,20 @@ Trong các luồng đặc tả, **EU** là người dùng trực tiếp thao tá
 - **Preconditions**: EU đang ở màn hình chi tiết chứng từ và có quyền quản lý tệp đính kèm của chứng từ.
 - **Main Flow**:
   1. EU mở khu vực **File đính kèm** trong màn hình chi tiết chứng từ.
-  2. Hệ thống tải và hiển thị danh sách tệp đính kèm hiện có.
+  2. EU xem danh sách tệp đính kèm hiện có.
   3. EU thực hiện một trong các thao tác:
-     - **Thêm tệp:** Chọn tệp có định dạng hợp lệ và dung lượng không vượt quá 5 MB; nhập mô tả (nếu cần) và tải lên.
+     - **Thêm tệp:** Chọn tệp, nhập mô tả (nếu cần) và tải lên.
      - **Sửa mô tả tệp:** Cập nhật nội dung mô tả của tệp đã tải lên.
-     - **Xem/tải tệp:** Mở hoặc tải tệp từ dịch vụ lưu trữ.
+     - **Xem/tải tệp:** Chọn tệp cần mở hoặc tải về.
      - **Xóa tệp:** Chọn xóa và xác nhận.
-  4. Sau khi thao tác thành công, hệ thống nạp lại và hiển thị danh sách tệp đính kèm mới nhất.
+  4. EU xem danh sách tệp đính kèm sau thao tác.
 - **Alternative Flow**:
-  - **AF-01 — Hủy xóa:** EU không xác nhận xóa; hệ thống giữ nguyên tệp và danh sách hiện tại.
-  - **AF-02 — Hủy cập nhật:** EU đóng/hủy thao tác trước khi lưu; hệ thống không thay đổi dữ liệu đã lưu.
+  - **AF-01 — Hủy xóa:** EU không xác nhận xóa.
+  - **AF-02 — Hủy cập nhật:** EU đóng/hủy thao tác trước khi lưu.
 - **Exceptions**:
-  - **EX-01:** Tệp vượt quá 5 MB; hệ thống từ chối và thông báo giới hạn dung lượng.
-  - **EX-02:** Tệp không thuộc định dạng được hỗ trợ; hệ thống từ chối và thông báo định dạng hợp lệ.
-  - **EX-03:** Đã đạt giới hạn 10 tệp trên một chứng từ; hệ thống từ chối thêm tệp.
-  - **EX-04:** Tệp thực thi/mã lệnh; hệ thống chặn tiếp nhận.
-- **Postconditions**: Tệp được lưu và liên kết với đúng chứng từ khi thêm; mô tả được cập nhật khi sửa; tệp được gỡ khỏi chứng từ khi xóa thành công.
+  - **EX-01:** Tệp không đáp ứng điều kiện tiếp nhận; EU nhận thông báo về định dạng hoặc dung lượng.
+  - **EX-02:** Không thể thêm, sửa, mở, tải hoặc xóa tệp; EU nhận thông báo lỗi.
+- **Postconditions**: EU xem được danh sách tệp đính kèm sau thao tác; thay đổi chỉ được phản ánh khi thao tác tương ứng thành công.
 
 ### 2.7. TNCN-UC-007 — Quản lý ghi chú nội bộ chứng từ
 
@@ -172,40 +154,37 @@ Trong các luồng đặc tả, **EU** là người dùng trực tiếp thao tá
 - **Preconditions**: EU đang ở màn hình danh sách hoặc màn hình chi tiết chứng từ và có quyền thao tác trên chứng từ.
 - **Main Flow**:
   1. EU nhấn **Ghi chú** tại dòng chứng từ trên danh sách hoặc tại màn hình chi tiết.
-  2. Hệ thống mở hộp thoại và hiển thị nội dung ghi chú hiện tại (nếu có).
-  3. EU nhập mới hoặc chỉnh sửa nội dung ghi chú, tối đa 500 ký tự.
+  2. EU xem nội dung ghi chú hiện tại (nếu có).
+  3. EU nhập mới hoặc chỉnh sửa nội dung ghi chú.
   4. EU nhấn **Lưu**.
-  5. Hệ thống lưu ghi chú và cập nhật nội dung tại cột **Ghi chú** trên danh sách.
+  5. EU xem nội dung ghi chú sau khi lưu.
 - **Alternative Flow**:
-  - **AF-01 — Xóa ghi chú:** EU xóa trắng nội dung và nhấn **Lưu**; hệ thống gỡ ghi chú của chứng từ.
-  - **AF-02 — Hủy nhập:** EU nhấn **Đóng/Hủy**; hệ thống không lưu thay đổi và giữ nguyên nội dung ghi chú trước đó.
+  - **AF-01 — Xóa ghi chú:** EU xóa trắng nội dung và nhấn **Lưu**.
+  - **AF-02 — Hủy nhập:** EU nhấn **Đóng/Hủy** để hủy thay đổi đang nhập.
 - **Exceptions**:
-  - **EX-01:** Nội dung vượt quá 500 ký tự; hệ thống không cho lưu và thông báo giới hạn.
-  - **EX-02:** Lưu ghi chú thất bại; hệ thống thông báo lỗi và giữ nội dung người dùng đang nhập để có thể thao tác lại.
-- **Postconditions**: Ghi chú mới nhất được lưu cho chứng từ; mỗi chứng từ có tối đa một ghi chú nội bộ.
+  - **EX-01:** Nội dung ghi chú không đáp ứng giới hạn nhập liệu; EU nhận thông báo yêu cầu điều chỉnh.
+  - **EX-02:** Không thể lưu ghi chú; EU nhận thông báo lỗi.
+- **Postconditions**: Ghi chú được cập nhật theo thao tác lưu thành công của EU.
 
 ### 2.8. TNCN-UC-008 — Yêu cầu đồng bộ chứng từ TNCN ngay
 
 - **Actor**: ACT-001 (Kế toán viên), ACT-003 (Đại lý/Kế toán Dịch vụ).
 - **Preconditions**:
   1. EU đã đăng nhập hệ thống và có quyền truy cập phân hệ TNCN.
-  2. EU có quyền thao tác trên tài khoản CQT được chọn.
+  2. EU có tài khoản CQT được phân quyền để thực hiện yêu cầu đồng bộ.
 - **Main Flow**:
   1. EU chọn chức năng **Đồng bộ ngay** tại phân hệ TNCN.
-  2. Hệ thống hiển thị hộp thoại yêu cầu đồng bộ.
-  3. EU chọn tài khoản CQT, nhập **Từ ngày** và **Đến ngày**.
+  2. EU chọn tài khoản CQT.
+  3. EU nhập **Từ ngày** và **Đến ngày**.
   4. EU xác nhận yêu cầu đồng bộ.
-  5. TNCN kiểm tra tài khoản thuộc phạm vi được phân quyền; kiểm tra Từ ngày không lớn hơn Đến ngày, Đến ngày không ở tương lai và khoảng thời gian không vượt quá 31 ngày.
-  6. TNCN kiểm tra điều kiện token/kết nối và cấu hình cho phép đồng bộ của tài khoản, bao gồm `account.sync_chung_tu.sync = true`.
-  7. Nếu các điều kiện hợp lệ, TNCN gửi yêu cầu đồng bộ sang SYNC với tài khoản và khoảng ngày đã chọn.
-  8. TNCN tiếp nhận phản hồi từ SYNC và thông báo kết quả tiếp nhận yêu cầu cho EU.
+  5. EU xem thông báo kết quả tiếp nhận yêu cầu.
 - **Alternative Flow**:
-  - Không có luồng thay thế; các trường hợp không đáp ứng điều kiện được xử lý tại Exceptions.
+  - Không có luồng thay thế do người dùng khởi tạo.
 - **Exceptions**:
-  - **EX-01:** Tài khoản CQT không thuộc phạm vi được phân quyền; TNCN từ chối thao tác và không gửi yêu cầu.
-  - **EX-02:** Thiếu thông tin tài khoản hoặc khoảng ngày; TNCN yêu cầu bổ sung thông tin và không gửi yêu cầu.
-  - **EX-03:** Từ ngày lớn hơn Đến ngày, Đến ngày nằm trong tương lai hoặc khoảng thời gian vượt quá 31 ngày; TNCN thông báo điều kiện không hợp lệ và không gửi yêu cầu.
-  - **EX-04:** Token/kết nối không đáp ứng hoặc cấu hình đồng bộ chưa bật; TNCN thông báo lý do và không gửi yêu cầu sang SYNC.
-  - **EX-05:** SYNC không tiếp nhận yêu cầu hoặc trả về lỗi; TNCN hiển thị trạng thái/lỗi theo phản hồi, không thông báo yêu cầu đã tiếp nhận thành công.
-- **Postconditions**: Nếu SYNC tiếp nhận thành công, yêu cầu đồng bộ được chuyển sang SYNC xử lý. TNCN không trực tiếp thực hiện đồng bộ, tạo/quản lý job hoặc quản lý lịch sử đồng bộ.
+  - **EX-01:** EU chưa chọn tài khoản hoặc chưa nhập đủ khoảng ngày; EU nhận thông báo yêu cầu bổ sung thông tin.
+  - **EX-02:** Thông tin tài khoản hoặc khoảng ngày không hợp lệ; EU nhận thông báo để điều chỉnh.
+  - **EX-03:** Điều kiện tài khoản không đáp ứng yêu cầu đồng bộ; EU nhận thông báo tương ứng.
+  - **EX-04:** Yêu cầu không được tiếp nhận; EU nhận thông báo lỗi/trạng thái từ hệ thống.
+- **Postconditions**: EU nhận được kết quả tiếp nhận yêu cầu đồng bộ.
+
 
