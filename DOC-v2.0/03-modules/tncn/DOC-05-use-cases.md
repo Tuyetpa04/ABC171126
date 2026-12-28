@@ -1,100 +1,247 @@
-﻿# DOC-05 — Đặc tả Ca Sử dụng Phân hệ Chứng từ Thuế TNCN (TNCN)
+# DOC-05 — Ca sử dụng Phân hệ Chứng từ Thuế TNCN (TNCN)
 
-| Phiên bản | Ngày | Tác giả | Trạng thái |
-|-----------|------|---------|------------|
-| 2.0 | 2026-11-08 | BA | Baseline Unified v2.0 |
+| **Phiên bản** | **Ngày** | **Tác giả** | **Trạng thái** |
+| ------------- | -------- | ----------- | -------------- |
+| 0.1 | 2026-12-28 | BA | Draft |
 
 > **Phân hệ:** `TNCN` — Quản lý Chứng từ Khấu trừ Thuế Thu nhập Cá nhân Điện tử  
-> **Căn cứ mã nguồn thực tế:** `backend/service/chung-tu-tncn/`, `backend/models/chung_tu_tncn.js`.
+> **Căn cứ tài liệu:** `BRD-TNCN.md`; `FS-TNCN.md).  
+> **Căn cứ pháp lý:** Nghị định số 123/2020/NĐ-CP; Thông tư số 78/2021/TT-BTC; Luật Quản lý thuế số 38/2019/QH14; Thông tư số 80/2021/TT-BTC; Quyết định số 1450/QĐ-TCT.
 
 ---
 
-## 1. Sơ đồ Tổng quan Ca Sử dụng (Use Case Diagram)
+## 0. Tác nhân
+
+| **Actor ID** | **Tên** | **Vai trò trên TNCN** |
+| ------------ | ------- | --------------------- |
+| **ACT-001** | Người dùng cuối (EU) | Kế toán viên, nhân sự phụ trách thuế TNCN hoặc kế toán trưởng; tra cứu, xem, tải, in và quản lý hồ sơ chứng từ trong phạm vi tài khoản CQT được phân quyền. |
+
+**Tác nhân hệ thống liên quan:**
+
+- **SYNC:** Tiếp nhận và thực hiện yêu cầu đồng bộ dữ liệu; quản lý job và lịch sử đồng bộ. TNCN gửi yêu cầu đồng bộ ngay hoặc yêu cầu bổ sung XML sang SYNC.
+- **TAXACC:** Quản lý tài khoản CQT và phiên/kết nối CQT; cung cấp thông tin điều kiện tài khoản, phiên cho luồng đồng bộ. TAXACC không thực hiện các chức năng tra cứu, xem, tải, in và quản lý hồ sơ chứng từ của TNCN.
+
+---
+
+## 1. Danh sách Ca sử dụng (Use Cases Register)
+
+| **UC ID** | **Tên** | **Actor chính** | **Priority** | **Trace (BR / FR)** |
+| --------- | ------- | --------------- | ------------ | ------------------- |
+| **TNCN-UC-001** | Tra cứu và lọc danh sách chứng từ TNCN | ACT-001 | Must | TNCN-BR-001, BR-002, BR-003, BR-004, BR-009; TNCN-FR-001 |
+| **TNCN-UC-002** | Xem chi tiết chứng từ TNCN | ACT-001 | Must | TNCN-BR-001, BR-005, BR-007; TNCN-FR-002 |
+| **TNCN-UC-003** | Xem XML chứng từ TNCN | ACT-001 | Must | TNCN-BR-001, BR-007; TNCN-FR-003 |
+| **TNCN-UC-004** | Tải XML/PDF chứng từ TNCN (đơn lẻ và hàng loạt) | ACT-001 | Must | TNCN-BR-001, BR-006, BR-007; TNCN-FR-004 |
+| **TNCN-UC-005** | In chứng từ TNCN (đơn lẻ và hàng loạt) | ACT-001 | Must | TNCN-BR-005, BR-006, BR-007; TNCN-FR-005 |
+| **TNCN-UC-006** | Quản lý tệp đính kèm chứng từ | ACT-001 | Could | TNCN-BR-008; TNCN-FR-006 |
+| **TNCN-UC-007** | Quản lý ghi chú nội bộ chứng từ | ACT-001 | Could | TNCN-BR-010; TNCN-FR-007 |
+
+---
+
+## 2. Sơ đồ tổng quan Ca sử dụng
 
 ```mermaid
 flowchart LR
-    Actor["Kế toán viên / Nhân sự"]
+    EU["ACT-001: Người dùng cuối"]
 
-    subgraph TNCN_MODULE ["Phân hệ Chứng từ Thuế TNCN"]
-        UC1["TNCN-UC-001: Đồng bộ Chứng từ TNCN từ CQT"]
-        UC2["TNCN-UC-002: Tra cứu & Lọc Danh sách Chứng từ"]
-        UC3["TNCN-UC-003: Xem Chi tiết Thu nhập & Thuế Khấu trừ"]
-        UC4["TNCN-UC-004: Tải Tệp XML Gốc & Bản in PDF"]
+    subgraph TNCN["Phân hệ TNCN"]
+        UC1["TNCN-UC-001: Tra cứu và lọc danh sách"]
+        UC2["TNCN-UC-002: Xem chi tiết"]
+        UC3["TNCN-UC-003: Xem XML"]
+        UC4["TNCN-UC-004: Tải XML/PDF"]
+        UC5["TNCN-UC-005: In chứng từ"]
+        UC6["TNCN-UC-006: Quản lý tệp đính kèm"]
+        UC7["TNCN-UC-007: Quản lý ghi chú"]
     end
 
-    Actor --> UC1
-    Actor --> UC2
-    Actor --> UC3
-    Actor --> UC4
+    SYNC["SYNC: Đồng bộ dữ liệu"]
+    TAXACC["TAXACC: Tài khoản và phiên CQT"]
+    EU --> UC1
+    EU --> UC2
+    EU --> UC3
+    EU --> UC4
+    EU --> UC5
+    EU --> UC6
+    EU --> UC7
+    UC1 -. "Yêu cầu đồng bộ ngay" .-> SYNC
+    UC3 -. "Yêu cầu bổ sung XML" .-> SYNC
+    UC4 -. "Yêu cầu bổ sung dữ liệu thiếu" .-> SYNC
+    UC5 -. "Yêu cầu bổ sung dữ liệu thiếu" .-> SYNC
+    TAXACC -. "Thông tin tài khoản/phiên CQT" .-> SYNC
 ```
 
 ---
 
-## 2. Danh mục Ca Sử dụng (Use Case Register)
+## 3. Đặc tả Chi tiết Ca sử dụng
 
-| Mã UC | Tên Ca Sử dụng | Tác nhân chính | Mức ưu tiên | Mô tả tóm tắt |
-|:---:|---|---|:---:|---|
-| **TNCN-UC-001** | Đồng bộ Chứng từ TNCN từ CQT | Kế toán viên | Must | Kích hoạt cào chứng từ tự động theo lịch hoặc bấm cào thủ công theo khoảng ngày (chunk $\le$ 7 ngày). |
-| **TNCN-UC-002** | Tra cứu & Lọc Danh sách Chứng từ | Kế toán / HR | Must | Tìm kiếm chứng từ theo MST cá nhân, số CCCD, họ tên người lao động, hoặc khoảng thời gian chi trả. |
-| **TNCN-UC-003** | Xem Chi tiết Thu nhập & Thuế Khấu trừ | Kế toán / HR | Must | Xem thông tin chi tiết từng chỉ tiêu: Thu nhập chịu thuế, số thuế khấu trừ, số tiền thực nhận. |
-| **TNCN-UC-004** | Tải Tệp XML Gốc & Bản in PDF | Kế toán / Cá nhân | Must | Kết xuất bản in PDF có mã vạch/chữ ký số và tải tệp XML gốc để phục vụ cá nhân đi quyết toán thuế TNCN. |
+### 3.1. TNCN-UC-001 — Tra cứu và lọc danh sách chứng từ TNCN
 
----
+- **Actor**: ACT-001 (Người dùng cuối).
+- **Preconditions**:
+  1. EU đã đăng nhập hệ thống và có quyền truy cập phân hệ TNCN.
+  2. EU có ít nhất một tài khoản CQT được phân quyền tại TNCN.
+- **Main Flow**:
+  1. EU truy cập **Quản lý hóa đơn → Chứng từ khấu trừ thuế TNCN**.
+  2. Hệ thống hiển thị khu vực bộ lọc và danh sách chứng từ theo trạng thái khởi tạo của tài khoản mặc định.
+  3. EU chọn **Tài khoản thuế đang quản lý** và nhập/chọn các điều kiện tìm kiếm.
+  4. EU nhấn **Tìm kiếm**.
+  5. Hệ thống kiểm tra điều kiện đầu vào: **Từ ngày không lớn hơn Đến ngày**; tự động loại bỏ khoảng trắng đầu/cuối của giá trị MST/CCCD.
+  6. Hệ thống xóa lựa chọn dòng cũ và kết quả tổng tiền đã tính trước đó.
+  7. Hệ thống truy vấn Kho chứng từ theo điều kiện và hiển thị danh sách có phân trang/lazy load.
+  8. Danh sách hiển thị thông tin chứng từ gồm MST/CCCD người nộp thuế, mẫu số, ký hiệu, số chứng từ, ngày lập, ngày ký, họ tên người nộp thuế, các chỉ tiêu tiền, tiền tệ, kết quả đồng bộ, ghi chú và chức năng thao tác.
+  9. EU có thể nhấn **Xem tổng tiền**; hệ thống tính và hiển thị tổng của ba chỉ tiêu: tổng thu nhập chịu thuế phải khấu trừ, tổng thu nhập tính thuế và số thuế thu nhập đã khấu trừ theo bộ lọc hiện tại.
+- **Alternative Flow**:
+  - **AF-01 — Bỏ tìm kiếm:** EU nhấn **Bỏ tìm kiếm**; hệ thống xóa các điều kiện lọc về mặc định, làm mới lựa chọn dòng và tổng tiền, sau đó tải lại danh sách khởi tạo.
+  - **AF-02 — Tìm theo MST/CCCD:** Hệ thống tìm kiếm theo điều kiện chứa (contains) đồng thời trên hai trường `mst_nnt` và `cccd`.
+  - **AF-03 — Đồng bộ ngay:** EU nhấn **Đồng bộ ngay**; hệ thống hiển thị hộp thoại để EU chọn tài khoản CQT và khoảng thời gian đồng bộ. EU xác nhận yêu cầu. TNCN kiểm tra dữ liệu nhập và điều kiện được nêu tại TNCN-BR-009; nếu hợp lệ, TNCN gửi yêu cầu đồng bộ sang SYNC. SYNC tiếp nhận và thực hiện đồng bộ; việc quản lý tài khoản/phiên CQT thuộc TAXACC, việc thực hiện đồng bộ và lịch sử đồng bộ thuộc SYNC.
+  - **AF-04 — Cấu hình cột hiển thị:** EU thay đổi trạng thái ẩn/hiện, độ rộng hoặc thứ tự cột; hệ thống lưu cấu hình tại localStorage của trình duyệt.
+  - **AF-05 — Giữ bộ lọc khi quay lại:** Sau khi EU mở chi tiết và quay lại danh sách, hệ thống giữ nguyên bộ lọc đã sử dụng.
+- **Exceptions**:
+  - **EX-01:** Từ ngày lớn hơn Đến ngày; hệ thống thông báo khoảng ngày không hợp lệ và không thực hiện truy vấn.
+  - **EX-02:** Không có dữ liệu phù hợp; hệ thống hiển thị bảng trống kèm thông báo.
+  - **EX-03:** Lỗi truy vấn danh sách hoặc tổng tiền; hệ thống hiển thị thông báo lỗi, không cập nhật tổng tiền sai.
+  - **EX-04:** Yêu cầu đồng bộ ngay không đủ điều kiện (thiếu token, cấu hình đồng bộ không bật, khoảng ngày vượt giới hạn hoặc có ngày tương lai); hệ thống chặn gửi yêu cầu và thông báo lý do.
+  - **EX-05:** SYNC không tiếp nhận được yêu cầu hoặc trả về lỗi; TNCN hiển thị thông tin trạng thái/lỗi do SYNC trả về.
+- **Postconditions**: Danh sách phản ánh dữ liệu trong Kho chứng từ tại thời điểm truy vấn gần nhất; lựa chọn dòng và tổng tiền cũ không còn hiệu lực sau một lần tìm kiếm mới. Nếu yêu cầu đồng bộ được gửi hợp lệ, SYNC tiếp nhận yêu cầu để xử lý.
+- **Business Rules**: TNCN-BR-001, TNCN-BR-002, TNCN-BR-003, TNCN-BR-004, TNCN-BR-009.
+- **Functional Requirement**: TNCN-FR-001.
 
-## 3. Đặc tả Chi tiết Từng Ca Sử dụng
+### 3.2. TNCN-UC-002 — Xem chi tiết chứng từ TNCN
 
-### 3.1. TNCN-UC-001: Đồng bộ Chứng từ Khấu trừ Thuế TNCN
-* **Tác nhân:** Kế toán viên.
-* **Tiền điều kiện:** Tài khoản CQT của doanh nghiệp đang ở trạng thái hoạt động hợp lệ.
-* **Luồng sự kiện chính:**
-  1. Người dùng mở màn hình **Chứng từ thuế TNCN**, bấm nút **"Đồng bộ ngay"**.
-  2. Hệ thống hiển thị hộp thoại `DialogSyncChungTuNow`:
-     - Cho phép chọn khoảng ngày phát sinh chứng từ (từ ngày đến ngày, tối đa 31 ngày; chia thành các chunk $\le$ 7 ngày để tránh nghẽn).
-  3. Kế toán xác nhận lệnh đồng bộ.
-  4. Hệ thống đẩy job cào vào queue `crawl-chung-tu-tncn-auto` qua Proxy Forwarder hoặc Bot Desktop gọi endpoint `GET /api/pitw` của Cổng Thuế.
-  5. Khi có phản hồi, consumer `chungTuTncnHeader` bóc tách dữ liệu và lưu vào CSDL `chungtutncns`.
-  6. Màn hình tự động cập nhật danh sách chứng từ mới thu thập được kèm số lượng phát hiện.
+- **Actor**: ACT-001 (Người dùng cuối).
+- **Preconditions**: Chứng từ tồn tại trong Kho chứng từ; EU có quyền truy cập chứng từ thuộc tài khoản CQT tương ứng.
+- **Main Flow**:
+  1. EU nhấn **Xem** tại một dòng chứng từ trên danh sách.
+  2. Hệ thống kiểm tra dữ liệu chi tiết của chứng từ.
+  3. Nếu dữ liệu chi tiết đã sẵn sàng, hệ thống mở cửa sổ xem chi tiết.
+  4. Nếu dữ liệu chi tiết chưa sẵn sàng, hệ thống thực hiện luồng bổ sung dữ liệu trước khi mở màn hình chi tiết.
+  5. Hệ thống hiển thị bản thể hiện chứng từ theo thứ tự ưu tiên: **PDF đơn vị → PDF khác (CQT/hệ thống) → HTML**.
+  6. Hệ thống hiển thị các nhóm thông tin: thông tin đơn vị trả thu nhập; thông tin người nộp thuế; thông tin thu nhập và thuế TNCN.
+  7. EU có thể sử dụng các chức năng **Tải xuống**, **In**, **Cập nhật PDF đơn vị**, **File đính kèm** và **Ghi chú**.
+- **Alternative Flow**:
+  - **AF-01 — Thực hiện chức năng từ màn hình chi tiết:** EU chọn Tải xuống, In, File đính kèm hoặc Ghi chú; hệ thống chuyển sang UC tương ứng (TNCN-UC-004, UC-005, UC-006 hoặc UC-007).
+  - **AF-02 — Cập nhật PDF đơn vị:** EU chọn tệp PDF chứng từ từ thiết bị và nhấn **Lưu**; khi tải lên thành công, hệ thống ưu tiên hiển thị PDF đơn vị thay cho bản thể hiện khác. Tệp PDF gốc của CQT được giữ nguyên.
+  - **AF-03 — Không có PDF:** Nếu không có PDF đơn vị và PDF khác, hệ thống hiển thị bản thể hiện HTML.
+- **Exceptions**:
+  - **EX-01:** Chưa có dữ liệu chi tiết; hệ thống yêu cầu bổ sung dữ liệu trước khi mở màn hình. Nếu việc bổ sung thất bại, hệ thống không mở màn hình chi tiết và thông báo lỗi.
+  - **EX-02:** Không truy xuất được bản thể hiện; hệ thống thông báo lỗi và không hiển thị nội dung không đầy đủ như một bản thể hiện hoàn chỉnh.
+- **Postconditions**: Nội dung chứng từ được hiển thị theo đúng thứ tự ưu tiên; thao tác xem không làm thay đổi dữ liệu gốc trong Kho chứng từ.
+- **Business Rules**: TNCN-BR-005, TNCN-BR-007, TNCN-BR-008.
+- **Functional Requirement**: TNCN-FR-002.
 
----
+### 3.3. TNCN-UC-003 — Xem XML chứng từ TNCN
 
-### 3.2. TNCN-UC-002: Tra cứu & Lọc Danh sách Chứng từ
-* **Tác nhân:** Kế toán viên / Cán bộ nhân sự.
-* **Luồng sự kiện chính:**
-  1. Kế toán truy cập màn hình danh sách chứng từ.
-  2. Người dùng nhập từ khóa tìm kiếm:
-     - Nhập Mã số thuế cá nhân hoặc Số CCCD của người lao động.
-     - Lọc theo năm quyết toán thuế (ví dụ: *Năm 2026*).
-     - Lọc theo Ký hiệu chứng từ hoặc Số chứng từ.
-  3. Hệ thống trả về bảng danh sách phân trang:
-     - Số chứng từ, Ký hiệu, Ngày lập chứng từ.
-     - Họ tên người nộp thuế, MST/CCCD.
-     - Tổng thu nhập chịu thuế, Số thuế đã khấu trừ.
-  4. Người dùng có thể click vào bất kỳ dòng nào để xem chi tiết hoặc tải bản in (`TNCN-UC-003`, `004`).
+- **Actor**: ACT-001 (Người dùng cuối).
+- **Preconditions**: Chứng từ tồn tại trong Kho chứng từ và EU có quyền thao tác.
+- **Main Flow**:
+  1. EU chọn **Xem XML** tại menu chức năng của một chứng từ trên danh sách.
+  2. TNCN kiểm tra và truy xuất tệp XML của chứng từ từ Kho chứng từ.
+  3. Khi XML đã sẵn sàng, hệ thống nhận dữ liệu XML và mở tab trình duyệt mới để hiển thị nội dung ở chế độ chỉ đọc.
+- **Alternative Flow**:
+  - **AF-01 — XML chưa có trong kho:** TNCN gửi yêu cầu bổ sung XML sang SYNC và thông báo yêu cầu đang được xử lý. Sau khi SYNC hoàn tất và XML có trong Kho chứng từ, TNCN truy xuất và hiển thị XML.
+- **Exceptions**:
+  - **EX-01:** XML không thể bổ sung hoặc yêu cầu bổ sung thất bại/timeout; hệ thống hiển thị thông báo lỗi và không mở màn hình XML.
+  - **EX-02:** Không truy xuất được XML sau khi dữ liệu đã sẵn sàng; hệ thống thông báo lỗi, không tạo nội dung XML thay thế.
+- **Postconditions**: XML được hiển thị trên tab mới nếu đã sẵn sàng; thao tác **Xem XML** không tự động tải tệp về thiết bị.
+- **Business Rules**: TNCN-BR-001, TNCN-BR-007.
+- **Functional Requirement**: TNCN-FR-003.
 
----
+### 3.4. TNCN-UC-004 — Tải XML/PDF chứng từ TNCN (đơn lẻ và hàng loạt)
 
-### 3.3. TNCN-UC-003: Xem Chi tiết Thu nhập & Thuế Khấu trừ
-* **Tác nhân:** Kế toán viên / Cán bộ nhân sự.
-* **Tiền điều kiện:** Đã tìm thấy chứng từ cần kiểm tra trong danh sách (`TNCN-UC-002`).
-* **Luồng sự kiện chính:**
-  1. Kế toán nhấp chọn một dòng chứng từ trong danh sách.
-  2. Hệ thống hiển thị hộp thoại chi tiết chứng từ khấu trừ thuế TNCN Mẫu 03/TNCN.
-  3. Hệ thống hiển thị đầy đủ các khối thông tin:
-     - Thông tin đơn vị chi trả thu nhập (Tên công ty, MST, Địa chỉ).
-     - Thông tin người nhận thu nhập (Họ và tên, MST cá nhân / Số CCCD, Quốc tịch, Cá nhân cư trú / không cư trú).
-     - Thông tin chi tiết thu nhập: Khoản thu nhập, Thời điểm chi trả, Tổng thu nhập chịu thuế, Tổng thu nhập tính thuế, Số thuế TNCN đã khấu trừ, Số tiền còn được nhận.
-  4. Hệ thống hiển thị trạng thái chữ ký số điện tử của bên chi trả thu nhập trên chứng từ.
+- **Actor**: ACT-001 (Người dùng cuối).
+- **Preconditions**: EU đang ở màn hình danh sách hoặc màn hình xem chi tiết và có quyền truy cập chứng từ cần tải.
+- **Main Flow A — Tải đơn lẻ**:
+  1. EU chọn **Tải XML**, **Tải PDF** hoặc **Tải xuống** tại chứng từ cần tải.
+  2. Hệ thống kiểm tra tệp tương ứng đã sẵn sàng trong Kho chứng từ hay chưa.
+  3. Nếu tệp đã sẵn sàng, hệ thống tải tệp của chứng từ về thiết bị. Tệp tải đơn lẻ được đóng gói theo quy tắc đặt tên của tài khoản CQT và ký hiệu/số chứng từ được FS quy định.
+- **Main Flow B — Tải hàng loạt**:
+  1. EU chọn **Tải nhiều XML** hoặc **Tải nhiều PDF**.
+  2. EU chọn từ 1 đến 100 chứng từ và nhấn **Tải hàng loạt**.
+  3. Hệ thống kiểm tra số lượng chứng từ được chọn.
+  4. Hệ thống phân nhóm chứng từ theo trạng thái sẵn sàng: nhánh XML kiểm tra trạng thái XML; nhánh PDF phân nhóm theo `assets.detail.done` và metadata PDF hiện có.
+  5. Nếu các tệp đã sẵn sàng, hệ thống đóng gói ZIP và tải về thiết bị.
+- **Alternative Flow**:
+  - **AF-01 — Có chứng từ thiếu dữ liệu:** Hệ thống mở cửa sổ danh sách chứng từ tải, hiển thị trạng thái từng dòng. EU có thể yêu cầu bổ sung dữ liệu còn thiếu; TNCN gửi yêu cầu sang SYNC. Trạng thái từng dòng được cập nhật theo kết quả xử lý.
+  - **AF-02 — Tải phần đã sẵn sàng:** EU chọn **Tải phần đã sẵn sàng**. Nếu vẫn còn dòng chưa hoàn tất, hệ thống yêu cầu xác nhận; sau khi EU xác nhận, hệ thống chỉ đóng gói các dòng đủ dữ liệu và các dòng đã bổ sung thành công.
+  - **AF-03 — Dòng không tải được:** Hệ thống ghi nhận chứng từ không tải được trong tệp `DanhSachChungTuChuaTaiDuoc.txt` đặt kèm gói ZIP chứa các tệp tải thành công.
+- **Exceptions**:
+  - **EX-01:** Chưa chọn chứng từ; hệ thống cảnh báo yêu cầu chọn ít nhất một chứng từ.
+  - **EX-02:** Chọn quá 100 chứng từ; hệ thống chặn và thông báo giới hạn.
+  - **EX-03:** Sau xử lý không còn dòng nào sẵn sàng; hệ thống không tạo ZIP dữ liệu và thông báo cho EU.
+  - **EX-04:** Yêu cầu bổ sung dữ liệu thất bại hoặc timeout; hệ thống cập nhật trạng thái/lý do tương ứng cho dòng chứng từ, không tạo tệp giả định.
+- **Postconditions**: Tệp đơn lẻ hoặc gói ZIP được tải về khi có dữ liệu hợp lệ; các dòng không tải được được thông báo và ghi nhận theo quy định.
+- **Business Rules**: TNCN-BR-001, TNCN-BR-006, TNCN-BR-007.
+- **Functional Requirement**: TNCN-FR-004.
 
----
+### 3.5. TNCN-UC-005 — In chứng từ TNCN (đơn lẻ và hàng loạt)
 
-### 3.4. TNCN-UC-004: Tải Tệp XML Gốc & Bản in PDF
-* **Tác nhân:** Kế toán viên / Người nộp thuế cá nhân.
-* **Tiền điều kiện:** Chứng từ đã có tệp XML gốc lưu trữ trên hệ thống lưu trữ MinIO S3 (`xmlKey`).
-* **Luồng sự kiện chính:**
-  1. Tại màn hình danh sách hoặc chi tiết chứng từ, người dùng bấm nút **"Tải XML"**.
-  2. Hệ thống trích xuất tệp XML nguyên bản đã ký số từ MinIO S3 và tải về máy tính người dùng.
-  3. Người dùng bấm nút **"Xem / In PDF"**.
-  4. Hệ thống render bản thể hiện chứng từ chuẩn mẫu 03/TNCN của Bộ Tài chính kèm mã vạch và thông tin chứng thư số.
-  5. Người dùng có thể in trực tiếp ra giấy hoặc lưu thành tệp PDF gửi cho người lao động phục vụ tự quyết toán thuế TNCN.
+- **Actor**: ACT-001 (Người dùng cuối).
+- **Preconditions**: EU đang ở màn hình danh sách hoặc chi tiết chứng từ và có quyền truy cập chứng từ cần in.
+- **Main Flow A — In một chứng từ**:
+  1. EU nhấn **In** tại một chứng từ trên danh sách hoặc trong cửa sổ xem chi tiết.
+  2. Hệ thống xác định nguồn bản thể hiện theo thứ tự ưu tiên: **PDF đơn vị → PDF khác → HTML**.
+  3. Nếu thiếu dữ liệu chi tiết/bản thể hiện, hệ thống thực hiện yêu cầu bổ sung dữ liệu trước khi in.
+  4. Hệ thống mở tài liệu PDF hoặc trang HTML định dạng in tại tab/cửa sổ mới hoặc khung xem trước bản in.
+  5. EU thực hiện in ra máy in hoặc lưu thành tệp PDF bằng chức năng của trình duyệt.
+- **Main Flow B — In nhiều chứng từ**:
+  1. EU chọn chức năng **In nhiều** tại danh sách chứng từ.
+  2. EU chọn từ 1 đến 100 chứng từ và nhấn **In nhiều**.
+  3. Hệ thống kiểm tra số lượng được chọn và trạng thái sẵn sàng dữ liệu của từng chứng từ.
+  4. Hệ thống tổng hợp các bản thể hiện đủ điều kiện, ghép nối tiếp theo từng trang; mỗi chứng từ bắt đầu trên một trang mới.
+  5. Hệ thống mở tab xem trước bản in và hộp thoại in của trình duyệt.
+- **Alternative Flow**:
+  - **AF-01 — Có chứng từ thiếu dữ liệu khi in nhiều:** Hệ thống thông báo danh sách chứng từ chưa đủ dữ liệu và cho phép EU chọn gửi yêu cầu bổ sung dữ liệu qua SYNC hoặc chỉ in các chứng từ đã sẵn sàng.
+  - **AF-02 — Chỉ in phần sẵn sàng:** EU xác nhận chỉ in phần đã sẵn sàng; hệ thống bỏ qua các chứng từ chưa đủ dữ liệu và tiếp tục với các chứng từ đủ điều kiện.
+- **Exceptions**:
+  - **EX-01:** Chưa chọn chứng từ khi thực hiện In nhiều; hệ thống cảnh báo yêu cầu chọn ít nhất một chứng từ.
+  - **EX-02:** Chọn vượt quá 100 chứng từ; hệ thống cảnh báo giới hạn và không mở tab in.
+  - **EX-03:** Không có chứng từ nào đủ điều kiện in; hệ thống thông báo không có dữ liệu hợp lệ để in và dừng thao tác.
+  - **EX-04:** Không thể bổ sung dữ liệu còn thiếu; hệ thống thông báo trạng thái/lỗi và không tạo bản thể hiện giả định.
+- **Postconditions**: Bản thể hiện được mở để in hoặc lưu PDF; dữ liệu gốc trong hệ thống không thay đổi.
+- **Business Rules**: TNCN-BR-005, TNCN-BR-006, TNCN-BR-007.
+- **Functional Requirement**: TNCN-FR-005.
 
+### 3.6. TNCN-UC-006 — Quản lý tệp đính kèm chứng từ
+
+- **Actor**: ACT-001 (Người dùng cuối).
+- **Preconditions**: EU đang ở màn hình chi tiết chứng từ và có quyền quản lý tệp đính kèm của chứng từ.
+- **Main Flow**:
+  1. EU mở khu vực **File đính kèm** trong màn hình chi tiết chứng từ.
+  2. Hệ thống tải và hiển thị danh sách tệp đính kèm hiện có.
+  3. EU thực hiện một trong các thao tác:
+     - **Thêm tệp:** Chọn tệp có định dạng hợp lệ và dung lượng không vượt quá 5 MB; nhập mô tả (nếu cần) và tải lên.
+     - **Sửa mô tả tệp:** Cập nhật nội dung mô tả của tệp đã tải lên.
+     - **Xem/tải tệp:** Mở hoặc tải tệp từ dịch vụ lưu trữ.
+     - **Xóa tệp:** Chọn xóa và xác nhận.
+  4. Sau khi thao tác thành công, hệ thống nạp lại và hiển thị danh sách tệp đính kèm mới nhất.
+- **Alternative Flow**:
+  - **AF-01 — Hủy xóa:** EU không xác nhận xóa; hệ thống giữ nguyên tệp và danh sách hiện tại.
+  - **AF-02 — Hủy cập nhật:** EU đóng/hủy thao tác trước khi lưu; hệ thống không thay đổi dữ liệu đã lưu.
+- **Exceptions**:
+  - **EX-01:** Tệp vượt quá 5 MB; hệ thống từ chối và thông báo giới hạn dung lượng.
+  - **EX-02:** Tệp không thuộc định dạng được hỗ trợ; hệ thống từ chối và thông báo định dạng hợp lệ.
+  - **EX-03:** Đã đạt giới hạn 10 tệp trên một chứng từ; hệ thống từ chối thêm tệp.
+  - **EX-04:** Tệp thực thi/mã lệnh; hệ thống chặn tiếp nhận.
+- **Postconditions**: Tệp được lưu và liên kết với đúng chứng từ khi thêm; mô tả được cập nhật khi sửa; tệp được gỡ khỏi chứng từ khi xóa thành công.
+- **Business Rules**: TNCN-BR-008.
+- **Functional Requirement**: TNCN-FR-006.
+
+### 3.7. TNCN-UC-007 — Quản lý ghi chú nội bộ chứng từ
+
+- **Actor**: ACT-001 (Người dùng cuối).
+- **Preconditions**: EU đang ở màn hình danh sách hoặc màn hình chi tiết chứng từ và có quyền thao tác trên chứng từ.
+- **Main Flow**:
+  1. EU nhấn **Ghi chú** tại dòng chứng từ trên danh sách hoặc tại màn hình chi tiết.
+  2. Hệ thống mở hộp thoại và hiển thị nội dung ghi chú hiện tại (nếu có).
+  3. EU nhập mới hoặc chỉnh sửa nội dung ghi chú, tối đa 500 ký tự.
+  4. EU nhấn **Lưu**.
+  5. Hệ thống lưu ghi chú và cập nhật nội dung tại cột **Ghi chú** trên danh sách.
+- **Alternative Flow**:
+  - **AF-01 — Xóa ghi chú:** EU xóa trắng nội dung và nhấn **Lưu**; hệ thống gỡ ghi chú của chứng từ.
+  - **AF-02 — Hủy nhập:** EU nhấn **Đóng/Hủy**; hệ thống không lưu thay đổi và giữ nguyên nội dung ghi chú trước đó.
+- **Exceptions**:
+  - **EX-01:** Nội dung vượt quá 500 ký tự; hệ thống không cho lưu và thông báo giới hạn.
+  - **EX-02:** Lưu ghi chú thất bại; hệ thống thông báo lỗi và giữ nội dung người dùng đang nhập để có thể thao tác lại.
+- **Postconditions**: Ghi chú mới nhất được lưu cho chứng từ; mỗi chứng từ có tối đa một ghi chú nội bộ.
+- **Business Rules**: TNCN-BR-010.
+- **Functional Requirement**: TNCN-FR-007.
 
