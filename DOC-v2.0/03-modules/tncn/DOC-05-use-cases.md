@@ -42,43 +42,9 @@ Trong các luồng đặc tả, **EU** là người dùng trực tiếp thao tá
 
 ---
 
-## 2. Sơ đồ tổng quan Ca sử dụng
+## 2. Đặc tả Chi tiết Ca sử dụng
 
-```mermaid
-flowchart LR
-    EU["ACT-001: Người dùng cuối"]
-
-    subgraph TNCN["Phân hệ TNCN"]
-        UC1["TNCN-UC-001: Tra cứu và lọc danh sách"]
-        UC2["TNCN-UC-002: Xem chi tiết"]
-        UC3["TNCN-UC-003: Xem XML"]
-        UC4["TNCN-UC-004: Tải XML/PDF"]
-        UC5["TNCN-UC-005: In chứng từ"]
-        UC6["TNCN-UC-006: Quản lý tệp đính kèm"]
-        UC7["TNCN-UC-007: Quản lý ghi chú"]
-    end
-
-    SYNC["SYNC: Đồng bộ dữ liệu"]
-    TAXACC["TAXACC: Tài khoản và phiên CQT"]
-    EU --> UC1
-    EU --> UC2
-    EU --> UC3
-    EU --> UC4
-    EU --> UC5
-    EU --> UC6
-    EU --> UC7
-    UC1 -. "Yêu cầu đồng bộ ngay" .-> SYNC
-    UC3 -. "Yêu cầu bổ sung XML" .-> SYNC
-    UC4 -. "Yêu cầu bổ sung dữ liệu thiếu" .-> SYNC
-    UC5 -. "Yêu cầu bổ sung dữ liệu thiếu" .-> SYNC
-    TAXACC -. "Thông tin tài khoản/phiên CQT" .-> SYNC
-```
-
----
-
-## 3. Đặc tả Chi tiết Ca sử dụng
-
-### 3.1. TNCN-UC-001 — Tra cứu và lọc danh sách chứng từ TNCN
+### 2.1. TNCN-UC-001 — Tra cứu và lọc danh sách chứng từ TNCN
 
 - **Actor**: ACT-001 (Kế toán viên), ACT-003 (Đại lý/Kế toán Dịch vụ).
 - **Preconditions**:
@@ -110,7 +76,7 @@ flowchart LR
 - **Business Rules**: TNCN-BR-001, TNCN-BR-002, TNCN-BR-003, TNCN-BR-004, TNCN-BR-009.
 - **Functional Requirement**: TNCN-FR-001.
 
-### 3.2. TNCN-UC-002 — Xem chi tiết chứng từ TNCN
+### 2.2. TNCN-UC-002 — Xem chi tiết chứng từ TNCN
 
 - **Actor**: ACT-001 (Kế toán viên), ACT-003 (Đại lý/Kế toán Dịch vụ).
 - **Preconditions**: Chứng từ tồn tại trong Kho chứng từ; EU có quyền truy cập chứng từ thuộc tài khoản CQT tương ứng.
@@ -133,7 +99,7 @@ flowchart LR
 - **Business Rules**: TNCN-BR-005, TNCN-BR-007, TNCN-BR-008.
 - **Functional Requirement**: TNCN-FR-002.
 
-### 3.3. TNCN-UC-003 — Xem XML chứng từ TNCN
+### 2.3. TNCN-UC-003 — Xem XML chứng từ TNCN
 
 - **Actor**: ACT-001 (Kế toán viên), ACT-003 (Đại lý/Kế toán Dịch vụ).
 - **Preconditions**: Chứng từ tồn tại trong Kho chứng từ và EU có quyền thao tác.
@@ -150,7 +116,7 @@ flowchart LR
 - **Business Rules**: TNCN-BR-001, TNCN-BR-007.
 - **Functional Requirement**: TNCN-FR-003.
 
-### 3.4. TNCN-UC-004 — Tải XML/PDF chứng từ TNCN (đơn lẻ và hàng loạt)
+### 2.4. TNCN-UC-004 — Tải XML/PDF chứng từ TNCN (đơn lẻ và hàng loạt)
 
 - **Actor**: ACT-001 (Kế toán viên), ACT-003 (Đại lý/Kế toán Dịch vụ).
 - **Preconditions**: EU đang ở màn hình danh sách hoặc màn hình xem chi tiết và có quyền truy cập chứng từ cần tải.
@@ -177,7 +143,7 @@ flowchart LR
 - **Business Rules**: TNCN-BR-001, TNCN-BR-006, TNCN-BR-007.
 - **Functional Requirement**: TNCN-FR-004.
 
-### 3.5. TNCN-UC-005 — In chứng từ TNCN (đơn lẻ và hàng loạt)
+### 2.5. TNCN-UC-005 — In chứng từ TNCN (đơn lẻ và hàng loạt)
 
 - **Actor**: ACT-001 (Kế toán viên), ACT-003 (Đại lý/Kế toán Dịch vụ).
 - **Preconditions**: EU đang ở màn hình danh sách hoặc chi tiết chứng từ và có quyền truy cập chứng từ cần in.
@@ -205,7 +171,7 @@ flowchart LR
 - **Business Rules**: TNCN-BR-005, TNCN-BR-006, TNCN-BR-007.
 - **Functional Requirement**: TNCN-FR-005.
 
-### 3.6. TNCN-UC-006 — Quản lý tệp đính kèm chứng từ
+### 2.6. TNCN-UC-006 — Quản lý tệp đính kèm chứng từ
 
 - **Actor**: ACT-001 (Kế toán viên), ACT-003 (Đại lý/Kế toán Dịch vụ).
 - **Preconditions**: EU đang ở màn hình chi tiết chứng từ và có quyền quản lý tệp đính kèm của chứng từ.
@@ -230,7 +196,7 @@ flowchart LR
 - **Business Rules**: TNCN-BR-008.
 - **Functional Requirement**: TNCN-FR-006.
 
-### 3.7. TNCN-UC-007 — Quản lý ghi chú nội bộ chứng từ
+### 2.7. TNCN-UC-007 — Quản lý ghi chú nội bộ chứng từ
 
 - **Actor**: ACT-001 (Kế toán viên), ACT-003 (Đại lý/Kế toán Dịch vụ).
 - **Preconditions**: EU đang ở màn hình danh sách hoặc màn hình chi tiết chứng từ và có quyền thao tác trên chứng từ.
