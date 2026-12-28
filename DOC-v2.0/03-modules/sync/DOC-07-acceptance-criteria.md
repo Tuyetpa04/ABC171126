@@ -18,6 +18,9 @@
 | **SYNC-AC-003** | SYNC-FR-003 | Đồng bộ danh sách và thông tin hóa đơn | Must |
 | **SYNC-AC-004** | SYNC-FR-004 | Đồng bộ chi tiết và XML hóa đơn theo pipeline | Must |
 | **SYNC-AC-005** | SYNC-FR-005 | Đồng bộ bổ sung dữ liệu hóa đơn | Must |
+| **SYNC-AC-011** | SYNC-FR-011 | Đồng bộ danh sách chứng từ TNCN | Must |
+| **SYNC-AC-012** | SYNC-FR-012 | Đồng bộ chi tiết/XML chứng từ TNCN | Must |
+| **SYNC-AC-013** | SYNC-FR-013 | Đồng bộ bổ sung chứng từ TNCN theo nhu cầu | Must |
 | **SYNC-AC-006** | SYNC-FR-006 | Đồng bộ dữ liệu thông báo 04/SS | Must |
 | **SYNC-AC-007** | SYNC-FR-007 | Quản lý cấu hình đồng bộ theo đối tượng | Must |
 | **SYNC-AC-008** | SYNC-FR-008 | Lập lịch và khởi tạo yêu cầu đồng bộ tự động | Must |
@@ -655,4 +658,123 @@ Feature: Tra cứu lịch sử và nhật ký đồng bộ
     When người dùng mở hoặc tải lại danh sách lịch sử
     Then hệ thống hiển thị thông báo lỗi
     And cho phép người dùng thực hiện tải lại
+~~~
+
+
+### SYNC-AC-011: Đồng bộ danh sách chứng từ TNCN (SYNC-FR-011)
+
+~~~gherkin
+Feature: Đồng bộ danh sách chứng từ TNCN
+
+  Scenario: Truy vấn danh sách theo tài khoản và khoảng thời gian
+    Given TNCN gửi yêu cầu đồng bộ danh sách với tài khoản và khoảng thời gian hợp lệ
+    When Worker SYNC thực hiện job
+    Then SYNC truy vấn danh sách chứng từ TNCN từ CQT theo đúng tài khoản và khoảng thời gian
+    And dữ liệu danh sách nhận được được ghi nhận trong vùng dữ liệu phục vụ TNCN
+
+  Scenario: Xử lý danh sách có nhiều trang
+    Given CQT trả về danh sách chứng từ TNCN có nhiều trang
+    When SYNC xử lý kết quả truy vấn
+    Then SYNC lấy và xử lý các trang theo thông tin phân trang của CQT
+    And kết quả ghi nhận phản ánh dữ liệu các trang đã xử lý
+
+  Scenario: Ghi nhận kết quả khi một trang hoặc pha phát sinh lỗi
+    Given job đồng bộ danh sách đang xử lý nhiều trang
+    And một trang phát sinh lỗi
+    When SYNC xử lý lỗi
+    Then lỗi được ghi nhận tại trang hoặc pha tương ứng
+    And dữ liệu đã ghi nhận thành công không bị mất
+
+  Scenario: Chờ phiên khi phiên CQT hết hạn
+    Given job đồng bộ danh sách chứng từ TNCN đang chạy
+    And phiên CQT hết hạn
+    When SYNC nhận diện lỗi phiên
+    Then job chuyển sang Chờ phiên
+    And job chỉ tiếp tục khi TAXACC cung cấp phiên hợp lệ
+
+  Scenario: Phát sự kiện sau khi dữ liệu danh sách được commit
+    Given dữ liệu danh sách chứng từ TNCN đã được lưu thành công
+    When giao dịch lưu dữ liệu được commit
+    Then SYNC phát sự kiện theo cơ chế tích hợp
+    And sự kiện không được phát trước commit
+~~~
+
+### SYNC-AC-012: Đồng bộ chi tiết/XML chứng từ TNCN (SYNC-FR-012)
+
+~~~gherkin
+Feature: Đồng bộ chi tiết/XML chứng từ TNCN
+
+  Scenario: Chỉ tải loại tài nguyên được yêu cầu
+    Given job yêu cầu tải chi tiết, XML hoặc cả hai cho tập chứng từ xác định
+    When Worker SYNC xử lý job
+    Then SYNC chỉ tải các loại tài nguyên được yêu cầu
+    And không tải loại tài nguyên ngoài phạm vi job
+
+  Scenario: Ghi nhận độc lập kết quả chi tiết và XML
+    Given một chứng từ được yêu cầu tải cả chi tiết và XML
+    When SYNC xử lý hai loại tài nguyên
+    Then kết quả chi tiết và XML được ghi nhận độc lập
+    And thành công của một loại tài nguyên không làm loại còn lại được đánh dấu thành công
+
+  Scenario: Ghi nhận kết quả riêng theo từng chứng từ
+    Given job có nhiều chứng từ thuộc phạm vi xử lý
+    When SYNC tải chi tiết/XML cho từng chứng từ
+    Then trạng thái và kết quả được ghi nhận riêng cho từng chứng từ
+    And lỗi của một chứng từ không làm mất dữ liệu đã lưu thành công của chứng từ khác
+
+  Scenario: Ghi nhận trường hợp CQT không cung cấp XML
+    Given job yêu cầu XML cho một chứng từ mà CQT không cung cấp XML
+    When SYNC xử lý kết quả từ CQT
+    Then SYNC ghi nhận trạng thái không có XML
+    And không ghi nhận là tải XML thành công
+
+  Scenario: Chờ phiên khi phiên CQT hết hạn
+    Given job chi tiết/XML chứng từ TNCN đang chạy
+    And phiên CQT hết hạn
+    When SYNC nhận diện lỗi phiên
+    Then job chuyển sang Chờ phiên
+    And job chỉ tiếp tục khi TAXACC cung cấp phiên hợp lệ
+~~~
+
+### SYNC-AC-013: Đồng bộ bổ sung chứng từ TNCN theo nhu cầu (SYNC-FR-013)
+
+~~~gherkin
+Feature: Đồng bộ bổ sung chứng từ TNCN theo nhu cầu
+
+  Scenario: Chỉ xử lý các khóa chứng từ được yêu cầu
+    Given TNCN gửi job bổ sung với tập khóa chứng từ xác định
+    When Worker SYNC xử lý job
+    Then SYNC chỉ xử lý các chứng từ thuộc tập khóa được gửi
+    And không mở rộng tập khóa sang chứng từ khác
+
+  Scenario: Chỉ tải loại tài nguyên được chỉ định
+    Given job bổ sung yêu cầu chi tiết hoặc XML cho tập khóa chứng từ
+    When Worker SYNC xử lý từng khóa
+    Then SYNC chỉ tải loại tài nguyên được chỉ định
+    And không truy vấn lại danh sách chứng từ
+
+  Scenario: Ghi nhận riêng kết quả theo khóa và tài nguyên
+    Given job bổ sung có nhiều khóa chứng từ
+    When SYNC xử lý các khóa và loại tài nguyên được yêu cầu
+    Then kết quả được ghi nhận riêng theo từng khóa và loại tài nguyên
+    And lỗi của một khóa không làm mất kết quả thành công của khóa khác
+
+  Scenario: Ghi nhận khóa chứng từ không xác định được
+    Given tập khóa yêu cầu có một khóa không xác định được chứng từ tương ứng
+    When SYNC xử lý job bổ sung
+    Then SYNC ghi nhận kết quả riêng cho khóa không xác định được
+    And không thay thế khóa đó bằng chứng từ khác
+
+  Scenario: Chờ phiên khi phiên CQT hết hạn
+    Given job bổ sung chứng từ TNCN đang chạy
+    And phiên CQT hết hạn
+    When SYNC nhận diện lỗi phiên
+    Then job chuyển sang Chờ phiên
+    And job chỉ tiếp tục khi TAXACC cung cấp phiên hợp lệ
+
+  Scenario: Ghi nhận lịch sử cho yêu cầu bổ sung
+    Given TNCN gửi một yêu cầu đồng bộ bổ sung hợp lệ
+    When SYNC tiếp nhận và tạo job
+    Then yêu cầu được ghi nhận thành trigger riêng
+    And trigger ghi nhận nguồn yêu cầu là TNCN và loại tác vụ bổ sung
 ~~~
