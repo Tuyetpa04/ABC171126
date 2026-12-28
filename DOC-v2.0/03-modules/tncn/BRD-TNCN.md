@@ -1,35 +1,12 @@
-# BRD \- TNCN
-
-# BRD
-
-**BUSINESS REQUIREMENT DOCUMENT \(BRD\) – mSMI v2\.0**
-
-**Phân hệ Quản lý Chứng từ Khấu trừ Thuế Thu nhập Cá nhân \(TNCN\)**
-
-|**XEM XÉT VÀ PHÊ DUYỆT**|||
-|---|---|---|
-||**Tên và chức vụ**|**Ngày**|
-|Tạo bởi|BA|27/11/2026|
-|Xét duyệt bởi|||
-
-|**NỘI DUNG SỬA ĐỔI**<br>**M \- Mới S \- Sửa X \- Xóa**|||||
-|---|---|---|---|---|
-|**Ngày**|**M/S/X**|**Nội dung sửa đổi**|**Người sửa đổi**|**Phiên bản**|
-|26/11/2026|M|Dựng BRD phân hệ TNCN|BA|v0\.1|
-
----
-
-## 1\. Căn cứ pháp lý \& Bối cảnh kinh doanh
-
 ### 1\.1\. Căn cứ pháp lý
 
-- **Nghị định 123/2020/NĐ\-CP** \(Điều 30, Điều 31, Điều 32\): quy định về việc sử dụng, nội dung và định dạng chứng từ khấu trừ thuế thu nhập cá nhân \(TNCN\) điện tử \(mẫu số, ký hiệu, số chứng từ, thông tin người nộp thuế, thu nhập chịu thuế, thu nhập tính thuế, số thuế đã khấu trừ\)\.
+- **Luật Quản lý thuế số 108/2025/QH15:** Quy định về quản lý thuế, quyền và nghĩa vụ của người nộp thuế, trách nhiệm của tổ chức, cá nhân trong việc thực hiện các thủ tục thuế điện tử.
 
-- **Thông tư 78/2021/TT\-BTC** \(Điều 12\): hướng dẫn chuyển đổi và áp dụng chứng từ khấu trừ thuế TNCN điện tử\.
+- **Nghị định 254/2026/NĐ-CP:** Quy định chi tiết về hóa đơn điện tử, chứng từ điện tử; trong đó có quy định về loại chứng từ, nội dung, thời điểm lập, phương thức lập, kết nối, truyền dữ liệu và trách nhiệm quản lý, sử dụng chứng từ khấu trừ thuế thu nhập cá nhân điện tử.
 
-- **Luật Quản lý thuế 38/2019/QH14** và **Thông tư 80/2021/TT\-BTC**: quy định về quản lý, lưu trữ chứng từ điện tử và nghĩa vụ quyết toán thuế TNCN\.
+- **Thông tư 91/2026/TT-BTC:** Quy định về đăng ký sử dụng, định dạng, xử lý chứng từ điện tử; ký hiệu mẫu, ký hiệu chứng từ và mẫu chứng từ điện tử tham khảo. Làm căn cứ xác định mẫu số 03/TNCN, quy tắc ký hiệu, đánh số và các nội dung liên quan đến chứng từ khấu trừ thuế TNCN điện tử.
 
-- **QĐ 1450/QĐ\-TCT** \(và chuẩn định dạng dữ liệu chứng từ điện tử của Tổng cục Thuế\): quy định thành phần chứa dữ liệu nghiệp vụ chứng từ điện tử \(XML\) – cơ sở của chức năng xem/tải XML\.
+- **Quyết định 1233/QĐ-CT ngày 27/08/2026:** Quy định thành phần chứa dữ liệu nghiệp vụ hóa đơn, chứng từ điện tử và phương thức truyền nhận với cơ quan thuế. Làm căn cứ xác định cấu trúc dữ liệu XML, các trường thông tin nghiệp vụ, kiểu dữ liệu và định dạng thông điệp của chứng từ khấu trừ thuế TNCN điện tử; phục vụ chức năng xem và tải XML.
 
 ### 1\.2\. Bối cảnh \& Giá trị mang lại
 
