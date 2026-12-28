@@ -1,103 +1,183 @@
-# DOC-06 — Đặc tả Yêu cầu Phần mềm Phân hệ Chứng từ Thuế TNCN (TNCN)
+# DOC-06 — Đặc tả Yêu cầu Phần mềm Phân hệ Chứng từ Khấu trừ Thuế TNCN (TNCN)
 
-| Phiên bản | Ngày | Tác giả | Trạng thái |
-|-----------|------|---------|------------|
-| 2.0 | 2026-11-08 | BA | Baseline Unified v2.0 |
+| **Phiên bản** | **Ngày** | **Tác giả** | **Trạng thái** |
+| ------------- | -------- | ----------- | -------------- |
+| 0.1 | 2026-12-28 | BA | Draft |
 
 > **Phân hệ:** `TNCN` — Quản lý Chứng từ Khấu trừ Thuế Thu nhập Cá nhân Điện tử  
-> **Căn cứ mã nguồn thực tế:** `backend/service/chung-tu-tncn/`, `backend/models/chung_tu_tncn.js`, `documents/c4/04-code/pipeline-chung-tu-tncn.md`.
+> **Căn cứ tài liệu:** `BRD-TNCN.md`; `FS-TNCN.md`; `DOC-05-use-cases.md`.  
+> **Căn cứ pháp lý:** Nghị định 254/2026/NĐ-CP; Thông tư 91/2026/TT-BTC; Quyết định 1233/QĐ-CT ngày 27/08/2026.
 
 ---
 
 ## 1. Yêu cầu Chức năng (Functional Requirements Register)
 
-| Mã FR | Tên Chức năng | Mô tả Chi tiết | Mức ưu tiên | Trace (UC / BR) |
+| FR ID | Tên Yêu cầu | Mô tả Chi tiết | Mức ưu tiên | Source (UC / BR) |
 |:---:|---|---|:---:|:---:|
-| **TNCN-FR-001** | Đồng bộ Chứng từ TNCN từ CQT | Tự động quét theo lịch (chu kỳ 5s chia chunk 7 ngày) hoặc cào thủ công theo yêu cầu từ API `GET /api/pitw` của Cổng Thuế. | Must | TNCN-UC-001<br>TNCN-BR-001, 004 |
-| **TNCN-FR-002** | Tra cứu & Bộ lọc Đa tiêu chí | Lọc chứng từ theo: Mã số thuế cá nhân, CCCD/Hộ chiếu, Họ tên người nộp thuế, Khoảng ngày lập, Ký hiệu chứng từ. | Must | TNCN-UC-002<br>TNCN-BR-002 |
-| **TNCN-FR-003** | Bóc tách Chỉ tiêu Thu nhập & Thuế | Bóc tách và lưu trữ chi tiết: Tổng thu nhập chịu thuế, Tổng thu nhập tính thuế, Số thuế TNCN đã khấu trừ, Số tiền thực nhận. | Must | TNCN-UC-003<br>TNCN-BR-003 |
-| **TNCN-FR-004** | Xuất Bản thể hiện PDF & Tải XML Gốc | Render trực quan mẫu chứng từ 03/TNCN theo quy định của Bộ Tài chính; cho phép tải tệp XML gốc lưu trữ MinIO S3. | Must | TNCN-UC-004<br>TNCN-BR-005 |
-| **TNCN-FR-005** | Xác thực Toàn vẹn & Chữ ký số | Kiểm tra chữ ký số của đơn vị chi trả thu nhập trên XML chứng từ, ghi nhận cờ toàn vẹn dữ liệu. | Should | TNCN-UC-003<br>TNCN-BR-005 |
+| **TNCN-FR-001** | Tra cứu và lọc danh sách chứng từ TNCN | Hiển thị danh sách chứng từ theo tài khoản CQT; hỗ trợ lọc đa tiêu chí, phân trang/lazy load, cấu hình cột và xem tổng các chỉ tiêu tiền. | Must | TNCN-UC-001; TNCN-BR-001, 002, 003, 004, 009 |
+| **TNCN-FR-002** | Xem chi tiết chứng từ TNCN | Hiển thị bản thể hiện và thông tin chi tiết chứng từ; ưu tiên PDF đơn vị, sau đó PDF khác và HTML; hỗ trợ cập nhật PDF đơn vị. | Must | TNCN-UC-002; TNCN-BR-005, 007, 008 |
+| **TNCN-FR-003** | Xem XML chứng từ TNCN | Hiển thị XML gốc ở chế độ chỉ đọc trên tab mới; gửi yêu cầu bổ sung XML khi dữ liệu chưa có trong kho. | Must | TNCN-UC-003; TNCN-BR-005, 007 |
+| **TNCN-FR-004** | Tải XML/PDF chứng từ TNCN | Tải XML hoặc PDF đơn lẻ; tải hàng loạt từ 1 đến 100 chứng từ dưới dạng ZIP; xử lý và ghi nhận các dòng thiếu/không tải được. | Must | TNCN-UC-004; TNCN-BR-005, 006, 007, 008 |
+| **TNCN-FR-005** | In chứng từ TNCN | Mở bản thể hiện để in một chứng từ hoặc nhiều chứng từ; in hàng loạt tối đa 100 chứng từ/lần và chỉ in dữ liệu đủ điều kiện. | Must | TNCN-UC-005; TNCN-BR-005, 006, 007 |
+| **TNCN-FR-006** | Quản lý tệp đính kèm chứng từ | Cho phép thêm, xem/tải, sửa mô tả và xóa tệp đính kèm; kiểm soát định dạng, dung lượng và số lượng tệp. | Could | TNCN-UC-006; TNCN-BR-008 |
+| **TNCN-FR-007** | Quản lý ghi chú nội bộ chứng từ | Cho phép tạo, cập nhật và xóa ghi chú nội bộ của từng chứng từ; mỗi chứng từ có tối đa một ghi chú, tối đa 500 ký tự. | Could | TNCN-UC-007; TNCN-BR-010 |
 
 ---
 
 ## 2. Đặc tả Chi tiết Yêu cầu Chức năng
 
-### 2.1. TNCN-FR-001: Đồng bộ Chứng từ Khấu trừ Thuế TNCN từ CQT
-* **Mục tiêu:** Tự động kết nối và tải toàn bộ chứng từ khấu trừ thuế TNCN điện tử do tổ chức phát hành từ Cổng Tổng cục Thuế.
-* **Xử lý:**
-  1. Sử dụng tài khoản thuế đã xác thực (`externalaccounts`), gọi endpoint `/api/pitw` của CQT.
-  2. Áp dụng chiến lược chia nhỏ khoảng thời gian theo chu kỳ 7 ngày/lần cào nhằm tối ưu tốc độ và không làm nghẽn API.
-  3. Xây dựng khóa duy nhất `${mst_to_chuc}_${khmshdon}_${khhdon}_${shdon}` (`TNCN-BR-004`) để chống trùng lặp dữ liệu khi quét lại.
-* **Đầu ra:** Các bản ghi chứng từ mới được lưu vào bảng `chungtutncns`.
+### 2.1. TNCN-FR-001: Tra cứu và lọc danh sách chứng từ TNCN
+
+- **Mục tiêu:** Cho phép người dùng tra cứu danh sách chứng từ khấu trừ thuế TNCN trong Kho chứng từ theo tài khoản CQT và các điều kiện nghiệp vụ; hỗ trợ tổng hợp nhanh các chỉ tiêu tiền.
+- **Đầu vào:**
+  - Tài khoản CQT thuộc phạm vi người dùng được phân quyền.
+  - MST/CCCD người nộp thuế; tên người nộp thuế.
+  - Trạng thái chứng từ; khoảng ngày lập.
+  - Kết quả đồng bộ/trạng thái tài sản: XML đã có, XML chưa có, PDF đã có, chi tiết đã có.
+  - Số chứng từ và ký hiệu chứng từ.
+  - Tham số phân trang, sắp xếp và cấu hình cột hiển thị.
+- **Xử lý:**
+  1. Người dùng truy cập màn hình Chứng từ khấu trừ thuế TNCN.
+  2. Hệ thống hiển thị bộ lọc và danh sách chứng từ theo tài khoản mặc định hoặc tài khoản người dùng chọn.
+  3. Người dùng chọn tài khoản CQT và nhập/chọn điều kiện tìm kiếm.
+  4. Hệ thống kiểm tra điều kiện ngày; Từ ngày không được lớn hơn Đến ngày. Giá trị MST/CCCD được loại bỏ khoảng trắng đầu/cuối trước khi tìm kiếm.
+  5. Hệ thống kết hợp các điều kiện lọc và truy vấn dữ liệu thuộc phạm vi tài khoản người dùng được phép truy cập.
+  6. Điều kiện MST/CCCD được tìm theo dạng chứa trên cả trường MST và CCCD của người nộp thuế.
+  7. Hệ thống hiển thị danh sách có phân trang/lazy load; thông tin gồm định danh người nộp thuế, mẫu số, ký hiệu, số chứng từ, ngày lập, ngày ký, tên người nộp thuế, các chỉ tiêu tiền, tiền tệ, kết quả đồng bộ, ghi chú và thao tác.
+  8. Khi người dùng thực hiện tìm kiếm mới, hệ thống xóa lựa chọn dòng cũ và kết quả tổng tiền đã tính trước đó.
+  9. Người dùng có thể yêu cầu xem tổng tiền; hệ thống tính tổng thu nhập chịu thuế phải khấu trừ, tổng thu nhập tính thuế và số thuế TNCN đã khấu trừ theo bộ lọc hiện tại.
+  10. Người dùng có thể thay đổi trạng thái ẩn/hiện, độ rộng và thứ tự cột; cấu hình được lưu trên trình duyệt.
+  11. Người dùng có thể chọn **Đồng bộ ngay**; TNCN tiếp nhận tài khoản, khoảng thời gian và thông tin yêu cầu, kiểm tra dữ liệu đầu vào cùng điều kiện đồng bộ, sau đó gửi yêu cầu sang SYNC. SYNC tiếp nhận và thực hiện đồng bộ, quản lý job và lịch sử đồng bộ; TAXACC quản lý tài khoản CQT và phiên/kết nối CQT.
+- **Đầu ra:** Danh sách chứng từ phù hợp điều kiện, tổng số bản ghi và tổng các chỉ tiêu tiền khi được yêu cầu; hoặc thông báo lỗi điều kiện/truy vấn. Với yêu cầu đồng bộ hợp lệ, trả thông tin tiếp nhận/job theo phản hồi của SYNC.
+- **Quy tắc nghiệp vụ:** TNCN-BR-001, TNCN-BR-002, TNCN-BR-003, TNCN-BR-004, TNCN-BR-009.
+
+### 2.2. TNCN-FR-002: Xem chi tiết chứng từ TNCN
+
+- **Mục tiêu:** Hiển thị bản thể hiện và các thông tin nghiệp vụ của chứng từ để người dùng kiểm tra, đối soát.
+- **Đầu vào:**
+  - Chứng từ được chọn từ danh sách.
+  - Dữ liệu chi tiết chứng từ và các nguồn bản thể hiện hiện có.
+  - Tệp PDF đơn vị do người dùng chọn để tải lên (nếu có).
+- **Xử lý:**
+  1. Người dùng chọn xem một chứng từ từ danh sách.
+  2. Hệ thống kiểm tra dữ liệu chi tiết. Nếu dữ liệu chi tiết chưa sẵn sàng, hệ thống thực hiện luồng yêu cầu bổ sung dữ liệu; chỉ hiển thị đầy đủ chi tiết khi dữ liệu sẵn sàng.
+  3. Hệ thống hiển thị thông tin đơn vị trả thu nhập, thông tin người nộp thuế và thông tin thu nhập/thuế TNCN.
+  4. Hệ thống chọn bản thể hiện theo thứ tự ưu tiên: PDF đơn vị `has_pdf_don_vi` → PDF khác (CQT/hệ thống) → HTML.
+  5. Người dùng có thể chuyển sang các chức năng tải xuống, in, quản lý tệp đính kèm và ghi chú.
+  6. Khi người dùng tải lên PDF đơn vị hợp lệ, hệ thống cập nhật nguồn bản thể hiện ưu tiên; không xóa hoặc ghi đè PDF gốc của CQT.
+- **Đầu ra:** Màn hình chi tiết với bản thể hiện theo thứ tự ưu tiên và các nhóm thông tin nghiệp vụ; hoặc thông báo trạng thái/lỗi nếu dữ liệu chi tiết chưa thể bổ sung.
+- **Quy tắc nghiệp vụ:** TNCN-BR-005, TNCN-BR-007, TNCN-BR-008.
+
+### 2.3. TNCN-FR-003: Xem XML chứng từ TNCN
+
+- **Mục tiêu:** Cho phép người dùng xem nội dung XML gốc của chứng từ ở chế độ chỉ đọc.
+- **Đầu vào:** Chứng từ được chọn và tệp XML tương ứng trong Kho chứng từ (nếu đã sẵn sàng).
+- **Xử lý:**
+  1. Người dùng chọn **Xem XML** tại một chứng từ.
+  2. TNCN kiểm tra và truy xuất XML từ Kho chứng từ.
+  3. Nếu XML đã sẵn sàng, hệ thống mở tab trình duyệt mới và hiển thị nội dung XML ở chế độ chỉ đọc; thao tác xem không tự động tải tệp về thiết bị.
+  4. Nếu XML chưa có, TNCN gửi yêu cầu bổ sung XML sang SYNC và thông báo trạng thái xử lý.
+  5. Khi SYNC hoàn tất và XML được ghi nhận trong Kho chứng từ, TNCN truy xuất và hiển thị XML.
+  6. Nếu yêu cầu bổ sung thất bại/timeout hoặc không truy xuất được XML, hệ thống thông báo lỗi; không tạo XML thay thế.
+- **Đầu ra:** Tab trình duyệt hiển thị XML gốc ở chế độ chỉ đọc hoặc thông báo trạng thái/lỗi.
+- **Quy tắc nghiệp vụ:** TNCN-BR-001, TNCN-BR-007.
+
+### 2.4. TNCN-FR-004: Tải XML/PDF chứng từ TNCN
+
+- **Mục tiêu:** Cho phép tải XML hoặc PDF của một chứng từ hoặc nhiều chứng từ; hỗ trợ xử lý dữ liệu thiếu và thông báo kết quả từng dòng.
+- **Đầu vào:**
+  - Một hoặc nhiều chứng từ được chọn.
+  - Loại tệp cần tải: XML hoặc PDF.
+  - Phạm vi tải: đơn lẻ hoặc hàng loạt; hàng loạt tối đa 100 chứng từ/lần.
+- **Xử lý:**
+  1. Người dùng chọn loại tệp và chứng từ cần tải.
+  2. Với tải đơn lẻ, hệ thống kiểm tra tệp tương ứng đã sẵn sàng trong Kho chứng từ; nếu sẵn sàng thì tải tệp của chứng từ đó.
+  3. Với tải hàng loạt, hệ thống kiểm tra số lượng được chọn từ 1 đến 100 chứng từ.
+  4. Hệ thống phân nhóm chứng từ đủ dữ liệu và thiếu dữ liệu. Nhánh XML kiểm tra trạng thái XML; nhánh PDF phân nhóm theo `assets.detail.done` và metadata PDF hiện có.
+  5. Với dữ liệu thiếu, TNCN gửi yêu cầu bổ sung sang SYNC; trạng thái từng dòng được cập nhật theo kết quả xử lý.
+  6. Người dùng có thể chọn tải phần đã sẵn sàng. Nếu còn dòng chưa hoàn tất, hệ thống yêu cầu xác nhận và chỉ xuất các chứng từ đủ điều kiện.
+  7. Hệ thống đóng gói các tệp tải hàng loạt thành ZIP. Tên gói theo tài khoản CQT; tệp đơn lẻ theo tài khoản CQT và ký hiệu/số chứng từ.
+  8. Chứng từ không tải được được ghi nhận trong `DanhSachChungTuChuaTaiDuoc.txt` đặt kèm gói ZIP nếu có các tệp tải thành công.
+  9. Nếu không có chứng từ nào tải được, hệ thống không tạo ZIP rỗng và thông báo cho người dùng.
+- **Đầu ra:** Tệp đơn lẻ hoặc gói ZIP chứa các tệp XML/PDF tải được và danh sách dòng không tải được; hoặc thông báo không có dữ liệu tải.
+- **Quy tắc nghiệp vụ:** TNCN-BR-001, TNCN-BR-006, TNCN-BR-007, TNCN-BR-008.
+
+### 2.5. TNCN-FR-005: In chứng từ TNCN
+
+- **Mục tiêu:** Cho phép người dùng xem trước và in bản thể hiện của một hoặc nhiều chứng từ bằng chức năng in của trình duyệt.
+- **Đầu vào:**
+  - Một hoặc nhiều chứng từ được chọn.
+  - Dữ liệu chi tiết và nguồn bản thể hiện PDF/HTML hiện có.
+  - Số lượng chứng từ in hàng loạt từ 1 đến 100 chứng từ/lần.
+- **Xử lý:**
+  1. Người dùng chọn **In** tại một chứng từ hoặc chọn **In nhiều** trên danh sách.
+  2. Với in nhiều, hệ thống kiểm tra số lượng chứng từ được chọn; từ chối nếu không thuộc giới hạn 1–100.
+  3. Hệ thống kiểm tra dữ liệu chi tiết và bản thể hiện của từng chứng từ. Nếu thiếu dữ liệu, thực hiện luồng yêu cầu bổ sung; không tạo bản thể hiện giả định.
+  4. Hệ thống chọn bản thể hiện theo thứ tự ưu tiên: PDF đơn vị → PDF khác → HTML.
+  5. Với in nhiều, hệ thống tổng hợp các bản thể hiện đủ điều kiện, ghép nối tiếp theo từng trang; mỗi chứng từ bắt đầu trên trang mới.
+  6. Hệ thống mở tab/cửa sổ xem trước và hộp thoại in của trình duyệt.
+  7. Nếu còn chứng từ thiếu dữ liệu, người dùng có thể yêu cầu bổ sung hoặc xác nhận chỉ in các chứng từ đã sẵn sàng.
+- **Đầu ra:** Bản thể hiện đủ điều kiện được mở để in; chứng từ không đủ điều kiện được thông báo và không được đưa vào bản in.
+- **Quy tắc nghiệp vụ:** TNCN-BR-005, TNCN-BR-006, TNCN-BR-007.
+
+### 2.6. TNCN-FR-006: Quản lý tệp đính kèm chứng từ
+
+- **Mục tiêu:** Cho phép người dùng bổ sung và quản lý hồ sơ liên quan gắn với chứng từ TNCN.
+- **Đầu vào:**
+  - Chứng từ cần quản lý tệp.
+  - Tệp đính kèm thuộc định dạng PDF, PNG, JPG/JPEG, DOCX hoặc XLSX.
+  - Mô tả tệp (nếu có), tối đa 255 ký tự.
+  - Thao tác thêm, xem/tải, sửa mô tả hoặc xóa tệp.
+- **Xử lý:**
+  1. Người dùng mở khu vực **File đính kèm** tại màn hình chi tiết.
+  2. Hệ thống hiển thị danh sách tệp hiện có.
+  3. Khi thêm tệp, hệ thống kiểm tra định dạng, dung lượng tối đa 5 MB/tệp và giới hạn tối đa 10 tệp trên một chứng từ.
+  4. Hệ thống từ chối tệp thực thi/mã lệnh; tệp hợp lệ được lưu và liên kết với đúng chứng từ.
+  5. Người dùng có thể xem/tải tệp, sửa mô tả hoặc xóa tệp; thao tác xóa cần xác nhận.
+  6. Sau thao tác thành công, hệ thống cập nhật danh sách tệp đính kèm.
+- **Đầu ra:** Danh sách tệp đính kèm được cập nhật; tệp hợp lệ có thể xem/tải hoặc được xóa theo yêu cầu.
+- **Quy tắc nghiệp vụ:** TNCN-BR-008.
+
+### 2.7. TNCN-FR-007: Quản lý ghi chú nội bộ chứng từ
+
+- **Mục tiêu:** Cho phép người dùng lưu thông tin ghi chú nội bộ gắn với từng chứng từ.
+- **Đầu vào:**
+  - Chứng từ cần ghi chú.
+  - Nội dung ghi chú dạng văn bản, tối đa 500 ký tự.
+- **Xử lý:**
+  1. Người dùng mở chức năng **Ghi chú** tại danh sách hoặc màn hình chi tiết.
+  2. Hệ thống hiển thị nội dung ghi chú hiện tại nếu có.
+  3. Người dùng nhập mới hoặc chỉnh sửa nội dung và chọn **Lưu**.
+  4. Hệ thống kiểm tra giới hạn 500 ký tự và lưu nội dung mới; mỗi chứng từ có tối đa một ghi chú.
+  5. Nếu người dùng xóa trắng nội dung và lưu, hệ thống gỡ ghi chú khỏi chứng từ.
+  6. Nếu người dùng hủy thao tác, hệ thống không lưu thay đổi.
+- **Đầu ra:** Ghi chú mới nhất được lưu và hiển thị tại chứng từ; hoặc thông báo lỗi nếu nội dung vượt giới hạn.
+- **Quy tắc nghiệp vụ:** TNCN-BR-010.
 
 ---
 
-### 2.2. TNCN-FR-002: Tra cứu & Bộ lọc Đa tiêu chí
-* **Mục tiêu:** Cung cấp công cụ tra cứu chứng từ khấu trừ thuế TNCN theo người lao động nhanh chóng.
-* **Đầu vào:** Mã số thuế cá nhân (10 số), Số CCCD/Hộ chiếu, Họ tên người nộp thuế, Năm tính thuế, Ký hiệu chứng từ.
-* **Xử lý:**
-  1. Hỗ trợ tìm kiếm mờ (Fuzzy Search) theo họ tên người nộp thuế có hỗ trợ tiếng Việt có dấu/không dấu.
-  2. Hỗ trợ lọc theo trạng thái cư trú (`isResident = true/false`) để phân loại biểu thuế khấu trừ (`TNCN-BR-002`).
-* **Đầu ra:** Danh sách chứng từ thỏa mãn tiêu chí tìm kiếm với tốc độ phản hồi $\le 1\text{s}$.
+## 3. Yêu cầu Phi chức năng (Non-Functional Requirements)
+
+| Mã NFR | Nhóm chất lượng | Yêu cầu chi tiết | FR áp dụng |
+|:---:|---|---|---|
+| **NFR-01** | Hiệu năng | Truy vấn danh sách hỗ trợ phân trang/lazy load; thao tác tải và in hàng loạt vận hành ổn định với tối đa 100 chứng từ/lần. | TNCN-FR-001, 004, 005 |
+| **NFR-02** | Toàn vẹn dữ liệu | PDF đơn vị không được xóa hoặc ghi đè PDF gốc của CQT; không tạo XML/PDF/bản thể hiện giả định khi dữ liệu chưa sẵn sàng; trạng thái từng dòng phản ánh kết quả xử lý thực tế. | TNCN-FR-002, 003, 004, 005 |
+| **NFR-03** | Tích hợp và phân định trách nhiệm | TNCN gửi yêu cầu đồng bộ/bổ sung dữ liệu sang SYNC; SYNC thực hiện đồng bộ và quản lý job/lịch sử; TAXACC quản lý tài khoản CQT và phiên/kết nối CQT. | TNCN-FR-001, 003, 004 |
+| **NFR-04** | Bảo mật và phân quyền | Chỉ người dùng có quyền trên tài khoản CQT tương ứng mới được truy cập dữ liệu chứng từ và tệp đính kèm; phân quyền TNCN độc lập với TAXACC. | TNCN-FR-001–007 |
+| **NFR-05** | Kiểm soát tệp | Kiểm tra định dạng và dung lượng tệp tải lên; chặn tệp thực thi/mã lệnh; không tiếp nhận tệp vượt giới hạn cấu hình. | TNCN-FR-002, 006 |
+| **NFR-06** | Khả dụng và phản hồi lỗi | Thông báo rõ lỗi điều kiện tìm kiếm, lỗi truy xuất, lỗi tải/in và trạng thái yêu cầu bổ sung dữ liệu; không hiển thị dữ liệu chưa hoàn chỉnh như kết quả thành công. | TNCN-FR-001–007 |
 
 ---
 
-### 2.3. TNCN-FR-003: Bóc tách Chỉ tiêu Thu nhập & Thuế Khấu trừ
-* **Mục tiêu:** Bóc tách chính xác toàn bộ các số liệu tài chính từ cấu trúc tệp XML theo chuẩn Mẫu số 03/TNCN quy định tại Nghị định 123/2020/NĐ-CP.
-* **Xử lý:**
-  1. Phân tích cây thẻ XML để trích xuất:
-     - `khoanThuNhap`: Khoản thu nhập chịu thuế (tiền lương, thù lao, đầu tư vốn...).
-     - `thoiDiemTra`: Tháng/năm chi trả thu nhập thực tế.
-     - `tongThuNhapChiuThue`: Tổng thu nhập đã trả.
-     - `tongThuNhapTinhThue`: Thu nhập sau giảm trừ.
-     - `soThueDaKhauTru`: Tiền thuế TNCN đã khấu trừ giữ lại.
-     - `soTienConDuocNhan`: Số tiền thực chi trả về tay cá nhân.
-  2. Kiểm tra tính cân đối toán học: $\text{soTienConDuocNhan} = \text{tongThuNhapChiuThue} - \text{soThueDaKhauTru} - \text{baoHiemBatBuoc}$.
-* **Đầu ra:** Dữ liệu số liệu tài chính được lưu trữ đầy đủ trong CSDL.
+## 4. Ma trận truy vết FR – UC – BR
 
----
+| FR | UC | BR liên quan |
+|---|---|---|
+| TNCN-FR-001 | TNCN-UC-001 | TNCN-BR-001, 002, 003, 004, 009 |
+| TNCN-FR-002 | TNCN-UC-002 | TNCN-BR-005, 007, 008 |
+| TNCN-FR-003 | TNCN-UC-003 | TNCN-BR-001, 007 |
+| TNCN-FR-004 | TNCN-UC-004 | TNCN-BR-001, 006, 007, 008 |
+| TNCN-FR-005 | TNCN-UC-005 | TNCN-BR-005, 006, 007 |
+| TNCN-FR-006 | TNCN-UC-006 | TNCN-BR-008 |
+| TNCN-FR-007 | TNCN-UC-007 | TNCN-BR-010 |
 
-### 2.4. TNCN-FR-004: Xuất Bản thể hiện PDF & Tải XML Gốc
-* **Mục tiêu:** Tạo bản in thể hiện trực quan có giá trị pháp lý để cấp phát cho người lao động đi quyết toán thuế TNCN.
-* **Xử lý:**
-  1. Render trực tiếp mẫu chứng từ Mẫu số 03/TNCN dạng HTML/PDF theo phôi quy chuẩn của Bộ Tài chính.
-  2. Hỗ trợ tải tệp tin XML gốc lưu trữ trên MinIO S3 để kiểm tra chữ ký số.
-  3. Cung cấp tính năng kết xuất danh sách chứng từ ra bảng tính Excel phục vụ làm báo cáo tình hình sử dụng chứng từ khấu trừ thuế TNCN.
-* **Đầu ra:** Tệp PDF bản in thể hiện hoặc file XML tải về thành công.
-
----
-
-### 2.5. TNCN-FR-005: Xác thực Toàn vẹn & Chữ ký số Chứng từ
-* **Mục tiêu:** Đảm bảo chứng từ điện tử không bị giả mạo và chữ ký số của tổ chức chi trả thu nhập là hợp lệ.
-* **Xử lý:**
-  1. Xác thực cấu trúc tệp XML theo đúng lược đồ XSD quy định cho chứng từ TNCN điện tử.
-  2. Thẩm định tính toàn vẹn của thẻ chữ ký số `<Signature>` và kiểm tra thời hạn chứng thư số của đơn vị chi trả tại thời điểm ký (`TNCN-BR-005`).
-* **Đầu ra:** Ghi nhận cờ `is_valid_signature = true` trên chứng từ.
-
----
-
-### 2.6. Đặc tả Cấu trúc Bảng Dữ liệu Chứng từ (`chungtutncns`)
-
-| Tên trường | Kiểu dữ liệu | Bắt buộc | Mô tả & Ý nghĩa nghiệp vụ |
-|---|:---:|:---:|---|
-| `_id` | ObjectId | Có | Định danh bản ghi duy nhất. |
-| `user` | ObjectId | Có | FK trỏ `useraccounts._id` (Doanh nghiệp chi trả). |
-| `account` | ObjectId | Có | FK trỏ `externalaccounts._id` (Tài khoản Thuế). |
-| `key` | String | Có | Khóa duy nhất: `${mst_to_chuc}_${khmshdon}_${khhdon}_${shdon}` (Unique Index). |
-| `soChungTu` | Number | Có | Số chứng từ khấu trừ thuế TNCN (dạng số nguyên). |
-| `kyHieu` | String | Có | Ký hiệu chứng từ (ví dụ: `C26TAA`). |
-| `mauSo` | String | Có | Cố định `03/TNCN`. |
-| `ngayLap` | Date | Có | Thời điểm lập chứng từ khấu trừ thuế. |
-| `hoTenNNT` | String | Có | Họ và tên người nhận thu nhập được khấu trừ thuế. |
-| `mstNNT` | String | Không | Mã số thuế cá nhân của người nhận thu nhập (10 số). |
-| `cccdNNT` | String | Không | Số Căn cước công dân / Hộ chiếu (nếu chưa có MST cá nhân). |
-| `quocTich` | String | Có | Quốc tịch (mặc định: `Việt Nam`). |
-| `isResident` | Boolean | Có | `true`: Cá nhân cư trú; `false`: Cá nhân không cư trú. |
-| `khoanThuNhap` | String | Có | Tên khoản thu nhập (Tiền lương, thù lao, đầu tư vốn...). |
-| `thoiDiemTra` | String | Có | Tháng/năm chi trả thu nhập (ví dụ: `Tháng 09/2026`). |
-| `tongThuNhapChiuThue` | Number | Có | Tổng thu nhập chịu thuế đã chi trả (VNĐ). |
-| `tongThuNhapTinhThue` | Number | Có | Thu nhập tính thuế sau khi trừ các khoản giảm trừ (VNĐ). |
-| `soThueDaKhauTru` | Number | Có | Số tiền thuế TNCN đã giữ lại nộp vào ngân sách. |
-| `soTienConDuocNhan` | Number | Có | Số tiền thực trả cho cá nhân sau khi trừ thuế. |
-| `xmlKey` | String | Không | Đường dẫn lưu trữ tệp XML gốc trên cụm MinIO S3. |
