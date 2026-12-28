@@ -6,7 +6,6 @@
 
 > **Phân hệ:** `TNCN` — Quản lý Chứng từ Khấu trừ Thuế Thu nhập Cá nhân Điện tử  
 > **Căn cứ tài liệu:** `mSMI - Tài liệu HDSD phần mềm quản lý rủi ro hóa đơn` (tháng 6/2023).  
-> **Căn cứ tác nhân:** `DOC-02-stakeholder-analysis.md`.  
 > **Căn cứ pháp lý:** Nghị định 254/2026/NĐ-CP; Thông tư 91/2026/TT-BTC; Quyết định 1233/QĐ-CT ngày 27/08/2026.
 
 ---
