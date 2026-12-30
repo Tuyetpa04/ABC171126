@@ -1,4 +1,4 @@
-- 09 NNT chờ xác minh tình trạng hoạt động tại địa chỉ đã đăng ký<br>- 10 MST chờ cập nhật thông tin số định danh cá nhân|# BRD – KTHD 
+# BRD – KTHD 
 
 # BRD – Module KTHD: Cổng Tra cứu \& Kiểm tra Hóa đơn Công khai \(mSMI v2\.0\)
 
@@ -21,13 +21,14 @@
 
 # 1\. Căn cứ pháp lý \& Bối cảnh kinh doanh
 
-## 1\.1\. Căn cứ pháp lý
+## 1.1. Căn cứ pháp lý
 
-- **Nghị định 123/2020/NĐ\-CP** về hóa đơn, chứng từ: quy định ký hiệu hóa đơn, các loại hóa đơn và nghĩa vụ cho phép tra cứu hóa đơn điện tử\. Đây là căn cứ được viện dẫn tại DOC\-04 \(KTHD\-BR\-002\)\.
-
-- **Quyết định 1450/QĐ\-TCT** \(quy định kỹ thuật định dạng dữ liệu hóa đơn điện tử\): căn cứ cho việc kiểm tra cấu trúc XML theo XSD \(DOC\-04, KTHD\-BR\-003\)\.
-
-- **Cổng Hóa đơn điện tử Tổng cục Thuế** \(`hoadondientu.gdt.gov.vn`\): nguồn dữ liệu gốc về trạng thái hóa đơn; cho phép tra cứu công khai có Captcha\.
+- Luật Quản lý thuế số 108/2025/QH15.
+- Luật Giao dịch điện tử số 20/2023/QH15.
+- Nghị định số 23/2025/NĐ-CP.
+- Nghị định số 254/2026/NĐ-CP.
+- Thông tư số 91/2026/TT-BTC.
+- Quyết định số 1233/QĐ-CT ngày 27/08/2026.
 
 ## 1\.2\. Bối cảnh \& Giá trị mang lại
 
@@ -49,7 +50,8 @@
 |2|Thẩm định XML|Tải lên và kiểm tra tính toàn vẹn/pháp lý file XML|Kiểm tra cấu trúc XSD, chữ ký số, thời hạn chứng thư, mã CQT, định danh người bán, rủi ro người bán|
 |3|Hiển thị|Xem bản thể hiện HTML song song kết quả thẩm định; in hóa đơn và in kết quả|Cho người dùng đối soát trực quan và lưu trữ|
 |4|Đồng bộ nội bộ|Tra cứu lại CQT từ chi tiết hóa đơn nội bộ và cập nhật trạng thái|Giữ trạng thái hóa đơn trong mSMI khớp CQT|
-|5|Phân quyền|Giới hạn thao tác của khách vãng lai|Ẩn các thao tác nội bộ theo KTHD-BR-004|
+|5|Định danh|Tra cứu định danh doanh nghiệp theo MST|Cung cấp tên pháp nhân, địa chỉ, tình trạng hoạt động của người bán|
+|6|Phân quyền|Giới hạn thao tác của khách vãng lai|Ẩn các thao tác nội bộ \(tải XML gốc, ghi chú, gắn nhãn\)|
 
 ## 2\.2\. Ngoài phạm vi triển khai \(Out of Scope\)
 
@@ -208,13 +210,13 @@ flowchart TD
 |Mã BR|Quy tắc nghiệp vụ|
 |---|---|
 |KTHD\-BR\-001|Mọi tổ chức, cá nhân được tra cứu hóa đơn mà không cần đăng nhập\. Mọi lượt tra cứu trực tiếp CQT bắt buộc kèm Captcha SVG do CQT sinh; Captcha được làm mới sau **mỗi** lần gửi, dù thành công hay thất bại\.|
-|KTHD\-BR\-002|Chuẩn hóa tham số tra cứu: <br>- MST 10 số \(doanh nghiệp\), 13 số \(chi nhánh phụ thuộc\) hoặc 12 số \(hộ kinh doanh\); <br>- Ký hiệu tối đa 6 ký tự viết hoa, nếu nhập 7 ký tự thì tự cắt ký tự đầu; <br>- Số HĐ 1–8 chữ số; <br>- **Loại hóa đơn \(****`type`****\):** Gồm các loại hóa đơn từ **Mẫu 1 đến Mẫu 9**; hai loại chứng từ trước đây ghi riêng là 06_01 và 06_02 được gộp vào Mẫu 6; không có nhánh xử lý riêng theo Mẫu 6. **Tổng tiền thanh toán** bắt buộc đối với mọi loại hóa đơn (tối đa 14 chữ số nguyên, 7 chữ số thập phân).|
-|KTHD\-BR\-003|Kiểm tra XML theo 5 tiêu chí: <br>\(1\) cấu trúc XSD, không bị can thiệp sau ký;<br>\(2\) chữ ký số người bán và thời hạn chứng thư tại thời điểm lập; <br>\(3\) mã CQT \(`C` bắt buộc có mã, `K` không mã; thiếu mã với HĐ có mã → cảnh báo vi phạm\); <br>\(4\) MST và tên người bán khớp CSDL thuế; <br>\(5\) rủi ro người bán \(rủi ro cao, ngừng hoạt động chưa đóng MST, bỏ trốn\)\.|
+|KTHD\-BR\-002|Chuẩn hóa tham số tra cứu: <br>- MST 10 số \(doanh nghiệp\), 13 số \(chi nhánh phụ thuộc\) hoặc 12 số \(hộ kinh doanh\); <br>- Ký hiệu tối đa 6 ký tự viết hoa, nếu nhập 7 ký tự thì tự cắt ký tự đầu; <br>- Số HĐ 1–8 chữ số; <br>- **Loại hóa đơn \(****`type`****\):** Gồm các loại hóa đơn từ **Mẫu 1 đến Mẫu 9**: <br>    - Mẫu 1: Hóa đơn giá trị gia tăng\.<br>    - Mẫu 2: Hóa đơn bán hàng\.<br>    - Mẫu 3: Hóa đơn bán tài sản công\.<br>    - Mẫu 4: Hóa đơn bán hàng dự trữ quốc gia\.<br>    - Mẫu 5: Hóa đơn khác \(tem, vé, thẻ\.\.\.\)\.<br>    - Mẫu 6: Chứng từ điện tử / Vé điện tử\.<br>    - Mẫu 06\_01: Phiếu xuất kho kiêm vận chuyển nội bộ\.<br>    - Mẫu 06\_02: Phiếu xuất kho gửi bán hàng đại lý\.<br>- **Tổng tiền thanh toán** bắt buộc đối với mọi loại hóa đơn, tối đa 14 chữ số nguyên và 7 chữ số thập phân.|
+|KTHD\-BR\-003|Thẩm định XML theo các nhóm tiêu chí chi tiết tại DOC-04: <br>\(1\) cấu trúc XSD, không bị can thiệp sau ký;<br>\(2\) chữ ký số người bán và thời hạn chứng thư tại thời điểm lập; <br>\(3\) mã CQT \(`C` bắt buộc có mã, `K` không mã; thiếu mã với HĐ có mã → cảnh báo vi phạm\); <br>\(4\) MST và tên người bán khớp CSDL thuế; <br>\(5\) rủi ro người bán \(rủi ro cao, ngừng hoạt động chưa đóng MST, bỏ trốn\)\.|
 |KTHD\-BR\-004|Khách vãng lai chỉ được xem bản thể hiện, xem kết quả, in hóa đơn, in kết quả\. Ẩn hoàn toàn: tải XML gốc, ghi chú, gắn nhãn, lưu vào kho doanh nghiệp\.|
 |KTHD\-BR\-005|Khi kế toán đã đăng nhập tra cứu lại CQT và trạng thái khác dữ liệu lưu, hệ thống tự động ghi đè trạng thái mới và lưu vết lịch sử kiểm tra\.|
 |KTHD\-BR\-006|Trạng thái hóa đơn `tthai` hiển thị theo bảng: <br>- 1 Mới; <br>- 2 Thay thế; <br>- 3 Điều chỉnh; <br>- 4 Đã bị thay thế; <br>- 5 Đã bị điều chỉnh; <br>- 6 Đã bị hủy\. |
 |KTHD\-BR\-007|Trạng thái xử lý `ttxly` có 9 giá trị \(0–8\):<br>- 0 Tổng cục Thuế đã nhận<br>- 1 Đang tiến hành kiểm tra điều kiện cấp mã<br>- 2 CQT từ chối hóa đơn theo từng lần phát sinh<br>- 3 Hóa đơn đủ điều kiện cấp mã<br>- 4 Hóa đơn không đủ điều kiện cấp mã<br>- 5 Đã cấp mã hóa đơn<br>- 6 Tổng cụ thuế đã nhận không mã<br>- 7 Đã kiểm tra định kỳ hóa đơn không mã<br>- 8 Tổng cục thuế đã nhận hóa đơn có mã khởi tạo từ máy tính tiền|
-|KTHD\-BR\-008|Tình trạng người nộp thuế hiển thị theo mã 00–07, 09 \(không có mã 08\):<br>- 00 NNT đang hoạt động \(đã được cấp GCN ĐKT\)<br>- 01 NNT ngừng hoạt động và đã đóng MST<br>- 02 NNT đã chuyển cơ quan thuế quản lý<br>- 03 NNT ngừng hoạt động nhưng chưa hoàn thành thủ tục đóng MST<br>- 04 NNT đang hoạt động \(được cấp thông báo MST\)<br>- 05 NNT tạm nghỉ kinh doanh có thời hạn<br>- 06 NNT không hoạt động tại địa chỉ đã đăng ký<br>- 07 NNT chờ làm thủ tục phá sản<br>- 09 NNT chờ xác minh tình trạng hoạt động tại địa chỉ đã đăng ký|
+|KTHD\-BR\-008|Tình trạng người nộp thuế hiển thị theo mã 00–07, 09 và 10 (không có mã 08):<br>- 00 NNT đang hoạt động \(đã được cấp GCN ĐKT\)<br>- 01 NNT ngừng hoạt động và đã đóng MST<br>- 02 NNT đã chuyển cơ quan thuế quản lý<br>- 03 NNT ngừng hoạt động nhưng chưa hoàn thành thủ tục đóng MST<br>- 04 NNT đang hoạt động \(được cấp thông báo MST\)<br>- 05 NNT tạm nghỉ kinh doanh có thời hạn<br>- 06 NNT không hoạt động tại địa chỉ đã đăng ký<br>- 07 NNT chờ làm thủ tục phá sản<br>- 09 NNT chờ xác minh tình trạng hoạt động tại địa chỉ đã đăng ký<br>- 10 MST chờ cập nhật thông tin số định danh cá nhân|
 
 ---
 
