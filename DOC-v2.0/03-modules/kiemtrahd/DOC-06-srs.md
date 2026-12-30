@@ -50,40 +50,60 @@
 
 ### 2.2. KTHD-FR-002: Tải lên và Thẩm định Tính Toàn vẹn File XML HĐĐT
 
-- **Mục tiêu:** Cho phép tải lên tệp XML hóa đơn điện tử và thẩm định cấu trúc, tính toàn vẹn, chữ ký số, chứng thư số, mã CQT, thông tin định danh và rủi ro người bán.
+- **Mục tiêu:** Cho phép người dùng tải lên tệp XML hóa đơn điện tử để hệ thống thẩm định cấu trúc, tính toàn vẹn, chữ ký số, chứng thư số, mã CQT, thông tin định danh và rủi ro người bán.
+
 - **Đầu vào:**
   - Tệp hóa đơn điện tử định dạng `.xml` do người dùng tải lên.
-  - **Dữ liệu thẩm định (`XmlData`):**
-
-| Nhóm tiêu chí | Khóa dữ liệu (Flag) | Kiểu dữ liệu | Ý nghĩa |
-|---|---|:---:|---|
-| **Cấu trúc XML** | `xmlnven` | Boolean | Kết quả kiểm tra cấu trúc XML theo chuẩn dữ liệu hóa đơn điện tử. |
-| | `ignone_nbcks` | Boolean | Kết quả kiểm tra tính toàn vẹn dữ liệu so với chữ ký số. |
-| **Chữ ký số người bán** | `nbcks` | Object | Thông tin chữ ký số người bán được trích xuất. |
-| | `nbcks.SigningBy` | String | Tên pháp nhân sở hữu chứng thư số. |
-| | `nbcks.Issuer` | String | Tên tổ chức cung cấp chứng thư số. |
-| | `nkhdhle` | Boolean | Kết quả kiểm tra hiệu lực chứng thư số. |
-| | `nkhdtnlap` | Boolean | Kết quả kiểm tra thời điểm ký trong khoảng hiệu lực chứng thư số. |
-| **Cấp mã Cơ quan Thuế** | `dcma` | Boolean | Thông tin xác định hóa đơn có mã CQT. |
-| | `cqtcma` | String | Mã của Cơ quan Thuế cấp cho hóa đơn. |
-| | `cqtcmatnky` | String | Mã tiếp nhận theo kỳ của CQT. |
-| | `is_sco` | Boolean | Thông tin phân loại hóa đơn khởi tạo từ máy tính tiền. |
-| **Định danh người nộp thuế** | `owner_match` | Boolean | Kết quả đối chiếu MST và tên người bán với dữ liệu người nộp thuế. |
-| | `owner_name` | String | Tên người nộp thuế theo dữ liệu đối chiếu. |
-| **Rủi ro người bán** | — | — | Kết quả kiểm tra, cảnh báo rủi ro người bán (nếu có). |
 
 - **Xử lý:**
   1. Hệ thống tiếp nhận tệp XML do người dùng tải lên.
-  2. Hệ thống kiểm tra tệp. Nếu tệp không phải XML, không đọc được hoặc không phân tích được cấu trúc, thông báo lỗi và không mở màn hình đối soát.
-  3. Hệ thống phân tích cấu trúc và kiểm tra tính toàn vẹn của tệp XML.
-  4. Hệ thống trích xuất và kiểm tra chữ ký số người bán, thông tin chứng thư số và thời hạn hiệu lực.
-  5. Hệ thống kiểm tra thông tin mã CQT theo dữ liệu hóa đơn.
-  6. Hệ thống đối chiếu MST và tên người bán với dữ liệu người nộp thuế; ghi nhận kết quả vào `owner_match` và `owner_name`.
-  7. Hệ thống kiểm tra thông tin rủi ro người bán và ghi nhận cảnh báo nếu có.
-  8. Nếu một hoặc nhiều tiêu chí kiểm tra không đạt, hệ thống ghi nhận kết quả không đạt/cảnh báo tương ứng để hiển thị tại màn hình đối soát.
-  9. Hệ thống tổng hợp kết quả thẩm định và chuyển dữ liệu sang KTHD-FR-003 để hiển thị.
-  10. Cách xử lý khi dịch vụ đối chiếu dữ liệu người nộp thuế không khả dụng chưa được xác định trong KTHD-BR-003.
-- **Đầu ra:** Dữ liệu thẩm định XML, gồm kết quả kiểm tra cấu trúc, tính toàn vẹn, chữ ký số, chứng thư số, mã CQT, định danh người nộp thuế và cảnh báo rủi ro người bán; hoặc thông báo lỗi tệp không hợp lệ/không thể phân tích.
+  2. Hệ thống kiểm tra tệp. Nếu tệp không phải XML, không đọc được hoặc không phân tích được cấu trúc, hệ thống thông báo lỗi và dừng xử lý thẩm định.
+  3. Hệ thống phân tích cấu trúc XML và kiểm tra tính toàn vẹn dữ liệu:
+     - `xmlnven = true`: cấu trúc XML hợp lệ; `xmlnven = false`: cấu trúc XML không hợp lệ.
+     - `ignone_nbcks = false`: dữ liệu không bị can thiệp, chỉnh sửa sau khi ký số và khớp với chữ ký số; `ignone_nbcks = true`: dữ liệu không đáp ứng điều kiện toàn vẹn/chữ ký số.
+  4. Hệ thống trích xuất thông tin chữ ký số người bán tại `nbcks`, gồm:
+     - `SigningBy`: tên đơn vị sở hữu chứng thư số.
+     - `Issuer`: tổ chức cung cấp dịch vụ chứng thực chữ ký số.
+     - `nkhdhle = true`: chứng thư số hợp lệ tại thời điểm ký; `nkhdhle = false`: chứng thư số không hợp lệ.
+     - `nkhdtnlap = true`: thời điểm ký nằm trong thời hạn hiệu lực của chứng thư số; `nkhdtnlap = false`: thời điểm ký nằm ngoài thời hạn hiệu lực.
+  5. Hệ thống kiểm tra thông tin mã CQT:
+     - `dcma = true`: hóa đơn có mã CQT; `dcma = false`: hóa đơn không có mã CQT.
+     - `cqtcma`: mã CQT cấp cho hóa đơn.
+     - `cqtcmatnky`: mã tiếp nhận của CQT theo kỳ.
+     - `is_sco`: thông tin phân loại hóa đơn khởi tạo từ máy tính tiền.
+     - Đối với hóa đơn thuộc trường hợp phải có mã CQT, hệ thống kiểm tra thông tin mã CQT và ghi nhận cảnh báo nếu thiếu mã.
+  6. Hệ thống đối soát MST và tên người bán với dữ liệu người nộp thuế:
+     - `owner_match = true`: MST và tên người bán khớp dữ liệu đối soát; `owner_match = false`: thông tin không khớp.
+     - `owner_name`: tên người nộp thuế theo dữ liệu đối soát.
+     - Khi thông tin không khớp, hệ thống ghi nhận cảnh báo tương ứng.
+  7. Hệ thống kiểm tra thông tin rủi ro người bán và ghi nhận cảnh báo nếu người bán thuộc diện rủi ro cao về thuế, ngừng hoạt động nhưng chưa hoàn thành thủ tục đóng MST hoặc có thông tin bỏ trốn.
+  8. Hệ thống ghi nhận dữ liệu thẩm định `XmlData` theo từng tiêu chí, bao gồm các trường sau:
+
+| Nhóm tiêu chí | Khóa dữ liệu | Kiểu dữ liệu | Ý nghĩa |
+|---|---|:---:|---|
+| **Cấu trúc XML** | `xmlnven` | Boolean | `true`: cấu trúc XML hợp lệ; `false`: cấu trúc XML không hợp lệ. |
+| | `ignone_nbcks` | Boolean | `false`: dữ liệu toàn vẹn, khớp chữ ký số; `true`: dữ liệu không đáp ứng điều kiện toàn vẹn/chữ ký số. |
+| **Chữ ký số người bán** | `nbcks` | Object | Thông tin chữ ký số người bán được trích xuất. |
+| | `nbcks.SigningBy` | String | Tên đơn vị sở hữu chứng thư số. |
+| | `nbcks.Issuer` | String | Tên tổ chức cung cấp dịch vụ chứng thực chữ ký số. |
+| | `nkhdhle` | Boolean | `true`: chứng thư số hợp lệ tại thời điểm ký; `false`: không hợp lệ. |
+| | `nkhdtnlap` | Boolean | `true`: thời điểm ký nằm trong thời hạn hiệu lực; `false`: nằm ngoài thời hạn hiệu lực. |
+| **Cấp mã Cơ quan Thuế** | `dcma` | Boolean | `true`: hóa đơn có mã CQT; `false`: hóa đơn không có mã CQT. |
+| | `cqtcma` | String | Mã CQT cấp cho hóa đơn. |
+| | `cqtcmatnky` | String | Mã tiếp nhận của CQT theo kỳ. |
+| | `is_sco` | Boolean | Thông tin phân loại hóa đơn khởi tạo từ máy tính tiền. |
+| **Định danh người nộp thuế** | `owner_match` | Boolean | `true`: MST và tên người bán khớp; `false`: thông tin không khớp. |
+| | `owner_name` | String | Tên người nộp thuế theo dữ liệu đối soát. |
+| **Rủi ro người bán** | — | — | Kết quả kiểm tra và cảnh báo rủi ro người bán (nếu có). |
+
+  9. Nếu một hoặc nhiều tiêu chí kiểm tra không đạt, hệ thống ghi nhận kết quả không đạt hoặc cảnh báo tương ứng. Các trường thông tin trích xuất và đối soát không mặc nhiên được xem là lỗi chỉ vì có giá trị.
+  10. Hệ thống tổng hợp kết quả thẩm định và chuyển dữ liệu sang KTHD-FR-003 để hiển thị.
+  11. Cách xử lý khi dịch vụ đối soát dữ liệu người nộp thuế không khả dụng chưa được xác định trong KTHD-BR-003.
+
+- **Đầu ra:**
+  - Dữ liệu thẩm định `XmlData`, gồm kết quả kiểm tra cấu trúc, tính toàn vẹn, chữ ký số, chứng thư số, mã CQT, định danh người nộp thuế và cảnh báo rủi ro người bán.
+  - Kết quả không đạt hoặc cảnh báo tương ứng theo từng tiêu chí để chuyển sang KTHD-FR-003 hiển thị.
+  - Thông báo lỗi nếu tệp không hợp lệ hoặc không thể phân tích.
 
 ### 2.3. KTHD-FR-003: Xem Bản thể hiện HTML và In Kết quả
 
