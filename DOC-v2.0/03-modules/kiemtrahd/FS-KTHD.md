@@ -1,4 +1,4 @@
-# FS –  KTHD
+|10|MST chờ cập nhật thông tin số định danh cá nhân|# FS –  KTHD
 
 **FUNCTIONAL SPECIFICATION \(FS / SRS\)**
 
@@ -82,7 +82,7 @@
 |Trường \(key\)|Kiểu|Bắt buộc|Ràng buộc / Ghi chú|
 |---|---|---|---|
 |MST bên bán \(`mst`\)|Text|Có|10 số \(doanh nghiệp\), 13 số \(chi nhánh phụ thuộc, dạng 10 số\-3 số\) hoặc 12 số \(hộ kinh doanh\)\. Checksum vị trí thứ 10 như helper v1 chỉ áp cho MST 10/13 số|
-|Loại hóa đơn \(`type` / `khmshdon`\)|Dropdown|Có|8 giá trị: <br>Mẫu 1 Hóa đơn GTGT; <br>Mẫu 2 Hóa đơn bán hàng; <br>Mẫu 3 Hóa đơn bán tài sản công; <br>Mẫu 4 Hóa đơn bán hàng dự trữ quốc gia; <br>Mẫu 5 Hóa đơn khác \(tem, vé, thẻ\.\.\.\); <br>Mẫu 6 Chứng từ điện tử / Vé điện tử; <br>06\_01 Phiếu xuất kho kiêm vận chuyển nội bộ; <br>06\_02 Phiếu xuất kho gửi bán hàng đại lý|
+|Loại hóa đơn \(`type` / `khmshdon`\)|Dropdown|Có|Các loại hóa đơn từ Mẫu 1 đến Mẫu 9; hai loại trước đây ghi riêng 06_01 và 06_02 được gộp vào Mẫu 6; không có nhánh xử lý riêng theo Mẫu 6|
 |Ký hiệu \(`khhdon`\)|Text|Có|Tối đa 6 ký tự, tự viết hoa; nhập 7 ký tự → cắt ký tự đầu \(`1C24TUU` → `C24TUU`\)|
 |Số hóa đơn \(`shdon`\)|Text số|Có|1–8 chữ số|
 |Tổng tiền thanh toán \(`tgtttbso`\)|Số|Có nếu loại khác Mẫu 6 \(gồm cả 06\_01, 06\_02\)|Tối đa 14 chữ số nguyên \+ 7 thập phân; ẩn khi chọn Mẫu 6|
