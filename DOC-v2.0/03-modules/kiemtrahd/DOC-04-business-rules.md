@@ -18,6 +18,9 @@
 | **KTHD-BR-003** | Kiểm tra Toàn diện Tính Pháp lý File XML | Kiểm tra 5 tiêu chí: Cấu trúc XML chuẩn XSD, tính toàn vẹn chữ ký số người bán, thời hạn chứng thư số, mã CQT cấp và so khớp MST người bán với CSDL Thuế. | Integrity / Compliance | Must | KTHD-UC-002<br>KTHD-FR-002 |
 | **KTHD-BR-004** | Phân quyền Hiển thị Khách vãng lai | Khách vãng lai chỉ được xem bản thể hiện HTML, in hóa đơn và in kết quả kiểm tra. Ẩn toàn bộ nút tải XML gốc, ghi chú, gắn nhãn doanh nghiệp. | Authorization | Must | KTHD-UC-003<br>KTHD-FR-003 |
 | **KTHD-BR-005** | Đồng bộ Trạng thái CQT Ngược về Hệ thống | Khi người dùng có phiên nội bộ kiểm tra trạng thái từ CQT, nếu trạng thái CQT thay đổi, hệ thống cập nhật tự động vào CSDL hóa đơn lưu trữ. | Consistency | Should | KTHD-UC-004<br>KTHD-FR-004 |
+| **KTHD-BR-006** | Ánh xạ Trạng thái Hóa đơn | Hiển thị trạng thái hóa đơn `tthai` theo danh mục mã trạng thái từ CQT. | Data Mapping | Must | KTHD-UC-001<br>KTHD-FR-001 |
+| **KTHD-BR-007** | Ánh xạ Trạng thái Xử lý Hóa đơn | Hiển thị trạng thái xử lý `ttxly` theo danh mục mã trạng thái từ CQT. | Data Mapping | Must | KTHD-UC-001<br>KTHD-FR-001 |
+| **KTHD-BR-008** | Ánh xạ Tình trạng Người nộp thuế | Hiển thị tình trạng người nộp thuế theo danh mục mã trạng thái từ CQT. | Data Mapping | Must | KTHD-UC-001<br>KTHD-FR-001 |
 
 ---
 
@@ -30,7 +33,7 @@
 
 ### 2.2. KTHD-BR-002: Chuẩn hóa & Rẽ nhánh Tham số Tra cứu
 Form tra cứu trực tiếp CQT yêu cầu xác thực các thông tin đầu vào theo Nghị định 123/2020/NĐ-CP:
-1. **Mã số thuế người bán (`mst`):** Đúng định dạng 10 số (doanh nghiệp) hoặc 13 số (chi nhánh/đơn vị trực thuộc).
+1. **Mã số thuế người bán (`mst`):** Đúng định dạng 10 số (doanh nghiệp), 13 số (chi nhánh/đơn vị trực thuộc) hoặc 12 số (hộ kinh doanh).
 2. **Loại hóa đơn (`type`):** Gồm 8 nhóm phân loại:
    * Mẫu 1: Hóa đơn giá trị gia tăng.
    * Mẫu 2: Hóa đơn bán hàng.
@@ -76,4 +79,37 @@ Khi người dùng tải lên một tệp tin hóa đơn định dạng `.xml`, 
 ### 2.5. KTHD-BR-005: Đồng bộ Trạng thái Hóa đơn Nội bộ
 * Khi người dùng đã đăng nhập hệ thống nội bộ (kế toán doanh nghiệp) truy cập xem hóa đơn qua màn hình chi tiết (`#/invoice-info?id=...`), người dùng có quyền nhấn nút **Tra cứu trạng thái CQT**.
 * Nếu trạng thái thực tế trả về từ CQT khác với trạng thái đang lưu trữ trong cơ sở dữ liệu (`result.tthai !== invoiceInfo.tthai`), hệ thống tự động ghi đè cập nhật trạng thái mới nhất (`patchTthai`) và lưu vết lịch sử kiểm tra.
+
+### 2.6. KTHD-BR-006: Ánh xạ Trạng thái Hóa đơn (`tthai`)
+Trạng thái hóa đơn `tthai` nhận từ CQT được hiển thị theo bảng ánh xạ sau:
+1. **1:** Mới.
+2. **2:** Thay thế.
+3. **3:** Điều chỉnh.
+4. **4:** Đã bị thay thế.
+5. **5:** Đã bị điều chỉnh.
+6. **6:** Đã bị hủy.
+
+### 2.7. KTHD-BR-007: Ánh xạ Trạng thái Xử lý Hóa đơn (`ttxly`)
+Trạng thái xử lý hóa đơn `ttxly` nhận từ CQT có 9 giá trị từ 0 đến 8, được hiển thị theo bảng ánh xạ sau:
+1. **0:** Tổng cục Thuế đã nhận.
+2. **1:** Đang tiến hành kiểm tra điều kiện cấp mã.
+3. **2:** CQT từ chối hóa đơn theo từng lần phát sinh.
+4. **3:** Hóa đơn đủ điều kiện cấp mã.
+5. **4:** Hóa đơn không đủ điều kiện cấp mã.
+6. **5:** Đã cấp mã hóa đơn.
+7. **6:** Tổng cục Thuế đã nhận không mã.
+8. **7:** Đã kiểm tra định kỳ hóa đơn không mã.
+9. **8:** Tổng cục Thuế đã nhận hóa đơn có mã khởi tạo từ máy tính tiền.
+
+### 2.8. KTHD-BR-008: Ánh xạ Tình trạng Người nộp thuế
+Tình trạng người nộp thuế nhận từ CQT được hiển thị theo mã trạng thái 00–07 và 09; không có mã 08:
+1. **00:** NNT đang hoạt động (đã được cấp GCN ĐKT).
+2. **01:** NNT ngừng hoạt động và đã đóng MST.
+3. **02:** NNT đã chuyển cơ quan thuế quản lý.
+4. **03:** NNT ngừng hoạt động nhưng chưa hoàn thành thủ tục đóng MST.
+5. **04:** NNT đang hoạt động (được cấp thông báo MST).
+6. **05:** NNT tạm nghỉ kinh doanh có thời hạn.
+7. **06:** NNT không hoạt động tại địa chỉ đã đăng ký.
+8. **07:** NNT chờ làm thủ tục phá sản.
+9. **09:** NNT chờ xác minh tình trạng hoạt động tại địa chỉ đã đăng ký.
 
