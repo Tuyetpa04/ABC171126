@@ -29,6 +29,12 @@
 
 ### 2.1. KTHD-BR-001 — Tra cứu Công khai & Bảo vệ Captcha
 
+
+* **Condition:** Người dùng truy cập cổng KIEMTRAHD công khai và thực hiện tra cứu trực tiếp tại Cổng Dịch vụ Hóa đơn điện tử của Cơ quan Thuế, không cần đăng nhập.
+* **Exception:** Nội dung hiện tại chưa quy định riêng cách xử lý khi Captcha không tải được hoặc CQT không phản hồi.
+* **Source:** Mã nguồn thực tế `kiemtrahoadon/`; `documents/c4/03-components/kiemtra-hd-portal.md`; `service/proxy-service/`.
+
+
 * **Statement:** Hệ thống vận hành tại cổng công khai độc lập (domain `kiemtrahoadon.vn`), không yêu cầu người dùng phải đăng ký tài khoản hay duy trì phiên đăng nhập (`me = null`).
 
 * **Action:**
@@ -36,6 +42,12 @@
   2. Captcha được sinh trực tiếp dưới dạng đồ họa vector SVG từ Cơ quan Thuế và tự động làm mới ngay sau mỗi lần gửi yêu cầu tra cứu (dù thành công hay thất bại).
 
 ### 2.2. KTHD-BR-002 — Chuẩn hóa & Rẽ nhánh Tham số Tra cứu
+
+
+* **Condition:** Người dùng thực hiện tra cứu trực tiếp tại CQT và nhập các tham số tra cứu; trường dữ liệu bắt buộc phụ thuộc loại hóa đơn.
+* **Exception:** Nội dung hiện tại chưa quy định riêng cách xử lý khi tham số sai định dạng, thiếu trường bắt buộc hoặc loại hóa đơn không được hỗ trợ.
+* **Source:** Mã nguồn thực tế `kiemtrahoadon/`; `service/proxy-service/`; Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC.
+
 
 * **Statement:** Form tra cứu trực tiếp CQT yêu cầu xác thực các thông tin đầu vào theo Nghị định 254/2026/NĐ-CP.
 
@@ -63,6 +75,12 @@
 
 ### 2.3. KTHD-BR-003 — Tiêu chuẩn Kiểm tra File XML Hóa đơn Điện tử
 
+
+* **Condition:** Người dùng tải lên tệp hóa đơn định dạng `.xml` để hệ thống phân tích cú pháp và kiểm tra các tiêu chí được mô tả trong quy tắc này.
+* **Exception:** Nội dung hiện tại chưa quy định đầy đủ cách xử lý riêng cho từng trường hợp tệp không đúng định dạng, XML không phân tích được hoặc dịch vụ đối soát không phản hồi.
+* **Source:** Mã nguồn thực tế `kiemtrahoadon/`; `service/proxy-service/`; Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.
+
+
 * **Statement:** Khi người dùng tải lên một tệp tin hóa đơn định dạng `.xml`, hệ thống phân tích cú pháp và kiểm định theo 5 tiêu chí pháp lý độc lập.
 
 * **Action:**
@@ -82,6 +100,12 @@
 
 ### 2.4. KTHD-BR-004 — Phân quyền Trải nghiệm Khách vãng lai
 
+
+* **Condition:** Người dùng truy cập KIEMTRAHD với trạng thái khách vãng lai (`me = null`) và xem hoặc in hóa đơn, kết quả kiểm tra.
+* **Exception:** Nội dung hiện tại chưa quy định riêng cách xử lý khi dữ liệu bản thể hiện hoặc kết quả kiểm tra không có.
+* **Source:** Mã nguồn thực tế `kiemtrahoadon/`; `documents/c4/03-components/kiemtra-hd-portal.md`.
+
+
 * **Statement:** Khách vãng lai (`me = null`) chỉ được sử dụng các chức năng xem và in được cho phép; các chức năng nội bộ bị ẩn hoặc nghiêm cấm.
 
 * **Action:**
@@ -96,9 +120,18 @@
 
 * **Condition:** Khi người dùng đã đăng nhập hệ thống nội bộ (kế toán doanh nghiệp) truy cập xem hóa đơn qua màn hình chi tiết (`#/invoice-info?id=...`), người dùng có quyền nhấn nút **Tra cứu trạng thái CQT**.
 
+* **Exception:** Nội dung hiện tại chưa quy định rõ cách xử lý khi CQT không trả trạng thái, yêu cầu tra cứu thất bại hoặc không thể lưu cập nhật.
+* **Source:** Mã nguồn thực tế `kiemtrahoadon/`; `service/proxy-service/`.
+
 * **Action:** Nếu trạng thái thực tế trả về từ CQT khác với trạng thái đang lưu trữ trong cơ sở dữ liệu (`result.tthai !== invoiceInfo.tthai`), hệ thống tự động ghi đè cập nhật trạng thái mới nhất (`patchTthai`) và lưu vết lịch sử kiểm tra.
 
 ### 2.6. KTHD-BR-006 — Ánh xạ Trạng thái Hóa đơn (`tthai`)
+
+
+* **Condition:** Hệ thống nhận trường `tthai` từ CQT và cần hiển thị trạng thái hóa đơn tương ứng theo danh mục mã được liệt kê.
+* **Exception:** Nội dung hiện tại chưa quy định cách hiển thị hoặc xử lý khi thiếu `tthai` hoặc nhận mã ngoài danh mục.
+* **Source:** Mã nguồn thực tế `kiemtrahoadon/`; danh mục ánh xạ trạng thái hóa đơn nhận từ CQT (tài liệu nguồn cụ thể chưa được xác định).
+
 
 * **Statement:** Trạng thái hóa đơn `tthai` nhận từ CQT được hiển thị theo bảng ánh xạ sau:
 
@@ -111,6 +144,12 @@
   6. **6:** Đã bị hủy.
 
 ### 2.7. KTHD-BR-007 — Ánh xạ Trạng thái Xử lý Hóa đơn (`ttxly`)
+
+
+* **Condition:** Hệ thống nhận trường `ttxly` từ CQT và cần hiển thị trạng thái xử lý tương ứng theo danh mục mã từ 0 đến 8.
+* **Exception:** Nội dung hiện tại chưa quy định cách hiển thị hoặc xử lý khi thiếu `ttxly` hoặc nhận mã ngoài danh mục.
+* **Source:** Mã nguồn thực tế `kiemtrahoadon/`; danh mục ánh xạ trạng thái xử lý hóa đơn nhận từ CQT (tài liệu nguồn cụ thể chưa được xác định).
+
 
 * **Statement:** Trạng thái xử lý hóa đơn `ttxly` nhận từ CQT có 9 giá trị từ 0 đến 8, được hiển thị theo bảng ánh xạ sau:
 
@@ -126,6 +165,12 @@
   9. **8:** Tổng cục Thuế đã nhận hóa đơn có mã khởi tạo từ máy tính tiền.
 
 ### 2.8. KTHD-BR-008 — Ánh xạ Tình trạng Người nộp thuế
+
+
+* **Condition:** Hệ thống nhận mã tình trạng người nộp thuế từ CQT và cần hiển thị theo danh mục mã 00–07, 09 và 10.
+* **Exception:** Nội dung hiện tại chưa quy định cách hiển thị hoặc xử lý khi thiếu mã tình trạng người nộp thuế hoặc nhận mã ngoài danh mục.
+* **Source:** Mã nguồn thực tế `kiemtrahoadon/`; danh mục ánh xạ tình trạng người nộp thuế nhận từ CQT (tài liệu nguồn cụ thể chưa được xác định).
+
 
 * **Statement:** Tình trạng người nộp thuế nhận từ CQT được hiển thị theo mã trạng thái 00–07, 09 và 10; không có mã 08.
 
