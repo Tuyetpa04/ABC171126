@@ -71,11 +71,11 @@
 |**Pre\-conditions**|Người dùng biết tối thiểu MST người bán, ký hiệu, số hóa đơn\. Cổng Thuế khả dụng\.|
 |**Luồng chính \(Main Flow\)**|**Bước 1:** Người dùng mở trang tra cứu\.<br>**Bước 2:** Hệ thống tải và hiển thị Captcha SVG từ Cổng Thuế \(khóa `ckey`\)\.<br>**Bước 3:** Người dùng nhập MST, loại HĐ, ký hiệu, số HĐ, tổng tiền thanh toán, Captcha\.<br>**Bước 4:** Người dùng bấm **\[Tìm kiếm\]**\.<br>**Bước 5:** Hệ thống validate và chuẩn hóa tham số \(BR\-002\), rồi gọi tra cứu sang Cổng Thuế qua proxy\.<br>**Bước 6:** Hệ thống hiển thị kết quả: trạng thái hóa đơn \(`tthai`\), trạng thái xử lý \(`ttxly`\), danh sách TBSS \(`tbssList`\), hóa đơn liên quan \(`relatedInvoices`\)\.<br>**Bước 7:** Hệ thống làm mới Captcha cho lần tra cứu tiếp theo\.|
 |**Luồng ngoại lệ**|**EX\-01 – Bước 5:** Sai Captcha → thông báo “Mã xác thực không chính xác”, đổi Captcha mới, **giữ nguyên** dữ liệu form\.<br>**EX\-02 – Bước 5:** Không tìm thấy → “Không tìm thấy hóa đơn khớp với thông tin đã nhập trên Cổng Thuế”\.<br>**EX\-03 – Bước 5:** Thiếu/sai định dạng trường bắt buộc → báo lỗi validation tại trường, không gọi CQT\.<br>**EX\-04 – Bước 2/5:** Cổng Thuế không phản hồi/timeout → thông báo lỗi kết nối, cho phép thử lại và làm mới Captcha\.|
-|**Luồng thay thế**|**AF\-01:** Người dùng bấm đổi Captcha → tải Captcha mới, giữ dữ liệu đã nhập\.<br>**AF\-02:** Người dùng chọn loại HĐ = Mẫu 6 → ẩn “Tổng tiền”, hiện bắt buộc “Ngày lập”\.|
+|**Luồng thay thế**|**AF\-01:** Người dùng bấm đổi Captcha → tải Captcha mới, giữ dữ liệu đã nhập\.<br>**AF\-02:** Người dùng chọn loại HĐ = Mẫu 6 vẫn bắt buộc tổng tiền thanh toán; không có nhánh xử lý riêng\.|
 |**Post\-conditions**|Kết quả được hiển thị; Captcha mới sẵn sàng\. Không lưu hóa đơn vào dữ liệu doanh nghiệp\.|
 |**Phản hồi hệ thống**|Thành công: hiển thị kết quả\. Thất bại: thông báo tương ứng EX\-01→4\.|
 |**Quy tắc nghiệp vụ**|**KTHD\-****BR\-001:** Tra cứu không cần định danh; Captcha bắt buộc và làm mới sau mỗi lần gửi \(cả thành công lẫn thất bại\)\.<br>**KTHD\-BR\-002:** Chuẩn hóa \& rẽ nhánh tham số \(xem bảng trường\)\.<br>**KTHD\-BR\-006/007/008:** Hiển thị nhãn `tthai`, `ttxly` và tình trạng người nộp thuế theo Phụ lục A\.|
-|**Tiêu chí chấp nhận \(AC\)**|**AC\-01****:** Tra cứu HĐ GTGT hợp lệ → hiển thị “Mới” \(tthai = 1\), “Đã cấp mã hóa đơn” \(ttxly = 5\) và Captcha mới\.<br>**AC\-02:** Nhập `1C24TUU` → tự thành `C24TUU`; chọn Mẫu 6 → ẩn tổng tiền, hiện ngày lập bắt buộc; chọn 06\_01/06\_02 → vẫn bắt buộc tổng tiền\.<br>**AC\-03:** Sai Captcha → báo lỗi, Captcha đổi, dữ liệu form còn nguyên\.<br>**AC\-04:** Trường bắt buộc trống/sai định dạng → không gửi request sang CQT\.|
+|**Tiêu chí chấp nhận \(AC\)**|**AC\-01****:** Tra cứu HĐ GTGT hợp lệ → hiển thị “Mới” \(tthai = 1\), “Đã cấp mã hóa đơn” \(ttxly = 5\) và Captcha mới\.<br>**AC\-02:** Nhập `1C24TUU` → tự thành `C24TUU`; chọn Mẫu 6 → ẩn tổng tiền, hiện ngày lập bắt buộc; các chứng từ trước đây ghi 06_01/06_02 được gộp vào Mẫu 6\.<br>**AC\-03:** Sai Captcha → báo lỗi, Captcha đổi, dữ liệu form còn nguyên\.<br>**AC\-04:** Trường bắt buộc trống/sai định dạng → không gửi request sang CQT\.|
 
 **Mô tả giao diện:** 
 
@@ -107,14 +107,14 @@
 |**Luồng thay thế**|**AF\-01:** Chữ ký/chứng thư không hợp lệ → vẫn mở Split view, thẻ chữ ký hiển thị cảnh báo đỏ\.<br>**AF\-02:** Người dùng tải file khác → kết quả trước đó được thay bằng kết quả mới\.|
 |**Post\-conditions**|Bản ghi thẩm định được lưu và truy xuất bằng ID \(thuộc `XmlData`\)\.|
 |**Phản hồi hệ thống**|Thành công: thông báo phân tích xong \+ Split view\. Thất bại: thông báo EX\-01/02/04\.|
-|**Quy tắc nghiệp vụ**|**KTHD\-****BR\-003:** 5 tiêu chí kiểm tra độc lập\.<br>**KTHD\-BR\-008:** Hiển thị tình trạng người nộp thuế của bên bán theo mã 00–07, 09 và 10 (không có mã 08; Phụ lục A)\. Tiêu chí \(3\) của BR\-003 dựa trên ký hiệu: bắt đầu `C` = có mã, `K` = không mã\.|
+|**Quy tắc nghiệp vụ**|**KTHD\-****BR\-003:** các nhóm tiêu chí kiểm tra theo DOC-04\.<br>**KTHD\-BR\-008:** Hiển thị tình trạng người nộp thuế của bên bán theo mã 00–07, 09 và 10 (không có mã 08; Phụ lục A)\. Tiêu chí \(3\) của BR\-003 dựa trên ký hiệu: bắt đầu `C` = có mã, `K` = không mã\.|
 |**Tiêu chí chấp nhận \(AC\)**|**AC\-01:** File hợp lệ → chữ ký “Hợp lệ” \(tích xanh\), hiển thị đúng `SigningBy` và `Issuer`, `xmlnven` đạt, mã CQT kèm “Đã cấp mã”\.<br>**AC\-02:** File sai định dạng → thông báo EX\-01, không mở Split view\.<br>**AC\-03:** Hóa đơn `C` thiếu mã CQT → có cảnh báo vi phạm\.<br>**AC\-04:** Chứng thư hết hạn tại thời điểm lập → thẻ chữ ký cảnh báo đỏ\.|
 
 **Cấu trúc dữ liệu thẩm định \(****`XmlData`****\):**
 
 |Nhóm|Khóa|Kiểu|Ý nghĩa / Điều kiện đạt|
 |---|---|---|---|
-|Cấu trúc XML|`xmlnven`|Boolean|`true`: nguyên vẹn, tuân thủ XSD QĐ 1450/QĐ\-TCT|
+|Cấu trúc XML|`xmlnven`|Boolean|`true`: nguyên vẹn, tuân thủ XSD QĐ 1233/QĐ-CT|
 ||`ignone_nbcks`|Boolean|`false`: không bị can thiệp sau khi ký|
 |Chữ ký số|`nbcks`|Object|Thông tin chữ ký người bán|
 ||`nbcks.SigningBy` / `nbcks.Issuer`|String|Pháp nhân sở hữu chứng thư / CA|
@@ -165,7 +165,7 @@
 |**Trigger**|Kế toán bấm **\[Tra cứu trạng thái CQT\]** tại màn chi tiết hóa đơn\.|
 |**Vai trò / Quyền hạn**|Kế toán viên đã đăng nhập, có quyền trên hóa đơn\.|
 |**Pre\-conditions**|Hóa đơn đã tồn tại trong kho hóa đơn; phiên đăng nhập hợp lệ\.|
-|**Luồng chính \(Main Flow\)**|**Bước 1:** Kế toán mở chi tiết hóa đơn và bấm nút tra cứu CQT\.<br>**Bước 2:** Hệ thống mở hộp thoại tra cứu nhanh, điền sẵn tham số \(MST, loại, ký hiệu, số, tổng tiền/ngày lập\) và yêu cầu Captcha\.<br>**Bước 3:** Kế toán nhập Captcha, xác nhận\.<br>**Bước 4:** Hệ thống tra cứu CQT \(như FR\-001\)\.<br>**Bước 5:** So sánh `result.tthai` với `tthai` đang lưu\.<br>**Bước 6:** Nếu khác \(ví dụ lưu 1 “Mới”, CQT trả 6 “Đã bị hủy”\) → gọi cập nhật `tthai` của hóa đơn\.<br>**Bước 7:** Cập nhật giao diện \(đổi màu trạng thái, thời gian đối soát\) và thông báo đã đồng bộ; ghi nhật ký kiểm tra\.|
+|**Luồng chính \(Main Flow\)**|**Bước 1:** Kế toán mở chi tiết hóa đơn và chọn thao tác Tra cứu trạng thái CQT\.<br>**Bước 2:** Hệ thống mở hộp thoại tra cứu nhanh, điền sẵn tham số \(MST, loại, ký hiệu, số, tổng tiền/ngày lập\) và yêu cầu Captcha\.<br>**Bước 3:** Kế toán nhập Captcha, xác nhận\.<br>**Bước 4:** Hệ thống tra cứu CQT \(như FR\-001\)\.<br>**Bước 5:** So sánh `result.tthai` với `tthai` đang lưu\.<br>**Bước 6:** Nếu khác \(ví dụ lưu 1 “Mới”, CQT trả 6 “Đã bị hủy”\) → gọi cập nhật `tthai` của hóa đơn\.<br>**Bước 7:** Cập nhật giao diện \(đổi màu trạng thái, thời gian đối soát\) và thông báo đã đồng bộ; ghi nhật ký kiểm tra\.|
 |**Luồng ngoại lệ**|**EX\-01:** Sai Captcha → thông báo, đổi Captcha, không ghi đè\.<br>**EX\-02:** CQT không phản hồi/không tìm thấy → thông báo, **không** thay đổi trạng thái lưu\.<br>**EX\-03:** Ghi đè trạng thái thất bại → thông báo lỗi, giữ nguyên trạng thái cũ\.|
 |**Luồng thay thế**|**AF\-01:** Trạng thái CQT trùng dữ liệu lưu → thông báo “Trạng thái đã khớp”, không ghi\. |
 |**Post\-conditions**|`tthai` của hóa đơn nội bộ bằng trạng thái CQT mới nhất; có nhật ký\.|
