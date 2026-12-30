@@ -55,8 +55,8 @@
      - Mẫu 3: Hóa đơn bán tài sản công.
      - Mẫu 4: Hóa đơn bán hàng dự trữ quốc gia.
      - Mẫu 5: Hóa đơn khác (tem, vé, thẻ...).
-     - Mẫu 06: Phiếu xuất kho kiêm vận chuyển nội bộ.
-     - Mẫu 06: Phiếu xuất kho gửi bán hàng đại lý.
+     - Mẫu 6: Phiếu xuất kho kiêm vận chuyển nội bộ.
+     - Mẫu 6: Phiếu xuất kho gửi bán hàng đại lý.
      - Mẫu 7: Hóa đơn thương mại điện tử.
      - Mẫu 8: Hóa đơn giá trị gia tăng tích hợp biên lai thu thuế, phí, lệ phí.
      - Mẫu 9: Hóa đơn bán hàng tích hợp biên lai thu thuế, phí, lệ phí.
