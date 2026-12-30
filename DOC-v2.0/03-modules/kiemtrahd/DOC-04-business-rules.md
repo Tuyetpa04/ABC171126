@@ -43,6 +43,9 @@ Form tra cứu trực tiếp CQT yêu cầu xác thực các thông tin đầu v
    * Mẫu 6: Chứng từ điện tử / Vé điện tử.
    * Mẫu 06_01: Phiếu xuất kho kiêm vận chuyển nội bộ.
    * Mẫu 06_02: Phiếu xuất kho gửi bán hàng đại lý.
+   * Mẫu 7: Hóa đơn thương mại điện tử.
+   * Mẫu 8: Hóa đơn giá trị gia tăng tích hợp biên lai thu thuế, phí, lệ phí.
+   * Mẫu 9: Hóa đơn bán hàng tích hợp biên lai thu thuế, phí, lệ phí.
 3. **Ký hiệu hóa đơn (`khhdon`):**
    * Tối đa 6 ký tự viết hoa (ví dụ: `C24TAA`, `K24TYY`).
    * *Quy tắc chuẩn hóa tự động:* Nếu người dùng nhập 7 ký tự (do bao gồm chữ số loại hóa đơn phía trước như `1C24TAA`), hệ thống tự động cắt bỏ ký tự đầu tiên để lấy 6 ký tự hợp lệ phía sau.
@@ -102,7 +105,7 @@ Trạng thái xử lý hóa đơn `ttxly` nhận từ CQT có 9 giá trị từ 
 9. **8:** Tổng cục Thuế đã nhận hóa đơn có mã khởi tạo từ máy tính tiền.
 
 ### 2.8. KTHD-BR-008: Ánh xạ Tình trạng Người nộp thuế
-Tình trạng người nộp thuế nhận từ CQT được hiển thị theo mã trạng thái 00–07 và 09; không có mã 08:
+Tình trạng người nộp thuế nhận từ CQT được hiển thị theo mã trạng thái 00–07, 09 và 10; không có mã 08:
 1. **00:** NNT đang hoạt động (đã được cấp GCN ĐKT).
 2. **01:** NNT ngừng hoạt động và đã đóng MST.
 3. **02:** NNT đã chuyển cơ quan thuế quản lý.
@@ -112,4 +115,5 @@ Tình trạng người nộp thuế nhận từ CQT được hiển thị theo m
 7. **06:** NNT không hoạt động tại địa chỉ đã đăng ký.
 8. **07:** NNT chờ làm thủ tục phá sản.
 9. **09:** NNT chờ xác minh tình trạng hoạt động tại địa chỉ đã đăng ký.
+10. **10:** MST chờ cập nhật thông tin số định danh cá nhân.
 
