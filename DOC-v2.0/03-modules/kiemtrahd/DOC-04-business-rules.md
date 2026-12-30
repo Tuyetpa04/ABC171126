@@ -1,7 +1,7 @@
 ﻿# DOC-04 — Quy tắc Nghiệp vụ Phân hệ Cổng Tra cứu & Kiểm tra Hóa đơn (KIEMTRAHD)
 
-| Phiên bản | Ngày | Tác giả | Trạng thái |
-|-----------|------|---------|------------|
+| **Phiên bản** | **Ngày** | **Tác giả** | **Trạng thái** |
+| ------------- | ---------- | ----------- | -------------- |
 | 2.0 | 2026-11-08 | BA | Baseline Unified v2.0 |
 
 > **Phân hệ:** `KIEMTRAHD` — Cổng Kiểm tra & Tra cứu Hóa đơn Điện tử Công khai  
@@ -11,7 +11,7 @@
 
 ## 1. Danh mục Quy tắc Nghiệp vụ (Business Rules Register)
 
-| Mã Rule | Tên Quy tắc | Mô tả Tóm tắt | Loại Rule | Mức ưu tiên | Trace |
+| **ID** | **Tên Quy tắc** | **Mô tả Tóm tắt Rule** | **Loại Rule** | **Mức ưu tiên** | **Trace (UC / FR)** |
 |:---:|---|---|:---:|:---:|:---:|
 | **KTHD-BR-001** | Tra cứu Công khai Không Cần Định danh | Cho phép mọi tổ chức, cá nhân tra cứu tính hợp lệ của hóa đơn mà không cần đăng nhập. Bắt buộc giải mã Captcha SVG từ Cơ quan Thuế để chống lạm dụng. | Security / Access | Must | KTHD-UC-001<br>KTHD-FR-001 |
 | **KTHD-BR-002** | Rẽ nhánh & Chuẩn hóa Tham số Tra cứu CQT | Chuẩn hóa ký hiệu (cắt ký tự đầu nếu 7 ký tự). Bắt buộc nhập Tổng tiền thanh toán với Mẫu 1–5, hoặc Ngày lập đối với Mẫu 6 (vé/thẻ). | Validation | Must | KTHD-UC-001<br>KTHD-FR-001 |
@@ -24,14 +24,14 @@
 
 ---
 
-## 2. Chi tiết Quy tắc Nghiệp vụ
+## 2. Chi tiết Quy tắc Nghiệp vụ (Detailed Business Rules Specification)
 
-### 2.1. KTHD-BR-001: Tra cứu Công khai & Bảo vệ Captcha
+### 2.1. KTHD-BR-001 — Tra cứu Công khai & Bảo vệ Captcha
 * Hệ thống vận hành tại cổng công khai độc lập (domain `kiemtrahoadon.vn`), không yêu cầu người dùng phải đăng ký tài khoản hay duy trì phiên đăng nhập (`me = null`).
 * Để chống việc khai thác dữ liệu tự động (crawler/botnet), mọi lượt tra cứu trực tiếp tới Cổng Dịch vụ Hóa đơn điện tử của Cơ quan Thuế bắt buộc kèm mã kiểm tra hình ảnh (`Captcha`).
 * Captcha được sinh trực tiếp dưới dạng đồ họa vector SVG từ Cơ quan Thuế và tự động làm mới ngay sau mỗi lần gửi yêu cầu tra cứu (dù thành công hay thất bại).
 
-### 2.2. KTHD-BR-002: Chuẩn hóa & Rẽ nhánh Tham số Tra cứu
+### 2.2. KTHD-BR-002 — Chuẩn hóa & Rẽ nhánh Tham số Tra cứu
 Form tra cứu trực tiếp CQT yêu cầu xác thực các thông tin đầu vào theo Nghị định 123/2020/NĐ-CP:
 1. **Mã số thuế người bán (`mst`):** Đúng định dạng 10 số (doanh nghiệp), 13 số (chi nhánh/đơn vị trực thuộc) hoặc 12 số (hộ kinh doanh).
 2. **Loại hóa đơn (`type`):** Gồm 11 nhóm phân loại:
@@ -54,7 +54,7 @@ Form tra cứu trực tiếp CQT yêu cầu xác thực các thông tin đầu v
    * **Nếu `khmshdon ≠ 6`:** Bắt buộc nhập trường `Tổng tiền thanh toán` (`tgtttbso`). Kiểm tra hợp lệ tối đa 14 chữ số phần nguyên và 7 chữ số phần thập phân.
    * **Nếu `khmshdon = 6`:** Ẩn trường Tổng tiền thanh toán; bắt buộc người dùng chọn `Ngày lập hóa đơn` (`tdlap`) định dạng ngày tháng năm.
 
-### 2.3. KTHD-BR-003: Tiêu chuẩn Kiểm tra File XML Hóa đơn Điện tử
+### 2.3. KTHD-BR-003 — Tiêu chuẩn Kiểm tra File XML Hóa đơn Điện tử
 Khi người dùng tải lên một tệp tin hóa đơn định dạng `.xml`, hệ thống phân tích cú pháp và kiểm định theo 5 tiêu chí pháp lý độc lập:
 1. **Tính nguyên vẹn của cấu trúc tệp XML (`xmlnven`):**
    * Tệp XML phải tuân thủ nghiêm ngặt chuẩn cấu trúc dữ liệu hóa đơn điện tử của Tổng cục Thuế (theo Quyết định 1450/QĐ-TCT).
@@ -71,7 +71,7 @@ Khi người dùng tải lên một tệp tin hóa đơn định dạng `.xml`, 
 5. **Phân tích Rủi ro Doanh nghiệp:**
    * Cảnh báo nếu MST người bán thuộc danh sách cảnh báo rủi ro cao về thuế, ngừng hoạt động nhưng chưa hoàn thành thủ tục đóng MST, hoặc doanh nghiệp bỏ trốn.
 
-### 2.4. KTHD-BR-004: Phân quyền Trải nghiệm Khách vãng lai
+### 2.4. KTHD-BR-004 — Phân quyền Trải nghiệm Khách vãng lai
 * **Giao diện Trực quan Song song (Split View):**
   * Nửa bên trái: Hiển thị bản thể hiện đồ họa HTML đầy đủ của hóa đơn (render từ dữ liệu XML theo mẫu phôi in tiêu chuẩn).
   * Nửa bên phải: Hiển thị chi tiết bảng kết luận thẩm định tính hợp lệ của hóa đơn, thông tin chữ ký số và trạng thái thuế.
@@ -79,11 +79,11 @@ Khi người dùng tải lên một tệp tin hóa đơn định dạng `.xml`, 
   * Cho phép: Xem bản thể hiện, Xem kết quả kiểm tra, In hóa đơn (In bản thể hiện), In kết quả kiểm tra.
   * Nghiêm cấm / Ẩn hoàn toàn: Nút tải file XML dữ liệu gốc, Thêm ghi chú nội bộ, Gắn nhãn quản lý (`tag`), Lưu trữ vào kho dữ liệu doanh nghiệp.
 
-### 2.5. KTHD-BR-005: Đồng bộ Trạng thái Hóa đơn Nội bộ
+### 2.5. KTHD-BR-005 — Đồng bộ Trạng thái Hóa đơn Nội bộ
 * Khi người dùng đã đăng nhập hệ thống nội bộ (kế toán doanh nghiệp) truy cập xem hóa đơn qua màn hình chi tiết (`#/invoice-info?id=...`), người dùng có quyền nhấn nút **Tra cứu trạng thái CQT**.
 * Nếu trạng thái thực tế trả về từ CQT khác với trạng thái đang lưu trữ trong cơ sở dữ liệu (`result.tthai !== invoiceInfo.tthai`), hệ thống tự động ghi đè cập nhật trạng thái mới nhất (`patchTthai`) và lưu vết lịch sử kiểm tra.
 
-### 2.6. KTHD-BR-006: Ánh xạ Trạng thái Hóa đơn (`tthai`)
+### 2.6. KTHD-BR-006 — Ánh xạ Trạng thái Hóa đơn (`tthai`)
 Trạng thái hóa đơn `tthai` nhận từ CQT được hiển thị theo bảng ánh xạ sau:
 1. **1:** Mới.
 2. **2:** Thay thế.
@@ -92,7 +92,7 @@ Trạng thái hóa đơn `tthai` nhận từ CQT được hiển thị theo bả
 5. **5:** Đã bị điều chỉnh.
 6. **6:** Đã bị hủy.
 
-### 2.7. KTHD-BR-007: Ánh xạ Trạng thái Xử lý Hóa đơn (`ttxly`)
+### 2.7. KTHD-BR-007 — Ánh xạ Trạng thái Xử lý Hóa đơn (`ttxly`)
 Trạng thái xử lý hóa đơn `ttxly` nhận từ CQT có 9 giá trị từ 0 đến 8, được hiển thị theo bảng ánh xạ sau:
 1. **0:** Tổng cục Thuế đã nhận.
 2. **1:** Đang tiến hành kiểm tra điều kiện cấp mã.
@@ -104,7 +104,7 @@ Trạng thái xử lý hóa đơn `ttxly` nhận từ CQT có 9 giá trị từ 
 8. **7:** Đã kiểm tra định kỳ hóa đơn không mã.
 9. **8:** Tổng cục Thuế đã nhận hóa đơn có mã khởi tạo từ máy tính tiền.
 
-### 2.8. KTHD-BR-008: Ánh xạ Tình trạng Người nộp thuế
+### 2.8. KTHD-BR-008 — Ánh xạ Tình trạng Người nộp thuế
 Tình trạng người nộp thuế nhận từ CQT được hiển thị theo mã trạng thái 00–07, 09 và 10; không có mã 08:
 1. **00:** NNT đang hoạt động (đã được cấp GCN ĐKT).
 2. **01:** NNT ngừng hoạt động và đã đóng MST.
