@@ -5,7 +5,8 @@
 | 2.0 | 2026-11-08 | BA | Baseline Unified v2.0 |
 
 > **Phân hệ:** `KIEMTRAHD` — Cổng Kiểm tra & Tra cứu Hóa đơn Điện tử Công khai  
-> **Căn cứ mã nguồn thực tế:** `kiemtrahoadon/`, `documents/c4/03-components/kiemtra-hd-portal.md`, `service/proxy-service/` (Node.js/Express).
+> **Căn cứ mã nguồn thực tế:** `kiemtrahoadon/`, `documents/c4/03-components/kiemtra-hd-portal.md`, `service/proxy-service/` (Node.js/Express).  
+> **Căn cứ pháp lý:** Luật Quản lý thuế số 108/2025/QH15; Luật Giao dịch điện tử số 20/2023/QH15; Nghị định số 23/2025/NĐ-CP; Nghị định số 254/2026/NĐ-CP; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT ngày 27/08/2026.  
 
 ---
 
@@ -36,7 +37,7 @@
 
 ### 2.2. KTHD-BR-002 — Chuẩn hóa & Rẽ nhánh Tham số Tra cứu
 
-* **Statement:** Form tra cứu trực tiếp CQT yêu cầu xác thực các thông tin đầu vào theo Nghị định 123/2020/NĐ-CP.
+* **Statement:** Form tra cứu trực tiếp CQT yêu cầu xác thực các thông tin đầu vào theo Nghị định 254/2026/NĐ-CP.
 
 * **Action:**
   1. **Mã số thuế người bán (`mst`):** Đúng định dạng 10 số (doanh nghiệp), 13 số (chi nhánh/đơn vị trực thuộc) hoặc 12 số (hộ kinh doanh).
@@ -66,7 +67,7 @@
 
 * **Action:**
   1. **Tính nguyên vẹn của cấu trúc tệp XML (`xmlnven`):**
-     - Tệp XML phải tuân thủ nghiêm ngặt chuẩn cấu trúc dữ liệu hóa đơn điện tử của Tổng cục Thuế (theo Quyết định 1450/QĐ-TCT).
+     - Tệp XML phải tuân thủ nghiêm ngặt chuẩn cấu trúc dữ liệu hóa đơn điện tử của Tổng cục Thuế (theo Quyết định 1233/QĐ-CT).
      - Cờ cảnh báo `ignone_nbcks = false` khẳng định tệp không bị can thiệp, chỉnh sửa nội dung sau khi ký số.
   2. **Tính hợp lệ của Chữ ký số Người bán (`nbcks`):**
      - Bóc tách thông tin chứng thư số: Tên đơn vị ký (`SigningBy`), Tổ chức cung cấp dịch vụ chứng thực chữ ký số công cộng (`Issuer` - ví dụ: VNPT, Viettel, M-Invoice CA...).
@@ -150,7 +151,7 @@
 * Captcha được sinh trực tiếp dưới dạng đồ họa vector SVG từ Cơ quan Thuế và tự động làm mới ngay sau mỗi lần gửi yêu cầu tra cứu (dù thành công hay thất bại).
 
 ### 2.2. KTHD-BR-002 — Chuẩn hóa & Rẽ nhánh Tham số Tra cứu
-Form tra cứu trực tiếp CQT yêu cầu xác thực các thông tin đầu vào theo Nghị định 123/2020/NĐ-CP:
+Form tra cứu trực tiếp CQT yêu cầu xác thực các thông tin đầu vào theo Nghị định 254/2026/NĐ-CP:
 1. **Mã số thuế người bán (`mst`):** Đúng định dạng 10 số (doanh nghiệp), 13 số (chi nhánh/đơn vị trực thuộc) hoặc 12 số (hộ kinh doanh).
 2. **Loại hóa đơn (`type`):** Gồm 11 nhóm phân loại:
    * Mẫu 1: Hóa đơn giá trị gia tăng.
@@ -175,7 +176,7 @@ Form tra cứu trực tiếp CQT yêu cầu xác thực các thông tin đầu v
 ### 2.3. KTHD-BR-003 — Tiêu chuẩn Kiểm tra File XML Hóa đơn Điện tử
 Khi người dùng tải lên một tệp tin hóa đơn định dạng `.xml`, hệ thống phân tích cú pháp và kiểm định theo 5 tiêu chí pháp lý độc lập:
 1. **Tính nguyên vẹn của cấu trúc tệp XML (`xmlnven`):**
-   * Tệp XML phải tuân thủ nghiêm ngặt chuẩn cấu trúc dữ liệu hóa đơn điện tử của Tổng cục Thuế (theo Quyết định 1450/QĐ-TCT).
+   * Tệp XML phải tuân thủ nghiêm ngặt chuẩn cấu trúc dữ liệu hóa đơn điện tử của Tổng cục Thuế (theo Quyết định 1233/QĐ-CT).
    * Cờ cảnh báo `ignone_nbcks = false` khẳng định tệp không bị can thiệp, chỉnh sửa nội dung sau khi ký số.
 2. **Tính hợp lệ của Chữ ký số Người bán (`nbcks`):**
    * Bóc tách thông tin chứng thư số: Tên đơn vị ký (`SigningBy`), Tổ chức cung cấp dịch vụ chứng thực chữ ký số công cộng (`Issuer` - ví dụ: VNPT, Viettel, M-Invoice CA...).
