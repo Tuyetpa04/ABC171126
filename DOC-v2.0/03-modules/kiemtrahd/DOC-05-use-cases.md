@@ -40,7 +40,7 @@ Nguồn mã actor: DOC-02.
 - **Main Flow:**
   1. Người dùng truy cập Cổng tra cứu công khai `kiemtrahoadon.vn`.
   2. Hệ thống hiển thị biểu mẫu tra cứu và mã Captcha do Cổng Cơ quan Thuế cung cấp.
-  3. Người dùng nhập MST người bán, loại hóa đơn, ký hiệu hóa đơn, số hóa đơn và thông tin bổ sung theo loại hóa đơn. Danh mục loại hóa đơn gồm Mẫu 1, Mẫu 2, Mẫu 3, Mẫu 4, Mẫu 5, Mẫu 6, Mẫu 06_01, Mẫu 06_02, Mẫu 7, Mẫu 8 và Mẫu 9 theo KTHD-BR-002.
+  3. Người dùng nhập MST người bán, loại hóa đơn, ký hiệu hóa đơn, số hóa đơn và thông tin bổ sung theo loại hóa đơn tại KTHD-BR-002.
   4. Người dùng nhập mã Captcha.
   5. Người dùng chọn **Tìm kiếm**.
   6. Hệ thống kiểm tra thông tin đầu vào theo KTHD-BR-002 và gửi yêu cầu tra cứu đến CQT.
@@ -48,7 +48,6 @@ Nguồn mã actor: DOC-02.
   8. Hệ thống làm mới Captcha để chuẩn bị cho lượt tra cứu tiếp theo.
 - **Alternative Flow:**
   - **AF-01 — Làm mới Captcha:** Người dùng yêu cầu đổi Captcha; hệ thống hiển thị Captcha mới và giữ nguyên các thông tin đã nhập.
-  - **AF-02 — Tra cứu Mẫu 6:** Khi người dùng chọn Mẫu 6, hệ thống ẩn trường Tổng tiền thanh toán và hiển thị trường Ngày lập hóa đơn bắt buộc.
 - **Exceptions:**
   - **EX-01 — Captcha không hợp lệ:** Hệ thống thông báo mã xác thực không chính xác, làm mới Captcha và giữ nguyên các thông tin đã nhập.
   - **EX-02 — Không tìm thấy hóa đơn:** Hệ thống thông báo không tìm thấy hóa đơn khớp với thông tin tra cứu.
