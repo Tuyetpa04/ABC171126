@@ -34,7 +34,7 @@
 ### 2.2. KTHD-BR-002: Chuẩn hóa & Rẽ nhánh Tham số Tra cứu
 Form tra cứu trực tiếp CQT yêu cầu xác thực các thông tin đầu vào theo Nghị định 123/2020/NĐ-CP:
 1. **Mã số thuế người bán (`mst`):** Đúng định dạng 10 số (doanh nghiệp), 13 số (chi nhánh/đơn vị trực thuộc) hoặc 12 số (hộ kinh doanh).
-2. **Loại hóa đơn (`type`):** Gồm 8 nhóm phân loại:
+2. **Loại hóa đơn (`type`):** Gồm 11 nhóm phân loại:
    * Mẫu 1: Hóa đơn giá trị gia tăng.
    * Mẫu 2: Hóa đơn bán hàng.
    * Mẫu 3: Hóa đơn bán tài sản công.
