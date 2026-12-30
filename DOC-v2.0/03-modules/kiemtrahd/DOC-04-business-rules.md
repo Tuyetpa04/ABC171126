@@ -72,26 +72,46 @@
 
 ### 2.3. KTHD-BR-003 — Tiêu chuẩn Kiểm tra File XML Hóa đơn Điện tử
 
-* **Statement:** Khi người dùng tải lên một tệp tin hóa đơn định dạng `.xml`, hệ thống phân tích cú pháp và kiểm định theo 5 tiêu chí pháp lý độc lập.
+* **Statement:** Khi người dùng tải lên một tệp hóa đơn định dạng `.xml`, hệ thống phân tích và kiểm tra cấu trúc, tính toàn vẹn, chữ ký số và chứng thư số, mã của CQT, định danh người bán và thông tin rủi ro người bán. Kết quả được ghi nhận theo ý nghĩa của từng trường dữ liệu để hiển thị; không áp dụng chung quy ước có giá trị là lỗi hoặc không có giá trị là đạt cho toàn bộ các trường.
 
 * **Condition:** Người dùng tải lên tệp hóa đơn định dạng `.xml` để kiểm tra.
 
 * **Action:**
-  1. **Tính nguyên vẹn của cấu trúc tệp XML (`xmlnven`):**
-     - Tệp XML phải tuân thủ nghiêm ngặt chuẩn cấu trúc dữ liệu hóa đơn điện tử của Tổng cục Thuế (theo Quyết định 1233/QĐ-CT).
-     - Cờ cảnh báo `ignone_nbcks = false` khẳng định tệp không bị can thiệp, chỉnh sửa nội dung sau khi ký số.
-  2. **Tính hợp lệ của Chữ ký số Người bán (`nbcks`):**
-     - Bóc tách thông tin chứng thư số: Tên đơn vị ký (`SigningBy`), Tổ chức cung cấp dịch vụ chứng thực chữ ký số công cộng (`Issuer` - ví dụ: VNPT, Viettel, M-Invoice CA...).
-     - Đối chiếu thời hạn hiệu lực của chứng thư số: Chứng thư số phải còn hạn sử dụng tại thời điểm lập hóa đơn (`nkhdhle = true`, `nkhdtnlap = true`).
-  3. **Trạng thái Cấp mã của Cơ quan Thuế:**
-     - Tự động nhận diện loại hóa đơn: Ký hiệu bắt đầu bằng chữ `C` là hóa đơn **Có mã của CQT**; bắt đầu bằng chữ `K` là hóa đơn **Không có mã của CQT**.
-     - Với hóa đơn có mã: Kiểm tra sự tồn tại của chuỗi mã CQT cấp (`dcma`, `cqtcma`, `cqtcmatnky`, `is_sco`). Nếu hóa đơn có mã mà thiếu mã CQT, hệ thống phát cảnh báo vi phạm pháp lý.
-  4. **So khớp Định danh Người nộp thuế (`owner_match`):**
-     - Hệ thống tự động gọi dịch vụ cơ sở dữ liệu quốc gia về người nộp thuế để đối soát MST và Tên đơn vị bán.
-     - Cảnh báo nếu tên trên hóa đơn sai khác so với tên đăng ký chính thức với cơ quan thuế (`owner_name`).
-  5. **Phân tích Rủi ro Doanh nghiệp:** Cảnh báo nếu MST người bán thuộc danh sách cảnh báo rủi ro cao về thuế, ngừng hoạt động nhưng chưa hoàn thành thủ tục đóng MST, hoặc doanh nghiệp bỏ trốn.
+  1. **Kiểm tra cấu trúc XML và tính toàn vẹn dữ liệu:**
+     - Hệ thống kiểm tra cấu trúc XML theo chuẩn dữ liệu hóa đơn điện tử/XSD áp dụng.
+     - `xmlnven = true`: cấu trúc XML hợp lệ; `xmlnven = false`: cấu trúc XML không hợp lệ.
+     - `ignone_nbcks = false`: dữ liệu không bị can thiệp, chỉnh sửa sau khi ký số và khớp với chữ ký số; `ignone_nbcks = true`: dữ liệu không đáp ứng điều kiện toàn vẹn/chữ ký số.
+  2. **Kiểm tra chữ ký số và chứng thư số người bán:**
+     - Hệ thống bóc tách thông tin chữ ký số người bán tại `nbcks`, gồm:
+       - `SigningBy`: tên đơn vị sở hữu chứng thư số.
+       - `Issuer`: tổ chức cung cấp dịch vụ chứng thực chữ ký số.
+     - `nkhdhle = true`: chứng thư số hợp lệ tại thời điểm ký; `nkhdhle = false`: chứng thư số không hợp lệ.
+     - `nkhdtnlap = true`: thời điểm ký nằm trong thời hạn hiệu lực của chứng thư số; `nkhdtnlap = false`: thời điểm ký nằm ngoài thời hạn hiệu lực.
+  3. **Kiểm tra mã của Cơ quan Thuế:**
+     - `dcma = true`: hóa đơn có mã của CQT; `dcma = false`: hóa đơn không có mã của CQT.
+     - `cqtcma` lưu mã của CQT cấp.
+     - `cqtcmatnky` lưu mã tiếp nhận của CQT theo kỳ.
+     - `is_sco` lưu thông tin phân loại hóa đơn khởi tạo từ máy tính tiền.
+     - Đối với hóa đơn thuộc trường hợp phải có mã CQT, hệ thống kiểm tra thông tin mã CQT; nếu thiếu mã thì ghi nhận cảnh báo. Không áp dụng điều kiện bắt buộc có mã đối với loại hóa đơn không thuộc trường hợp phải có mã.
+  4. **Đối soát định danh người nộp thuế/người bán:**
+     - Hệ thống đối soát MST và tên người bán với dữ liệu người nộp thuế.
+     - `owner_match = true`: MST và tên người bán khớp dữ liệu đối soát; `owner_match = false`: thông tin không khớp.
+     - `owner_name` lưu tên người nộp thuế theo dữ liệu đối soát.
+     - Khi thông tin không khớp, hệ thống ghi nhận cảnh báo tương ứng.
+  5. **Kiểm tra rủi ro người bán:**
+     - Hệ thống kiểm tra thông tin rủi ro người bán.
+     - Ghi nhận cảnh báo nếu người bán thuộc diện rủi ro cao về thuế, ngừng hoạt động nhưng chưa hoàn thành thủ tục đóng MST hoặc có thông tin bỏ trốn.
+     - Kết quả kiểm tra rủi ro được ghi nhận để hiển thị cùng kết quả thẩm định.
+  6. **Tổng hợp kết quả kiểm tra:**
+     - Hệ thống tổng hợp kết quả theo từng tiêu chí để chuyển sang bước hiển thị kết quả.
+     - Các trường cờ kiểm tra được diễn giải theo quy ước riêng đã nêu tại từng trường; không áp dụng một quy tắc chung rằng `true` luôn là đạt hoặc `false` luôn là lỗi.
+     - Các trường lưu thông tin trích xuất hoặc thông tin đối soát như `nbcks`, `SigningBy`, `Issuer`, `cqtcma`, `cqtcmatnky` và `owner_name` không mặc nhiên là lỗi chỉ vì có giá trị.
 
-* **Exception:** Tệp không đọc được, không phân tích được cấu trúc XML hoặc không đáp ứng một hay nhiều tiêu chí kiểm tra thì ghi nhận kết quả không đạt/cảnh báo tương ứng. Cách xử lý khi dịch vụ đối soát dữ liệu người nộp thuế không khả dụng chưa được xác định trong tài liệu hiện tại.
+* **Exception:**
+  - Tệp không phải XML, không đọc được hoặc không phân tích được cấu trúc XML thì hệ thống thông báo lỗi và dừng xử lý thẩm định.
+  - Khi một hoặc nhiều tiêu chí kiểm tra không đạt, hệ thống ghi nhận kết quả không đạt/cảnh báo tương ứng theo từng tiêu chí.
+  - Với hóa đơn không thuộc trường hợp phải có mã CQT, không áp dụng điều kiện bắt buộc phải có mã CQT.
+  - Cách xử lý khi dịch vụ đối soát dữ liệu người nộp thuế không khả dụng chưa được xác định trong tài liệu hiện tại.
 
 * **Source:** Luật Giao dịch điện tử số 20/2023/QH15; Nghị định số 23/2025/NĐ-CP; Thông tư số 91/2026/TT-BTC; Quyết định số 1233/QĐ-CT; `kiemtrahoadon/`, `service/proxy-service/`.
 
