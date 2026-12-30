@@ -15,7 +15,7 @@
 | **ID** | **Tên Quy tắc** | **Mô tả Tóm tắt Rule** | **Loại Rule** | **Mức ưu tiên** | **Trace (UC / FR)** |
 |:---:|---|---|:---:|:---:|:---:|
 | **KTHD-BR-001** | Tra cứu Công khai Không Cần Định danh | Cho phép mọi tổ chức, cá nhân tra cứu tính hợp lệ của hóa đơn mà không cần đăng nhập. Bắt buộc giải mã Captcha SVG từ Cơ quan Thuế để chống lạm dụng. | Security / Access | Must | KTHD-UC-001<br>KTHD-FR-001 |
-| **KTHD-BR-002** | Rẽ nhánh & Chuẩn hóa Tham số Tra cứu CQT | Chuẩn hóa ký hiệu (cắt ký tự đầu nếu 7 ký tự). Bắt buộc nhập Tổng tiền thanh toán với Mẫu 1–5, hoặc Ngày lập đối với Mẫu 6 (vé/thẻ). | Validation | Must | KTHD-UC-001<br>KTHD-FR-001 |
+| **KTHD-BR-002** | Rẽ nhánh & Chuẩn hóa Tham số Tra cứu CQT | Chuẩn hóa ký hiệu (cắt ký tự đầu nếu 7 ký tự). Bắt buộc nhập Tổng tiền thanh toán đối với mọi loại hóa đơn. | Validation | Must | KTHD-UC-001<br>KTHD-FR-001 |
 | **KTHD-BR-003** | Kiểm tra Toàn diện Tính Pháp lý File XML | Kiểm tra 5 tiêu chí: Cấu trúc XML chuẩn XSD, tính toàn vẹn chữ ký số người bán, thời hạn chứng thư số, mã CQT cấp và so khớp MST người bán với CSDL Thuế. | Integrity / Compliance | Must | KTHD-UC-002<br>KTHD-FR-002 |
 | **KTHD-BR-004** | Phân quyền Hiển thị Khách vãng lai | Khách vãng lai chỉ được xem bản thể hiện HTML, in hóa đơn và in kết quả kiểm tra. Ẩn toàn bộ nút tải XML gốc, ghi chú, gắn nhãn doanh nghiệp. | Authorization | Must | KTHD-UC-003<br>KTHD-FR-003 |
 | **KTHD-BR-005** | Đồng bộ Trạng thái CQT Ngược về Hệ thống | Khi người dùng có phiên nội bộ kiểm tra trạng thái từ CQT, nếu trạng thái CQT thay đổi, hệ thống cập nhật tự động vào CSDL hóa đơn lưu trữ. | Consistency | Should | KTHD-UC-004<br>KTHD-FR-004 |
@@ -55,9 +55,8 @@
      - Mẫu 3: Hóa đơn bán tài sản công.
      - Mẫu 4: Hóa đơn bán hàng dự trữ quốc gia.
      - Mẫu 5: Hóa đơn khác (tem, vé, thẻ...).
-     - Mẫu 6: Chứng từ điện tử / Vé điện tử.
-     - Mẫu 06_01: Phiếu xuất kho kiêm vận chuyển nội bộ.
-     - Mẫu 06_02: Phiếu xuất kho gửi bán hàng đại lý.
+     - Mẫu 06: Phiếu xuất kho kiêm vận chuyển nội bộ.
+     - Mẫu 06: Phiếu xuất kho gửi bán hàng đại lý.
      - Mẫu 7: Hóa đơn thương mại điện tử.
      - Mẫu 8: Hóa đơn giá trị gia tăng tích hợp biên lai thu thuế, phí, lệ phí.
      - Mẫu 9: Hóa đơn bán hàng tích hợp biên lai thu thuế, phí, lệ phí.
@@ -65,9 +64,7 @@
      - Tối đa 6 ký tự viết hoa (ví dụ: `C24TAA`, `K24TYY`).
      - *Quy tắc chuẩn hóa tự động:* Nếu người dùng nhập 7 ký tự (do bao gồm chữ số loại hóa đơn phía trước như `1C24TAA`), hệ thống tự động cắt bỏ ký tự đầu tiên để lấy 6 ký tự hợp lệ phía sau.
   4. **Số hóa đơn (`shdon`):** Chuỗi ký số từ 1 đến 8 chữ số (ví dụ: `00000001` hoặc `1`).
-  5. **Rẽ nhánh điều kiện kiểm tra tài chính:**
-     - **Nếu `khmshdon ≠ 6`:** Bắt buộc nhập trường `Tổng tiền thanh toán` (`tgtttbso`). Kiểm tra hợp lệ tối đa 14 chữ số phần nguyên và 7 chữ số phần thập phân.
-     - **Nếu `khmshdon = 6`:** Ẩn trường Tổng tiền thanh toán; bắt buộc người dùng chọn `Ngày lập hóa đơn` (`tdlap`) định dạng ngày tháng năm.
+  5. **Tổng tiền thanh toán (`tgtttbso`):** Bắt buộc nhập đối với mọi loại hóa đơn; kiểm tra hợp lệ tối đa 14 chữ số phần nguyên và 7 chữ số phần thập phân.
 
 * **Exception:** Thông tin đầu vào không đúng định dạng, thiếu trường bắt buộc hoặc không đáp ứng điều kiện theo loại hóa đơn thì không thực hiện yêu cầu tra cứu. Cách xử lý khi CQT từ chối yêu cầu chưa được xác định trong tài liệu hiện tại.
 
