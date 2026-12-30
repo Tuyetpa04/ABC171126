@@ -1,4 +1,4 @@
-# BRD – KTHD 
+- 09 NNT chờ xác minh tình trạng hoạt động tại địa chỉ đã đăng ký<br>- 10 MST chờ cập nhật thông tin số định danh cá nhân|# BRD – KTHD 
 
 # BRD – Module KTHD: Cổng Tra cứu \& Kiểm tra Hóa đơn Công khai \(mSMI v2\.0\)
 
@@ -49,8 +49,7 @@
 |2|Thẩm định XML|Tải lên và kiểm tra tính toàn vẹn/pháp lý file XML|Kiểm tra cấu trúc XSD, chữ ký số, thời hạn chứng thư, mã CQT, định danh người bán, rủi ro người bán|
 |3|Hiển thị|Xem bản thể hiện HTML song song kết quả thẩm định; in hóa đơn và in kết quả|Cho người dùng đối soát trực quan và lưu trữ|
 |4|Đồng bộ nội bộ|Tra cứu lại CQT từ chi tiết hóa đơn nội bộ và cập nhật trạng thái|Giữ trạng thái hóa đơn trong mSMI khớp CQT|
-|5|Định danh|Tra cứu định danh doanh nghiệp theo MST|Cung cấp tên pháp nhân, địa chỉ, tình trạng hoạt động của người bán|
-|6|Phân quyền|Giới hạn thao tác của khách vãng lai|Ẩn các thao tác nội bộ \(tải XML gốc, ghi chú, gắn nhãn\)|
+|5|Phân quyền|Giới hạn thao tác của khách vãng lai|Ẩn các thao tác nội bộ theo KTHD-BR-004|
 
 ## 2\.2\. Ngoài phạm vi triển khai \(Out of Scope\)
 
@@ -209,7 +208,7 @@ flowchart TD
 |Mã BR|Quy tắc nghiệp vụ|
 |---|---|
 |KTHD\-BR\-001|Mọi tổ chức, cá nhân được tra cứu hóa đơn mà không cần đăng nhập\. Mọi lượt tra cứu trực tiếp CQT bắt buộc kèm Captcha SVG do CQT sinh; Captcha được làm mới sau **mỗi** lần gửi, dù thành công hay thất bại\.|
-|KTHD\-BR\-002|Chuẩn hóa tham số tra cứu: <br>- MST 10 số \(doanh nghiệp\), 13 số \(chi nhánh phụ thuộc\) hoặc 12 số \(hộ kinh doanh\); <br>- Ký hiệu tối đa 6 ký tự viết hoa, nếu nhập 7 ký tự thì tự cắt ký tự đầu; <br>- Số HĐ 1–8 chữ số; <br>- **Loại hóa đơn \(****`type`****\):** Gồm 8 nhóm phân loại: <br>    - Mẫu 1: Hóa đơn giá trị gia tăng\.<br>    - Mẫu 2: Hóa đơn bán hàng\.<br>    - Mẫu 3: Hóa đơn bán tài sản công\.<br>    - Mẫu 4: Hóa đơn bán hàng dự trữ quốc gia\.<br>    - Mẫu 5: Hóa đơn khác \(tem, vé, thẻ\.\.\.\)\.<br>    - Mẫu 6: Chứng từ điện tử / Vé điện tử\.<br>    - Mẫu 06\_01: Phiếu xuất kho kiêm vận chuyển nội bộ\.<br>    - Mẫu 06\_02: Phiếu xuất kho gửi bán hàng đại lý\.<br>- Bắt buộc **Tổng tiền thanh toán** \(tối đa 14 chữ số nguyên, 7 thập phân\) với loại HĐ khác Mẫu 6 \(bao gồm cả 06\_01 và 06\_02\); bắt buộc **Ngày lập** với Mẫu 6 và ẩn trường tổng tiền\.|
+|KTHD\-BR\-002|Chuẩn hóa tham số tra cứu: <br>- MST 10 số \(doanh nghiệp\), 13 số \(chi nhánh phụ thuộc\) hoặc 12 số \(hộ kinh doanh\); <br>- Ký hiệu tối đa 6 ký tự viết hoa, nếu nhập 7 ký tự thì tự cắt ký tự đầu; <br>- Số HĐ 1–8 chữ số; <br>- **Loại hóa đơn \(****`type`****\):** Gồm các loại hóa đơn từ **Mẫu 1 đến Mẫu 9**; hai loại chứng từ trước đây ghi riêng là 06_01 và 06_02 được gộp vào Mẫu 6; không có nhánh xử lý riêng theo Mẫu 6. **Tổng tiền thanh toán** bắt buộc đối với mọi loại hóa đơn (tối đa 14 chữ số nguyên, 7 chữ số thập phân).|
 |KTHD\-BR\-003|Kiểm tra XML theo 5 tiêu chí: <br>\(1\) cấu trúc XSD, không bị can thiệp sau ký;<br>\(2\) chữ ký số người bán và thời hạn chứng thư tại thời điểm lập; <br>\(3\) mã CQT \(`C` bắt buộc có mã, `K` không mã; thiếu mã với HĐ có mã → cảnh báo vi phạm\); <br>\(4\) MST và tên người bán khớp CSDL thuế; <br>\(5\) rủi ro người bán \(rủi ro cao, ngừng hoạt động chưa đóng MST, bỏ trốn\)\.|
 |KTHD\-BR\-004|Khách vãng lai chỉ được xem bản thể hiện, xem kết quả, in hóa đơn, in kết quả\. Ẩn hoàn toàn: tải XML gốc, ghi chú, gắn nhãn, lưu vào kho doanh nghiệp\.|
 |KTHD\-BR\-005|Khi kế toán đã đăng nhập tra cứu lại CQT và trạng thái khác dữ liệu lưu, hệ thống tự động ghi đè trạng thái mới và lưu vết lịch sử kiểm tra\.|
