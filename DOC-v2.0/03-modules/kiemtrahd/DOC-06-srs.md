@@ -30,8 +30,7 @@
   3. `khhdon` (Ký hiệu hóa đơn): Bắt buộc; tối đa 6 ký tự viết hoa. Nếu đầu vào có 7 ký tự, hệ thống chuẩn hóa bằng cách cắt ký tự đầu theo KTHD-BR-002.
   4. `shdon` (Số hóa đơn): Bắt buộc; chuỗi từ 1 đến 8 chữ số.
   5. `tgtttbso` (Tổng tiền thanh toán): Nhập theo điều kiện quy định tại KTHD-BR-002.
-  6. `tdlap` (Ngày lập hóa đơn): Nhập theo điều kiện quy định tại KTHD-BR-002.
-  7. `captcha` (Mã kiểm tra): Bắt buộc; chuỗi ký tự hiển thị từ SVG do CQT cung cấp.
+  6. `captcha` (Mã kiểm tra): Bắt buộc; chuỗi ký tự hiển thị từ SVG do CQT cung cấp.
 
 - **Xử lý của hệ thống:**
   1. Hiển thị biểu mẫu tra cứu và Captcha SVG.
