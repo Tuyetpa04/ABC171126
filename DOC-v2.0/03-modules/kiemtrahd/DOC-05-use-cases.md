@@ -5,7 +5,7 @@
 | 2.0 | 2026-11-08 | BA | Baseline Unified v2.0 |
 
 > **Phân hệ:** `KIEMTRAHD` — Cổng Kiểm tra & Tra cứu Hóa đơn Điện tử Công khai  
- > **Căn cứ tài liệu & mã nguồn:** `kiemtrahoadon/`, `documents/c4/03-components/kiemtra-hd-portal.md`.
+> **Căn cứ tài liệu & mã nguồn:** `kiemtrahoadon/`, `documents/c4/03-components/kiemtra-hd-portal.md`.
 
 ---
 
@@ -34,78 +34,82 @@ Nguồn mã actor: DOC-02.
 ## 2. Đặc tả Chi tiết Ca sử dụng
 
 ### 3.1. KTHD-UC-001: Tra cứu Trạng thái Hóa đơn Công khai từ Cơ quan Thuế
-- **Actor**: ACT-001; ACT-007.
-- **Preconditions**: Người dùng có thông tin về hóa đơn cần tra cứu (tối thiểu gồm MST người bán, ký hiệu, số hóa đơn).
-- **Main Flow**:
-  1. Người dùng truy cập Cổng tra cứu công khai `kiemtrahoadon.vn` (màn hình chính `#/kiem-tra-hoa-don`).
-  2. Hệ thống tải và hiển thị mã bảo vệ Captcha (đồ họa SVG lấy trực tiếp từ Cổng Tổng cục Thuế).
-  3. Người dùng nhập các thông tin tra cứu:
-     - Mã số thuế người bán (`mst`).
-     - Loại hóa đơn (`khmshdon`): Chọn một trong các nhóm theo `KTHD-BR-002`: Mẫu 1 (Hóa đơn giá trị gia tăng), Mẫu 2 (Hóa đơn bán hàng), Mẫu 3 (Hóa đơn bán tài sản công), Mẫu 4 (Hóa đơn bán hàng dự trữ quốc gia), Mẫu 5 (Hóa đơn khác: tem, vé, thẻ...), Mẫu 6 (Chứng từ điện tử/Vé điện tử), Mẫu 06_01 (Phiếu xuất kho kiêm vận chuyển nội bộ), Mẫu 06_02 (Phiếu xuất kho gửi bán hàng đại lý), Mẫu 7 (Hóa đơn thương mại điện tử), Mẫu 8 (Hóa đơn GTGT tích hợp biên lai thu thuế, phí, lệ phí), Mẫu 9 (Hóa đơn bán hàng tích hợp biên lai thu thuế, phí, lệ phí).
-     - Ký hiệu hóa đơn (`khhdon`): Ví dụ `C24TAA`.
-     - Số hóa đơn (`shdon`).
-     - Nhập `Tổng tiền thanh toán` (nếu loại HĐ khác 6) hoặc `Ngày lập hóa đơn` (nếu loại HĐ là 6) theo quy tắc `KTHD-BR-002`.
-     - Nhập chuỗi ký tự hiển thị trên ảnh Captcha.
-  4. Người dùng bấm **"Tìm kiếm"**.
-  5. Hệ thống gọi API tra cứu công khai (`GET /query/guest-invoices`), đối soát dữ liệu với Cơ quan Thuế.
-  6. Hệ thống hiển thị kết quả bao gồm:
-     - Trạng thái hóa đơn tại Cơ quan Thuế (Ví dụ: Hóa đơn hợp pháp, Đã hủy, Bị điều chỉnh/thay thế).
-     - Trạng thái xử lý của Cơ quan Thuế (`ttxly`) theo danh mục tại `KTHD-BR-007`.
-     - Tình trạng người nộp thuế theo danh mục tại `KTHD-BR-008`, gồm các mã 00–07, 09 và 10 (không có mã 08).
-     - Danh sách thông báo sai sót (TBSS Mẫu 04/SS) liên quan đến hóa đơn (nếu có).
-     - Danh sách các hóa đơn liên quan (Hóa đơn gốc, Hóa đơn thay thế, Hóa đơn điều chỉnh).
-  7. Hệ thống tự động làm mới mã Captcha để sẵn sàng cho lần tra cứu tiếp theo.
-- **Exceptions**:
-  - *Nhập sai Captcha:* Hệ thống hiển thị thông báo "Mã xác thực không chính xác", tự động đổi ảnh Captcha mới, giữ nguyên các thông tin form đã nhập để người dùng nhập lại mã.
-  - *Không tìm thấy hóa đơn:* Hệ thống thông báo "Không tìm thấy hóa đơn khớp với thông tin đã nhập trên Cổng Thuế".
 
----
+- **Actor:** ACT-001; ACT-007.
+- **Preconditions:** Người dùng có thông tin về hóa đơn cần tra cứu, tối thiểu gồm MST người bán, ký hiệu hóa đơn và số hóa đơn.
+- **Main Flow:**
+  1. Người dùng truy cập Cổng tra cứu công khai `kiemtrahoadon.vn`.
+  2. Hệ thống hiển thị biểu mẫu tra cứu và mã Captcha do Cổng Cơ quan Thuế cung cấp.
+  3. Người dùng nhập MST người bán, loại hóa đơn, ký hiệu hóa đơn, số hóa đơn và thông tin bổ sung theo loại hóa đơn.
+  4. Người dùng nhập mã Captcha.
+  5. Người dùng chọn **Tìm kiếm**.
+  6. Hệ thống kiểm tra thông tin đầu vào theo KTHD-BR-002 và gửi yêu cầu tra cứu đến CQT.
+  7. Hệ thống hiển thị kết quả tra cứu, gồm trạng thái hóa đơn, trạng thái xử lý hóa đơn, tình trạng người nộp thuế, thông báo sai sót và hóa đơn liên quan (nếu có).
+  8. Hệ thống làm mới Captcha để chuẩn bị cho lượt tra cứu tiếp theo.
+- **Alternative Flow:**
+  - **AF-01 — Làm mới Captcha:** Người dùng yêu cầu đổi Captcha; hệ thống hiển thị Captcha mới và giữ nguyên các thông tin đã nhập.
+  - **AF-02 — Tra cứu Mẫu 6:** Khi người dùng chọn Mẫu 6, hệ thống ẩn trường Tổng tiền thanh toán và hiển thị trường Ngày lập hóa đơn bắt buộc.
+- **Exceptions:**
+  - **EX-01 — Captcha không hợp lệ:** Hệ thống thông báo mã xác thực không chính xác, làm mới Captcha và giữ nguyên các thông tin đã nhập.
+  - **EX-02 — Không tìm thấy hóa đơn:** Hệ thống thông báo không tìm thấy hóa đơn khớp với thông tin tra cứu.
+  - **EX-03 — Thông tin đầu vào không hợp lệ:** Hệ thống thông báo trường thông tin thiếu hoặc không đúng định dạng; không gửi yêu cầu tra cứu.
+- **Postconditions:** Nếu tra cứu thành công, kết quả từ CQT được hiển thị cho người dùng; thao tác tra cứu công khai không lưu hóa đơn vào kho dữ liệu doanh nghiệp.
 
-### 3.2. KTHD-UC-002: Tải lên & Thẩm định Tính Toàn vẹn File XML Hóa đơn
-- **Actor**: ACT-001; ACT-007.
-- **Preconditions**: Người dùng có tệp tin định dạng `.xml` của hóa đơn điện tử.
-- **Main Flow**:
-  1. Tại màn hình kiểm tra hóa đơn, người dùng chọn khu vực **"Kiểm tra hóa đơn bằng tệp XML"**.
-  2. Người dùng kéo-thả hoặc bấm chọn tệp `.xml` từ máy tính.
-  3. Hệ thống gửi tệp lên API phân tích (`POST /upload_xml_data`).
-  4. Hệ thống tiến hành bóc tách cú pháp và kiểm định theo `KTHD-BR-003`:
-     - Kiểm tra lược đồ XSD và cấu trúc file (`xmlnven`).
-     - Trích xuất chữ ký số, thẩm tra tính toàn vẹn và chứng thư số (`nbcks`, `Issuer`, `SigningBy`, thời hạn hiệu lực).
-     - Kiểm tra tính hợp lệ của mã Cơ quan Thuế cấp (`cqtcma`).
-     - Đối chiếu MST và tên đơn vị bán với cơ sở dữ liệu quốc gia về người nộp thuế.
-  5. Hệ thống hiển thị thông báo phân tích hoàn tất và tự động mở màn hình đối soát chi tiết `KTHD-UC-003`.
-- **Exceptions**:
-  - *Tệp tải lên không phải XML hoặc cấu trúc bị lỗi nặng:* Hệ thống báo lỗi "Tệp không đúng định dạng XML hóa đơn điện tử chuẩn theo quy định của Tổng cục Thuế".
+### 3.2. KTHD-UC-002: Tải lên và Thẩm định Tính Toàn vẹn File XML Hóa đơn
 
----
+- **Actor:** ACT-001; ACT-007.
+- **Preconditions:** Người dùng có tệp hóa đơn điện tử định dạng `.xml`.
+- **Main Flow:**
+  1. Người dùng truy cập khu vực **Kiểm tra hóa đơn bằng tệp XML**.
+  2. Người dùng kéo-thả hoặc chọn tệp XML từ thiết bị.
+  3. Hệ thống tiếp nhận tệp và kiểm tra theo KTHD-BR-003.
+  4. Hệ thống kiểm tra cấu trúc XML và tính nguyên vẹn của tệp.
+  5. Hệ thống kiểm tra chữ ký số người bán và thời hạn hiệu lực của chứng thư số.
+  6. Hệ thống kiểm tra thông tin mã CQT cấp theo loại hóa đơn.
+  7. Hệ thống đối chiếu MST và tên người bán với dữ liệu người nộp thuế.
+  8. Hệ thống kiểm tra thông tin rủi ro của người bán.
+  9. Hệ thống thông báo hoàn tất kiểm tra và mở màn hình đối soát theo KTHD-UC-003.
+- **Alternative Flow:**
+  - **AF-01 — Chữ ký số hoặc chứng thư số không hợp lệ:** Hệ thống ghi nhận kết quả kiểm tra tương ứng và hiển thị cảnh báo trong màn hình đối soát.
+  - **AF-02 — Tải tệp XML khác:** Người dùng chọn một tệp XML khác; hệ thống tiếp nhận và thực hiện kiểm tra tệp được chọn.
+- **Exceptions:**
+  - **EX-01 — Tệp không phải XML hoặc cấu trúc XML không đọc được:** Hệ thống thông báo tệp không đúng định dạng hoặc không thể phân tích; không mở màn hình đối soát.
+- **Postconditions:** Kết quả thẩm định tệp XML được hiển thị tại màn hình đối soát để người dùng xem và in.
 
-### 3.3. KTHD-UC-003: Xem Bản thể hiện HTML & In ấn Hóa đơn / Kết quả Kiểm tra
-- **Actor**: ACT-001; ACT-007.
-- **Preconditions**: Người dùng đã thực hiện một trong hai thao tác: tra cứu hóa đơn thành công tại `KTHD-UC-001` hoặc hoàn tất kiểm tra XML tại `KTHD-UC-002`. Đây là điều kiện để hệ thống mở màn hình đối soát theo phạm vi `KTHD-BR-004`.
-- **Main Flow**:
-  1. Hệ thống mở cửa sổ đối soát dạng phóng to (Split view dialog):
-     - **Cột trái:** Khung xem bản thể hiện HTML trực quan của hóa đơn (`/upload_xml_data/:id/html`), hiển thị đầy đủ thông tin bên bán, bên mua, danh mục hàng hóa dịch vụ, thuế suất, tổng tiền và tiêu bản mẫu hóa đơn.
-     - **Cột phải:** Bảng tổng hợp kết quả thẩm định pháp lý (`#/xml-info?id=:id`):
-       - Trạng thái chữ ký số (Hợp lệ / Không hợp lệ kèm dấu tích xanh hoặc cảnh báo đỏ).
-       - Tên đơn vị ký và tổ chức cấp chứng thư số CA.
-       - Trạng thái mã Cơ quan Thuế cấp.
-       - Cảnh báo rủi ro về người nộp thuế (nếu có).
-  2. Người dùng có thể bấm nút **"In hóa đơn"**: Hệ thống kích hoạt hộp thoại in của trình duyệt để in bản thể hiện hóa đơn.
-  3. Người dùng có thể bấm nút **"In kết quả kiểm tra"**: Hệ thống xuất bản in bảng thẩm định pháp lý phục vụ lưu trữ nội bộ.
-  4. Hệ thống tuân thủ phân quyền khách vãng lai `KTHD-BR-004` (ẩn các tác vụ tải XML, gắn nhãn, thêm ghi chú).
+### 3.3. KTHD-UC-003: Xem Bản thể hiện HTML và In Kết quả
 
----
+- **Actor:** ACT-001; ACT-007.
+- **Preconditions:** Người dùng truy cập cổng công khai, không có phiên đăng nhập nội bộ (`me = null`) và đã có dữ liệu hóa đơn từ thao tác tra cứu công khai tại KTHD-UC-001 hoặc kết quả kiểm tra XML tại KTHD-UC-002.
+- **Main Flow:**
+  1. Hệ thống mở màn hình đối soát dạng Split View theo KTHD-BR-004.
+  2. Hệ thống hiển thị bản thể hiện HTML của hóa đơn ở khung bên trái.
+  3. Hệ thống hiển thị kết quả kiểm tra ở khung bên phải, gồm thông tin chữ ký số, trạng thái mã CQT và cảnh báo rủi ro người nộp thuế (nếu có).
+  4. Người dùng chọn **In hóa đơn** nếu muốn in bản thể hiện hóa đơn.
+  5. Hệ thống kích hoạt hộp thoại in của trình duyệt.
+  6. Người dùng chọn **In kết quả kiểm tra** nếu muốn in kết quả thẩm định.
+  7. Hệ thống tạo bản in kết quả kiểm tra.
+- **Alternative Flow:**
+  - **AF-01 — Người dùng là khách vãng lai:** Hệ thống chỉ cho phép xem bản thể hiện, xem kết quả kiểm tra, in hóa đơn và in kết quả kiểm tra; ẩn các thao tác nội bộ như tải XML gốc, thêm ghi chú và gắn nhãn.
+- **Exceptions:**
+  - **EX-01 — Không tạo được bản thể hiện HTML:** Hệ thống thông báo không thể hiển thị bản thể hiện hóa đơn; kết quả kiểm tra vẫn được hiển thị nếu có.
+- **Postconditions:** Người dùng xem hoặc in được bản thể hiện hóa đơn và/hoặc kết quả kiểm tra; các thao tác xem và in không làm thay đổi dữ liệu hóa đơn.
 
-### 3.4. KTHD-UC-004: Tra cứu lại CQT & Đồng bộ Hóa đơn Nội bộ
-- **Actor**: ACT-001.
-- **Preconditions**: Hóa đơn đã tồn tại trong danh sách hóa đơn đầu vào của doanh nghiệp (`#/invoice-info?id=...`).
-- **Main Flow**:
-  1. Người dùng mở xem chi tiết một hóa đơn trong kho lưu trữ mSMI.
-  2. Người dùng bấm nút **"Tra cứu trạng thái CQT"**.
-  3. Hệ thống mở hộp thoại tra cứu nhanh (`InvoiceStatus`), tự động điền sẵn các tham số của hóa đơn và yêu cầu nhập mã Captcha CQT.
-  4. Người dùng nhập Captcha và nhấn xác nhận.
-  5. Hệ thống gọi `GET /query/guest-invoices`.
-  6. Sau khi nhận kết quả từ CQT, hệ thống so sánh trạng thái trả về với trạng thái hiện thời của hóa đơn trong CSDL Mongo:
-     - Nếu trạng thái khác biệt (ví dụ: hóa đơn trước đây ở trạng thái "Gốc", nay CQT ghi nhận "Bị thay thế" hoặc "Đã hủy"), hệ thống tự động gọi API `PATCH /invoices/:id/tthai` để cập nhật trạng thái mới nhất.
-     - Cập nhật lại giao diện và thông báo cho kế toán biết trạng thái đã được đồng bộ chuẩn xác.
+### 3.4. KTHD-UC-004: Tra cứu Trạng thái CQT và Đồng bộ Hóa đơn Nội bộ
 
+- **Actor:** ACT-001.
+- **Preconditions:** Hóa đơn đã tồn tại trong kho hóa đơn nội bộ; người dùng đã đăng nhập và có quyền truy cập hóa đơn.
+- **Main Flow:**
+  1. Người dùng mở màn hình chi tiết hóa đơn trong kho lưu trữ mSMI.
+  2. Người dùng chọn thao tác **Tra cứu trạng thái CQT**.
+  3. Hệ thống mở hộp thoại tra cứu và điền sẵn thông tin hóa đơn cần tra cứu.
+  4. Hệ thống hiển thị Captcha.
+  5. Người dùng nhập Captcha và xác nhận tra cứu.
+  6. Hệ thống gửi yêu cầu tra cứu trạng thái hóa đơn đến CQT.
+  7. Hệ thống so sánh trạng thái nhận được từ CQT với trạng thái hiện tại của hóa đơn trong kho nội bộ.
+  8. Nếu trạng thái khác nhau, hệ thống cập nhật trạng thái hóa đơn theo kết quả CQT và lưu vết lịch sử kiểm tra.
+  9. Hệ thống thông báo kết quả tra cứu và tình trạng cập nhật.
+- **Alternative Flow:**
+  - **AF-01 — Trạng thái không thay đổi:** Nếu trạng thái CQT trùng với trạng thái đang lưu trữ, hệ thống thông báo trạng thái không thay đổi và không cập nhật hóa đơn.
+- **Exceptions:**
+  - Các trường hợp CQT không trả lời, không tìm thấy hóa đơn hoặc cập nhật trạng thái thất bại chưa được xác định trong KTHD-BR-005.
+- **Postconditions:** Nếu trạng thái CQT khác trạng thái đang lưu trữ, trạng thái hóa đơn được cập nhật và lưu vết lịch sử kiểm tra; nếu trạng thái không thay đổi thì dữ liệu hóa đơn được giữ nguyên.
