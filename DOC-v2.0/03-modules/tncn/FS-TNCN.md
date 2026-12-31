@@ -16,7 +16,7 @@
 
 |Phiên bản|Ngày|Mô tả thay đổi|Người thực hiện|Trạng thái|
 |---|---|---|---|---|
-|v0\.1|27/11/2026|Dựng FS phân hệ TNCN từ BRD\-TNCN|BA|Draft|
+|v0\.1|27/11/2026|Dựng FS phân hệ TNCN từ BRD\-TNCN|BA|Draft|\n|v0\.2|31/12/2026|Cập nhật đặc tả theo DOC\-04 đến DOC\-07; cập nhật căn cứ pháp lý mới nhất|BA|Draft|
 
 
 
@@ -30,7 +30,7 @@ Tài liệu đặc tả chi tiết hành vi chức năng, giao diện, luồng x
 
 ### 1\.2\. Phạm vi
 
-Bao gồm 7 nhóm chức năng \(UC–FR\) theo BRD\-TNCN:
+Bao gồm 8 nhóm chức năng \(UC–FR\) theo BRD\-TNCN:
 
 - **TNCN\-FR\-001:** Tra cứu và lọc danh sách chứng từ TNCN 
 
@@ -46,11 +46,13 @@ Bao gồm 7 nhóm chức năng \(UC–FR\) theo BRD\-TNCN:
 
 - **TNCN\-FR\-007:** Ghi chú nội bộ
 
+- **TNCN\-FR\-008:** Yêu cầu đồng bộ chứng từ TNCN ngay
+
 ### 1\.3\. Tài liệu tham chiếu
 
 |Tài liệu|Ghi chú|
 |---|---|
-|`BRD-TNCN.md` \(v0\.1\)|Tài liệu yêu cầu nghiệp vụ phân hệ TNCN|
+|`BRD-TNCN.md` \(v0\.2\)|Tài liệu yêu cầu nghiệp vụ phân hệ TNCN|\n|`DOC-04-business-rules.md`|Quy tắc nghiệp vụ phân hệ TNCN|\n|`DOC-05-use-cases.md`|Đặc tả trường hợp sử dụng phân hệ TNCN|\n|`DOC-06-srs.md`|Đặc tả yêu cầu phần mềm phân hệ TNCN|\n|`DOC-07-acceptance-criteria.md`|Tiêu chí nghiệm thu phân hệ TNCN|
 |`FS-INVOIC.md` \(v0\.1\)|Tài liệu tham chiếu chuẩn cấu trúc FS và quy tắc giao diện mSMI v2\.0|
 
 ### 1\.4\. Các từ viết tắt và thuật ngữ
@@ -65,7 +67,7 @@ Bao gồm 7 nhóm chức năng \(UC–FR\) theo BRD\-TNCN:
 |6|AC|Acceptance Criteria|Tiêu chí chấp nhận|
 |7|EU|End User|Người dùng cuối \(kế toán, nhân sự thuế TNCN\)|
 |8|TNCN|Thuế Thu nhập Cá nhân|Phân hệ Quản lý Chứng từ khấu trừ thuế TNCN|
-|9|TAXACC|Tax Account Module|Phân hệ Quản lý Tài khoản CQT và điều phối đồng bộ|
+|9|TAXACC|Tax Account Module|Phân hệ cung cấp thông tin tài khoản CQT và trạng thái kết nối CQT|\n|10|SYNC|Synchronization Module|Phân hệ thực hiện đồng bộ dữ liệu chứng từ và quản lý xử lý đồng bộ|
 |10|CQT|Cơ quan Thuế|Cơ quan quản lý thuế \(Tổng cục Thuế\)|
 |11|MST / CCCD|Mã số thuế / Căn cước công dân|Định danh người nộp thuế \(cá nhân bị khấu trừ\)|
 |12|PDF đơn vị|PDF do đơn vị tải lên|Bản thể hiện chứng từ do đơn vị tự tải lên, ưu tiên hiển thị cao nhất|
@@ -86,12 +88,8 @@ Bao gồm 7 nhóm chức năng \(UC–FR\) theo BRD\-TNCN:
 |**Trigger**|EU truy cập Quản lý hóa đơn → Chứng từ khấu trừ thuế TNCN\.|
 |**Pre\-conditions**|1\. EU đã đăng nhập hệ thống và có quyền truy cập TNCN\.<br>2\. EU có ít nhất một tài khoản CQT được phân quyền\.|
 |**Luồng chính**|- **Bước 1:** EU truy cập màn hình Chứng từ khấu trừ thuế TNCN\.<br>- **Bước 2:** Hệ thống hiển thị khu vực bộ lọc và danh sách chứng từ theo trạng thái khởi tạo của tài khoản mặc định\.<br>- **Bước 3:** EU chọn **Tài khoản thuế đang quản lý** và nhập/chọn các điều kiện tìm kiếm\.<br>- **Bước 4:** EU nhấn **Tìm kiếm**\.<br>- **Bước 5:** Hệ thống kiểm tra hợp lệ đầu vào \(Từ ngày $\le$ Đến ngày; tự động `trim` khoảng trắng đầu/cuối của MST/CCCD\)\.<br>- **Bước 6:** Hệ thống xóa trạng thái lựa chọn dòng cũ và tổng tiền đã tính trước đó\.<br>- **Bước 7:** Hệ thống truy vấn dữ liệu từ Kho chứng từ theo phân trang/lazy load và hiển thị bảng kết quả\.<br>- **Bước 8:** EU có thể nhấn **Xem tổng tiền** ở cuối danh sách để hệ thống tính và hiển thị tổng cộng 3 chỉ tiêu tiền theo bộ lọc hiện tại\.|
-|**Luồng thay thế**|- **AF\-01 – Bỏ tìm kiếm:** EU nhấn **Bỏ tìm kiếm** $\rightarrow$ xóa toàn bộ điều kiện lọc về mặc định, làm mới lựa chọn dòng/tổng tiền và tải lại danh sách khởi tạo\.<br>- **AF\-02 – Tìm theo MST/CCCD:** Hệ thống thực hiện điều kiện tìm kiếm chứa \(`OR contains`\) đồng thời trên cả hai trường `mst_nnt` và `cccd`\.<br>- **AF\-03 – Đồng bộ ngay \(chuyển sang TAXACC\):** EU nhấn **Đồng bộ ngay** $\rightarrow$ chọn tài khoản CQT, khoảng thời gian đồng bộ \(tối đa 31 ngày, Từ ngày $\le$ Đến ngày, Đến ngày $\le$ ngày hiện tại\), loại đồng bộ \(đồng bộ danh sách, đồng bộ chi tiết bị thiếu, đồng bộ xml bị thiếu\) $\rightarrow$ Hệ thống kiểm tra token và cấu hình `account.sync_chung_tu.sync == true` $\rightarrow$ gửi yêu cầu sang TAXACC điều phối phiên \(chia chunk tối đa 7 ngày/lần\) $\rightarrow$ Thông báo kết quả đồng bộ\.<br>- **AF\-04 – Cấu hình cột hiển thị:** EU chỉnh sửa ẩn/hiện, độ rộng, thứ tự cột; cấu hình lưu tại `localStorage` của trình duyệt\.|
-|**Luồng ngoại lệ**|- **EX\-01 – Từ ngày \> Đến ngày:** Hiển thị thông báo khoảng ngày không hợp lệ; không gọi API truy vấn\.<br>- **EX\-02 – Không có kết quả:** Hiển thị bảng trống kèm thông báo không tìm thấy dữ liệu phù hợp\.<br>- **EX\-03 – Lỗi truy vấn danh sách hoặc tổng tiền:** Hiển thị thông báo lỗi chung; giữ nguyên trạng thái an toàn, không cập nhật tổng tiền sai\.<br>- **EX\-04 – Đồng bộ ngay không đủ điều kiện:** Thiếu token, `sync_chung_tu.sync != true`, hoặc khoảng ngày $> 31$ ngày / ngày tương lai $\rightarrow$ chặn thao tác và thông báo lý do cụ thể\.|
-|**Post\-conditions**|Danh sách phản ánh dữ liệu từ Kho chứng từ tại thời điểm truy vấn gần nhất; bộ lọc được giữ nguyên khi chuyển sang màn chi tiết rồi quay lại\.|
-|**Phản hồi hệ thống**|Bảng danh sách chứng từ có phân trang/lazy load, thanh tổng tiền \(khi bấm Xem tổng tiền\), hoặc thông báo lỗi/trạng thái đồng bộ\.|
-|**Quy tắc nghiệp vụ**|- **TNCN\-BR\-001, TNCN\-BR\-002:** Đọc dữ liệu từ kho, phân quyền độc lập\.<br>- **TNCN\-BR\-003:** Từ ngày $\le$ Đến ngày; `trim` MST/CCCD và tìm `OR contains` trên `mst_nnt`, `cccd`; tìm kiếm mới phải reset lựa chọn dòng và tổng tiền\.<br>- **TNCN\-BR\-004:** Bộ lọc kết quả đồng bộ \(`xml_done`, `xml_pending`, `pdf_done`, `detail_done`\) chỉ ánh xạ trạng thái tài sản kỹ thuật, không phải trạng thái pháp lý chứng từ\. Trạng thái pháp lý của chứng từ được hiển thị theo dữ liệu trạng thái của chứng từ\.<br>- **TNCN\-BR\-009:** Đồng bộ ngay giới hạn tối đa 31 ngày \(chunk 7 ngày\), chặn ngày tương lai, yêu cầu token và `sync = true`\.|
-|**Tiêu chí chấp nhận \(AC\)**|- **AC\-01:** Chọn tài khoản CQT và điều kiện lọc hợp lệ $\rightarrow$ danh sách hiển thị đúng dữ liệu trong kho thuộc phạm vi quyền\.<br>- **AC\-02:** Nhập MST/CCCD có khoảng trắng đầu/cuối $\rightarrow$ tự động trim và tìm kiếm khớp cả trường `mst_nnt` lẫn `cccd`\.<br>- **AC\-03:** Từ ngày \> Đến ngày $\rightarrow$ báo lỗi, không gọi API\.<br>- **AC\-04:** Bấm Bỏ tìm kiếm $\rightarrow$ bỏ chọn các dòng đã tích và ẩn/xóa kết quả tổng tiền cũ\.<br>- **AC\-05:** Bấm **Xem tổng tiền** $\rightarrow$ hiển thị đúng tổng từng cột: Tổng thu nhập chịu thuế phải khấu trừ, Tổng thu nhập tính thuế, Số thuế thu nhập đã khấu trừ theo điều kiện lọc hiện tại\.<br>- **AC\-06:** Bấm **Đồng bộ ngay** với khoảng thời gian $> 31$ ngày hoặc thiếu token $\rightarrow$ chặn và thông báo đúng quy tắc\.|
+|**Luồng thay thế**|- **AF\-01 – Bỏ tìm kiếm:** EU nhấn **Bỏ tìm kiếm** $\rightarrow$ xóa toàn bộ điều kiện lọc về mặc định, làm mới lựa chọn dòng/tổng tiền và tải lại danh sách khởi tạo\.<br>- **AF\-02 – Tìm theo MST/CCCD:** Hệ thống thực hiện điều kiện tìm kiếm chứa \(`OR contains`\) đồng thời trên cả hai trường `mst_nnt` và `cccd`\.<br>- **AF\-03 – Cấu hình cột hiển thị:** EU chỉnh sửa ẩn/hiện, độ rộng, thứ tự cột; cấu hình lưu tại `localStorage` của trình duyệt.**AF\-04 – Cấu hình cột hiển thị:** EU chỉnh sửa ẩn/hiện, độ rộng, thứ tự cột; cấu hình lưu tại `localStorage` của trình duyệt\.|
+|**Luồng ngoại lệ**|- **EX\-01 – Từ ngày \> Đến ngày:** Hiển thị thông báo khoảng ngày không hợp lệ; không gọi API truy vấn\.<br>- **EX\-02 – Không có kết quả:** Hiển thị bảng trống kèm thông báo không tìm thấy dữ liệu phù hợp\.<br>- **EX\-03 – Lỗi truy vấn danh sách hoặc tổng tiền:** Hiển thị thông báo lỗi chung; giữ nguyên trạng thái an toàn, không cập nhật tổng tiền sai\.<br>- - **TNCN\-BR\-003:** Từ ngày $\le$ Đến ngày; `trim` MST/CCCD và tìm `OR contains` trên `mst_nnt`, `cccd`; tìm kiếm mới phải reset lựa chọn dòng và tổng tiền\.<br>- **TNCN\-BR\-004:** Bộ lọc kết quả đồng bộ \(`xml_done`, `xml_pending`, `pdf_done`, `detail_done`\) chỉ ánh xạ trạng thái tài sản kỹ thuật, không phải trạng thái pháp lý chứng từ\. Trạng thái pháp lý được hiển thị theo dữ liệu trạng thái của chứng từ, gồm Mới, Điều chỉnh, Thay thế, Bị điều chỉnh và Bị thay thế; không suy diễn từ trạng thái tài sản/kết quả đồng bộ.<br>- **AC\-02:** Nhập MST/CCCD có khoảng trắng đầu/cuối $\rightarrow$ tự động trim và tìm kiếm khớp cả trường `mst_nnt` lẫn `cccd`\.<br>- **AC\-03:** Từ ngày \> Đến ngày $\rightarrow$ báo lỗi, không gọi API\.<br>- **AC\-04:** Bấm Bỏ tìm kiếm $\rightarrow$ bỏ chọn các dòng đã tích và ẩn/xóa kết quả tổng tiền cũ\.<br>- **AC\-05:** Bấm **Xem tổng tiền** $\rightarrow$ hiển thị đúng tổng từng cột: Tổng thu nhập chịu thuế phải khấu trừ, Tổng thu nhập tính thuế, Số thuế thu nhập đã khấu trừ theo điều kiện lọc hiện tại\.<br>- **AC\-06:** Bấm **Đồng bộ ngay** với khoảng thời gian $> 31$ ngày hoặc thiếu token $\rightarrow$ chặn và thông báo đúng quy tắc\.|
 
 #### *Đặc tả giao diện – Bộ lọc*
 
@@ -114,7 +112,7 @@ Bao gồm 7 nhóm chức năng \(UC–FR\) theo BRD\-TNCN:
 |2|MST người nộp thuế|MST hoặc CCCD của cá nhân|
 |3|Mẫu số chứng từ|Ký hiệu mẫu số chứng từ khấu trừ|
 |4|Ký hiệu|Ký hiệu chứng từ|
-|5|Số chứng từ|Số chứng từ \+ nhãn trạng thái chứng từ \(fallback *"Chứng từ mới"* nếu thiếu\)|
+|5|Số chứng từ|Số chứng từ \+ nhãn trạng thái chứng từ \(hiển thị theo dữ liệu trạng thái pháp lý của chứng từ\)|
 |6|Ngày lập|Ngày lập chứng từ \(`DD/MM/YYYY`\)|
 |7|Ngày ký|Ngày ký số chứng từ \(`DD/MM/YYYY`\)|
 |8|Thông tin người nộp thuế|Họ và tên cá nhân người nộp thuế|
@@ -146,7 +144,7 @@ Bao gồm 7 nhóm chức năng \(UC–FR\) theo BRD\-TNCN:
 |**Mô tả ngắn**|Hiển thị nội dung bản thể hiện chứng từ theo thứ tự ưu tiên nguồn dữ liệu \(PDF đơn vị $\rightarrow$ PDF khác $\rightarrow$ HTML\), kèm cảnh báo \(nếu có\) và thanh công cụ thao tác hồ sơ chứng từ\.|
 |**Trigger**|EU nhấn nút **Xem** tại một dòng trên danh sách chứng từ \(`TNCN-FR-001`\)\.|
 |**Pre\-conditions**|Chứng từ tồn tại trong Kho chứng từ và EU có quyền truy cập\.|
-|**Luồng chính**|- **Bước 1:** EU nhấn **Xem** tại một dòng chứng từ\.<br>- **Bước 2:** Hệ thống kiểm tra thông tin chi tiết của chứng từ; nếu chưa có đủ dữ liệu chi tiết thì thực hiện đồng bộ dữ liệu chi tiết trước khi hiển thị\.<br>- **Bước 3:** Hệ thống mở cửa sổ xem chi tiết và hiển thị bản thể hiện chứng từ theo thứ tự ưu tiên \(PDF đơn vị $\rightarrow$ PDF khác $\rightarrow$ HTML\) kèm Thông tin đơn vị trả thu nhập, Thông tin người nộp thuế, Thông tin thuế TNCN\.<br>- **Bước 4:** EU xem nội dung và có thể sử dụng các nút chức năng trên màn chi tiết: Tải xuống, In, Update PDF của đơn vị, File đính kèm, Ghi chú\.|
+|**Luồng chính**|- **Bước 1:** EU nhấn **Xem** tại một dòng chứng từ\.<br>- **Bước 2:** Hệ thống kiểm tra thông tin chi tiết của chứng từ; nếu chưa có đủ dữ liệu chi tiết thì TNCN gửi yêu cầu bổ sung dữ liệu sang SYNC; chỉ hiển thị đầy đủ chi tiết khi dữ liệu đã sẵn sàng\.<br>- **Bước 3:** Hệ thống mở cửa sổ xem chi tiết và hiển thị bản thể hiện chứng từ theo thứ tự ưu tiên \(PDF đơn vị $\rightarrow$ PDF khác $\rightarrow$ HTML\) kèm Thông tin đơn vị trả thu nhập, Thông tin người nộp thuế, Thông tin thuế TNCN\.<br>- **Bước 4:** EU xem nội dung và có thể sử dụng các nút chức năng trên màn chi tiết: Tải xuống, In, Update PDF của đơn vị, File đính kèm, Ghi chú\.|
 |**Luồng thay thế**|- **AF\-01 – **Chuyển đổi chế độ xem / thao tác mở rộng: Từ cửa sổ chi tiết, EU gọi trực tiếp các chức năng Tải xuống \(`TNCN-FR-00`4\), In \(`TNCN-FR-00`5\), File đính kèm \(`TNCN-FR-00`6\), Ghi chú \(`TNCN-FR-00`7\)\.<br>- **AF\-02 – **Update PDF của đơn vị: EU chọn tệp PDF chứng từ từ thiết bị → Lưu → khi thành công, hệ thống hiển thị PDF nhà cung cấp thay cho mẫu in của thuế\.|
 |**Luồng ngoại lệ**|- **EX\-01 – **Chưa có chi tiết chứng từ: hệ thống đồng bộ chi tiết trước khi mở màn hình xem\. Nếu đồng bộ lỗi → không mở màn hình, thông báo lỗi cho EU\.|
 |**Post\-conditions**|Nội dung chứng từ hiển thị chính xác theo quy tắc ưu tiên; dữ liệu gốc trong kho không bị thay đổi khi chỉ xem\.|
@@ -170,16 +168,16 @@ Bao gồm 7 nhóm chức năng \(UC–FR\) theo BRD\-TNCN:
 |---|---|
 |**Mã chức năng**|TNCN\-FR\-003|
 |**Tên chức năng**|Xem XML chứng từ TNCN|
-|**Mô tả ngắn**|Hiển thị nội dung tệp XML gốc của một chứng từ TNCN ở chế độ chỉ đọc trên tab trình duyệt mới; hỗ trợ gửi yêu cầu bổ sung XML sang TAXACC khi kho chưa có sẵn\.|
+|**Mô tả ngắn**|Hiển thị nội dung tệp XML gốc của một chứng từ TNCN ở chế độ chỉ đọc trên tab trình duyệt mới; hỗ trợ gửi yêu cầu bổ sung XML sang SYNC khi kho chưa có sẵn\.|
 |**Trigger**|EU chọn **Xem XML** tại menu chức năng của một chứng từ trên danh sách \(TNCN\-FR\-001\)\.|
 |**Pre\-conditions**|Chứng từ tồn tại trong Kho chứng từ; EU có quyền thao tác\.|
 |**Luồng chính**|- **Bước 1:** EU chọn **Xem XML** tại một dòng chứng từ\.<br>- **Bước 2:** TNCN kiểm tra và truy xuất tệp XML của chứng từ từ kho chứng từ\.<br>- **Bước 3:** Hệ thống nhận dữ liệu XML \(Blob\), tạo Object URL tạm và mở tab mới trên trình duyệt để hiển thị nội dung XML ở chế độ chỉ đọc\.|
-|**Luồng thay thế**|**AF\-01 – **XML chưa có trong kho: gửi yêu cầu đồng bộ sang TAXACC; Hiển thị thông báo đang xử lý yêu cầu; Hiển thị nội dung XML sau khi TAXACC đồng bộ\.|
+|**Luồng thay thế**|**AF\-01 – **XML chưa có trong kho: gửi yêu cầu đồng bộ sang SYNC; Hiển thị thông báo đang xử lý yêu cầu; Hiển thị nội dung XML sau khi SYNC hoàn tất và dữ liệu đã sẵn sàng\.|
 |**Luồng ngoại lệ**|**EX\-01 – XML không thể bổ sung **$\rightarrow$** **hiển thị thông báo và không mở màn hình XML\.<br>|
 |**Post\-conditions**|Nội dung XML được hiển thị trên tab mới nếu sẵn sàng; không tự động tải tệp về ổ cứng nếu EU chỉ thao tác Xem\.|
 |**Phản hồi hệ thống**|Tab trình duyệt mới hiển thị cấu trúc XML, hoặc thông báo lỗi\.|
-|**Quy tắc nghiệp vụ**|- **TNCN\-BR\-001:** Bổ sung XML thiếu do TAXACC xử lý\.<br>- **TNCN\-BR\-007:** Không tạo tệp giả định; tải từng phần chỉ xuất các dòng đã sẵn sàng\.|
-|**Tiêu chí chấp nhận \(AC\)**|- **AC\-01:** Chứng từ đã có XML $\rightarrow$ bấm Xem XML mở tab mới hiển thị đúng nội dung XML, không tự động lưu tệp về máy\.<br>- **AC\-02:** Chứng từ chưa có XML $\rightarrow$ hệ thống gửi yêu cầu bổ sung sang TAXACC và thông báo trạng thái xử lý; khi có XML thì xem được\.<br>- **AC\-03:** TAXACC bổ sung thất bại hoặc timeout $\rightarrow$ báo lỗi rõ ràng, không tạo file giả\.|
+|**Quy tắc nghiệp vụ**|- **TNCN\-BR\-001:** Bổ sung XML thiếu do SYNC xử lý\.<br>- **TNCN\-BR\-007:** Không tạo tệp giả định; tải từng phần chỉ xuất các dòng đã sẵn sàng\.|
+|**Tiêu chí chấp nhận \(AC\)**|- **AC\-01:** Chứng từ đã có XML $\rightarrow$ bấm Xem XML mở tab mới hiển thị đúng nội dung XML, không tự động lưu tệp về máy\.<br>- **AC\-02:** Chứng từ chưa có XML $\rightarrow$ hệ thống gửi yêu cầu bổ sung sang SYNC và thông báo trạng thái xử lý; khi có XML thì xem được\.<br>- **AC\-03:** SYNC bổ sung thất bại hoặc timeout $\rightarrow$ báo lỗi rõ ràng, không tạo file giả\.|
 
 #### *Đặc tả giao diện *
 
@@ -193,7 +191,7 @@ Bao gồm 7 nhóm chức năng \(UC–FR\) theo BRD\-TNCN:
 |---|---|
 |**Mã chức năng**|TNCN\-FR\-004|
 |**Tên chức năng**|Tải XML/PDF \(Đơn lẻ \& Hàng loạt\)|
-|**Mô tả ngắn**|Cho phép tải tệp XML hoặc PDF của 1 chứng từ \(tệp đơn lẻ\) hoặc nhiều chứng từ từ 2 đến 100 chứng từ \(tệp nén `.zip`\), kèm cửa sổ xử lý bổ sung dữ liệu thiếu qua TAXACC\.|
+|**Mô tả ngắn**|Cho phép tải tệp XML hoặc PDF của 1 chứng từ \(tệp đơn lẻ\) hoặc nhiều chứng từ từ 2 đến 100 chứng từ \(tệp nén `.zip`\), kèm cửa sổ xử lý bổ sung dữ liệu thiếu qua SYNC\.|
 |**Trigger**|EU chọn **Tải XML** / **Tải xuống** trên 1 chứng từ, hoặc tích chọn **Tải nhiều XML** / **Tải nhiều PDF **trên danh sách chứng từ\.|
 |**Pre\-conditions**|EU đang ở màn hình danh sách \(TNCN\-FR\-001\) hoặc màn hình xem chi tiết \(TNCN\-FR\-002\)\.|
 |**Luồng chính **<br>\(Tải hàng loạt\)|- **Bước 1:** EU chọn Tải nhiều XML hoặc Tải nhiều PDF\.<br>- **Bước 2:** EU tích chọn các chứng từ cần tải tối đa 100 chứng từ/lần<br>- **Bước 3:** EU nhấn **Tải hàng loạt**\.<br>- **Bước 4:** Hệ thống kiểm tra số lượng hợp lệ \($1 \le N \le 100$\) và phân nhóm các chứng từ theo trạng thái sẵn sàng \(nhánh XML kiểm tra trạng thái XML; nhánh PDF phân nhóm theo `assets.detail.done` / metadata PDF hiện có\)\.<br>- **Bước 5:** Hệ thống nén ZIP và tải về thiết bị ngay\. Tên tệp: TaiKhoanCQT\_TNCN\.|
@@ -201,7 +199,7 @@ Bao gồm 7 nhóm chức năng \(UC–FR\) theo BRD\-TNCN:
 |**Luồng ngoại lệ**|- **EX\-01 – **Vượt 100 chứng từ: chặn và thông báo chỉ được tải tối đa 100 chứng từ/lần\.<br>- **EX\-02 – **Chưa chọn chứng từ: cảnh báo yêu cầu chọn ít nhất 1 chứng từ\.<br>- **EX\-03 – **Không còn dòng sẵn sàng: nếu sau xử lý không có dòng nào tải được, hệ thống không tạo ZIP dữ liệu; thông báo cho EU\.|
 |**Post\-conditions**|Gói `.zip` được lưu về thiết bị người dùng \(khi Tải\)\.|
 |**Phản hồi hệ thống**|Trình duyệt tải ZIP chứa tệp XML/PDF theo định dạng chọn và file log nếu thiếu\.|
-|**Quy tắc nghiệp vụ**|- **TNCN\-BR\-001:** Bổ sung XML thiếu do TAXACC xử lý\.<br>- **TNCN\-BR\-006:** Giới hạn chọn từ 1 đến 100 chứng từ/lần; nhánh PDF hàng loạt phân nhóm theo `assets.detail.done`\.<br>- **TNCN\-BR\-007:** Không tạo tệp giả định; tải từng phần chỉ xuất các dòng đã sẵn sàng\.|
+|**Quy tắc nghiệp vụ**|- **TNCN\-BR\-001:** Bổ sung XML thiếu do SYNC xử lý\.<br>- **TNCN\-BR\-006:** Giới hạn chọn từ 1 đến 100 chứng từ/lần; nhánh PDF hàng loạt phân nhóm theo `assets.detail.done`\.<br>- **TNCN\-BR\-007:** Không tạo tệp giả định; tải từng phần chỉ xuất các dòng đã sẵn sàng\.|
 |**Tiêu chí chấp nhận \(AC\)**|- **AC\-01:** Chọn 50 chứng từ đủ dữ liệu → tải ZIP trực tiếp, đúng 50 tệp cùng một loại xml hoặc pdf, đặt tên đúng quy chuẩn\.<br>- **AC\-02:** Chọn 101 chứng từ → bị chặn kèm thông báo\.<br>- **AC\-03:** Có chứng từ thiếu dữ liệu → mở cửa sổ Danh sách chứng từ tải; sau khi đồng bộ, bấm Tải phần đã sẵn sàng thì ZIP chứa các dòng đủ và các dòng đã đồng bộ thành công; còn dòng chưa xong thì có hộp thoại xác nhận\.<br>- **AC\-04:** Chứng từ không tải được vẫn có tên trong `DanhSachChungTuChuaTaiDuoc.txt` trong gói ZIP\.<br>- **AC\-05:** Chưa chọn chứng từ → cảnh báo\.<br>- **AC\-06:** Tải đơn lẻ → đúng tệp của chứng từ đó\.|
 
 ---
@@ -223,7 +221,7 @@ Bao gồm 7 nhóm chức năng \(UC–FR\) theo BRD\-TNCN:
 |**Pre\-conditions**|EU đang ở màn hình danh sách hoặc chi tiết chứng từ và có quyền truy cập\.|
 |**Luồng chính A – In 1 chứng từ**<br>|- **Bước 1:** EU nhấn **In** tại một chứng từ\.<br>- **Bước 2:** Hệ thống kiểm tra nguồn bản thể hiện theo thứ tự ưu tiên: **PDF đơn vị** \(`has_pdf_don_vi`\) $\rightarrow$ **PDF khác** $\rightarrow$ **HTML**\.<br>- **Bước 3:** Nếu thiếu dữ liệu chi tiết/bản thể hiện, hệ thống yêu cầu bổ sung dữ liệu trước\.<br>- **Bước 4:** Hệ thống mở tài liệu PDF hoặc trang HTML định dạng chuẩn in tại tab/cửa sổ mới \(hoặc khung xem trước bản in\) và kích hoạt hộp thoại in của trình duyệt \(`window.print()`\)\.<br>- **Bước 5:** EU thực hiện in ra máy in hoặc lưu thành tệp PDF\.|
 |**Luồng chính B – In nhiều chứng từ \(1–100 chứng từ\)**<br>|- **Bước 1:** EU tích chọn chức năng In nhiều\.<br>- **Bước 2:** EU tích chọn các chứng từ trên danh sách và nhấn **In nhiều**\.<br>- **Bước 3:** Hệ thống kiểm tra số lượng chọn: tối thiểu **1** và tối đa **100 chứng từ/lần**\.<br>- **Bước 4:** Hệ thống kiểm tra tính sẵn sàng dữ liệu của từng chứng từ\. Nếu có chứng từ thiếu dữ liệu, chuyển sang nhánh **AF\-01**\.<br>- **Bước 5:** Hệ thống tổng hợp các bản thể hiện hợp lệ; ghép các bản thể hiện nối tiếp theo từng trang và mở tab xem trước bản in kèm hộp thoại in của trình duyệt\.|
-|**Luồng thay thế**|**AF\-01 – Có chứng từ thiếu dữ liệu khi In nhiều:** Hệ thống thông báo danh sách chứng từ chưa đủ dữ liệu và cho phép EU chọn: \(1\) Gửi yêu cầu bổ sung dữ liệu qua TAXACC hoặc \(2\) Xác nhận chỉ in các chứng từ đã sẵn sàng\.|
+|**Luồng thay thế**|**AF\-01 – Có chứng từ thiếu dữ liệu khi In nhiều:** Hệ thống thông báo danh sách chứng từ chưa đủ dữ liệu và cho phép EU chọn: \(1\) Gửi yêu cầu bổ sung dữ liệu qua SYNC hoặc \(2\) Xác nhận chỉ in các chứng từ đã sẵn sàng\.|
 |**Luồng ngoại lệ**|- **EX\-01  – **Chưa chọn chứng từ: cảnh báo yêu cầu chọn ít nhất 1 chứng từ\.<br>- **EX\-02 – **Vượt 100 chứng từ: cảnh báo giới hạn số lượng mỗi lần in\.<br>- **EX\-03 – **Không có chứng từ nào đủ điều kiện in: Thông báo không có dữ liệu hợp lệ để in và dừng thao tác\.|
 |**Post\-conditions**|Tài liệu in được kết xuất ra máy in/PDF; dữ liệu gốc trên hệ thống không thay đổi\.|
 |**Phản hồi hệ thống**|Tab/cửa sổ xem trước bản in và hộp thoại in của trình duyệt, hoặc thông báo cảnh báo/lỗi\.|
@@ -290,6 +288,29 @@ Bao gồm 7 nhóm chức năng \(UC–FR\) theo BRD\-TNCN:
 ![Image](https://internal-api-drive-stream-sg.larksuite.com/space/api/box/stream/download/authcode/?code=ZjIwZjViN2NkOWI4MTg3NWJmZjUzNjhjY2NkNDNlNWRfYjIzZTRmMzllNmYzZmQxM2I3YTIzZmMwNjI0ODBjZjZfSUQ6NzcxMjc0OTE4NDg3ODI2ODE3NF8xNzk2MzU3NDY3OjE3OTY0NDM4NjdfVjM)
 
 ![Image](https://internal-api-drive-stream-sg.larksuite.com/space/api/box/stream/download/authcode/?code=MGQ4Nzg1YTRhZDhmYzFhMjAzN2UyYjE3MzQyZTEyOWJfMmNlN2Q2NzkzYTg5MjdlMmQ0MWE3Mzk3OGIxM2YwZTFfSUQ6NzcxMjc0OTE4NjIxODcyNTEyOV8xNzk2MzU3NDY3OjE3OTY0NDM4NjdfVjM)
+
+
+---
+
+### TNCN\-FR\-008: Yêu cầu đồng bộ chứng từ TNCN ngay
+
+#### *Đặc tả chức năng*
+
+|Thuộc tính|Mô tả chi tiết|
+|---|---|
+|**Mã chức năng**|TNCN\-FR\-008 \(TNCN\-UC\-008\)|
+|**Tên chức năng**|Yêu cầu đồng bộ chứng từ TNCN ngay|
+|**Mô tả ngắn**|Cho phép EU chọn tài khoản CQT và khoảng ngày để yêu cầu đồng bộ chứng từ TNCN ngay; TNCN kiểm tra điều kiện đầu vào và trạng thái kết nối tài khoản do TAXACC cung cấp trước khi gửi yêu cầu sang SYNC.|
+|**Trigger**|EU chọn chức năng **Đồng bộ ngay** tại phân hệ TNCN.|
+|**Pre\-conditions**|1. EU đã đăng nhập và có quyền truy cập phân hệ TNCN.<br>2. EU có ít nhất một tài khoản CQT được phân quyền và hiển thị trong danh sách lựa chọn.|
+|**Luồng chính**|- **Bước 1:** EU mở chức năng **Đồng bộ ngay**.<br>- **Bước 2:** EU chọn tài khoản CQT và nhập Từ ngày, Đến ngày.<br>- **Bước 3:** TNCN kiểm tra Từ ngày không lớn hơn Đến ngày.<br>- **Bước 4:** TNCN kiểm tra trạng thái kết nối tài khoản dựa trên thông tin TAXACC cung cấp; chỉ tiếp tục khi tài khoản đáp ứng điều kiện kết nối.<br>- **Bước 5:** TNCN gửi yêu cầu sang SYNC, gồm tài khoản CQT và khoảng ngày đã chọn.<br>- **Bước 6:** TNCN tiếp nhận phản hồi từ SYNC và thông báo trạng thái tiếp nhận yêu cầu cho EU.|
+|**Luồng thay thế**|Không có luồng thay thế do người dùng khởi tạo.|
+|**Luồng ngoại lệ**|- **EX-01 – Khoảng ngày không hợp lệ:** Từ ngày lớn hơn Đến ngày; TNCN thông báo yêu cầu điều chỉnh và không gửi yêu cầu sang SYNC.<br>- **EX-02 – Tài khoản không đáp ứng điều kiện kết nối:** TNCN thông báo trạng thái kết nối không đáp ứng điều kiện và không gửi yêu cầu sang SYNC.<br>- **EX-03 – Không gửi/không tiếp nhận được phản hồi từ SYNC:** TNCN thông báo lỗi hoặc trạng thái không tiếp nhận; không thông báo yêu cầu đã tiếp nhận thành công khi chưa có phản hồi xác nhận.|
+|**Post\-conditions**|Yêu cầu được gửi sang SYNC và trạng thái tiếp nhận được thông báo theo phản hồi thực tế; hoặc yêu cầu không được gửi khi điều kiện không hợp lệ.|
+|**Phản hồi hệ thống**|Thông báo lỗi điều kiện hoặc trạng thái tiếp nhận yêu cầu theo phản hồi của SYNC.|
+|**Quy tắc nghiệp vụ**|**TNCN-BR-009:** TNCN kiểm tra Từ ngày không lớn hơn Đến ngày và trạng thái kết nối tài khoản do TAXACC cung cấp; khi hợp lệ, gửi tài khoản CQT và khoảng ngày sang SYNC. Việc chia chunk, quản lý job và lịch sử đồng bộ thuộc SYNC.|
+|**Tiêu chí chấp nhận (AC)**|- **AC-01:** Từ ngày lớn hơn Đến ngày → hiển thị thông báo khoảng ngày không hợp lệ và không gửi yêu cầu sang SYNC.<br>- **AC-02:** Tài khoản có trạng thái kết nối không đáp ứng điều kiện → hiển thị thông báo và không gửi yêu cầu sang SYNC.<br>- **AC-03:** Tài khoản và khoảng ngày hợp lệ → gửi đúng tài khoản và khoảng ngày sang SYNC, tiếp nhận phản hồi và thông báo trạng thái.<br>- **AC-04:** SYNC không phản hồi hoặc phản hồi lỗi → thông báo trạng thái lỗi/không tiếp nhận; không hiển thị thành công giả định.|
+
 
 ---
 
