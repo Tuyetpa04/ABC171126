@@ -1,3 +1,23 @@
+# BRD-TNCN
+
+**BUSINESS REQUIREMENT DOCUMENT (BRD) – mSMI v2.0**
+
+**Phân hệ Quản lý Chứng từ khấu trừ thuế TNCN (TNCN)**
+
+## XEM XÉT VÀ PHÊ DUYỆT
+
+| Vai trò | Người thực hiện | Ngày | Chữ ký |
+|---|---|---|---|
+| Tạo bởi |  |  |  |
+| Xét duyệt bởi |  |  |  |
+
+## LỊCH SỬ SỬA ĐỔI
+
+| Ngày | M/S/X | Nội dung sửa đổi | Người sửa đổi | Phiên bản |
+|---|---|---|---|---|
+
+## 1. Căn cứ pháp lý & Bối cảnh kinh doanh
+
 ### 1\.1\. Căn cứ pháp lý
 
 - **Nghị định 254/2026/NĐ-CP:** Quy định chi tiết về hóa đơn điện tử, chứng từ điện tử; trong đó có quy định về loại chứng từ, nội dung, thời điểm lập, phương thức lập, kết nối, truyền dữ liệu và trách nhiệm quản lý, sử dụng chứng từ khấu trừ thuế thu nhập cá nhân điện tử.
