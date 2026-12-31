@@ -147,18 +147,107 @@ flowchart TD
 
 ## 6\. Quy tắc nghiệp vụ \(Business Rules\)
 
-|Mã BR|Quy tắc nghiệp vụ|
-|---|---|
-|**TNCN\-BR\-001**|**Phạm vi dữ liệu và phân quyền TNCN:** Người dùng chỉ được xem và thao tác trên chứng từ thuộc các tài khoản CQT nằm trong phạm vi được phân quyền tại TNCN; quyền TNCN độc lập với TAXACC\.|
-|**TNCN\-BR\-002**|**Điều kiện tìm kiếm và lọc chứng từ:** Kiểm tra khoảng ngày; chuẩn hóa MST/CCCD và áp dụng điều kiện tìm kiếm theo quy tắc đã xác định; làm mới lựa chọn và tổng tiền khi tìm kiếm mới\.|
-|**TNCN\-BR\-003**|**Quy định trạng thái pháp lý của chứng từ:** Các trạng thái pháp lý gồm Mới, Điều chỉnh, Thay thế, Bị điều chỉnh, Bị thay thế; hiển thị theo dữ liệu trạng thái của chứng từ\.|
-|**TNCN\-BR\-004**|**Tổng hợp chỉ tiêu tiền:** Tính tổng thu nhập chịu thuế, tổng thu nhập tính thuế và tổng thuế TNCN đã khấu trừ theo tập chứng từ thuộc bộ lọc hiện tại\.|
-|**TNCN\-BR\-005**|**Ưu tiên nguồn bản thể hiện:** Khi xem hoặc in, ưu tiên PDF đơn vị, PDF khác trong kho, sau đó HTML; PDF đơn vị không xóa hoặc ghi đè PDF gốc CQT\.|
-|**TNCN\-BR\-006**|**Giới hạn tải và in hàng loạt:** Mỗi lượt tải hoặc in hàng loạt xử lý từ 1 đến 100 chứng từ; kết quả chỉ gồm các chứng từ đủ điều kiện\.|
-|**TNCN\-BR\-007**|**Bổ sung dữ liệu/XML còn thiếu:** TNCN gửi yêu cầu bổ sung XML hoặc dữ liệu cần thiết sang SYNC; SYNC thực hiện đồng bộ và quản lý job/lịch sử, TNCN xử lý theo kết quả trả về\.|
-|**TNCN\-BR\-008**|**Quản lý PDF đơn vị và tệp đính kèm:** Kiểm soát định dạng, dung lượng, số lượng và thao tác quản lý tệp; bảo toàn tệp gốc từ CQT\.|
-|**TNCN\-BR\-009**|**Yêu cầu đồng bộ chứng từ TNCN từ TNCN sang SYNC:** TNCN kiểm tra tính hợp lệ của khoảng thời gian và trạng thái kết nối tài khoản theo thông tin TAXACC cung cấp trước khi gửi yêu cầu đồng bộ sang SYNC\.|
-|**TNCN\-BR\-010**|**Ghi chú nội bộ chứng từ:** Mỗi chứng từ có tối đa một ghi chú nội bộ, không quá 500 ký tự; xóa trắng và lưu để gỡ ghi chú\.|
+### TNCN-BR-001. Phạm vi dữ liệu và phân quyền TNCN
+
+- Người dùng chỉ được xem và thao tác trên các chứng từ khấu trừ thuế TNCN thuộc phạm vi tài khoản CQT được phân quyền tại phân hệ TNCN.
+- Danh sách chứng từ, kết quả tìm kiếm, dữ liệu chi tiết và các thao tác trên chứng từ phải tuân thủ phạm vi phân quyền của người dùng.
+- Phân quyền tại TNCN được quản lý độc lập với phân quyền tại TAXACC. Việc người dùng có quyền thao tác trên tài khoản CQT tại TAXACC không mặc nhiên đồng nghĩa với việc người dùng có quyền xem hoặc thao tác trên chứng từ tại TNCN.
+- TNCN chỉ xử lý dữ liệu trong phạm vi quyền của người dùng, không sử dụng quyền của TAXACC để mở rộng phạm vi dữ liệu được phép truy cập.
+
+### TNCN-BR-002. Điều kiện tìm kiếm và lọc chứng từ
+
+- Người dùng có thể tìm kiếm và lọc chứng từ theo các tiêu chí được hỗ trợ trên màn hình danh sách, bao gồm: tài khoản CQT, MST/CCCD người nộp thuế, trạng thái pháp lý, trạng thái đồng bộ, ngày lập, số chứng từ và ký hiệu chứng từ.
+- Khi người dùng nhập khoảng thời gian tìm kiếm, hệ thống kiểm tra ngày bắt đầu không được lớn hơn ngày kết thúc.
+- Giá trị MST/CCCD được chuẩn hóa trước khi áp dụng điều kiện tìm kiếm, nhằm bảo đảm việc tìm kiếm không bị ảnh hưởng bởi định dạng nhập liệu không cần thiết.
+- Các điều kiện tìm kiếm được kết hợp để xác định tập chứng từ thỏa mãn đồng thời các tiêu chí đã chọn.
+- Khi người dùng thực hiện tìm kiếm mới hoặc thay đổi điều kiện lọc, hệ thống phải cập nhật danh sách chứng từ theo điều kiện mới và tính lại các chỉ tiêu tổng tiền tương ứng.
+- Kết quả tìm kiếm được hiển thị theo cơ chế phân trang hoặc tải dữ liệu tiếp theo, không yêu cầu tải toàn bộ danh sách chứng từ cùng lúc.
+
+### TNCN-BR-003. Quy định trạng thái pháp lý của chứng từ
+
+- Trạng thái pháp lý phản ánh tình trạng pháp lý của chứng từ khấu trừ thuế TNCN theo dữ liệu trạng thái của chứng từ.
+- Các trạng thái pháp lý được sử dụng gồm:
+  - **Mới:** Chứng từ mới được lập.
+  - **Điều chỉnh:** Chứng từ được lập để điều chỉnh thông tin của chứng từ trước đó.
+  - **Thay thế:** Chứng từ được lập để thay thế chứng từ trước đó.
+  - **Bị điều chỉnh:** Chứng từ đã được điều chỉnh bởi chứng từ khác.
+  - **Bị thay thế:** Chứng từ đã được thay thế bởi chứng từ khác.
+- Hệ thống hiển thị trạng thái pháp lý theo dữ liệu trạng thái của chứng từ, không tự suy diễn hoặc tự chuyển đổi trạng thái dựa trên trạng thái tài sản hay kết quả đồng bộ.
+- Trạng thái pháp lý được sử dụng để hiển thị và lọc danh sách chứng từ.
+
+### TNCN-BR-004. Tổng hợp chỉ tiêu tiền
+
+- Hệ thống tổng hợp các chỉ tiêu tiền trên tập chứng từ thỏa mãn điều kiện tìm kiếm và lọc hiện tại.
+- Các chỉ tiêu được tổng hợp gồm:
+  - Tổng thu nhập chịu thuế.
+  - Tổng thu nhập tính thuế.
+  - Tổng thuế TNCN đã khấu trừ.
+- Giá trị tổng hợp được cập nhật khi người dùng thực hiện tìm kiếm mới hoặc thay đổi điều kiện lọc.
+- Các chỉ tiêu tổng hợp phải tương ứng với cùng tập chứng từ đang được áp dụng trên danh sách, không chỉ giới hạn ở các chứng từ đang hiển thị trên trang hiện tại.
+
+### TNCN-BR-005. Ưu tiên nguồn bản thể hiện
+
+- Khi người dùng xem hoặc in chứng từ, hệ thống lựa chọn bản thể hiện theo thứ tự ưu tiên:
+  1. PDF đơn vị do người dùng tải lên.
+  2. PDF khác có sẵn trong Kho chứng từ.
+  3. HTML được hệ thống dựng từ dữ liệu chứng từ.
+- Nếu nguồn ưu tiên cao hơn không có hoặc không sẵn sàng, hệ thống sử dụng nguồn tiếp theo trong thứ tự ưu tiên.
+- PDF đơn vị là bản thể hiện do đơn vị bổ sung để phục vụ nghiệp vụ nội bộ. Việc tải lên hoặc cập nhật PDF đơn vị không được xóa, ghi đè hoặc làm thay đổi PDF gốc từ CQT.
+- Cùng một quy tắc lựa chọn nguồn bản thể hiện được áp dụng cho chức năng xem và in chứng từ.
+
+### TNCN-BR-006. Giới hạn tải và in hàng loạt
+
+- Người dùng có thể thực hiện tải hoặc in chứng từ đơn lẻ hoặc hàng loạt.
+- Mỗi lượt tải hoặc in hàng loạt phải có số lượng chứng từ từ 1 đến 100.
+- Trường hợp số lượng chứng từ được chọn vượt quá giới hạn, hệ thống không thực hiện yêu cầu hàng loạt và thông báo cho người dùng.
+- Đối với thao tác tải XML/PDF hàng loạt, hệ thống chỉ đưa các chứng từ có dữ liệu tương ứng sẵn sàng vào kết quả tải.
+- Trường hợp kết quả tải có nhiều tệp, hệ thống đóng gói các tệp đủ điều kiện thành tệp ZIP.
+- Đối với thao tác in hàng loạt, hệ thống xử lý các chứng từ đủ điều kiện in theo bản thể hiện được lựa chọn theo BR-005.
+
+### TNCN-BR-007. Bổ sung dữ liệu/XML còn thiếu
+
+- Khi người dùng xem hoặc tải XML/PDF mà dữ liệu cần thiết chưa có hoặc chưa sẵn sàng trong Kho chứng từ, TNCN có thể gửi yêu cầu bổ sung dữ liệu sang SYNC.
+- Yêu cầu bổ sung được gửi kèm thông tin chứng từ cần xử lý để SYNC xác định dữ liệu cần đồng bộ.
+- SYNC chịu trách nhiệm thực hiện đồng bộ, quản lý quá trình xử lý và kết quả của yêu cầu.
+- TNCN tiếp nhận kết quả xử lý từ SYNC và cập nhật trạng thái tương ứng trên giao diện.
+- Khi dữ liệu đã sẵn sàng trong Kho chứng từ, người dùng có thể tiếp tục thực hiện thao tác xem hoặc tải dữ liệu.
+- Trường hợp xử lý không thành công hoặc không nhận được kết quả, hệ thống thông báo tình trạng xử lý để người dùng biết và không coi dữ liệu là đã được bổ sung thành công.
+- Việc điều phối đồng bộ, chia khoảng thời gian, quản lý job và lịch sử đồng bộ thuộc phạm vi SYNC/TAXACC, không thuộc trách nhiệm xử lý nghiệp vụ của TNCN.
+
+### TNCN-BR-008. Quản lý PDF đơn vị và tệp đính kèm
+
+- Người dùng được phép bổ sung PDF đơn vị cho chứng từ nhằm lưu trữ và sử dụng làm bản thể hiện ưu tiên khi xem hoặc in.
+- Tệp PDF tải lên phải đáp ứng các điều kiện về định dạng, dung lượng và số lượng tệp được hệ thống quy định.
+- Việc tải lên PDF đơn vị không được làm thay đổi hoặc xóa PDF gốc từ CQT trong Kho chứng từ.
+- Người dùng có thể quản lý tệp đính kèm của chứng từ thông qua các thao tác được hỗ trợ:
+  - Thêm tệp đính kèm.
+  - Cập nhật mô tả tệp đính kèm.
+  - Xem tệp đính kèm.
+  - Xóa tệp đính kèm.
+- Các thao tác quản lý tệp phải được thực hiện trong phạm vi chứng từ mà người dùng được phân quyền.
+- Hệ thống kiểm tra điều kiện của tệp trước khi tiếp nhận hoặc cập nhật tệp.
+
+### TNCN-BR-009. Yêu cầu đồng bộ chứng từ TNCN từ TNCN sang SYNC
+
+- Người dùng có thể yêu cầu đồng bộ chứng từ TNCN ngay từ phân hệ TNCN bằng cách lựa chọn tài khoản CQT và khoảng thời gian cần đồng bộ.
+- Trước khi gửi yêu cầu sang SYNC, TNCN kiểm tra tính hợp lệ của khoảng thời gian:
+  - Ngày bắt đầu không được lớn hơn ngày kết thúc.
+- TNCN tiếp nhận thông tin tài khoản CQT và trạng thái kết nối CQT do TAXACC cung cấp.
+- TNCN kiểm tra trạng thái kết nối của tài khoản được lựa chọn. Chỉ gửi yêu cầu đồng bộ khi tài khoản đáp ứng điều kiện kết nối.
+- Nếu khoảng thời gian không hợp lệ hoặc tài khoản không đáp ứng điều kiện kết nối, TNCN thông báo cho người dùng và không gửi yêu cầu đồng bộ sang SYNC.
+- Nếu các điều kiện hợp lệ, TNCN gửi yêu cầu đồng bộ sang SYNC với thông tin tài khoản CQT và khoảng thời gian người dùng đã lựa chọn.
+- TNCN tiếp nhận phản hồi từ SYNC và thông báo kết quả tiếp nhận yêu cầu cho người dùng.
+- Việc thực hiện đồng bộ, chia khoảng thời gian thành các chunk, quản lý job và lịch sử xử lý thuộc trách nhiệm của SYNC, không thuộc phạm vi xử lý của TNCN.
+
+### TNCN-BR-010. Ghi chú nội bộ chứng từ
+
+- Mỗi chứng từ được phép có tối đa một ghi chú nội bộ.
+- Ghi chú nội bộ có độ dài tối đa 500 ký tự.
+- Người dùng có thể tạo mới hoặc cập nhật nội dung ghi chú của chứng từ.
+- Khi đã có ghi chú, thao tác lưu nội dung mới sẽ cập nhật ghi chú hiện tại, không tạo thêm ghi chú thứ hai cho cùng chứng từ.
+- Người dùng có thể xóa ghi chú bằng cách xóa trắng nội dung và lưu.
+- Ghi chú nội bộ phục vụ quản lý và trao đổi nghiệp vụ trong đơn vị, không làm thay đổi dữ liệu gốc của chứng từ từ CQT.
+
 ---
 
 ## 7\. Tài liệu liên quan
