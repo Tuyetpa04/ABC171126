@@ -16,7 +16,7 @@
 |---|---|---|---|---|
 |**Ngày**|**M, S, X**|**Nội dung sửa đổi**|**Người sửa đổi**|**Phiên bản**|
 |30/11/2026|M|Tạo mới BRD|BA|V0.1 (Draft)|
-|25/12/2026|S|Sửa lại danh sách mẫu hóa đơn theo chuẩn TT91, Phụ lục I; mô tả lại bảng XmlData tại FR002|BA|V0.2 (Draft)|
+|25/12/2026|S|Cập nhật căn cứ pháp lý mới nhất; sửa lại danh sách mẫu hóa đơn theo chuẩn TT91, Phụ lục I; mô tả lại bảng XmlData tại FR002|BA|V0.2 (Draft)|
 
 ---
 
