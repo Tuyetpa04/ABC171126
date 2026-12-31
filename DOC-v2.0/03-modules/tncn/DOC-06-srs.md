@@ -21,7 +21,7 @@
 | **TNCN-FR-005** | In chứng từ TNCN | Mở bản thể hiện để in một chứng từ hoặc nhiều chứng từ; in hàng loạt tối đa 100 chứng từ/lần và chỉ in dữ liệu đủ điều kiện. | Must | TNCN-UC-005; TNCN-BR-005, 006, 007 |
 | **TNCN-FR-006** | Quản lý tệp đính kèm chứng từ | Cho phép thêm, xem/tải, sửa mô tả và xóa tệp đính kèm; kiểm soát định dạng, dung lượng và số lượng tệp. | Could | TNCN-UC-006; TNCN-BR-008 |
 | **TNCN-FR-007** | Quản lý ghi chú nội bộ chứng từ | Cho phép tạo, cập nhật và xóa ghi chú nội bộ của từng chứng từ; mỗi chứng từ có tối đa một ghi chú, tối đa 500 ký tự. | Could | TNCN-UC-007; TNCN-BR-010 |
-| **TNCN-FR-008** | Yêu cầu đồng bộ chứng từ TNCN ngay | Cho phép chọn tài khoản và khoảng ngày, kiểm tra điều kiện đồng bộ, gửi yêu cầu sang SYNC và tiếp nhận phản hồi. | Must | TNCN-UC-008; TNCN-BR-001, 009 |
+| **TNCN-FR-008** | Yêu cầu đồng bộ chứng từ TNCN ngay | Cho phép chọn tài khoản và khoảng ngày, kiểm tra tính hợp lệ của khoảng ngày và trạng thái kết nối tài khoản theo thông tin TAXACC cung cấp, gửi yêu cầu sang SYNC và tiếp nhận phản hồi. | Must | TNCN-UC-008; TNCN-BR-009 |
 
 ---
 
@@ -161,21 +161,19 @@
 
 ### 2.8. TNCN-FR-008: Yêu cầu đồng bộ chứng từ TNCN ngay
 
-- **Mục tiêu:** Cho phép người dùng khởi tạo yêu cầu đồng bộ chứng từ theo tài khoản CQT và khoảng ngày; TNCN kiểm tra điều kiện và chuyển yêu cầu sang SYNC.
+- **Mục tiêu:** Cho phép người dùng khởi tạo yêu cầu đồng bộ chứng từ theo tài khoản CQT và khoảng ngày; TNCN kiểm tra tính hợp lệ của khoảng ngày và trạng thái kết nối tài khoản theo thông tin TAXACC cung cấp trước khi gửi yêu cầu sang SYNC.
 - **Đầu vào:**
-  - Tài khoản CQT thuộc phạm vi người dùng được phân quyền tại TNCN.
+  - Tài khoản CQT được người dùng lựa chọn từ danh sách tài khoản hiển thị tại TNCN.
   - Từ ngày và Đến ngày.
-  - Thông tin phiên/kết nối và cấu hình đồng bộ của tài khoản do hệ thống kiểm tra theo tích hợp hiện có.
+  - Thông tin trạng thái kết nối tài khoản do TAXACC cung cấp.
 - **Xử lý:**
   1. Người dùng mở chức năng **Đồng bộ ngay**, chọn tài khoản CQT và nhập khoảng ngày.
-  2. TNCN kiểm tra quyền thao tác trên tài khoản được chọn.
-  3. TNCN kiểm tra Từ ngày không lớn hơn Đến ngày, Đến ngày không nằm trong tương lai và khoảng thời gian yêu cầu không vượt quá 31 ngày.
-  4. TNCN kiểm tra điều kiện token/kết nối và cấu hình đồng bộ của tài khoản, bao gồm `account.sync_chung_tu.sync = true`.
-  5. Nếu dữ liệu và điều kiện hợp lệ, TNCN gửi yêu cầu đồng bộ sang SYNC với tài khoản và khoảng ngày đã chọn.
-  6. TNCN tiếp nhận phản hồi từ SYNC và thông báo trạng thái tiếp nhận cho người dùng.
-  7. SYNC chịu trách nhiệm tạo/thực hiện đồng bộ, chia chunk thời gian tối đa 7 ngày/lần và quản lý job/lịch sử; TAXACC chịu trách nhiệm quản lý tài khoản CQT và phiên/kết nối CQT.
-- **Đầu ra:** Thông báo lỗi kiểm tra nếu yêu cầu không hợp lệ/không đủ điều kiện; hoặc trạng thái tiếp nhận yêu cầu theo phản hồi của SYNC. TNCN không tự tạo job, thực thi đồng bộ hoặc quản lý lịch sử đồng bộ.
-- **Quy tắc nghiệp vụ:** TNCN-BR-001, TNCN-BR-009.
+  2. TNCN kiểm tra Từ ngày không lớn hơn Đến ngày.
+  3. TNCN kiểm tra trạng thái kết nối tài khoản dựa trên thông tin do TAXACC cung cấp; chỉ tiếp tục khi tài khoản đáp ứng điều kiện kết nối.
+  4. Nếu dữ liệu và trạng thái kết nối hợp lệ, TNCN gửi yêu cầu đồng bộ sang SYNC với tài khoản và khoảng ngày đã chọn.
+  5. TNCN tiếp nhận phản hồi từ SYNC và thông báo trạng thái tiếp nhận cho người dùng.
+- **Đầu ra:** Thông báo lỗi nếu khoảng ngày không hợp lệ hoặc trạng thái kết nối tài khoản không đáp ứng điều kiện; hoặc trạng thái tiếp nhận yêu cầu theo phản hồi của SYNC.
+- **Quy tắc nghiệp vụ:** TNCN-BR-009.
 
 ## 3. Yêu cầu Phi chức năng (Non-Functional Requirements)
 
@@ -183,7 +181,7 @@
 |:---:|---|---|---|
 | **NFR-01** | Hiệu năng | Truy vấn danh sách hỗ trợ phân trang/lazy load; thao tác tải và in hàng loạt vận hành ổn định với tối đa 100 chứng từ/lần. | TNCN-FR-001, 004, 005 |
 | **NFR-02** | Toàn vẹn dữ liệu | PDF đơn vị không được xóa hoặc ghi đè PDF gốc của CQT; không tạo XML/PDF/bản thể hiện giả định khi dữ liệu chưa sẵn sàng; trạng thái từng dòng phản ánh kết quả xử lý thực tế. | TNCN-FR-002, 003, 004, 005 |
-| **NFR-03** | Tích hợp và phân định trách nhiệm | TNCN gửi yêu cầu đồng bộ/bổ sung dữ liệu sang SYNC; SYNC thực hiện đồng bộ và quản lý job/lịch sử; TAXACC quản lý tài khoản CQT và phiên/kết nối CQT. | TNCN-FR-003, 004, 008 |
+| **NFR-03** | Tích hợp và phân định trách nhiệm | TNCN gửi yêu cầu đồng bộ/bổ sung dữ liệu sang SYNC; TAXACC cung cấp thông tin tài khoản CQT và trạng thái kết nối CQT. | TNCN-FR-003, 004, 008 |
 | **NFR-04** | Bảo mật và phân quyền | Chỉ người dùng có quyền trên tài khoản CQT tương ứng mới được truy cập dữ liệu chứng từ và tệp đính kèm; phân quyền TNCN độc lập với TAXACC. | TNCN-FR-001–007 |
 | **NFR-05** | Kiểm soát tệp | Kiểm tra định dạng và dung lượng tệp tải lên; chặn tệp thực thi/mã lệnh; không tiếp nhận tệp vượt giới hạn cấu hình. | TNCN-FR-002, 006 |
 | **NFR-06** | Khả dụng và phản hồi lỗi | Thông báo rõ lỗi điều kiện tìm kiếm, lỗi truy xuất, lỗi tải/in, điều kiện đồng bộ và trạng thái yêu cầu bổ sung dữ liệu; không hiển thị dữ liệu chưa hoàn chỉnh như kết quả thành công. | TNCN-FR-001–008 |
@@ -201,5 +199,5 @@
 | TNCN-FR-005 | TNCN-UC-005 | TNCN-BR-005, 006, 007 |
 | TNCN-FR-006 | TNCN-UC-006 | TNCN-BR-008 |
 | TNCN-FR-007 | TNCN-UC-007 | TNCN-BR-010 |
-| TNCN-FR-008 | TNCN-UC-008 | TNCN-BR-001, 009 |
+| TNCN-FR-008 | TNCN-UC-008 | TNCN-BR-009 |
 
