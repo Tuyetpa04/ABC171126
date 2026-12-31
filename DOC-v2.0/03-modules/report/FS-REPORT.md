@@ -233,11 +233,12 @@ Các màn hình tra cứu/kết xuất dùng chung các quy tắc sau; từng FR
 
 |Trường|Kiểu|Quy tắc|
 |---|---|---|
-|Loại tờ khai|Radio: Tờ khai tháng, Tờ khai quý|Bắt buộc|
-|Tháng/Quý|Dropdown \(1–12 hoặc 1–4\)|Bắt buộc; thay đổi theo loại tờ khai|
+|Loại kỳ tính thuế|Radio: Tháng, Quý|Bắt buộc; người dùng chọn kỳ tháng hoặc quý, không chọn mẫu tờ khai|
+|Tháng/Quý|Dropdown \\(1–12 hoặc 1–4\\)|Bắt buộc; thay đổi theo loại kỳ tính thuế|
 |Năm|Dropdown/Number|Bắt buộc|
-|Kèm phụ lục 43/2022/QH15|Checkbox|Mặc định không chọn\. Chỉ dùng khi NNT được giảm thuế GTGT|
-|Báo cáo theo ngày|Dropdown: Ngày lập hóa đơn / Ngày kê khai hóa đơn|Bắt buộc\. Mặc định là Ngày lập hóa đơn\.|
+|Mẫu tờ khai|Hệ thống tự xác định|Không cho người dùng chọn; TT80/2021/TT-BTC áp dụng đến hết kỳ tháng 10/2026 và các kỳ quý trước quý IV/2026; TT89/2026/TT-BTC áp dụng từ kỳ tháng 11/2026 và kỳ quý IV/2026 trở đi|
+|Phụ lục|Checkbox|Phụ lục hiển thị theo mẫu đã xác định; mẫu TT80 sử dụng PL 43/2022/QH15; phụ lục mẫu TT89 theo quy định của mẫu mới|
+|Báo cáo theo ngày|Dropdown: Ngày lập hóa đơn / Ngày kê khai hóa đơn|Bắt buộc\\. Mặc định là Ngày lập hóa đơn\\.|
 
 ![Image](https://internal-api-drive-stream-sg.larksuite.com/space/api/box/stream/download/authcode/?code=NjFkZTlhZjFhYWI4YWNmM2EwZmI0NzE4NTEwNWQ5MDRfNmU4YjYxNTUyOTk5NzYwZDZiMWQxZTI0OTIyZDdlODFfSUQ6NzcxNDI0NTUzOTQ0MDYyNzQ2Ml8xNzk2MzU3NTE5OjE3OTY0NDM5MTlfVjM)
 
