@@ -64,19 +64,17 @@
 
 * **Source:** `BRD-TNCN.md`; `FS-TNCN.md`.
 
-### 2.3. TNCN-BR-003 — Phân biệt trạng thái chứng từ và trạng thái tài sản
+### 2.3. TNCN-BR-003 — Quy định trạng thái pháp lý của chứng từ
 
-* **Statement:** Trạng thái pháp lý/nghiệp vụ của chứng từ và trạng thái sẵn sàng của tài sản kỹ thuật trong Kho chứng từ là hai nhóm thông tin độc lập, không được sử dụng thay thế cho nhau.
+* **Statement:** Trạng thái pháp lý phản ánh tình trạng pháp lý của chứng từ khấu trừ thuế TNCN theo dữ liệu chứng từ.
 
-* **Condition:** Khi hiển thị danh sách, lọc chứng từ hoặc xác định khả năng xem, tải và in dữ liệu.
+* **Condition:** Khi hiển thị hoặc lọc danh sách chứng từ theo trạng thái pháp lý.
 
 * **Action:**
-  1. Hiển thị trạng thái pháp lý/nghiệp vụ của chứng từ theo dữ liệu chứng từ, gồm các trạng thái được hệ thống hỗ trợ như Mới, Điều chỉnh, Thay thế, Bị điều chỉnh, Bị thay thế và Hủy.
-  2. Hiển thị/truy vấn trạng thái tài sản riêng biệt, gồm XML đã có/chưa có, PDF đã có và dữ liệu chi tiết đã có.
-  3. Không diễn giải các cờ `xml_done`, `xml_pending`, `pdf_done`, `detail_done` thành trạng thái pháp lý của chứng từ.
-  4. Sử dụng trạng thái tài sản để xác định dữ liệu nào có thể xem/tải/in hoặc cần gửi yêu cầu bổ sung.
+  1. Các trạng thái pháp lý của chứng từ gồm: Mới, Điều chỉnh, Thay thế, Bị điều chỉnh, Bị thay thế.
+  2. Hệ thống hiển thị trạng thái pháp lý theo dữ liệu trạng thái của chứng từ.
 
-* **Exception:** Nếu trạng thái tài sản chưa sẵn sàng, không suy luận rằng chứng từ không tồn tại hoặc đã bị hủy; chuyển sang xử lý thiếu dữ liệu theo BR-007.
+* **Exception:** Không có.
 
 * **Source:** `BRD-TNCN.md`; `FS-TNCN.md`.
 
