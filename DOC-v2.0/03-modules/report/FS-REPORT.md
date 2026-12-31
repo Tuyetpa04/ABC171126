@@ -16,7 +16,7 @@
 |Phiên bản|Ngày|Mô tả thay đổi|Người thực hiện|Trạng thái|
 |---|---|---|---|---|
 |v0\.1|01/12/2026|Tạo mới FS module REPORT từ BRD – REPORT \(V0\.1\)|BA|Draft|
-|v0\.2|31/12/2026|Cập nhật mẫu tờ khai 01/GTGT theo kỳ; bổ sung ma trận chỉ tiêu và quan hệ phụ thuộc theo TT89/2026/TT-BTC; cập nhật công thức [41] = -X|BA|Draft|
+|v0\.2|29/12/2026|Sửa logic hóa đơn thiếu chi tiết; cập nhật hồ sơ kê khai (bỏ cấp huyện, bổ sung Xã/Phường/Đặc khu); xác định [23a]/[24a] nhập thủ công; cập nhật căn cứ pháp lý; bổ sung mẫu Tờ khai GTGT theo TT89|BA|Draft|
 
 ---
 
