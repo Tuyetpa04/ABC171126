@@ -22,7 +22,7 @@
 | **TNCN-BR-006** | Giới hạn tải và in hàng loạt | Mỗi lượt tải hoặc in hàng loạt xử lý từ 1 đến 100 chứng từ; kết quả chỉ gồm các chứng từ đủ điều kiện. | Validation / Output | Must | TNCN-UC-004, TNCN-UC-005; TNCN-FR-004, TNCN-FR-005 |
 | **TNCN-BR-007** | Bổ sung dữ liệu/XML còn thiếu | TNCN gửi yêu cầu bổ sung XML hoặc dữ liệu cần thiết sang SYNC; SYNC thực hiện đồng bộ và quản lý job/lịch sử, TNCN xử lý theo kết quả trả về. | Integration | Must | TNCN-UC-002, TNCN-UC-003, TNCN-UC-004, TNCN-UC-005; TNCN-FR-002–005 |
 | **TNCN-BR-008** | Quản lý PDF đơn vị và tệp đính kèm | Kiểm soát định dạng, dung lượng, số lượng và thao tác quản lý tệp; bảo toàn tệp gốc từ CQT. | File Management / Security | Should | TNCN-UC-002, TNCN-UC-006; TNCN-FR-002, TNCN-FR-006 |
-| **TNCN-BR-009** | Đồng bộ ngay từ TNCN | Kiểm tra tài khoản, khoảng ngày, điều kiện token/cấu hình trước khi gửi yêu cầu đồng bộ sang SYNC; khoảng ngày tối đa 31 ngày và chia chunk tối đa 7 ngày. | Integration / Validation | Must | TNCN-UC-008; TNCN-FR-008 |
+| **TNCN-BR-009** | Yêu cầu đồng bộ chứng từ TNCN từ TNCN sang SYNC | TNCN kiểm tra tính hợp lệ của khoảng thời gian và trạng thái kết nối tài khoản theo thông tin TAXACC cung cấp trước khi gửi yêu cầu đồng bộ sang SYNC. | Integration / Validation | Must | TNCN-UC-008; TNCN-FR-008 |
 | **TNCN-BR-010** | Ghi chú nội bộ chứng từ | Mỗi chứng từ có tối đa một ghi chú nội bộ, không quá 500 ký tự; xóa trắng và lưu để gỡ ghi chú. | Data Management | Should | TNCN-UC-007; TNCN-FR-007 |
 
 ---
@@ -173,23 +173,18 @@
 
 * **Source:** `BRD-TNCN.md`; `FS-TNCN.md`.
 
-### 2.9. TNCN-BR-009 — Đồng bộ ngay từ TNCN
+### 2.9. TNCN-BR-009 — Yêu cầu đồng bộ chứng từ TNCN từ TNCN sang SYNC
 
-* **Statement:** TNCN cung cấp thao tác Đồng bộ ngay để người dùng khởi tạo yêu cầu đồng bộ theo tài khoản CQT và khoảng ngày. TNCN kiểm tra dữ liệu đầu vào và điều kiện trước khi gửi yêu cầu sang SYNC; SYNC thực hiện đồng bộ và quản lý lịch sử.
+* **Statement:** TNCN cho phép người dùng khởi tạo yêu cầu đồng bộ chứng từ theo tài khoản CQT và khoảng thời gian lựa chọn. TNCN kiểm tra tính hợp lệ của khoảng thời gian và trạng thái kết nối tài khoản dựa trên thông tin do TAXACC cung cấp trước khi gửi yêu cầu sang SYNC.
 
-* **Condition:** Người dùng chọn **Đồng bộ ngay**, tài khoản CQT, Từ ngày và Đến ngày tại phân hệ TNCN.
+* **Condition:** Khi người dùng chọn **Đồng bộ ngay**, tài khoản CQT, Từ ngày và Đến ngày tại phân hệ TNCN.
 
 * **Action:**
-  1. Kiểm tra tài khoản CQT được chọn thuộc phạm vi người dùng được phép thao tác tại TNCN.
-  2. Kiểm tra Từ ngày không lớn hơn Đến ngày.
-  3. Kiểm tra Đến ngày không nằm trong tương lai.
-  4. Kiểm tra khoảng thời gian yêu cầu không vượt quá 31 ngày.
-  5. Kiểm tra điều kiện token/kết nối và cấu hình cho phép đồng bộ của tài khoản, bao gồm `account.sync_chung_tu.sync = true`.
-  6. Nếu dữ liệu hợp lệ, TNCN gửi yêu cầu đồng bộ sang SYNC với tài khoản và khoảng ngày đã chọn.
-  7. SYNC tiếp nhận yêu cầu, tạo và thực hiện đồng bộ; việc chia chunk thời gian tối đa 7 ngày/lần và quản lý job/lịch sử thuộc SYNC.
-  8. TNCN hiển thị phản hồi tiếp nhận hoặc trạng thái do SYNC trả về; không tự quản lý hàng đợi, retry, checkpoint hoặc lịch sử đồng bộ.
+  1. Kiểm tra Từ ngày không lớn hơn Đến ngày.
+  2. Kiểm tra trạng thái kết nối tài khoản dựa trên thông tin do TAXACC cung cấp; chỉ gửi yêu cầu khi tài khoản đáp ứng điều kiện kết nối.
+  3. Gửi yêu cầu đồng bộ hợp lệ sang SYNC.
 
-* **Exception:** Nếu dữ liệu nhập không hợp lệ hoặc điều kiện token/cấu hình không đáp ứng, không gửi yêu cầu sang SYNC và thông báo nguyên nhân. Nếu SYNC không tiếp nhận yêu cầu, hiển thị lỗi theo phản hồi.
+* **Exception:** Nếu Từ ngày lớn hơn Đến ngày hoặc trạng thái kết nối tài khoản không đáp ứng điều kiện, không gửi yêu cầu sang SYNC và thông báo nguyên nhân. Nếu SYNC không tiếp nhận yêu cầu, hiển thị lỗi theo phản hồi.
 
 * **Source:** `BRD-TNCN.md`; `FS-TNCN.md`.
 
