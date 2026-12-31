@@ -176,11 +176,11 @@ Các màn hình tra cứu/kết xuất dùng chung các quy tắc sau; từng FR
 |**Trigger**|EU vào **Báo cáo → Tờ khai thuế 01/GTGT**\.|
 |**Vai trò / Quyền hạn**|Kế toán viên, Đại lý\.|
 |**Pre\-conditions**|Có tài khoản thuế được chọn\.|
-|**Luồng chính**|**B1:** EU chọn tài khoản thuế tại màn hình tờ khai\.<br>**B2:** EU chọn **Hồ sơ kê khai thuế**\.<br>**B3:** Hệ thống kiểm tra hồ sơ kê khai của tài khoản\.<br>**B4:** Có hồ sơ → hiển thị để cập nhật; chưa có → hiển thị form tạo mới\.<br>**B5:** Hệ thống tự điền MST \(chỉ đọc\), Người nộp thuế, Địa chỉ trụ sở từ tài khoản thuế \.<br>**B6:** EU nhập các trường còn lại, nhấn **Lưu**\.<br>**B7:** Hệ thống kiểm tra trường bắt buộc và lưu hồ sơ\.|
+|**Luồng chính**|**B1:** EU chọn tài khoản thuế tại màn hình tờ khai\.<br>**B2:** EU chọn **Hồ sơ kê khai thuế**\.<br>**B3:** Hệ thống kiểm tra hồ sơ kê khai của tài khoản\.<br>**B4:** Có hồ sơ → hiển thị để cập nhật; chưa có → hiển thị form tạo mới\.<br>**B5:** Hệ thống tự điền MST \(chỉ đọc\), Người nộp thuế, Địa chỉ trụ sở từ tài khoản thuế \.<br>**B6:** EU nhập/chọn các trường còn lại, gồm Xã/Phường/Đặc khu và Tỉnh/Thành phố; Xã/Phường/Đặc khu không bắt buộc, Tỉnh/Thành phố bắt buộc; nhấn **Lưu**\.<br>**B7:** Hệ thống kiểm tra trường bắt buộc và lưu hồ sơ\.|
 |**Luồng ngoại lệ**|**EX\-01 \(B6\):** thiếu trường bắt buộc → báo lỗi tại trường, không lưu\.<br>**EX\-02 \(B4\):** thông tin tài khoản thuế chưa có địa chỉ/tên → cho phép EU nhập tay\.|
 |**Post\-conditions**|Hồ sơ kê khai được lưu và dùng cho mọi tờ khai của tài khoản thuế\.|
 |**Quy tắc nghiệp vụ**|BR\-001, BR\-008\.|
-|**Tiêu chí chấp nhận**|**AC\-01:** Mỗi tài khoản thuế chỉ có một hồ sơ\.<br>**AC\-02:** MST, Người nộp thuế, Địa chỉ trụ sở tự điền\.<br>**AC\-03:** Không lưu được khi thiếu trường bắt buộc\.|
+|**Tiêu chí chấp nhận**|**AC\-01:** Mỗi tài khoản thuế chỉ có một hồ sơ\.<br>**AC\-02:** MST, Người nộp thuế, Địa chỉ trụ sở tự điền\.<br>**AC\-03:** Địa chỉ trụ sở và Tỉnh/Thành phố là trường bắt buộc; Xã/Phường/Đặc khu không bắt buộc\.<br>**AC\-04:** Hồ sơ không có trường Quận/Huyện\.<br>**AC\-05:** Không lưu được khi thiếu trường bắt buộc\.|
 
 #### **Mô tả giao diện:**
 
@@ -197,8 +197,8 @@ Các màn hình tra cứu/kết xuất dùng chung các quy tắc sau; từng FR
 |MST|Có|Tự động|Chỉ đọc|
 |Người nộp thuế|Có|Tự động||
 |Địa chỉ trụ sở|Có|Tự động||
-|Quận/huyện|Có|EU nhập/chọn||
-|Tỉnh/thành phố|Có|EU nhập/chọn||
+|Xã/Phường/Đặc khu|Không|EU nhập/chọn||
+|Tỉnh/Thành phố|Có|EU nhập/chọn||
 |Điện thoại, Fax, Email|Không|EU nhập|Email: kiểm tra định dạng|
 |Ngành nghề kinh doanh chính|Có|EU nhập/chọn||
 |Người ký tờ khai|Không|EU nhập||
@@ -508,8 +508,8 @@ Các màn hình tra cứu/kết xuất dùng chung các quy tắc sau; từng FR
 |\[22\]|Thuế GTGT còn được khấu trừ kỳ trước chuyển sang|Người dùng nhập liệu|Nhập liệu<br>|Có|
 |\[23\]|Giá trị HHDV mua vào|Tổng giá trị chưa thuế HĐ mua vào trong kỳ|Tự động|Có|
 |\[24\]|Thuế GTGT của HHDV mua vào|Tổng thuế GTGT HĐ mua vào trong kỳ|Tự động|Có|
-|\[23a\]|Giá trị HHDV nhập khẩu|Dữ liệu nhập khẩu|Tự động / có thể nhập|Có|
-|\[24a\]|Thuế GTGT HHDV nhập khẩu|Dữ liệu nhập khẩu|Tự động / có thể nhập|Có|
+|\[23a\]|Giá trị HHDV nhập khẩu|Người dùng nhập thủ công; không tự động lấy/tổng hợp từ nguồn dữ liệu khác|Nhập liệu|Có|
+|\[24a\]|Thuế GTGT HHDV nhập khẩu|Người dùng nhập thủ công; không tự động lấy/tổng hợp từ nguồn dữ liệu khác|Nhập liệu|Có|
 |\[25\]|Thuế GTGT HHDV mua vào được khấu trừ kỳ này|Tổng thuế GTGT đầu vào được khấu trừ; loại hóa đơn mua vào bị RISK loại \(BR\-013\)|Tự động / có thể nhập|Có|
 |\[26\]|HHDV bán ra không chịu thuế|HĐ bán ra KCT|Tự động|Có|
 |\[27\]|Tổng giá trị HHDV bán ra chịu thuế|\[27\] = \[29\] \+ \[30\] \+ \[32\] \+ \[32a\]|Tự động|Có|
