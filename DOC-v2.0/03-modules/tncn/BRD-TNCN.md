@@ -32,7 +32,7 @@
 
 |Yếu tố|Nội dung chi tiết|
 |---|---|
-|**Bối cảnh \(Context\)**|Phân hệ **TNCN** đóng vai trò hiển thị, tra cứu và thao tác nghiệp vụ chứng từ khấu trừ thuế TNCN từ **Kho chứng từ**\. Toàn bộ nghiệp vụ quản lý tài khoản CQT, khởi tạo/điều phối phiên đồng bộ và quản lý lịch sử đồng bộ được tập trung tại phân hệ **TAXACC**; TNCN phối hợp với TAXACC khi cần bổ sung dữ liệu XML còn thiếu\.|
+|**Bối cảnh \(Context\)**|Phân hệ **TNCN** đóng vai trò hiển thị, tra cứu và thao tác nghiệp vụ chứng từ khấu trừ thuế TNCN từ **Kho chứng từ**\. Toàn bộ nghiệp vụ quản lý tài khoản CQT, khởi tạo/điều phối phiên đồng bộ và quản lý lịch sử đồng bộ được tập trung tại phân hệ **TAXACC**; TNCN gửi yêu cầu bổ sung dữ liệu sang SYNC khi cần; TAXACC cung cấp thông tin tài khoản CQT và trạng thái kết nối CQT\.|
 |**Nhu cầu của Doanh nghiệp \(Business Needs\)**|1\. **Tra cứu \& tổng hợp nhanh** chứng từ khấu trừ thuế TNCN theo tài khoản CQT, MST/CCCD người nộp thuế, trạng thái pháp lý, trạng thái đồng bộ và khoảng thời gian\.<br>2\. **Xem \& in chứng từ** đúng bản thể hiện \(ưu tiên PDF do đơn vị tải lên, sau đó đến PDF hệ thống/CQT hoặc HTML\)\.<br>3\. **Xem \& tải XML/PDF** đơn lẻ hoặc hàng loạt \(tối đa 100 chứng từ\), hỗ trợ yêu cầu bổ sung XML sang TAXACC ngay trong luồng khi thiếu dữ liệu\.<br>4\. **Bổ sung hồ sơ nội bộ:** tải lên PDF đơn vị, cập nhật ghi chú và quản lý tệp đính kèm chứng từ\.|
 |**Giá trị mang lại \(Values\)**|1\. **Tập trung dữ liệu:** quản lý thống nhất toàn bộ chứng từ TNCN từ kho chứng từ, giảm thao tác thủ công trên cổng CQT\.<br>2\. **Tối ưu thời gian đối soát \& quyết toán:** hỗ trợ tính tổng nhanh các chỉ tiêu thu nhập và thuế đã khấu trừ, tải/in hàng loạt\.<br>3\. **Tách bạch trách nhiệm \& bảo mật:** phân quyền độc lập giữa TNCN và TAXACC, bảo toàn bản PDF gốc của CQT khi đơn vị bổ sung bản PDF nội bộ\.|
 
@@ -57,7 +57,7 @@ Xây dựng phân hệ **TNCN** trên nền tảng mSMI v2\.0 kế thừa và ch
 
 - **Quản lý tài khoản CQT:** Khai báo, cập nhật thông tin đăng nhập và kiểm tra kết nối tài khoản CQT \(thuộc phân hệ **TAXACC**\)\.
 
-- **Điều phối đồng bộ \& Lịch sử phiên:** Khởi tạo phiên đồng bộ từ CQT, chia chunk thời gian, quản lý hàng đợi, trạng thái và lịch sử phiên đồng bộ \(thuộc phân hệ **TAXACC**\)\.
+- **Điều phối đồng bộ \& Lịch sử phiên:** Thực hiện đồng bộ, chia chunk thời gian, quản lý job và lịch sử đồng bộ \(thuộc phân hệ **TAXACC**\)\.
 
 - **Ghi dữ liệu vào Kho chứng từ:** Tiếp nhận dữ liệu thô từ CQT và ghi/cập nhật vào kho chứng từ \(do **TAXACC** điều phối; **TNCN** chỉ đọc dữ liệu\)\.
 
@@ -137,10 +137,11 @@ flowchart TD
 |**TNCN\-UC\-001**|**TNCN\-FR\-001**|Tra cứu và lọc danh sách chứng từ TNCN|Tra cứu danh sách chứng từ từ kho theo tài khoản CQT, MST/CCCD, trạng thái chứng từ, ngày lập, kết quả đồng bộ, số/ký hiệu; phân trang và tính tổng tiền\.|
 |**TNCN\-UC\-002**|**TNCN\-FR\-002**|Xem chi tiết chứng từ TNCN<br>|Hiển thị bản thể hiện chứng từ theo thứ tự ưu tiên \(PDF đơn vị → PDF khác → HTML\), hiển thị cảnh báo \(nếu có\) và các chức năng hồ sơ đi kèm\.|
 |**TNCN\-UC\-003**|**TNCN\-FR\-003**|Xem XML chứng từ<br>|Xem XML trên tab mới\.|
-|**TNCN\-UC\-004**|**TNCN\-FR\-004**|Tải XML/PDF \(Đơn lẻ \& Hàng loạt\)<br>|tải XML hoặc PDF cho 1 chứng từ hoặc hàng loạt tối đa 100 chứng từ \(xuất ZIP\), kèm luồng gửi yêu cầu bổ sung sang TAXACC khi thiếu dữ liệu\.|
+|**TNCN\-UC\-004**|**TNCN\-FR\-004**|Tải XML/PDF \(Đơn lẻ \& Hàng loạt\)<br>|tải XML hoặc PDF cho 1 chứng từ hoặc hàng loạt tối đa 100 chứng từ \(xuất ZIP\), kèm luồng gửi yêu cầu bổ sung sang SYNC khi thiếu dữ liệu\.|
 |**TNCN\-UC\-005**|**TNCN\-FR\-005**|In chứng từ TNCN \(Đơn lẻ \& Hàng loạt\)|Xem trước bản in và in 1 hoặc nhiều chứng từ \(tối đa 100 chứng từ/lần\) theo bản thể hiện ưu tiên \(PDF/HTML\)\.|
 |**TNCN\-UC\-006**|**TNCN\-FR\-006**|Quản lý file đính kèm|Thêm/sửa/xóa file đính kèm chứng từ\.|
-|**TNCN\-UC\-007**|**TNCN\-FR\-007**|Ghi chú nội bộ|Cập nhật nội dung ghi chú nội bộ|
+|**TNCN\-UC\-007**|**TNCN\-FR\-007**|Quản lý ghi chú nội bộ chứng từ|Tạo, cập nhật và xóa ghi chú nội bộ của từng chứng từ\.|
+|**TNCN\-UC\-008**|**TNCN\-FR\-008**|Yêu cầu đồng bộ chứng từ TNCN ngay|Chọn tài khoản CQT và khoảng ngày, kiểm tra điều kiện trước khi gửi yêu cầu sang SYNC và tiếp nhận phản hồi\.|
 
 ---
 
@@ -148,17 +149,16 @@ flowchart TD
 
 |Mã BR|Quy tắc nghiệp vụ|
 |---|---|
-|**TNCN\-BR\-001**|**Ranh giới dữ liệu \& đồng bộ:** TNCN chỉ đọc dữ liệu từ Kho chứng từ\. Mọi thao tác quản lý tài khoản CQT, khởi tạo phiên đồng bộ, quản lý lịch sử đồng bộ và xử lý bổ sung XML từ CQT đều thực hiện tập trung tại **TAXACC**\.|
-|**TNCN\-BR\-002**|**Phân quyền độc lập:** TNCN và TAXACC không dùng chung quyền; người dùng chỉ thao tác trên các chức năng và phạm vi tài khoản được cấp quyền tại TNCN\.|
-|**TNCN\-BR\-003**|**Điều kiện tìm kiếm hợp lệ:** Từ ngày không được lớn hơn Đến ngày; giá trị MST/CCCD được tự động cắt khoảng trắng đầu/cuối \(`trim`\) và tìm kiếm theo điều kiện chứa \(`contains`\) đồng thời trên cả `mst_nnt` và `cccd`\. Khi tìm kiếm mới phải xóa lựa chọn dòng cũ và tổng tiền cũ\.|
-|**TNCN\-BR\-004**|**Phân biệt trạng thái pháp lý và trạng thái tài sản:** Các bộ lọc `xml_done`, `xml_pending`, `pdf_done`, `detail_done` chỉ phản ánh trạng thái sẵn sàng của tệp kỹ thuật trong kho, không đại diện cho trạng thái pháp lý của chứng từ \(*Mới, Điều chỉnh, Thay thế, Bị điều chỉnh, Bị thay thế*\)\.|
-|**TNCN\-BR\-005**|**Quy tắc ưu tiên hiển thị \& in bản thể hiện:** Khi xem hoặc in chứng từ, hệ thống ưu tiên theo thứ tự: <br>**\(1\) PDF đơn vị** \(`has_pdf_don_vi`\)<br>**\(2\) PDF khác** \(CQT/hệ thống\)<br>**\(3\) HTML**\. <br>Việc tải lên PDF đơn vị chỉ thay đổi nguồn hiển thị ưu tiên, tuyệt đối không xóa hay ghi đè tệp gốc của CQT\.|
-|**TNCN\-BR\-006**|Giới hạn tải và in hàng loạt: Mỗi thao tác tải XML hàng loạt, tải PDF hàng loạt hoặc In nhiều chỉ cho phép chọn tối thiểu 1 và tối đa 100 chứng từ/lần\. Nhánh tải PDF hàng loạt phân nhóm theo logic `assets.detail.done` của hệ thống\. Dòng không tải được trong gói ZIP hàng loạt được ghi nhận vào tệp `DanhSachChungTuChuaTaiDuoc.txt`\.|
-|**TNCN\-BR\-007**|**Xử lý thiếu dữ liệu khi xem/tải/in:** Không tạo tệp XML/PDF giả định khi kho chưa có dữ liệu\. Phải kích hoạt luồng yêu cầu bổ sung sang TAXACC; nếu người dùng chọn tải/in phần sẵn sàng khi vẫn còn dòng thiếu, chỉ xuất các chứng từ đủ điều kiện và giữ nguyên trạng thái chưa hoàn tất cho các dòng còn lại\.|
-|**TNCN\-BR\-008**|**Quy tắc tệp PDF đơn vị \& Tệp đính kèm:** Tệp PDF đơn vị bắt buộc có định dạng `.pdf` \(`application/pdf`\) và dung lượng $\le 5\text{ MB}$\. Tệp đính kèm hỗ trợ các định dạng văn phòng/ảnh phổ biến \(`PDF, PNG, JPG, DOCX, XLSX`\), tối đa $5\text{ MB}$/tệp, chặn các tệp thực thi/mã độc hại \(`.exe, .bat, .sh, .js...`\)\.|
-|**TNCN\-BR\-009**|**Quy tắc đồng bộ từ TNCN sang TAXACC \(nút Đồng bộ ngay\):** Khi kích hoạt đồng bộ thủ công, khoảng thời gian đồng bộ tối đa là **31 ngày** \(chia chunk tối đa 7 ngày/lần\), không cho phép Từ ngày \> Đến ngày hoặc Đến ngày ở tương lai, và phải kiểm tra điều kiện token/cấu hình đồng bộ \(`account.sync_chung_tu.sync = true`\) trước khi đẩy yêu cầu sang TAXACC\.|
-|**TNCN\-BR\-010**|**Ghi chú:** một ghi chú nội bộ trên mỗi hóa đơn; giới hạn tối đa 500 ký tự; xóa trắng và lưu để gỡ ghi chú\.|
-
+|**TNCN\-BR\-001**|**Phạm vi dữ liệu và phân quyền TNCN:** Người dùng chỉ được xem và thao tác trên chứng từ thuộc các tài khoản CQT nằm trong phạm vi được phân quyền tại TNCN; quyền TNCN độc lập với TAXACC\.|
+|**TNCN\-BR\-002**|**Điều kiện tìm kiếm và lọc chứng từ:** Kiểm tra khoảng ngày; chuẩn hóa MST/CCCD và áp dụng điều kiện tìm kiếm theo quy tắc đã xác định; làm mới lựa chọn và tổng tiền khi tìm kiếm mới\.|
+|**TNCN\-BR\-003**|**Quy định trạng thái pháp lý của chứng từ:** Các trạng thái pháp lý gồm Mới, Điều chỉnh, Thay thế, Bị điều chỉnh, Bị thay thế; hiển thị theo dữ liệu trạng thái của chứng từ\.|
+|**TNCN\-BR\-004**|**Tổng hợp chỉ tiêu tiền:** Tính tổng thu nhập chịu thuế, tổng thu nhập tính thuế và tổng thuế TNCN đã khấu trừ theo tập chứng từ thuộc bộ lọc hiện tại\.|
+|**TNCN\-BR\-005**|**Ưu tiên nguồn bản thể hiện:** Khi xem hoặc in, ưu tiên PDF đơn vị, PDF khác trong kho, sau đó HTML; PDF đơn vị không xóa hoặc ghi đè PDF gốc CQT\.|
+|**TNCN\-BR\-006**|**Giới hạn tải và in hàng loạt:** Mỗi lượt tải hoặc in hàng loạt xử lý từ 1 đến 100 chứng từ; kết quả chỉ gồm các chứng từ đủ điều kiện\.|
+|**TNCN\-BR\-007**|**Bổ sung dữ liệu/XML còn thiếu:** TNCN gửi yêu cầu bổ sung XML hoặc dữ liệu cần thiết sang SYNC; SYNC thực hiện đồng bộ và quản lý job/lịch sử, TNCN xử lý theo kết quả trả về\.|
+|**TNCN\-BR\-008**|**Quản lý PDF đơn vị và tệp đính kèm:** Kiểm soát định dạng, dung lượng, số lượng và thao tác quản lý tệp; bảo toàn tệp gốc từ CQT\.|
+|**TNCN\-BR\-009**|**Yêu cầu đồng bộ chứng từ TNCN từ TNCN sang SYNC:** TNCN kiểm tra tính hợp lệ của khoảng thời gian và trạng thái kết nối tài khoản theo thông tin TAXACC cung cấp trước khi gửi yêu cầu đồng bộ sang SYNC\.|
+|**TNCN\-BR\-010**|**Ghi chú nội bộ chứng từ:** Mỗi chứng từ có tối đa một ghi chú nội bộ, không quá 500 ký tự; xóa trắng và lưu để gỡ ghi chú\.|
 ---
 
 ## 7\. Tài liệu liên quan
