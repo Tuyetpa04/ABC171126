@@ -503,11 +503,46 @@ Các màn hình tra cứu/kết xuất dùng chung các quy tắc sau; từng FR
 
 ## 3\.1\. Chỉ tiêu, nguồn và công thức – mẫu theo Thông tư 80/2021/TT-BTC
 
-Giữ nguyên ma trận chỉ tiêu theo mẫu cũ hiện có tại mục này.
+|Chỉ tiêu|Tên|Công thức / nguồn|Loại|Cho nhập tay|
+|---|---|---|---|---|
+|[21]|Không phát sinh hoạt động mua, bán trong kỳ|Người dùng tích chọn|Nhập chọn|Có|
+|[22]|Thuế GTGT còn được khấu trừ kỳ trước chuyển sang|Người dùng nhập liệu|Nhập liệu|Có|
+|[23]|Giá trị HHDV mua vào|Tổng giá trị chưa thuế HĐ mua vào trong kỳ|Tự động|Có|
+|[24]|Thuế GTGT của HHDV mua vào|Tổng thuế GTGT HĐ mua vào trong kỳ|Tự động|Có|
+|[23a]|Giá trị HHDV nhập khẩu|Người dùng nhập thủ công; không tự động lấy/tổng hợp từ nguồn dữ liệu khác|Nhập liệu|Có|
+|[24a]|Thuế GTGT HHDV nhập khẩu|Người dùng nhập thủ công; không tự động lấy/tổng hợp từ nguồn dữ liệu khác|Nhập liệu|Có|
+|[25]|Thuế GTGT HHDV mua vào được khấu trừ kỳ này|Tổng thuế GTGT đầu vào được khấu trừ; loại hóa đơn mua vào bị RISK loại (BR-013)|Tự động / có thể nhập|Có|
+|[26]|HHDV bán ra không chịu thuế|HĐ bán ra KCT|Tự động|Có|
+|[27]|Tổng giá trị HHDV bán ra chịu thuế|[27] = [29] + [30] + [32]|Tự động|Có|
+|[28]|Tổng thuế GTGT HHDV bán ra chịu thuế|[28] = [31] + [33]|Tự động|Có|
+|[29]|HHDV bán ra chịu thuế suất 0%|HĐ bán ra 0%|Tự động|Có|
+|[30]|HHDV bán ra chịu thuế suất 5%|HĐ bán ra 5%|Tự động|Có|
+|[31]|Thuế GTGT HHDV bán ra thuế suất 5%|HĐ bán ra 5%|Tự động|Có|
+|[32]|HHDV bán ra chịu thuế suất 10%|HĐ bán ra 10%|Tự động|Có|
+|[33]|Thuế GTGT HHDV bán ra thuế suất 10%|HĐ bán ra 10%|Tự động|Có|
+|[32a]|HHDV bán ra không tính thuế|HĐ bán ra không tính thuế|Tự động|Có|
+|[34]|Tổng doanh thu HHDV bán ra|[34] = [26] + [27]|Tự động|Có|
+|[35]|Tổng thuế GTGT HHDV bán ra|[35] = [28]|Tự động|Có|
+|[36]|Thuế GTGT phát sinh trong kỳ|[36] = [35] − [25]|Tự động|Có|
+|[37]|Điều chỉnh giảm thuế GTGT còn được khấu trừ các kỳ trước|Nhập / dữ liệu điều chỉnh|Nhập liệu|Có|
+|[38]|Điều chỉnh tăng thuế GTGT còn được khấu trừ các kỳ trước|Nhập / dữ liệu điều chỉnh|Nhập liệu|Có|
+|[39a]|Thuế GTGT nhận bàn giao được khấu trừ trong kỳ|Dữ liệu bàn giao|Nhập liệu|Có|
+|[40a]|Thuế GTGT phải nộp của hoạt động SXKD trong kỳ|X = [36] − [22] + [37] − [38] − [39a]; nếu X >= 0 thì [40a] = X, ngược lại [40a] = 0|Tự động|Có|
+|[40b]|Thuế GTGT mua vào của dự án đầu tư được bù trừ|Người dùng nhập liệu|Nhập liệu|Có|
+|[40]|Thuế GTGT còn phải nộp trong kỳ|[40] = [40a] − [40b]|Tự động|Có|
+|[41]|Thuế GTGT chưa khấu trừ hết kỳ này|Nếu X <= 0 thì [41] tính theo biểu thức X (xem lưu ý)|Tự động|Có|
+|[42]|Thuế GTGT đề nghị hoàn|Người dùng nhập liệu|Nhập liệu|Có|
+|[43]|Thuế GTGT còn được khấu trừ chuyển kỳ sau|[43] = [41] − [42]|Tự động|Có|
 
 ## 3\.2\. Quan hệ phụ thuộc – tính lại khi chỉ tiêu thay đổi theo mẫu Thông tư 80/2021/TT-BTC
 
-Giữ nguyên ma trận quan hệ phụ thuộc theo mẫu cũ hiện có tại mục này.
+|Chỉ tiêu thay đổi|Tính lại|Ghi chú|
+|---|---|---|
+|[29], [30], [32], [32a]|[27] → [34]|[23] không tham gia công thức [27]|
+|[31], [33]|[28] → [35] → [36] → [40a]/[41] → [40] / [43]||
+|[26], [27]|[34]||
+|[25], [35]|[36]||
+|[36], [22], [37], [38], [39a]|[40a] hoặc [41] (loại trừ nhau theo dấu X)|Sau đó [40], [43]|
 
 ## 3\.3\. Chỉ tiêu, nguồn và công thức – mẫu theo Thông tư 89/2026/TT-BTC
 
