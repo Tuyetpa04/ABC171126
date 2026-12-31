@@ -66,6 +66,11 @@ Feature: Tra cứu và lọc danh sách chứng từ TNCN
     And trạng thái XML được thể hiện riêng là chưa có
     And hệ thống không chuyển trạng thái pháp lý thành trạng thái đồng bộ
 
+  Scenario: Hiển thị trạng thái pháp lý theo dữ liệu chứng từ
+    Given Kho chứng từ có các chứng từ mang trạng thái pháp lý "Mới", "Điều chỉnh", "Thay thế", "Bị điều chỉnh" và "Bị thay thế"
+    When người dùng tra cứu danh sách chứng từ
+    Then hệ thống hiển thị đúng trạng thái pháp lý tương ứng với dữ liệu của từng chứng từ
+
   Scenario: Tính tổng các chỉ tiêu tiền theo bộ lọc hiện tại
     Given bộ lọc hiện tại trả về các chứng từ có chỉ tiêu thu nhập chịu thuế, thu nhập tính thuế và thuế đã khấu trừ
     When người dùng yêu cầu xem tổng tiền
