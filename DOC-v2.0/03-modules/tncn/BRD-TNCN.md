@@ -17,6 +17,7 @@
 | **Ngày** | **M/S/X** | **Nội dung sửa đổi** | **Người sửa đổi** | **Phiên bản** |
 |---|---|---|---|---|
 | 26/11/2026 | M | Dựng BRD phân hệ TNCN | BA | v0.1 |
+| 28/12/2026 | S | Cập nhật căn cứ pháp lý; Bỏ tính chất Hủy TNCN; Chuyển đồng bộ TNCN sang SYNC và có cùng logic với hóa đơn. | BA | v0.2 |
 
 ## 1. Căn cứ pháp lý & Bối cảnh kinh doanh
 
