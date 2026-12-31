@@ -143,7 +143,7 @@
 |**Pre\-conditions**|Đã có bản ghi thẩm định XML \(ID\) hoặc tra cứu thành công\.|
 |**Luồng chính \(Main Flow\)**|**Bước 1:** Hệ thống mở hộp thoại toàn màn hình chia 55% – 45%\.<br>**Bước 2:** Cột trái hiển thị bản in đồ họa \(bên bán, bên mua, dòng hàng, thuế suất, tổng tiền, mẫu\)\.<br>**Bước 3:** Cột phải hiển thị 3 thẻ: Trạng thái chữ ký số; Thông tin bên bán \& đối soát CSDL Thuế; Tình trạng cấp mã CQT; kèm cảnh báo rủi ro nếu có\.<br>**Bước 4:** Người dùng bấm **\[In hóa đơn\]** → mở hộp thoại in của trình duyệt cho bản thể hiện\.<br>**Bước 5:** Người dùng bấm **\[In kết quả kiểm tra\]** → in phiếu thẩm định\.<br>**Bước 6:** **\[Đóng\]** để thoát\.|
 |**Luồng ngoại lệ**|**EX\-01:** Không render được bản thể hiện → thông báo lỗi, vẫn hiển thị cột kết quả thẩm định\.|
-|**Luồng thay thế**|**AF\-01 \(Guest, ****`me = null`****\):** chỉ hiển thị 2 nút **\[In hóa đơn\]**, **\[In kết quả kiểm tra\]**; ẩn **\[Tải XML gốc\]**, **\[Thêm ghi chú\]**, **\[Gắn nhãn\]**\.<br>**AF\-02 \(đã đăng nhập\):** các nút nội bộ chỉ hiển thị khi hóa đơn thuộc kho doanh nghiệp\. |
+|**Luồng thay thế**|**AF\-01 \(Guest, `me = null`\):** chỉ hiển thị 2 nút **\[In hóa đơn\]**, **\[In kết quả kiểm tra\]**; ẩn **\[Tải XML gốc\]**, **\[Thêm ghi chú\]**, **\[Gắn nhãn\]**\.<br>**AF\-02 \(đã đăng nhập\):** các nút nội bộ chỉ hiển thị khi hóa đơn thuộc kho doanh nghiệp\. |
 |**Post\-conditions**|Người dùng xem và in được; không thay đổi dữ liệu\.|
 |**Phản hồi hệ thống**|Split view hiển thị; hộp thoại in mở đúng định dạng\.|
 |**Quy tắc nghiệp vụ**|**KTHD-BR-004:** phân quyền khách vãng lai\.|
