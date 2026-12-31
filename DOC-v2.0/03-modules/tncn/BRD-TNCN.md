@@ -6,15 +6,17 @@
 
 ## XEM XÉT VÀ PHÊ DUYỆT
 
-| Vai trò | Người thực hiện | Ngày | Chữ ký |
-|---|---|---|---|
-| Tạo bởi |  |  |  |
-| Xét duyệt bởi |  |  |  |
+| **XEM XÉT VÀ PHÊ DUYỆT** |  |  |
+|---|---|---|
+|  | **Tên và chức vụ** | **Ngày** |
+| Tạo bởi | BA | 27/11/2026 |
+| Xét duyệt bởi |  |  |
 
-## LỊCH SỬ SỬA ĐỔI
+## NỘI DUNG SỬA ĐỔI
 
-| Ngày | M/S/X | Nội dung sửa đổi | Người sửa đổi | Phiên bản |
+| **Ngày** | **M/S/X** | **Nội dung sửa đổi** | **Người sửa đổi** | **Phiên bản** |
 |---|---|---|---|---|
+| 26/11/2026 | M | Dựng BRD phân hệ TNCN | BA | v0.1 |
 
 ## 1. Căn cứ pháp lý & Bối cảnh kinh doanh
 
