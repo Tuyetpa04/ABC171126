@@ -17,7 +17,6 @@
 |**Ngày**|**M, S, X**|**Nội dung sửa đổi**|**Người sửa đổi**|**Phiên bản**|
 |30/11/2026|M|Tạo mới BRD|BA|V0.1 (Draft)|
 |25/12/2026|S|Sửa lại danh sách mẫu hóa đơn theo chuẩn TT91, Phụ lục I; mô tả lại bảng XmlData tại FR002|BA|V0.2 (Draft)|
-|31/12/2026|S|Xóa dòng mã 10 bị lặp trong KTHD-BR-008|BA|V0.3 (Draft)|
 
 ---
 
@@ -25,12 +24,12 @@
 
 ## 1.1. Căn cứ pháp lý
 
-- Luật Quản lý thuế số 108/2025/QH15.
-- Luật Giao dịch điện tử số 20/2023/QH15.
-- Nghị định số 23/2025/NĐ-CP.
-- Nghị định số 254/2026/NĐ-CP.
-- Thông tư số 91/2026/TT-BTC.
-- Quyết định số 1233/QĐ-CT ngày 27/08/2026.
+- **Luật Quản lý thuế số 108/2025/QH15:** Quy định khung pháp lý về quản lý thuế, trong đó có các quy định liên quan đến hóa đơn điện tử và trách nhiệm của người nộp thuế.
+- **Luật Giao dịch điện tử số 20/2023/QH15:** Quy định về giao dịch điện tử, giá trị pháp lý của thông điệp dữ liệu và chữ ký điện tử.
+- **Nghị định số 23/2025/NĐ-CP:** Quy định về chữ ký điện tử và dịch vụ tin cậy, làm căn cứ cho việc kiểm tra chữ ký số và chứng thư số trên hóa đơn điện tử.
+- **Nghị định số 254/2026/NĐ-CP:** Quy định chi tiết và hướng dẫn thi hành Luật Quản lý thuế về hóa đơn điện tử, chứng từ điện tử, bao gồm việc xây dựng, tra cứu thông tin hóa đơn và chứng từ.
+- **Thông tư số 91/2026/TT-BTC:** Hướng dẫn một số nội dung về hóa đơn điện tử, chứng từ điện tử theo Luật Quản lý thuế và Nghị định số 254/2026/NĐ-CP.
+- **Quyết định số 1233/QĐ-CT ngày 27/08/2026:** Ban hành quy định về thành phần dữ liệu nghiệp vụ hóa đơn, chứng từ điện tử và phương thức truyền nhận với cơ quan thuế, làm căn cứ kỹ thuật để kiểm tra cấu trúc và dữ liệu XML.
 
 ## 1\.2\. Bối cảnh \& Giá trị mang lại
 
