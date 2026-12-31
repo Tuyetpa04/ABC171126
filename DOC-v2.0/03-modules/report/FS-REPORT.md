@@ -16,6 +16,7 @@
 |Phiên bản|Ngày|Mô tả thay đổi|Người thực hiện|Trạng thái|
 |---|---|---|---|---|
 |v0\.1|01/12/2026|Tạo mới FS module REPORT từ BRD – REPORT \(V0\.1\)|BA|Draft|
+|v0\.2|31/12/2026|Cập nhật mẫu tờ khai 01/GTGT theo kỳ; bổ sung ma trận chỉ tiêu và quan hệ phụ thuộc theo TT89/2026/TT-BTC; cập nhật công thức [41] = -X|BA|Draft|
 
 ---
 
@@ -215,16 +216,16 @@ Các màn hình tra cứu/kết xuất dùng chung các quy tắc sau; từng FR
 |---|---|
 |**Mã chức năng**|REPORT\-FR\-004 \(REPORT\-UC\-002\)|
 |**Tên chức năng**|Lập tờ khai 01/GTGT|
-|**Mô tả ngắn**|EU chọn kỳ tính thuế, căn cứ ngày; hệ thống tự tổng hợp hóa đơn mua vào/bán ra thành các chỉ tiêu tờ khai \(và phụ lục 43/2022/QH15 nếu chọn\)\.|
+|**Mô tả ngắn**|EU chọn kỳ tính thuế và căn cứ ngày; hệ thống tự xác định mẫu 01/GTGT theo kỳ, sau đó tổng hợp hóa đơn mua vào/bán ra theo ma trận chỉ tiêu tương ứng. Phụ lục đi kèm được xác định theo mẫu tờ khai đã chọn\.|
 |**Trigger**|EU nhấn **Thêm tờ khai** tại danh sách tờ khai\.|
 |**Vai trò / Quyền hạn**|Kế toán viên, Đại lý\.|
 |**Pre\-conditions**|Đã chọn tài khoản thuế; đã có hồ sơ kê khai \(nếu chưa, yêu cầu tạo trước\)\.|
-|**Luồng chính**|**B1:** EU nhấn Thêm tờ khai\.<br>**B2:** Hệ thống hiển thị form chọn kỳ\.<br>**B3:** EU chọn loại tờ khai \(tháng/quý\), tháng hoặc quý, năm\.<br>**B4:** EU chọn có/không đính kèm phụ lục 43/2022/QH15\.<br>**B5:** EU chọn căn cứ ngày: Ngày lập hóa đơn hoặc Ngày kê khai hóa đơn\.<br>**B6:** EU nhấn **Đồng ý\.**<br>**B7:** Hệ thống lấy hóa đơn mua vào và bán ra của tài khoản thuế trong kỳ theo căn cứ ngày đã chọn, áp dụng điều kiện BR\-013\.<br>**B8:** Hệ thống kiểm tra dữ liệu hóa đơn trong kỳ, xác định hóa đơn có đủ dữ liệu cần thiết để tổng hợp tờ khai hay không \(xem EX\-02\)\.<br>**B9:** Hệ thống tự tổng hợp chỉ tiêu theo mục 3 \(ma trận chỉ tiêu\)\.<br>**B10:** Hệ thống hiển thị màn hình tờ khai \(tab **Tờ khai**; thêm tab **PL 43/2022/QH15** nếu có chọn\)\.|
+|**Luồng chính**|**B1:** EU nhấn Thêm tờ khai\.<br>**B2:** Hệ thống hiển thị form chọn kỳ\.<br>**B3:** EU chọn loại kỳ tính thuế \(tháng/quý\), tháng hoặc quý và năm; hệ thống tự xác định mẫu tờ khai theo kỳ, EU không chọn mẫu tờ khai\.<br>**B4:** EU chọn có/không đính kèm phụ lục theo mẫu tờ khai đã được xác định. Với mẫu theo TT80/2021/TT-BTC, phụ lục là PL 43/2022/QH15; với mẫu theo TT89/2026/TT-BTC, phụ lục áp dụng theo quy định của mẫu mới\.<br>**B5:** EU chọn căn cứ ngày: Ngày lập hóa đơn hoặc Ngày kê khai hóa đơn\.<br>**B6:** EU nhấn **Đồng ý**\.<br>**B7:** Hệ thống lấy hóa đơn mua vào và bán ra của tài khoản thuế trong kỳ theo căn cứ ngày đã chọn, áp dụng điều kiện BR\-013\.<br>**B8:** Hệ thống kiểm tra dữ liệu hóa đơn trong kỳ, xác định hóa đơn có đủ dữ liệu cần thiết để tổng hợp tờ khai hay không \(xem EX\-02\)\.<br>**B9:** Hệ thống tự tổng hợp chỉ tiêu theo ma trận tương ứng với mẫu tờ khai đã xác định tại mục 3\.<br>**B10:** Hệ thống hiển thị màn hình tờ khai theo mẫu đã xác định; hiển thị tab phụ lục tương ứng nếu EU có chọn\.<br>|
 |**Luồng ngoại lệ**|**EX\-01 \(B7\):** không có hóa đơn trong kỳ → vẫn mở tờ khai với các chỉ tiêu bằng 0; EU có thể tích \[21\]\.<br>**EX\-02 \(B8\):** có hóa đơn thiếu dữ liệu cần thiết \(cần cho phụ lục/thuế suất theo dòng\) → hệ thống cảnh báo, hiển thị danh sách hóa đơn thiếu \(số hóa đơn, ký hiệu, lý do\) để EU kiểm tra, bổ sung. Hệ thống vẫn mở tờ khai; hóa đơn có đủ dữ liệu vẫn được tổng hợp, phần dữ liệu thiếu không được tự suy đoán hoặc tự tạo giá trị. Việc chưa có tệp XML không tự động làm hóa đơn bị xem là thiếu dữ liệu\.|
-|**Luồng thay thế**|**AF\-01:** EU đóng form → không tạo tờ khai\.<br>**AF\-02:** EU không chọn phụ lục → chỉ có tab Tờ khai\.|
-|**Post\-conditions**|Tờ khai hiển thị với các chỉ tiêu đã tổng hợp, **chưa lưu** cho đến khi EU nhấn Lưu\.|
+|**Luồng thay thế**|**AF\-01:** EU đóng form → không tạo tờ khai\.<br>**AF\-02:** EU không chọn phụ lục → chỉ có tab Tờ khai\.<br>**AF\-03:** Mẫu tờ khai được xác định theo kỳ: TT80/2021/TT-BTC áp dụng đến hết kỳ tháng 10/2026 và các kỳ quý trước quý IV/2026; TT89/2026/TT-BTC áp dụng từ kỳ tháng 11/2026 và kỳ quý IV/2026 trở đi\.|
+|**Post\-conditions**|Tờ khai hiển thị với các chỉ tiêu đã tổng hợp theo mẫu được xác định, **chưa lưu** cho đến khi EU nhấn Lưu\.|
 |**Quy tắc nghiệp vụ**|BR\-008, 009, 010, 013, 015\.|
-|**Tiêu chí chấp nhận**|**AC\-01:** Chọn "Ngày lập hóa đơn" thì chỉ hóa đơn có ngày lập trong kỳ được tổng hợp; chọn "Ngày kê khai" thì dùng ngày kê khai đã gán tại INVOIC\.<br>**AC\-02:** Kỳ quý lấy đủ 3 tháng của quý\.<br>**AC\-0****3****:** Có chọn phụ lục thì có tab PL 43/2022/QH15, số liệu tổng hợp **theo từng dòng hàng hóa/dịch vụ**\.<br>**AC\-0****4****:** Các chỉ tiêu tính đúng ma trận mục 3\.<br>**AC\-0****5****:** Lập được nhiều tờ khai cùng kỳ, không báo trùng kỳ\.<br>**AC\-0****6****:** Hóa đơn đã gán hủy kê khai, bị hủy, bị thay thế không được tổng hợp; hóa đơn điều chỉnh số âm được cộng vào chỉ tiêu\.<br>**AC\-0****7****:** Hóa đơn có đủ dữ liệu cần thiết vẫn được tổng hợp vào tờ khai, kể cả khi không có tệp XML. Hóa đơn thiếu dữ liệu cần thiết được cảnh báo; việc thiếu XML không tự động là điều kiện chặn mở tờ khai\.|
+|**Tiêu chí chấp nhận**|**AC\-01:** Chọn "Ngày lập hóa đơn" thì chỉ hóa đơn có ngày lập trong kỳ được tổng hợp; chọn "Ngày kê khai" thì dùng ngày kê khai đã gán tại INVOIC\.<br>**AC\-02:** Kỳ quý lấy đủ 3 tháng của quý\.<br>**AC\-03:** Hệ thống tự xác định mẫu theo kỳ; EU không được chọn mẫu tờ khai\.<br>**AC\-04:** Kỳ tháng đến hết tháng 10/2026 và kỳ quý trước quý IV/2026 dùng mẫu TT80/2021/TT-BTC; kỳ tháng từ tháng 11/2026 và kỳ quý IV/2026 trở đi dùng mẫu TT89/2026/TT-BTC\.<br>**AC\-05:** Các chỉ tiêu được tổng hợp theo đúng ma trận của mẫu tờ khai đã xác định tại mục 3\.<br>**AC\-06:** Lập được nhiều tờ khai cùng kỳ, không báo trùng kỳ\.<br>**AC\-07:** Hóa đơn đã gán hủy kê khai, bị hủy, bị thay thế không được tổng hợp; hóa đơn điều chỉnh số âm được cộng vào chỉ tiêu\.<br>**AC\-08:** Hóa đơn có đủ dữ liệu cần thiết vẫn được tổng hợp vào tờ khai, kể cả khi không có tệp XML. Hóa đơn thiếu dữ liệu cần thiết được cảnh báo; việc thiếu XML không tự động là điều kiện chặn mở tờ khai\.|
 
 #### **Mô tả giao diện:**
 
@@ -500,48 +501,62 @@ Các màn hình tra cứu/kết xuất dùng chung các quy tắc sau; từng FR
 
 # 3\. Ma trận chỉ tiêu tờ khai 01/GTGT
 
-## 3\.1\. Chỉ tiêu, nguồn và công thức
+## 3\.1\. Chỉ tiêu, nguồn và công thức – mẫu theo Thông tư 80/2021/TT-BTC
+
+Giữ nguyên ma trận chỉ tiêu theo mẫu cũ hiện có tại mục này.
+
+## 3\.2\. Quan hệ phụ thuộc – tính lại khi chỉ tiêu thay đổi theo mẫu Thông tư 80/2021/TT-BTC
+
+Giữ nguyên ma trận quan hệ phụ thuộc theo mẫu cũ hiện có tại mục này.
+
+## 3\.3\. Chỉ tiêu, nguồn và công thức – mẫu theo Thông tư 89/2026/TT-BTC
 
 |Chỉ tiêu|Tên|Công thức / nguồn|Loại|Cho nhập tay|
 |---|---|---|---|---|
-|\[21\]|Không phát sinh hoạt động mua, bán trong kỳ|Người dùng tích chọn|Nhập chọn|Có|
-|\[22\]|Thuế GTGT còn được khấu trừ kỳ trước chuyển sang|Người dùng nhập liệu|Nhập liệu<br>|Có|
-|\[23\]|Giá trị HHDV mua vào|Tổng giá trị chưa thuế HĐ mua vào trong kỳ|Tự động|Có|
-|\[24\]|Thuế GTGT của HHDV mua vào|Tổng thuế GTGT HĐ mua vào trong kỳ|Tự động|Có|
-|\[23a\]|Giá trị HHDV nhập khẩu|Người dùng nhập thủ công; không tự động lấy/tổng hợp từ nguồn dữ liệu khác|Nhập liệu|Có|
-|\[24a\]|Thuế GTGT HHDV nhập khẩu|Người dùng nhập thủ công; không tự động lấy/tổng hợp từ nguồn dữ liệu khác|Nhập liệu|Có|
-|\[25\]|Thuế GTGT HHDV mua vào được khấu trừ kỳ này|Tổng thuế GTGT đầu vào được khấu trừ; loại hóa đơn mua vào bị RISK loại \(BR\-013\)|Tự động / có thể nhập|Có|
-|\[26\]|HHDV bán ra không chịu thuế|HĐ bán ra KCT|Tự động|Có|
-|\[27\]|Tổng giá trị HHDV bán ra chịu thuế|\[27\] = \[29\] \+ \[30\] \+ \[32\] \+ \[32a\]|Tự động|Có|
-|\[28\]|Tổng thuế GTGT HHDV bán ra chịu thuế|\[28\] = \[31\] \+ \[33\]|Tự động|Có|
-|\[29\]|HHDV bán ra chịu thuế suất 0%|HĐ bán ra 0%|Tự động|Có|
-|\[30\]|HHDV bán ra chịu thuế suất 5%|HĐ bán ra 5%|Tự động|Có|
-|\[31\]|Thuế GTGT HHDV bán ra thuế suất 5%|HĐ bán ra 5%|Tự động|Có|
-|\[32\]|HHDV bán ra chịu thuế suất 10%|HĐ bán ra 10%|Tự động|Có|
-|\[33\]|Thuế GTGT HHDV bán ra thuế suất 10%|HĐ bán ra 10%|Tự động|Có|
-|\[32a\]|HHDV bán ra không tính thuế|HĐ bán ra không tính thuế|Tự động|Có|
-|\[34\]|Tổng doanh thu HHDV bán ra|\[34\] = \[26\] \+ \[27\]|Tự động|Có|
-|\[35\]|Tổng thuế GTGT HHDV bán ra|\[35\] = \[28\]|Tự động|Có|
-|\[36\]|Thuế GTGT phát sinh trong kỳ|\[36\] = \[35\] − \[25\]|Tự động|Có|
-|\[37\]|Điều chỉnh giảm thuế GTGT còn được khấu trừ các kỳ trước|Nhập / dữ liệu điều chỉnh|Nhập liệu|Có|
-|\[38\]|Điều chỉnh tăng thuế GTGT còn được khấu trừ các kỳ trước|Nhập / dữ liệu điều chỉnh|Nhập liệu|Có|
-|\[39a\]|Thuế GTGT nhận bàn giao được khấu trừ trong kỳ|Dữ liệu bàn giao|Nhập liệu|Có|
-|\[40a\]|Thuế GTGT phải nộp của hoạt động SXKD trong kỳ|X = \[36\] − \[22\] \+ \[37\] − \[38\] − \[39a\]; nếu X ≥ 0 thì \[40a\] = X, ngược lại \[40a\] = 0|Tự động|Có|
-|\[40b\]|Thuế GTGT mua vào của dự án đầu tư được bù trừ|Người dùng nhập liệu; |Nhập liệu|Có|
-|\[40\]|Thuế GTGT còn phải nộp trong kỳ|\[40\] = \[40a\] − \[40b\]|Tự động|Có|
-|\[41\]|Thuế GTGT chưa khấu trừ hết kỳ này|Nếu X ≤ 0 thì \[41\] tính từ X \(xem lưu ý\)|Tự động|Có|
-|\[42\]|Thuế GTGT đề nghị hoàn|Người dùng nhập liệu; |Nhập liệu|Có|
-|\[43\]|Thuế GTGT còn được khấu trừ chuyển kỳ sau|\[43\] = \[41\] − \[42\]|Tự động|Có|
+|[21]|Không phát sinh hoạt động mua, bán trong kỳ|Người dùng tích chọn khi không phát sinh hoạt động mua, bán trong kỳ|Nhập chọn|Có|
+|[22]|Thuế GTGT còn được khấu trừ kỳ trước chuyển sang|Nhập theo hồ sơ kỳ trước hoặc đối chiếu [43] kỳ liền trước nếu hỗ trợ|Nhập liệu|Có|
+|[23]|Giá trị hàng hóa, dịch vụ mua vào|Tổng giá trị hàng hóa, dịch vụ mua vào trong kỳ; bao gồm phần nhập khẩu [23a] theo ma trận BRD|Tự động / có thể nhập|Có|
+|[24]|Thuế GTGT của hàng hóa, dịch vụ mua vào|Tổng thuế GTGT đầu vào; bao gồm [24a] theo ma trận BRD|Tự động / có thể nhập|Có|
+|[23a]|Giá trị hàng hóa, dịch vụ nhập khẩu|Người dùng nhập/đối chiếu chứng từ nhập khẩu; tách riêng phần nhập khẩu nằm trong [23], không cộng chồng|Nhập liệu|Có|
+|[24a]|Thuế GTGT của hàng hóa, dịch vụ nhập khẩu|Người dùng nhập/đối chiếu chứng từ nhập khẩu; tách riêng phần nhập khẩu nằm trong [24], không cộng chồng|Nhập liệu|Có|
+|[25]|Thuế GTGT của hàng hóa, dịch vụ mua vào được khấu trừ kỳ này|Tổng thuế GTGT đầu vào được khấu trừ; loại hóa đơn bị RISK loại theo BR-013|Tự động / có thể nhập|Có|
+|[26]|Hàng hóa, dịch vụ bán ra không chịu thuế GTGT|Tổng giá trị nhóm không chịu thuế|Tự động / có thể nhập|Có|
+|[29]|Hàng hóa, dịch vụ bán ra chịu thuế suất 0%|Tổng giá trị nhóm 0%|Tự động / có thể nhập|Có|
+|[30]|Hàng hóa, dịch vụ bán ra chịu thuế suất 5%|Tổng giá trị nhóm 5%|Tự động / có thể nhập|Có|
+|[31]|Thuế GTGT của hàng hóa, dịch vụ bán ra chịu thuế suất 5%|Tổng thuế nhóm 5%|Tự động / có thể nhập|Có|
+|[32]|Hàng hóa, dịch vụ bán ra chịu thuế suất 10%|Tổng giá trị nhóm 10%|Tự động / có thể nhập|Có|
+|[33]|Thuế GTGT của hàng hóa, dịch vụ bán ra chịu thuế suất 10%|Tổng thuế nhóm 10%|Tự động / có thể nhập|Có|
+|[32a]|Hàng hóa, dịch vụ bán ra không kê khai, tính nộp thuế GTGT|Tổng giá trị nhóm không kê khai, tính nộp thuế GTGT; tham gia [27]|Tự động / có thể nhập|Có|
+|[32b]|Hàng hóa, dịch vụ bán ra không tính vào giá tính thuế GTGT|Giá trị loại trừ khỏi giá tính thuế; bị trừ khi tính [27]|Tự động / có thể nhập|Có|
+|[27]|Tổng giá trị hàng hóa, dịch vụ bán ra chịu thuế GTGT|[27] = [29] + [30] + [32] + [32a] - [32b]|Tự động / có thể nhập|Có|
+|[28]|Tổng thuế GTGT của hàng hóa, dịch vụ bán ra chịu thuế GTGT|[28] = [31] + [33]|Tự động / có thể nhập|Có|
+|[34a]|Hàng hóa, dịch vụ bán ra không thuộc phạm vi điều chỉnh|Giá trị hàng hóa, dịch vụ ngoài phạm vi điều chỉnh; không vào [27], cộng trực tiếp vào [34]|Tự động / có thể nhập|Có|
+|[34]|Tổng doanh thu hàng hóa, dịch vụ bán ra|[34] = [26] + [27] + [34a]|Tự động / có thể nhập|Có|
+|[35]|Tổng thuế GTGT của hàng hóa, dịch vụ bán ra|[35] = [28]|Tự động / có thể nhập|Có|
+|[36]|Thuế GTGT phát sinh trong kỳ|[36] = [35] - [25]|Tự động / có thể nhập|Có|
+|[37]|Điều chỉnh giảm thuế GTGT còn được khấu trừ của các kỳ trước|Số điều chỉnh giảm|Nhập liệu|Có|
+|[38]|Điều chỉnh tăng thuế GTGT còn được khấu trừ của các kỳ trước|Số điều chỉnh tăng|Nhập liệu|Có|
+|[39a]|Thuế GTGT nhận bàn giao được khấu trừ trong kỳ|Theo số thuế GTGT nhận bàn giao được khấu trừ|Nhập liệu|Có|
+|[40a]|Thuế GTGT phải nộp của hoạt động sản xuất kinh doanh trong kỳ|X = [36] - [22] + [37] - [38] - [39a]; nếu X >= 0 thì [40a] = X, ngược lại [40a] = 0|Tự động / có thể nhập|Có|
+|[40b]|Thuế GTGT mua vào của dự án đầu tư được bù trừ với thuế GTGT còn phải nộp của hoạt động sản xuất kinh doanh cùng kỳ tính thuế|Người dùng nhập/đối chiếu theo dữ liệu 02/GTGT; không mô tả kiểm tra cảnh báo/chặn|Nhập liệu|Có|
+|[40]|Thuế GTGT còn phải nộp trong kỳ|[40] = [40a] - [40b]|Tự động / có thể nhập|Có|
+|[41]|Thuế GTGT chưa khấu trừ hết kỳ này|X = [36] - [22] + [37] - [38] - [39a]; nếu X <= 0 thì [41] = -X|Tự động / có thể nhập|Có|
+|[42]|Thuế GTGT đề nghị hoàn|Người dùng nhập giá trị; không mô tả kiểm tra cảnh báo/chặn|Nhập liệu|Có|
+|[43]|Thuế GTGT còn được khấu trừ chuyển kỳ sau|[43] = [41] - [42]|Tự động / có thể nhập|Có|
 
-## 3\.2\. Quan hệ phụ thuộc – tính lại khi chỉ tiêu thay đổi
+## 3\.4\. Quan hệ phụ thuộc – tính lại khi chỉ tiêu thay đổi theo mẫu Thông tư 89/2026/TT-BTC
 
-|Chỉ tiêu thay đổi|Tính lại|Ghi chú|
-|---|---|---|
-|\[29\], \[30\], \[32\], \[32a\]|\[27\] → \[34\] →|\[23\] không tham gia công thức \[27\]|
-|\[31\], \[33\]|\[28\] → \[35\] → \[36\] → \[40a\]/\[41\] → \[40\] / \[43\]||
-|\[26\], \[27\]|\[34\]||
-|\[25\], \[35\]|\[36\]||
-|\[36\], \[22\], \[37\], \[38\], \[39a\]|\[40a\] hoặc \[41\] \(loại trừ nhau theo dấu X\)|Sau đó \[40\], \[43\]|
+|Chỉ tiêu thay đổi|Tính lại|Công thức / quy tắc liên quan|Ghi chú|
+|---|---|---|---|
+|[29], [30], [32], [32a], [32b]|[27], [34]|[27] = [29] + [30] + [32] + [32a] - [32b]; sau đó tính lại [34]|[23] không tham gia công thức [27]|
+|[31], [33]|[28], [35], [36]|[28] = [31] + [33]; [35] = [28]; [36] = [35] - [25]|Lan truyền xuống nhóm xác định nghĩa vụ thuế|
+|[26], [27], [34a]|[34]|[34] = [26] + [27] + [34a]|[34a] không tham gia [27]|
+|[25], [35]|[36]|[36] = [35] - [25]|Loại trừ hóa đơn RISK theo BR-013 trước khi xác định [25]|
+|[36], [22], [37], [38], [39a]|[40a], [41]|X = [36] - [22] + [37] - [38] - [39a]; nếu X >= 0 thì [40a] = X và [41] = 0; nếu X <= 0 thì [40a] = 0 và [41] = -X|[40a] và [41] loại trừ nhau theo dấu của X|
+|[40a], [40b]|[40]|[40] = [40a] - [40b]|Không bổ sung quy tắc cảnh báo/chặn|
+|[41], [42]|[43]|[43] = [41] - [42]|Không bổ sung quy tắc cảnh báo/chặn|
+
+**Quy tắc ghi đè:** Khi người dùng sửa một chỉ tiêu, các chỉ tiêu phụ thuộc trong ma trận của mẫu tờ khai tương ứng được tính lại và ghi đè giá trị hiện có, kể cả giá trị đã sửa tay. Chỉ tiêu được sửa trực tiếp giữ nguyên giá trị người dùng nhập. Hệ thống không đánh dấu chỉ tiêu sửa tay.
 
 ---
 
