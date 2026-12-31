@@ -112,7 +112,7 @@
 |**Quy tắc nghiệp vụ**|**KTHD-BR-003:** các nhóm tiêu chí kiểm tra theo DOC-04\.<br>**KTHD-BR-008:** Hiển thị tình trạng người nộp thuế của bên bán theo mã 00–07, 09 và 10 (không có mã 08; Phụ lục A)\. Tiêu chí \(3\) của BR\-003 dựa trên ký hiệu: bắt đầu `C` = có mã, `K` = không mã\.|
 |**Tiêu chí chấp nhận \(AC\)**|**AC\-01:** File hợp lệ → chữ ký “Hợp lệ” \(tích xanh\), hiển thị đúng `SigningBy` và `Issuer`, `xmlnven` đạt, mã CQT kèm “Đã cấp mã”\.<br>**AC\-02:** File sai định dạng → thông báo EX\-01, không mở Split view\.<br>**AC\-03:** Hóa đơn `C` thiếu mã CQT → có cảnh báo vi phạm\.<br>**AC\-04:** Chứng thư hết hạn tại thời điểm lập → thẻ chữ ký cảnh báo đỏ\.|
 
-**Cấu trúc dữ liệu thẩm định \(****`XmlData`****\):**
+**Cấu trúc dữ liệu thẩm định (`XmlData`):**
 
 |Nhóm|Khóa|Kiểu|Ý nghĩa / Điều kiện đạt|
 |---|---|---|---|
