@@ -52,7 +52,11 @@ Bao gồm 8 nhóm chức năng \(UC–FR\) theo BRD\-TNCN:
 
 |Tài liệu|Ghi chú|
 |---|---|
-|`BRD-TNCN.md` \(v0\.2\)|Tài liệu yêu cầu nghiệp vụ phân hệ TNCN|\n|`DOC-04-business-rules.md`|Quy tắc nghiệp vụ phân hệ TNCN|\n|`DOC-05-use-cases.md`|Đặc tả trường hợp sử dụng phân hệ TNCN|\n|`DOC-06-srs.md`|Đặc tả yêu cầu phần mềm phân hệ TNCN|\n|`DOC-07-acceptance-criteria.md`|Tiêu chí nghiệm thu phân hệ TNCN|
+|`BRD-TNCN.md` \(v0\.2\)|Tài liệu yêu cầu nghiệp vụ phân hệ TNCN|
+|`DOC-04-business-rules.md`|Quy tắc nghiệp vụ phân hệ TNCN|
+|`DOC-05-use-cases.md`|Đặc tả trường hợp sử dụng phân hệ TNCN|
+|`DOC-06-srs.md`|Đặc tả yêu cầu phần mềm phân hệ TNCN|
+|`DOC-07-acceptance-criteria.md`|Tiêu chí nghiệm thu phân hệ TNCN|
 |`FS-INVOIC.md` \(v0\.1\)|Tài liệu tham chiếu chuẩn cấu trúc FS và quy tắc giao diện mSMI v2\.0|
 
 ### 1\.4\. Các từ viết tắt và thuật ngữ
@@ -68,9 +72,9 @@ Bao gồm 8 nhóm chức năng \(UC–FR\) theo BRD\-TNCN:
 |7|EU|End User|Người dùng cuối \(kế toán, nhân sự thuế TNCN\)|
 |8|TNCN|Thuế Thu nhập Cá nhân|Phân hệ Quản lý Chứng từ khấu trừ thuế TNCN|
 |9|TAXACC|Tax Account Module|Phân hệ cung cấp thông tin tài khoản CQT và trạng thái kết nối CQT|\n|10|SYNC|Synchronization Module|Phân hệ thực hiện đồng bộ dữ liệu chứng từ và quản lý xử lý đồng bộ|
-|10|CQT|Cơ quan Thuế|Cơ quan quản lý thuế \(Tổng cục Thuế\)|
-|11|MST / CCCD|Mã số thuế / Căn cước công dân|Định danh người nộp thuế \(cá nhân bị khấu trừ\)|
-|12|PDF đơn vị|PDF do đơn vị tải lên|Bản thể hiện chứng từ do đơn vị tự tải lên, ưu tiên hiển thị cao nhất|
+|11|CQT|Cơ quan Thuế|Cơ quan quản lý thuế \(Tổng cục Thuế\)|
+|12|MST / CCCD|Mã số thuế / Căn cước công dân|Định danh người nộp thuế \(cá nhân bị khấu trừ\)|
+|13|PDF đơn vị|PDF do đơn vị tải lên|Bản thể hiện chứng từ do đơn vị tự tải lên, ưu tiên hiển thị cao nhất|
 
 ---
 
@@ -88,7 +92,7 @@ Bao gồm 8 nhóm chức năng \(UC–FR\) theo BRD\-TNCN:
 |**Trigger**|EU truy cập Quản lý hóa đơn → Chứng từ khấu trừ thuế TNCN\.|
 |**Pre\-conditions**|1\. EU đã đăng nhập hệ thống và có quyền truy cập TNCN\.<br>2\. EU có ít nhất một tài khoản CQT được phân quyền\.|
 |**Luồng chính**|- **Bước 1:** EU truy cập màn hình Chứng từ khấu trừ thuế TNCN\.<br>- **Bước 2:** Hệ thống hiển thị khu vực bộ lọc và danh sách chứng từ theo trạng thái khởi tạo của tài khoản mặc định\.<br>- **Bước 3:** EU chọn **Tài khoản thuế đang quản lý** và nhập/chọn các điều kiện tìm kiếm\.<br>- **Bước 4:** EU nhấn **Tìm kiếm**\.<br>- **Bước 5:** Hệ thống kiểm tra hợp lệ đầu vào \(Từ ngày $\le$ Đến ngày; tự động `trim` khoảng trắng đầu/cuối của MST/CCCD\)\.<br>- **Bước 6:** Hệ thống xóa trạng thái lựa chọn dòng cũ và tổng tiền đã tính trước đó\.<br>- **Bước 7:** Hệ thống truy vấn dữ liệu từ Kho chứng từ theo phân trang/lazy load và hiển thị bảng kết quả\.<br>- **Bước 8:** EU có thể nhấn **Xem tổng tiền** ở cuối danh sách để hệ thống tính và hiển thị tổng cộng 3 chỉ tiêu tiền theo bộ lọc hiện tại\.|
-|**Luồng thay thế**|- **AF\-01 – Bỏ tìm kiếm:** EU nhấn **Bỏ tìm kiếm** $\rightarrow$ xóa toàn bộ điều kiện lọc về mặc định, làm mới lựa chọn dòng/tổng tiền và tải lại danh sách khởi tạo\.<br>- **AF\-02 – Tìm theo MST/CCCD:** Hệ thống thực hiện điều kiện tìm kiếm chứa \(`OR contains`\) đồng thời trên cả hai trường `mst_nnt` và `cccd`\.<br>- **AF\-03 – Cấu hình cột hiển thị:** EU chỉnh sửa ẩn/hiện, độ rộng, thứ tự cột; cấu hình lưu tại `localStorage` của trình duyệt.**AF\-04 – Cấu hình cột hiển thị:** EU chỉnh sửa ẩn/hiện, độ rộng, thứ tự cột; cấu hình lưu tại `localStorage` của trình duyệt\.|
+|**Luồng thay thế**|- **AF\-01 – Bỏ tìm kiếm:** EU nhấn **Bỏ tìm kiếm** $\rightarrow$ xóa toàn bộ điều kiện lọc về mặc định, làm mới lựa chọn dòng/tổng tiền và tải lại danh sách khởi tạo\.<br>- **AF\-02 – Tìm theo MST/CCCD:** Hệ thống thực hiện điều kiện tìm kiếm chứa \(`OR contains`\) đồng thời trên cả hai trường `mst_nnt` và `cccd`\.<br>- **AF\-03 – Cấu hình cột hiển thị:** EU chỉnh sửa ẩn/hiện, độ rộng, thứ tự cột; cấu hình lưu tại `localStorage` của trình duyệt\.
 |**Luồng ngoại lệ**|- **EX\-01 – Từ ngày \> Đến ngày:** Hiển thị thông báo khoảng ngày không hợp lệ; không gọi API truy vấn\.<br>- **EX\-02 – Không có kết quả:** Hiển thị bảng trống kèm thông báo không tìm thấy dữ liệu phù hợp\.<br>- **EX\-03 – Lỗi truy vấn danh sách hoặc tổng tiền:** Hiển thị thông báo lỗi chung; giữ nguyên trạng thái an toàn, không cập nhật tổng tiền sai\.<br>- - **TNCN\-BR\-003:** Từ ngày $\le$ Đến ngày; `trim` MST/CCCD và tìm `OR contains` trên `mst_nnt`, `cccd`; tìm kiếm mới phải reset lựa chọn dòng và tổng tiền\.<br>- **TNCN\-BR\-004:** Bộ lọc kết quả đồng bộ \(`xml_done`, `xml_pending`, `pdf_done`, `detail_done`\) chỉ ánh xạ trạng thái tài sản kỹ thuật, không phải trạng thái pháp lý chứng từ\. Trạng thái pháp lý được hiển thị theo dữ liệu trạng thái của chứng từ, gồm Mới, Điều chỉnh, Thay thế, Bị điều chỉnh và Bị thay thế; không suy diễn từ trạng thái tài sản/kết quả đồng bộ.<br>- **AC\-02:** Nhập MST/CCCD có khoảng trắng đầu/cuối $\rightarrow$ tự động trim và tìm kiếm khớp cả trường `mst_nnt` lẫn `cccd`\.<br>- **AC\-03:** Từ ngày \> Đến ngày $\rightarrow$ báo lỗi, không gọi API\.<br>- **AC\-04:** Bấm Bỏ tìm kiếm $\rightarrow$ bỏ chọn các dòng đã tích và ẩn/xóa kết quả tổng tiền cũ\.<br>- **AC\-05:** Bấm **Xem tổng tiền** $\rightarrow$ hiển thị đúng tổng từng cột: Tổng thu nhập chịu thuế phải khấu trừ, Tổng thu nhập tính thuế, Số thuế thu nhập đã khấu trừ theo điều kiện lọc hiện tại\.<br>- **AC\-06:** Bấm **Đồng bộ ngay** với khoảng thời gian $> 31$ ngày hoặc thiếu token $\rightarrow$ chặn và thông báo đúng quy tắc\.|
 
 #### *Đặc tả giao diện – Bộ lọc*
@@ -319,8 +323,7 @@ Bao gồm 8 nhóm chức năng \(UC–FR\) theo BRD\-TNCN:
 |Mã NFR|Nhóm chất lượng|Yêu cầu chi tiết|FR áp dụng|
 |---|---|---|---|
 |**NFR\-01**|**Hiệu năng**|Truy vấn tìm kiếm/lọc phản hồi nhanh trên tập dữ liệu chứng từ lớn thông qua phân trang/lazy load; đóng gói ZIP tải hàng loạt và kết xuất bản in nhiều ổn định với tối đa 100 chứng từ/lần\.|TNCN\-FR\-001, TNCN\-FR\-002, TNCN\-FR\-004, TNCN\-FR\-005|
-|**NFR\-02**|**Tính toàn vẹn dữ liệu**<br>|Tải lên PDF đơn vị không được phép xóa hoặc ghi đè tệp PDF gốc đồng bộ từ CQT; các thao tác bổ sung dữ liệu thiếu phải cập nhật trạng thái chính xác từng dòng, không đánh dấu thành công giả định\.|TNCN\-FR\-002, TNCN\-FR\-004, TNCN\-FR\-005, TNCN\-FR\-006, TNCN\-FR\-007|
-|**NFR\-03**|**Tích hợp \& Ranh giới**|Đảm bảo tách bạch hoàn toàn trách nhiệm giữa TNCN và TAXACC; các yêu cầu đồng bộ ngay hoặc bổ sung XML phải tuân thủ đúng contract phiên và giới hạn thời gian \(tối đa 31 ngày, chunk 7 ngày\)\.|TNCN\-FR\-001, TNCN\-FR\-003, TNCN\-FR\-004|
-|**NFR\-04**|**Bảo mật \& Phân quyền**|Kiểm tra phân quyền TNCN độc lập theo tài khoản CQT được cấp phép; kiểm soát chặt định dạng và dung lượng tệp tải lên, chặn hoàn toàn tệp thực thi/mã lệnh; xác thực phiên người dùng trên mọi API\.|TNCN\-FR\-001 $\rightarrow$ TNCN\-FR\-007|
-|**NFR\-0****5**|**Tính khả dụng \& Tương thích**<br>|Hoạt động ổn định trên các trình duyệt phổ biến \(Chrome, Firefox, Edge\); thông báo rõ ràng nguyên nhân lỗi nhập liệu, lỗi chặn popup hoặc trạng thái xử lý từ TAXACC\.|TNCN\-FR\-001 $\rightarrow$ TNCN\-FR\-007|
-
+|**NFR\-02**|**Tính toàn vẹn dữ liệu**|PDF đơn vị không được xóa hoặc ghi đè PDF gốc CQT; không tạo XML/PDF/bản thể hiện giả định khi dữ liệu chưa sẵn sàng; trạng thái từng dòng phản ánh kết quả xử lý thực tế\.|TNCN\-FR\-002, TNCN\-FR\-003, TNCN\-FR\-004, TNCN\-FR\-005|
+|**NFR\-03**|**Tích hợp \\& Ranh giới**|TNCN gửi yêu cầu đồng bộ/bổ sung dữ liệu sang SYNC; TAXACC cung cấp thông tin tài khoản CQT và trạng thái kết nối. Việc chia chunk, quản lý job và lịch sử đồng bộ thuộc SYNC, không thuộc TNCN\.|TNCN\-FR\-002, TNCN\-FR\-003, TNCN\-FR\-004, TNCN\-FR\-005, TNCN\-FR\-008|
+|**NFR\-04**|**Bảo mật \\& Phân quyền**|Người dùng chỉ truy cập chứng từ và tệp đính kèm thuộc phạm vi tài khoản CQT được phân quyền tại TNCN; phân quyền TNCN độc lập với TAXACC; kiểm soát định dạng, dung lượng và tệp thực thi khi tải lên\.|TNCN\-FR\-001 $\\rightarrow$ TNCN\-FR\-008|
+|**NFR\-05**|**Tính khả dụng \\& Tương thích**|Hoạt động ổn định trên các trình duyệt phổ biến; thông báo rõ lỗi điều kiện tìm kiếm, lỗi truy xuất, lỗi tải/in, điều kiện kết nối tài khoản và trạng thái xử lý/tiếp nhận từ SYNC\.|TNCN\-FR\-001 $\\rightarrow$ TNCN\-FR\-008|
