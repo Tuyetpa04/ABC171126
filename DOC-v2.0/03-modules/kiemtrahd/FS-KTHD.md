@@ -76,8 +76,8 @@
 |**Luồng thay thế**|**AF\-01:** Người dùng bấm đổi Captcha → tải Captcha mới, giữ dữ liệu đã nhập\.<br>**AF-02:** Không có nhánh xử lý riêng theo Mẫu 6; tổng tiền thanh toán vẫn bắt buộc.|
 |**Post\-conditions**|Kết quả được hiển thị; Captcha mới sẵn sàng\. Không lưu hóa đơn vào dữ liệu doanh nghiệp\.|
 |**Phản hồi hệ thống**|Thành công: hiển thị kết quả\. Thất bại: thông báo tương ứng EX\-01→4\.|
-|**Quy tắc nghiệp vụ**|**KTHD-BR-001:** Tra cứu không cần định danh; Captcha bắt buộc và làm mới sau mỗi lần gửi \(cả thành công lẫn thất bại\)\.<br>**KTHD\-BR\-002:** Chuẩn hóa \& rẽ nhánh tham số \(xem bảng trường\)\.<br>**KTHD\-BR\-006/007/008:** Hiển thị nhãn `tthai`, `ttxly` và tình trạng người nộp thuế theo Phụ lục A\.|
-|**Tiêu chí chấp nhận \(AC\)**|**AC\-01****:** Tra cứu HĐ GTGT hợp lệ → hiển thị “Mới” \(tthai = 1\), “Đã cấp mã hóa đơn” \(ttxly = 5\) và Captcha mới\.<br>**AC\-02:** Nhập `1C24TUU` → tự thành `C24TUU`; chọn Mẫu 6 → tổng tiền thanh toán vẫn bắt buộc; các chứng từ trước đây ghi 06_01/06_02 được gộp vào Mẫu 6\.<br>**AC\-03:** Sai Captcha → báo lỗi, Captcha đổi, dữ liệu form còn nguyên\.<br>**AC\-04:** Trường bắt buộc trống/sai định dạng → không gửi request sang CQT\.|
+|**Quy tắc nghiệp vụ**|**KTHD-BR-001:** Tra cứu không cần định danh; Captcha bắt buộc và làm mới sau mỗi lần gửi \(cả thành công lẫn thất bại\)\.<br>**KTHD-BR-002:** Chuẩn hóa \& rẽ nhánh tham số \(xem bảng trường\)\.<br>**KTHD-BR-006/007/008:** Hiển thị nhãn `tthai`, `ttxly` và tình trạng người nộp thuế theo Phụ lục A\.|
+|**Tiêu chí chấp nhận \(AC\)**|**AC-01:** Tra cứu HĐ GTGT hợp lệ → hiển thị “Mới” \(tthai = 1\), “Đã cấp mã hóa đơn” \(ttxly = 5\) và Captcha mới\.<br>**AC\-02:** Nhập `1C24TUU` → tự thành `C24TUU`; chọn Mẫu 6 → tổng tiền thanh toán vẫn bắt buộc; các chứng từ trước đây ghi 06_01/06_02 được gộp vào Mẫu 6\.<br>**AC\-03:** Sai Captcha → báo lỗi, Captcha đổi, dữ liệu form còn nguyên\.<br>**AC\-04:** Trường bắt buộc trống/sai định dạng → không gửi request sang CQT\.|
 
 **Mô tả giao diện:** 
 
@@ -109,7 +109,7 @@
 |**Luồng thay thế**|**AF\-01:** Chữ ký/chứng thư không hợp lệ → vẫn mở Split view, thẻ chữ ký hiển thị cảnh báo đỏ\.<br>**AF\-02:** Người dùng tải file khác → kết quả trước đó được thay bằng kết quả mới\.|
 |**Post\-conditions**|Bản ghi thẩm định được lưu và truy xuất bằng ID \(thuộc `XmlData`\)\.|
 |**Phản hồi hệ thống**|Thành công: thông báo phân tích xong \+ Split view\. Thất bại: thông báo EX\-01/02/04\.|
-|**Quy tắc nghiệp vụ**|**KTHD-BR-003:** các nhóm tiêu chí kiểm tra theo DOC-04\.<br>**KTHD\-BR\-008:** Hiển thị tình trạng người nộp thuế của bên bán theo mã 00–07, 09 và 10 (không có mã 08; Phụ lục A)\. Tiêu chí \(3\) của BR\-003 dựa trên ký hiệu: bắt đầu `C` = có mã, `K` = không mã\.|
+|**Quy tắc nghiệp vụ**|**KTHD-BR-003:** các nhóm tiêu chí kiểm tra theo DOC-04\.<br>**KTHD-BR-008:** Hiển thị tình trạng người nộp thuế của bên bán theo mã 00–07, 09 và 10 (không có mã 08; Phụ lục A)\. Tiêu chí \(3\) của BR\-003 dựa trên ký hiệu: bắt đầu `C` = có mã, `K` = không mã\.|
 |**Tiêu chí chấp nhận \(AC\)**|**AC\-01:** File hợp lệ → chữ ký “Hợp lệ” \(tích xanh\), hiển thị đúng `SigningBy` và `Issuer`, `xmlnven` đạt, mã CQT kèm “Đã cấp mã”\.<br>**AC\-02:** File sai định dạng → thông báo EX\-01, không mở Split view\.<br>**AC\-03:** Hóa đơn `C` thiếu mã CQT → có cảnh báo vi phạm\.<br>**AC\-04:** Chứng thư hết hạn tại thời điểm lập → thẻ chữ ký cảnh báo đỏ\.|
 
 **Cấu trúc dữ liệu thẩm định \(****`XmlData`****\):**
@@ -173,7 +173,7 @@
 |**Luồng thay thế**|**AF\-01:** Trạng thái CQT trùng dữ liệu lưu → thông báo “Trạng thái đã khớp”, không ghi\. |
 |**Post\-conditions**|`tthai` của hóa đơn nội bộ bằng trạng thái CQT mới nhất; có nhật ký\.|
 |**Phản hồi hệ thống**|Thành công: trạng thái mới \+ thời gian đối soát\. Thất bại: thông báo EX\.|
-|**Quy tắc nghiệp vụ**|**KTHD-BR-005:** tự động cập nhật khi CQT khác; lưu vết\.<br>**KTHD\-BR\-006:** bảng ánh xạ `tthai` 1–6\.|
+|**Quy tắc nghiệp vụ**|**KTHD-BR-005:** tự động cập nhật khi CQT khác; lưu vết\.<br>**KTHD-BR-006:** bảng ánh xạ `tthai` 1–6\.|
 |**Tiêu chí chấp nhận \(AC\)**|**AC\-01 \(KTHD\-AC\-005\):** Hóa đơn “Gốc” bị hủy trên Cổng Thuế → sau tra cứu, hệ thống tự cập nhật và giao diện đổi đỏ “Đã hủy” kèm thời gian đối soát\.<br>**AC\-02:** Trạng thái không lệch → không ghi đè\.<br>**AC\-03:** Sai Captcha/CQT lỗi → trạng thái lưu không đổi\.<br>**AC\-04:** Mỗi lần ghi đè có dòng nhật ký \(khi nào, từ → sang\)\.|
 
 **Mô tả giao diện:**
@@ -188,7 +188,7 @@
 
 |Mã NFR|Nhóm|Yêu cầu|FR áp dụng|
 |---|---|---|---|
-|NFR\-01|Hiệu năng|Thời gian tải Captcha, phản hồi tra cứu và phân tích XML đủ nhanh cho thao tác tương tác; ngưỡng cụ thể \.|FR\-001, 002, 004|
+|NFR\-01|Hiệu năng|Thời gian tải Captcha, phản hồi tra cứu và phân tích XML đủ nhanh cho thao tác tương tác; ngưỡng cụ thể chưa được quy định.|FR\-001, 002, 004|
 |NFR\-02|Bảo mật|Không yêu cầu đăng nhập nhưng chống lạm dụng \(Captcha, giới hạn tần suất theo IP \)\. Iframe bản thể hiện sandbox, chống thực thi script từ nội dung XML\.|FR\-001, 002, 003|
 |NFR\-03|Quyền riêng tư|Dữ liệu XML guest tải lên chỉ truy cập được bởi người tải \(hoặc ID khó đoán\) và có thời hạn lưu\. |FR\-002, 003|
 |NFR\-04|Độ tin cậy|Lỗi Cổng Thuế/dịch vụ định danh không làm sập toàn trang; thông báo lỗi rõ và cho phép thử lại\.|FR\-001, 002, 004|
