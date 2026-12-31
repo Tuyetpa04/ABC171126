@@ -574,10 +574,10 @@ Các màn hình tra cứu/kết xuất dùng chung các quy tắc sau; từng FR
 |[38]|Điều chỉnh tăng thuế GTGT còn được khấu trừ của các kỳ trước|Số điều chỉnh tăng|Nhập liệu|Có|
 |[39a]|Thuế GTGT nhận bàn giao được khấu trừ trong kỳ|Theo số thuế GTGT nhận bàn giao được khấu trừ|Nhập liệu|Có|
 |[40a]|Thuế GTGT phải nộp của hoạt động sản xuất kinh doanh trong kỳ|X = [36] - [22] + [37] - [38] - [39a]; nếu X >= 0 thì [40a] = X, ngược lại [40a] = 0|Tự động / có thể nhập|Có|
-|[40b]|Thuế GTGT mua vào của dự án đầu tư được bù trừ với thuế GTGT còn phải nộp của hoạt động sản xuất kinh doanh cùng kỳ tính thuế|Người dùng nhập/đối chiếu theo dữ liệu 02/GTGT; không mô tả kiểm tra cảnh báo/chặn|Nhập liệu|Có|
+|[40b]|Thuế GTGT mua vào của dự án đầu tư được bù trừ với thuế GTGT còn phải nộp của hoạt động sản xuất kinh doanh cùng kỳ tính thuế|Người dùng nhập/đối chiếu theo dữ liệu 02/GTGT|Nhập liệu|Có|
 |[40]|Thuế GTGT còn phải nộp trong kỳ|[40] = [40a] - [40b]|Tự động / có thể nhập|Có|
 |[41]|Thuế GTGT chưa khấu trừ hết kỳ này|X = [36] - [22] + [37] - [38] - [39a]; nếu X <= 0 thì [41] = -X|Tự động / có thể nhập|Có|
-|[42]|Thuế GTGT đề nghị hoàn|Người dùng nhập giá trị; không mô tả kiểm tra cảnh báo/chặn|Nhập liệu|Có|
+|[42]|Thuế GTGT đề nghị hoàn|Người dùng nhập giá trị|Nhập liệu|Có|
 |[43]|Thuế GTGT còn được khấu trừ chuyển kỳ sau|[43] = [41] - [42]|Tự động / có thể nhập|Có|
 
 ## 3\.4\. Quan hệ phụ thuộc – tính lại khi chỉ tiêu thay đổi theo mẫu Thông tư 89/2026/TT-BTC
@@ -589,8 +589,8 @@ Các màn hình tra cứu/kết xuất dùng chung các quy tắc sau; từng FR
 |[26], [27], [34a]|[34]|[34] = [26] + [27] + [34a]|[34a] không tham gia [27]|
 |[25], [35]|[36]|[36] = [35] - [25]|Loại trừ hóa đơn RISK theo BR-013 trước khi xác định [25]|
 |[36], [22], [37], [38], [39a]|[40a], [41]|X = [36] - [22] + [37] - [38] - [39a]; nếu X >= 0 thì [40a] = X và [41] = 0; nếu X <= 0 thì [40a] = 0 và [41] = -X|[40a] và [41] loại trừ nhau theo dấu của X|
-|[40a], [40b]|[40]|[40] = [40a] - [40b]|Không bổ sung quy tắc cảnh báo/chặn|
-|[41], [42]|[43]|[43] = [41] - [42]|Không bổ sung quy tắc cảnh báo/chặn|
+|[40a], [40b]|[40]|[40] = [40a] - [40b]||
+|[41], [42]|[43]|[43] = [41] - [42]||
 
 **Quy tắc ghi đè:** Khi người dùng sửa một chỉ tiêu, các chỉ tiêu phụ thuộc trong ma trận của mẫu tờ khai tương ứng được tính lại và ghi đè giá trị hiện có, kể cả giá trị đã sửa tay. Chỉ tiêu được sửa trực tiếp giữ nguyên giá trị người dùng nhập. Hệ thống không đánh dấu chỉ tiêu sửa tay.
 
