@@ -17,7 +17,7 @@
 |Phiên bản|Ngày|Mô tả thay đổi|Người thực hiện|Trạng thái|
 |---|---|---|---|---|
 |v0\.1|27/11/2026|Dựng FS phân hệ TNCN từ BRD\-TNCN|BA|Draft|
-|v0\.2|31/12/2026|Cập nhật đặc tả theo DOC\-04 đến DOC\-07; cập nhật căn cứ pháp lý mới nhất|BA|Draft|
+|v0\.2|28/12/2026|Cập nhật căn cứ pháp lý; Bỏ tính chất Hủy TNCN; Chuyển đồng bộ TNCN sang SYNC và có cùng logic với hóa đơn|BA|Draft|
 
 
 
