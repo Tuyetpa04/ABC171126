@@ -19,7 +19,9 @@
 
 ## 1\.1\. Căn cứ pháp lý
 
-- **Thông tư 80/2021/TT\-BTC** – mẫu và cách lập Tờ khai thuế GTGT 01/GTGT \(nguồn: DOC\-04, DOC\-06\)\.
+- **Thông tư 80/2021/TT\-BTC** – căn cứ mẫu 01/GTGT cũ, tiếp tục được sử dụng cho các kỳ tính thuế đến hết tháng 10/2026 và các quý trước quý IV/2026 theo phạm vi áp dụng của module REPORT\.
+
+- **Thông tư 89/2026/TT\-BTC** – căn cứ mẫu 01/GTGT mới và các phụ lục tương ứng, áp dụng trong module REPORT từ kỳ tháng 11/2026 và kỳ quý IV/2026 trở đi\.
 
 - **Nghị quyết 43/2022/QH15** – chính sách giảm thuế GTGT; cơ sở của phụ lục giảm thuế đính kèm tờ khai \(nguồn: tài liệu xác nhận REPORT\)\.
 
@@ -174,7 +176,7 @@ flowchart TD
 |REPORT\-UC\-001|REPORT\-FR\-001|Tra cứu bảng kê mua vào/bán ra|Lọc theo tài khoản thuế, kỳ/khoảng ngày và điều kiện; hiển thị danh sách và thông tin quản lý|Must|Gồm HĐ MTT|
 |REPORT\-UC\-001|REPORT\-FR\-002|Xuất Excel bảng kê|Xuất theo cột đang hiển thị và điều kiện lọc hiện tại|Must|Tối đa 10\.000 dòng/file \(BR\-004\)|
 |REPORT\-UC\-002|REPORT\-FR\-003|Quản lý hồ sơ kê khai|Tạo/cập nhật hồ sơ kê khai, tự điền thông tin từ tài khoản thuế|Must|1 tài khoản – 1 hồ sơ|
-|REPORT\-UC\-002|REPORT\-FR\-004|Lập tờ khai 01/GTGT|Chọn tháng/quý, năm, căn cứ ngày, phụ lục 43/2022/QH15; tự tổng hợp chỉ tiêu|Must|Không kiểm tra trùng kỳ; một kỳ có thể có nhiều tờ khai|
+|REPORT\-UC\-002|REPORT\-FR\-004|Lập tờ khai 01/GTGT|Chọn kỳ tháng/quý và năm; hệ thống tự xác định mẫu theo kỳ; chọn căn cứ ngày và phụ lục thuộc mẫu tương ứng; tự tổng hợp chỉ tiêu|Must|Không cho chọn mẫu; không kiểm tra trùng kỳ; một kỳ có thể có nhiều tờ khai|
 |REPORT\-UC\-002|REPORT\-FR\-005|Chỉnh sửa, tính lại chỉ tiêu và cảnh báo sai lệch|Sửa chỉ tiêu, tính lại chỉ tiêu phụ thuộc; chỉ cảnh báo đối chiếu tại \[27\] và \[28\]|Must|Không truy vết danh sách hóa đơn; cảnh báo không chặn lưu/xuất XML|
 |REPORT\-UC\-002|REPORT\-FR\-006|Lưu tờ khai và tải XML|Lưu tờ khai; tải XML từ danh sách hoặc từ màn hình tờ khai|Must|Không gửi CQT; không có trạng thái, không khóa kỳ|
 |REPORT\-UC\-002|REPORT\-FR\-007|Xóa tờ khai|Xóa có xác nhận|Must|Không ảnh hưởng tờ khai kỳ khác|
@@ -197,14 +199,14 @@ flowchart TD
 |BR\-005|Danh sách hóa đơn mua vào và bán ra được hiển thị theo từng chiều tương ứng với tài khoản thuế được chọn\.|
 |BR\-006|Người dùng có thể tra cứu hóa đơn theo kỳ hoặc khoảng thời gian và các điều kiện lọc được hỗ trợ\. Điều kiện lọc áp dụng thống nhất cho danh sách và dữ liệu xuất Excel\.|
 |BR\-007|Trạng thái hóa đơn và kết quả kiểm tra được lấy từ INVOIC/RISK\. Hóa đơn có cảnh báo đã được ẩn cảnh báo được hiển thị theo trạng thái tương ứng do INVOIC cung cấp\.|
-|BR\-008|Mỗi tài khoản thuế có một hồ sơ kê khai và có thể lập nhiều tờ khai theo kỳ tháng hoặc quý\. Hồ sơ kê khai gồm thông tin người nộp thuế, địa chỉ trụ sở và các thông tin liên quan phục vụ lập tờ khai\. Địa chỉ trụ sở và Tỉnh/Thành phố là thông tin bắt buộc; Xã/Phường/Đặc khu là thông tin không bắt buộc\. Hồ sơ kê khai không sử dụng trường Quận/Huyện\. Hệ thống không kiểm tra trùng kỳ: một kỳ có thể có nhiều tờ khai \(ví dụ tờ khai bổ sung\)\.|
+|BR\-008|Mỗi tài khoản thuế có một hồ sơ kê khai và có thể lập nhiều tờ khai theo kỳ tháng hoặc quý\. Hồ sơ kê khai gồm thông tin người nộp thuế, địa chỉ trụ sở và các thông tin liên quan phục vụ lập tờ khai\. Địa chỉ trụ sở và Tỉnh/Thành phố là thông tin bắt buộc; Xã/Phường/Đặc khu là thông tin không bắt buộc\. Hồ sơ kê khai không sử dụng trường Quận/Huyện\. Hệ thống không kiểm tra trùng kỳ: một kỳ có thể có nhiều tờ khai\. Mỗi lần lập tờ khai, hệ thống tự xác định mẫu theo kỳ được chọn: mẫu theo Thông tư 80/2021/TT\-BTC áp dụng đến hết kỳ tháng 10/2026 và các quý trước quý IV/2026; mẫu theo Thông tư 89/2026/TT\-BTC áp dụng từ kỳ tháng 11/2026 và kỳ quý IV/2026 trở đi\. Việc xác định mẫu độc lập với các tờ khai đã tồn tại của kỳ đó; tờ khai đã tạo/lưu giữ nguyên mẫu và dữ liệu đã lưu\.|
 |BR\-009|Dữ liệu hóa đơn đưa vào tờ khai được xác định theo kỳ kê khai và tiêu chí ngày được lựa chọn: ngày lập hóa đơn hoặc ngày kê khai được gán\.|
-|BR\-010|Các chỉ tiêu trên tờ khai được hệ thống tự động tổng hợp theo cấu trúc biểu mẫu kê khai áp dụng; không tự bổ sung nhóm tổng hợp ngoài cấu trúc biểu mẫu đã xác định\. Hóa đơn có nhiều mức thuế suất được tổng hợp theo từng dòng hàng hóa, dịch vụ\. Sửa hoặc xóa một tờ khai không làm thay đổi các tờ khai khác\.|
+|BR\-010|Các chỉ tiêu trên tờ khai và phụ lục được hệ thống tự động tổng hợp theo cấu trúc biểu mẫu tương ứng với mẫu đã xác định cho kỳ tính thuế; không tự bổ sung nhóm tổng hợp ngoài cấu trúc biểu mẫu đó\. Hóa đơn có nhiều mức thuế suất được tổng hợp theo từng dòng hàng hóa, dịch vụ theo quy tắc của mẫu tương ứng\. Sửa hoặc xóa một tờ khai không làm thay đổi các tờ khai khác\.|
 |BR\-011|Người dùng được phép nhập/chỉnh sửa thủ công mọi chỉ tiêu\. Khi một chỉ tiêu thay đổi, hệ thống tính lại các chỉ tiêu phụ thuộc theo mục 8\.2 và ghi đè giá trị hiện có của các chỉ tiêu này, kể cả giá trị người dùng đã sửa tay\.|
 |BR\-012|Khi lưu tờ khai, hệ thống lưu lại giá trị các chỉ tiêu tại thời điểm lưu\. Tờ khai không có trạng thái \(bản nháp/đã chốt\) và không bị khóa; có thể mở lại, sửa và lưu lại không giới hạn số lần\. Khi mở lại, hệ thống hiển thị số đã lưu; số liệu chỉ được tính lại từ hóa đơn khi người dùng chủ động thực hiện tính lại\.|
 |BR\-013|Hóa đơn được đưa vào tờ khai khi thuộc tài khoản thuế, đúng chiều, thuộc kỳ theo căn cứ ngày đã chọn và có trạng thái hợp lệ\. Không đưa vào: hóa đơn đã gán hủy kê khai, hóa đơn bị hủy, hóa đơn bị thay thế\. Hóa đơn điều chỉnh có hiệu lực và thuộc kỳ được đưa vào tính toán, số âm được cộng vào chỉ tiêu; hóa đơn gốc bị điều chỉnh không bị cộng chồng với hóa đơn điều chỉnh \(tính theo biến động ròng\)\. Riêng chỉ tiêu \[25\], hóa đơn mua vào bị RISK loại \(không đủ điều kiện khấu trừ\) không được tính\. Hệ thống kiểm tra dữ liệu hóa đơn trước khi tổng hợp tờ khai. Hóa đơn có đủ dữ liệu cần thiết để tổng hợp được đưa vào tờ khai. Hóa đơn thiếu dữ liệu cần thiết được cảnh báo để người dùng kiểm tra và bổ sung. Việc thiếu tệp XML không mặc định được xem là thiếu dữ liệu hóa đơn\. |
 |BR\-014|Hệ thống hỗ trợ kết xuất tờ khai XML để người dùng thực hiện kê khai trên hệ thống bên ngoài; mSMI không trực tiếp gửi tờ khai đến cơ quan thuế\.|
-|BR\-015|Công thức tính chỉ tiêu và phụ lục kê khai phải tuân theo ma trận chỉ tiêu, biểu mẫu và quy tắc nghiệp vụ đã được xác nhận\.|
+|BR\-015|Công thức tính chỉ tiêu, chỉ tiêu kê khai, phụ lục và cấu trúc XML phải tương ứng với mẫu tờ khai được hệ thống xác định cho kỳ tính thuế\. Ma trận chỉ tiêu/công thức và ma trận quan hệ phụ thuộc/tính toán lại của mẫu theo Thông tư 80/2021/TT\-BTC được quản lý độc lập với hai ma trận tương ứng của mẫu theo Thông tư 89/2026/TT\-BTC; không trộn lẫn chỉ tiêu, công thức, phụ lục hoặc cấu trúc XML giữa hai mẫu\.|
 |BR\-016|Dữ liệu xuất PMKT được xác định theo chiều mua vào/bán ra, khoảng thời gian và tiêu chí ngày theo cấu hình được lựa chọn\.|
 |BR\-017|Cấu hình PMKT được quản lý theo phạm vi dùng chung của doanh nghiệp\. Quyền tạo, sửa, xóa và sử dụng cấu hình phụ thuộc vào loại cấu hình và quyền người dùng\.|
 |BR\-018|Cấu hình PMKT hỗ trợ thiết lập trường dữ liệu, thứ tự trường, tên trường và công thức tùy chỉnh trong phạm vi hệ thống hỗ trợ\.|
@@ -219,7 +221,7 @@ flowchart TD
 
 # 8\. Chỉ tiêu tự động tổng hợp
 
-## 8\.1\. **Ma trận chỉ tiêu và công thức tính 01/GTGT**
+## 8\.1\. **Ma trận chỉ tiêu và công thức tính 01/GTGT theo Thông tư 80/2021/TT\-BTC (mẫu cũ)**
 
 |Chỉ tiêu|Tên chỉ tiêu|Nguồn dữ liệu|Công thức / Quy tắc tính|Loại chỉ tiêu|
 |---|---|---|---|---|
@@ -252,7 +254,7 @@ flowchart TD
 |\[42\]|Thuế GTGT đề nghị hoàn|Người dùng|Người dùng nhập giá trị; không kiểm tra điều kiện \[42\] ≤ \[41\]|Nhập liệu|
 |\[43\]|Thuế GTGT còn được khấu trừ chuyển kỳ sau|\[41\], \[42\]|\[43\] = \[41\] \- \[42\]|Tự động / Có thể nhập liệu|
 
-## 8\.2\. **Ma trận quan hệ phụ thuộc và tính toán lại**
+## 8\.2\. **Ma trận quan hệ phụ thuộc và tính toán lại theo Thông tư 80/2021/TT\-BTC (mẫu cũ)**
 
 |Chỉ tiêu đầu vào thay đổi|Chỉ tiêu cần tính lại|Công thức / Quy tắc liên quan|Ghi chú|
 |---|---|---|---|
