@@ -2,7 +2,7 @@
 
 | **Phiên bản** | **Ngày** | **Tác giả** | **Trạng thái** |
 | ------------- | ---------- | ----------- | -------------- |
-| 2.0 | 2026-11-08 | BA | Baseline Unified v2.0 |
+| 0.1 | 2026-12-25 | BA | Draft |
 
 > **Tiêu chuẩn:** Gherkin BDD (Given / When / Then)  
 > **Phân hệ:** `KIEMTRAHD` — Cổng Kiểm tra & Tra cứu Hóa đơn Điện tử Công khai
