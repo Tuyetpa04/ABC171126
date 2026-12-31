@@ -267,7 +267,7 @@ Các màn hình tra cứu/kết xuất dùng chung các quy tắc sau; từng FR
 |**Mô tả ngắn**|EU xem các chỉ tiêu đã tổng hợp, sửa các chỉ tiêu cho phép nhập; hệ thống tính lại chỉ tiêu phụ thuộc; cảnh báo sai lệch nếu có\.|
 |**Trigger**|EU ở màn hình tờ khai \(sau lập mới hoặc nhấn Sửa trên danh sách\)\.|
 |**Pre\-conditions**|Tờ khai đang mở\.|
-|**Luồng chính**|**B1:** EU xem chỉ tiêu tự tổng hợp\.<br>**B2:** EU sửa giá trị một chỉ tiêu bất kỳ\.<br>**B3:** Hệ thống kiểm tra ràng buộc nhập \(mục 3\.1\) và tính lại các chỉ tiêu phụ thuộc theo mục 3\.2, ghi đè giá trị hiện có của các chỉ tiêu này\.<br>**B4:** Hệ thống hiển thị giá trị mới ngay trên màn hình và thực hiện đối chiếu cảnh báo đối với \[27\] và \[28\]\.<br>**B5:** EU tiếp tục sửa hoặc Lưu \(REPORT\-FR\-006\)\.|
+|**Luồng chính**|**B1:** EU xem các chỉ tiêu đã được tổng hợp theo mẫu tờ khai của kỳ\.<br>**B2:** EU sửa giá trị một chỉ tiêu được phép nhập theo ma trận của mẫu tương ứng\.<br>**B3:** Hệ thống kiểm tra ràng buộc nhập và tính lại các chỉ tiêu phụ thuộc theo ma trận tương ứng tại mục 3, ghi đè giá trị hiện có của các chỉ tiêu này\.<br>**B4:** Hệ thống hiển thị giá trị mới ngay trên màn hình và thực hiện đối chiếu cảnh báo đối với \[27\] và \[28\]\.<br>**B5:** EU tiếp tục sửa hoặc Lưu \(REPORT\-FR\-006\)\.|
 |**Luồng ngoại lệ**|**EX\-01 \(B3\):** Giá trị nhập không đúng định dạng số hoặc không hợp lệ theo kiểu dữ liệu của trường → hiển thị lỗi tại ô và yêu cầu nhập lại\.|
 |**Luồng thay thế**|**AF\-0****1**** – Xem cảnh báo sai lệch:** EU nhấn vào chỉ tiêu đang đánh màu cam → hệ thống hiển thị chi tiết cảnh báo\.|
 |**Post\-conditions**|Giá trị chỉ tiêu trên màn hình nhất quán theo công thức\.|
@@ -298,7 +298,7 @@ Các màn hình tra cứu/kết xuất dùng chung các quy tắc sau; từng FR
 |**Tên chức năng**|Lưu tờ khai, tải XML|
 |**Mô tả ngắn**|Lưu tờ khai; tải file XML để kê khai ngoài mSMI\.|
 |**Trigger**|EU nhấn **Lưu** / **Lưu và tải XML** tại màn hình tờ khai; hoặc **Tải XML** tại danh sách\.|
-|**Luồng chính**|**B1:** EU nhấn **Lưu**\.<br>**B2:** Hệ thống lưu tờ khai cùng giá trị các chỉ tiêu, căn cứ ngày, phụ lục tại thời điểm lưu \(BR\-012\)\. Tờ khai không có trạng thái và không bị khóa\.<br>**B3:** EU tiếp tục chỉnh sửa hoặc tải XML\.<br>**B4 – Tải XML từ danh sách:** EU chọn tờ khai, nhấn **Tải XML** → hệ thống sinh XML từ dữ liệu đã lưu của tờ khai và tải về\.|
+|**Luồng chính**|**B1:** EU nhấn **Lưu**\.<br>**B2:** Hệ thống lưu tờ khai cùng giá trị các chỉ tiêu, kỳ tính thuế, mẫu tờ khai đã xác định, căn cứ ngày và phụ lục tại thời điểm lưu \(BR\-012\)\. Khi mở lại, hệ thống giữ nguyên mẫu tờ khai đã lưu, không xác định lại theo thời điểm mở. Tờ khai không có trạng thái và không bị khóa\.<br>**B3:** EU tiếp tục chỉnh sửa hoặc tải XML\.<br>**B4 – Tải XML từ danh sách:** EU chọn tờ khai, nhấn **Tải XML** → hệ thống sinh XML từ dữ liệu đã lưu của tờ khai và tải về\.|
 |**Luồng ngoại lệ**|**EX\-0****1**** \(B4/B5\):** lỗi sinh XML \(thiếu dữ liệu bắt buộc theo cấu trúc XML\) → thông báo trường lỗi, không tải file\.|
 |**Luồng thay thế**|**AF\-01:** EU nhấn Lưu và tải XML trên màn hình tờ khai: hệ thống lưu thông tin tờ khai đồng thời sinh XML từ dữ liệu tờ khai và tải về\.|
 |**Post\-conditions**|Tờ khai được lưu; file XML được tải về\. mSMI **không** gửi tờ khai lên CQT\.|
