@@ -16,7 +16,8 @@
 
 |Phiên bản|Ngày|Mô tả thay đổi|Người thực hiện|Trạng thái|
 |---|---|---|---|---|
-|v0\.1|27/11/2026|Dựng FS phân hệ TNCN từ BRD\-TNCN|BA|Draft|\n|v0\.2|31/12/2026|Cập nhật đặc tả theo DOC\-04 đến DOC\-07; cập nhật căn cứ pháp lý mới nhất|BA|Draft|
+|v0\.1|27/11/2026|Dựng FS phân hệ TNCN từ BRD\-TNCN|BA|Draft|
+|v0\.2|31/12/2026|Cập nhật đặc tả theo DOC\-04 đến DOC\-07; cập nhật căn cứ pháp lý mới nhất|BA|Draft|
 
 
 
@@ -71,7 +72,8 @@ Bao gồm 8 nhóm chức năng \(UC–FR\) theo BRD\-TNCN:
 |6|AC|Acceptance Criteria|Tiêu chí chấp nhận|
 |7|EU|End User|Người dùng cuối \(kế toán, nhân sự thuế TNCN\)|
 |8|TNCN|Thuế Thu nhập Cá nhân|Phân hệ Quản lý Chứng từ khấu trừ thuế TNCN|
-|9|TAXACC|Tax Account Module|Phân hệ cung cấp thông tin tài khoản CQT và trạng thái kết nối CQT|\n|10|SYNC|Synchronization Module|Phân hệ thực hiện đồng bộ dữ liệu chứng từ và quản lý xử lý đồng bộ|
+|9|TAXACC|Tax Account Module|Phân hệ cung cấp thông tin tài khoản CQT và trạng thái kết nối CQT|
+|10|SYNC|Synchronization Module|Phân hệ thực hiện đồng bộ dữ liệu chứng từ và quản lý xử lý đồng bộ|
 |11|CQT|Cơ quan Thuế|Cơ quan quản lý thuế \(Tổng cục Thuế\)|
 |12|MST / CCCD|Mã số thuế / Căn cước công dân|Định danh người nộp thuế \(cá nhân bị khấu trừ\)|
 |13|PDF đơn vị|PDF do đơn vị tải lên|Bản thể hiện chứng từ do đơn vị tự tải lên, ưu tiên hiển thị cao nhất|
@@ -92,7 +94,7 @@ Bao gồm 8 nhóm chức năng \(UC–FR\) theo BRD\-TNCN:
 |**Trigger**|EU truy cập Quản lý hóa đơn → Chứng từ khấu trừ thuế TNCN\.|
 |**Pre\-conditions**|1\. EU đã đăng nhập hệ thống và có quyền truy cập TNCN\.<br>2\. EU có ít nhất một tài khoản CQT được phân quyền\.|
 |**Luồng chính**|- **Bước 1:** EU truy cập màn hình Chứng từ khấu trừ thuế TNCN\.<br>- **Bước 2:** Hệ thống hiển thị khu vực bộ lọc và danh sách chứng từ theo trạng thái khởi tạo của tài khoản mặc định\.<br>- **Bước 3:** EU chọn **Tài khoản thuế đang quản lý** và nhập/chọn các điều kiện tìm kiếm\.<br>- **Bước 4:** EU nhấn **Tìm kiếm**\.<br>- **Bước 5:** Hệ thống kiểm tra hợp lệ đầu vào \(Từ ngày $\le$ Đến ngày; tự động `trim` khoảng trắng đầu/cuối của MST/CCCD\)\.<br>- **Bước 6:** Hệ thống xóa trạng thái lựa chọn dòng cũ và tổng tiền đã tính trước đó\.<br>- **Bước 7:** Hệ thống truy vấn dữ liệu từ Kho chứng từ theo phân trang/lazy load và hiển thị bảng kết quả\.<br>- **Bước 8:** EU có thể nhấn **Xem tổng tiền** ở cuối danh sách để hệ thống tính và hiển thị tổng cộng 3 chỉ tiêu tiền theo bộ lọc hiện tại\.|
-|**Luồng thay thế**|- **AF\-01 – Bỏ tìm kiếm:** EU nhấn **Bỏ tìm kiếm** $\rightarrow$ xóa toàn bộ điều kiện lọc về mặc định, làm mới lựa chọn dòng/tổng tiền và tải lại danh sách khởi tạo\.<br>- **AF\-02 – Tìm theo MST/CCCD:** Hệ thống thực hiện điều kiện tìm kiếm chứa \(`OR contains`\) đồng thời trên cả hai trường `mst_nnt` và `cccd`\.<br>- **AF\-03 – Cấu hình cột hiển thị:** EU chỉnh sửa ẩn/hiện, độ rộng, thứ tự cột; cấu hình lưu tại `localStorage` của trình duyệt\.
+|**Luồng thay thế**|- **AF\-01 – Bỏ tìm kiếm:** EU nhấn **Bỏ tìm kiếm** $\rightarrow$ xóa toàn bộ điều kiện lọc về mặc định, làm mới lựa chọn dòng/tổng tiền và tải lại danh sách khởi tạo\.<br>- **AF\-02 – Tìm theo MST/CCCD:** Hệ thống thực hiện điều kiện tìm kiếm chứa \(`OR contains`\) đồng thời trên cả hai trường `mst_nnt` và `cccd`\.<br>- **AF\-03 – Cấu hình cột hiển thị:** EU chỉnh sửa ẩn/hiện, độ rộng, thứ tự cột; cấu hình lưu tại `localStorage` của trình duyệt\.|
 |**Luồng ngoại lệ**|- **EX\-01 – Từ ngày \> Đến ngày:** Hiển thị thông báo khoảng ngày không hợp lệ; không gọi API truy vấn\.<br>- **EX\-02 – Không có kết quả:** Hiển thị bảng trống kèm thông báo không tìm thấy dữ liệu phù hợp\.<br>- **EX\-03 – Lỗi truy vấn danh sách hoặc tổng tiền:** Hiển thị thông báo lỗi chung; giữ nguyên trạng thái an toàn, không cập nhật tổng tiền sai\.|
 |**Post\-conditions**|Danh sách chứng từ được hiển thị theo điều kiện tìm kiếm/lọc hiện tại và quyền truy cập của EU; lựa chọn dòng và kết quả tổng tiền phản ánh lần tìm kiếm hiện tại. Khi EU yêu cầu xem tổng tiền, hệ thống hiển thị tổng của 3 chỉ tiêu tiền trên toàn bộ tập chứng từ thỏa điều kiện lọc, không chỉ dữ liệu ở trang hiện tại.|
 |**Phản hồi hệ thống**|Bảng danh sách chứng từ theo điều kiện tìm kiếm/lọc, trạng thái rỗng hoặc thông báo lỗi tương ứng; khi yêu cầu xem tổng tiền, hiển thị tổng 3 chỉ tiêu tiền theo bộ lọc hiện tại.|
@@ -153,7 +155,7 @@ Bao gồm 8 nhóm chức năng \(UC–FR\) theo BRD\-TNCN:
 |**Trigger**|EU nhấn nút **Xem** tại một dòng trên danh sách chứng từ \(`TNCN-FR-001`\)\.|
 |**Pre\-conditions**|Chứng từ tồn tại trong Kho chứng từ và EU có quyền truy cập\.|
 |**Luồng chính**|- **Bước 1:** EU nhấn **Xem** tại một dòng chứng từ\.<br>- **Bước 2:** Hệ thống kiểm tra thông tin chi tiết của chứng từ; nếu chưa có đủ dữ liệu chi tiết thì TNCN gửi yêu cầu bổ sung dữ liệu sang SYNC; chỉ hiển thị đầy đủ chi tiết khi dữ liệu đã sẵn sàng\.<br>- **Bước 3:** Hệ thống mở cửa sổ xem chi tiết và hiển thị bản thể hiện chứng từ theo thứ tự ưu tiên \(PDF đơn vị $\rightarrow$ PDF khác $\rightarrow$ HTML\) kèm Thông tin đơn vị trả thu nhập, Thông tin người nộp thuế, Thông tin thuế TNCN\.<br>- **Bước 4:** EU xem nội dung và có thể sử dụng các nút chức năng trên màn chi tiết: Tải xuống, In, Update PDF của đơn vị, File đính kèm, Ghi chú\.|
-|**Luồng thay thế**|- **AF\-01 –** Chuyển đổi chế độ xem / thao tác mở rộng: Từ cửa sổ chi tiết, EU gọi trực tiếp các chức năng Tải xuống \(`TNCN-FR-00`4\), In \(`TNCN-FR-00`5\), File đính kèm \(`TNCN-FR-00`6\), Ghi chú \(`TNCN-FR-00`7\)\.<br>- **AF\-02 –** Update PDF của đơn vị: EU chọn tệp PDF chứng từ từ thiết bị → Lưu → khi thành công, hệ thống hiển thị PDF nhà cung cấp thay cho mẫu in của thuế\.|
+|**Luồng thay thế**|- **AF\-01 –** Chuyển đổi chế độ xem / thao tác mở rộng: Từ cửa sổ chi tiết, EU gọi trực tiếp các chức năng Tải xuống \(`TNCN-FR-004\), In \(`TNCN-FR-005\), File đính kèm \(`TNCN-FR-006\), Ghi chú \(`TNCN-FR-007\)\.<br>- **AF\-02 –** Update PDF của đơn vị: EU chọn tệp PDF chứng từ từ thiết bị → Lưu → khi thành công, hệ thống hiển thị PDF nhà cung cấp thay cho mẫu in của thuế\.|
 |**Luồng ngoại lệ**|- **EX\-01 –** Chưa có chi tiết chứng từ: hệ thống đồng bộ chi tiết trước khi mở màn hình xem\. Nếu đồng bộ lỗi → không mở màn hình, thông báo lỗi cho EU\.|
 |**Post\-conditions**|Nội dung chứng từ hiển thị chính xác theo quy tắc ưu tiên; dữ liệu gốc trong kho không bị thay đổi khi chỉ xem\.|
 |**Phản hồi hệ thống**|Cửa sổ xem chi tiết chứng từ \(iframe PDF hoặc khung HTML\), Thông tin chứng từ và thanh nút thao tác\.|
@@ -181,7 +183,7 @@ Bao gồm 8 nhóm chức năng \(UC–FR\) theo BRD\-TNCN:
 |**Pre\-conditions**|Chứng từ tồn tại trong Kho chứng từ; EU có quyền thao tác\.|
 |**Luồng chính**|- **Bước 1:** EU chọn **Xem XML** tại một dòng chứng từ\.<br>- **Bước 2:** TNCN kiểm tra và truy xuất tệp XML của chứng từ từ kho chứng từ\.<br>- **Bước 3:** Hệ thống nhận dữ liệu XML \(Blob\), tạo Object URL tạm và mở tab mới trên trình duyệt để hiển thị nội dung XML ở chế độ chỉ đọc\.|
 |**Luồng thay thế**|**AF\-01 –** XML chưa có trong kho: gửi yêu cầu đồng bộ sang SYNC; Hiển thị thông báo đang xử lý yêu cầu; Hiển thị nội dung XML sau khi SYNC hoàn tất và dữ liệu đã sẵn sàng\.|
-|**Luồng ngoại lệ**|**EX\-01 – XML không thể bổ sung:** Hiển thị thông báo và không mở màn hình XML.|
+|**Luồng ngoại lệ**|- **EX\-01 – XML không thể bổ sung:** Hiển thị thông báo và không mở màn hình XML.|
 |**Post\-conditions**|Nội dung XML được hiển thị trên tab mới nếu sẵn sàng; không tự động tải tệp về ổ cứng nếu EU chỉ thao tác Xem\.|
 |**Phản hồi hệ thống**|Tab trình duyệt mới hiển thị cấu trúc XML, hoặc thông báo lỗi\.|
 |**Quy tắc nghiệp vụ**|- **TNCN\-BR\-001:** Bổ sung XML thiếu do SYNC xử lý\.<br>- **TNCN\-BR\-007:** Không tạo tệp giả định; tải từng phần chỉ xuất các dòng đã sẵn sàng\.|
@@ -204,7 +206,7 @@ Bao gồm 8 nhóm chức năng \(UC–FR\) theo BRD\-TNCN:
 |**Pre\-conditions**|EU đang ở màn hình danh sách \(TNCN\-FR\-001\) hoặc màn hình xem chi tiết \(TNCN\-FR\-002\)\.|
 |**Luồng chính**<br>\(Tải hàng loạt\)|- **Bước 1:** EU chọn Tải nhiều XML hoặc Tải nhiều PDF\.<br>- **Bước 2:** EU tích chọn các chứng từ cần tải tối đa 100 chứng từ/lần<br>- **Bước 3:** EU nhấn **Tải hàng loạt**\.<br>- **Bước 4:** Hệ thống kiểm tra số lượng hợp lệ \($1 \le N \le 100$\) và phân nhóm các chứng từ theo trạng thái sẵn sàng \(nhánh XML kiểm tra trạng thái XML; nhánh PDF phân nhóm theo `assets.detail.done` / metadata PDF hiện có\)\.<br>- **Bước 5:** Hệ thống nén ZIP và tải về thiết bị ngay\. Tên tệp: TaiKhoanCQT\_TNCN\.|
 |**Luồng thay thế**|- **AF\-01 – Tải đơn lẻ:** EU nhấn Tải xuống tại xem chi tiết chứng từ hoặc Tải XML/Tải PDF tại chứng từ cụ thể trong danh sách → hệ thống tải tệp của chứng từ đó dưới file zip có tên TaiKhoanCQT\_KyHieuSoChungTu\.<br>- **AF\-02 – Có chứng từ thiếu dữ liệu \(XML/PDF\):** Hệ thống mở cửa sổ Danh sách chứng từ tải liệt kê từng dòng và trạng thái\. EU đồng bộ các dòng thiếu; trạng thái từng dòng được cập nhật\. EU nhấn Tải phần đã sẵn sàng; nếu còn dòng chưa xong, hệ thống hỏi xác nhận\. Phần tải được gồm các dòng đủ dữ liệu và các dòng thiếu đã đồng bộ thành công\.<br>- **AF\-03 – Dòng không tải được:** chứng từ không có tệp để nén vẫn được liệt kê trong file log `DanhSachChungTuChuaTaiDuoc.txt` đặt kèm trong gói ZIP chứa phần còn lại\.|
-|**Luồng ngoại lệ**|- **EX\-01 – Vượt 100 chứng từ: chặn và thông báo chỉ được tải tối đa 100 chứng từ/lần\.<br>- **EX\-02 – Chưa chọn chứng từ: cảnh báo yêu cầu chọn ít nhất 1 chứng từ\.<br>- **EX\-03 – Không còn dòng sẵn sàng: nếu sau xử lý không có dòng nào tải được, hệ thống không tạo ZIP dữ liệu; thông báo cho EU\.|
+|**Luồng ngoại lệ**|- **EX\-01 – Vượt 100 chứng từ:** chặn và thông báo chỉ được tải tối đa 100 chứng từ/lần\.<br>- **EX\-02 – Chưa chọn chứng từ:** cảnh báo yêu cầu chọn ít nhất 1 chứng từ\.<br>- **EX\-03 – Không còn dòng sẵn sàng:** nếu sau xử lý không có dòng nào tải được, hệ thống không tạo ZIP dữ liệu; thông báo cho EU\.|
 |**Post\-conditions**|Gói `.zip` được lưu về thiết bị người dùng \(khi Tải\)\.|
 |**Phản hồi hệ thống**|Trình duyệt tải ZIP chứa tệp XML/PDF theo định dạng chọn và file log nếu thiếu\.|
 |**Quy tắc nghiệp vụ**|- **TNCN\-BR\-001:** Bổ sung XML thiếu do SYNC xử lý\.<br>- **TNCN\-BR\-006:** Giới hạn chọn từ 1 đến 100 chứng từ/lần; nhánh PDF hàng loạt phân nhóm theo `assets.detail.done`\.<br>- **TNCN\-BR\-007:** Không tạo tệp giả định; tải từng phần chỉ xuất các dòng đã sẵn sàng\.|
@@ -230,7 +232,7 @@ Bao gồm 8 nhóm chức năng \(UC–FR\) theo BRD\-TNCN:
 |**Luồng chính A – In 1 chứng từ**<br>|- **Bước 1:** EU nhấn **In** tại một chứng từ\.<br>- **Bước 2:** Hệ thống kiểm tra nguồn bản thể hiện theo thứ tự ưu tiên: **PDF đơn vị** \(`has_pdf_don_vi`\) $\rightarrow$ **PDF khác** $\rightarrow$ **HTML**\.<br>- **Bước 3:** Nếu thiếu dữ liệu chi tiết/bản thể hiện, hệ thống yêu cầu bổ sung dữ liệu trước\.<br>- **Bước 4:** Hệ thống mở tài liệu PDF hoặc trang HTML định dạng chuẩn in tại tab/cửa sổ mới \(hoặc khung xem trước bản in\) và kích hoạt hộp thoại in của trình duyệt \(`window.print()`\)\.<br>- **Bước 5:** EU thực hiện in ra máy in hoặc lưu thành tệp PDF\.|
 |**Luồng chính B – In nhiều chứng từ \(1–100 chứng từ\)**<br>|- **Bước 1:** EU tích chọn chức năng In nhiều\.<br>- **Bước 2:** EU tích chọn các chứng từ trên danh sách và nhấn **In nhiều**\.<br>- **Bước 3:** Hệ thống kiểm tra số lượng chọn: tối thiểu **1** và tối đa **100 chứng từ/lần**\.<br>- **Bước 4:** Hệ thống kiểm tra tính sẵn sàng dữ liệu của từng chứng từ\. Nếu có chứng từ thiếu dữ liệu, chuyển sang nhánh **AF\-01**\.<br>- **Bước 5:** Hệ thống tổng hợp các bản thể hiện hợp lệ; ghép các bản thể hiện nối tiếp theo từng trang và mở tab xem trước bản in kèm hộp thoại in của trình duyệt\.|
 |**Luồng thay thế**|**AF\-01 – Có chứng từ thiếu dữ liệu khi In nhiều:** Hệ thống thông báo danh sách chứng từ chưa đủ dữ liệu và cho phép EU chọn: \(1\) Gửi yêu cầu bổ sung dữ liệu qua SYNC hoặc \(2\) Xác nhận chỉ in các chứng từ đã sẵn sàng\.|
-|**Luồng ngoại lệ**|- **EX\-01 – Chưa chọn chứng từ: cảnh báo yêu cầu chọn ít nhất 1 chứng từ\.<br>- **EX\-02 – Vượt 100 chứng từ: cảnh báo giới hạn số lượng mỗi lần in\.<br>- **EX\-03 – Không có chứng từ nào đủ điều kiện in: Thông báo không có dữ liệu hợp lệ để in và dừng thao tác\.|
+|**Luồng ngoại lệ**|- **EX\-01 – Chưa chọn chứng từ:** cảnh báo yêu cầu chọn ít nhất 1 chứng từ\.<br>- **EX\-02 – Vượt 100 chứng từ:** cảnh báo giới hạn số lượng mỗi lần in\.<br>- **EX\-03 – Không có chứng từ nào đủ điều kiện in:** Thông báo không có dữ liệu hợp lệ để in và dừng thao tác\.|
 |**Post\-conditions**|Tài liệu in được kết xuất ra máy in/PDF; dữ liệu gốc trên hệ thống không thay đổi\.|
 |**Phản hồi hệ thống**|Tab/cửa sổ xem trước bản in và hộp thoại in của trình duyệt, hoặc thông báo cảnh báo/lỗi\.|
 |**Quy tắc nghiệp vụ**|- **TNCN\-BR\-005:** Áp dụng đúng thứ tự ưu tiên bản thể hiện \(PDF đơn vị $\rightarrow$ PDF khác $\rightarrow$ HTML\) cho cả in đơn lẻ và in nhiều\.<br>- **TNCN\-BR\-006:** Giới hạn chọn từ 1 đến 100 chứng từ/lần khi In nhiều\.<br>- **TNCN\-BR\-007:** Không in bản thể hiện giả định khi thiếu dữ liệu\.|
@@ -251,7 +253,7 @@ Bao gồm 8 nhóm chức năng \(UC–FR\) theo BRD\-TNCN:
 |**Pre\-conditions**|EU đang ở TNCN\-FR\-002\.|
 |**Luồng chính C**|- **Bước 1:** EU mở khu vực **File đính kèm** trong chi tiết chứng từ\.<br>- **Bước 2:** Hệ thống tải và hiển thị danh sách tệp đính kèm hiện có\.<br>- **Bước 3:** EU thực hiện một trong các thao tác:<br>\- **Thêm tệp:** Chọn tệp \($\le 5\text{ MB}$, định dạng hợp lệ, chặn tệp thực thi\), nhập mô tả \(tùy chọn\) và tải lên\.<br>\- **Sửa mô tả tệp:** Cập nhật nội dung mô tả của tệp đã tải lên\.<br>\- **Xem tệp:** Mở URL xem tệp từ dịch vụ hiển thị\.<br>\- **Xóa tệp:** Xác nhận xóa tệp khỏi chứng từ\.<br>- **Bước 4:** Sau khi thêm/sửa/xóa thành công, hệ thống nạp lại danh sách tệp đính kèm mới nhất\.|
 |**Luồng thay thế**||
-|**Luồng ngoại lệ**|- **EX\-01 – Dung lượng file vượt 5 MB: từ chối, thông báo vượt dung lượng tối đa\.<br>- **EX\-02 – File sai định dạng: từ chối, thông báo sai định dạng quy định\.<br>- **EX\-03 – Vượt 10 tệp/hóa đơn: từ chối, thông báo đã đạt giới hạn\.|
+|**Luồng ngoại lệ**|- **EX\-01 – Dung lượng file vượt 5 MB:** từ chối, thông báo vượt dung lượng tối đa\.<br>- **EX\-02 – File sai định dạng:** từ chối, thông báo sai định dạng quy định\.<br>- **EX\-03 – Vượt 10 tệp/hóa đơn:** từ chối, thông báo đã đạt giới hạn\.|
 |**Post\-conditions**|Tệp được lưu gắn với chứng từ khi thêm hoặc gỡ ra nếu xóa\.|
 |**Phản hồi hệ thống**|Thông báo thao tác thành công, cập nhật danh sách chứng từ\.|
 |**Quy tắc nghiệp vụ**|**TNCN\-BR\-008:** PDF đơn vị bắt buộc `.pdf` và $\le 5\text{ MB}$; tệp đính kèm hỗ trợ `PDF, PNG, JPG, DOCX, XLSX`, $\le 5\text{ MB}$/tệp, chặn mã độc/tệp thực thi\.|
