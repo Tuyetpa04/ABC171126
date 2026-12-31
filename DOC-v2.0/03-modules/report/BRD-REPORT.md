@@ -197,7 +197,7 @@ flowchart TD
 |BR\-005|Danh sách hóa đơn mua vào và bán ra được hiển thị theo từng chiều tương ứng với tài khoản thuế được chọn\.|
 |BR\-006|Người dùng có thể tra cứu hóa đơn theo kỳ hoặc khoảng thời gian và các điều kiện lọc được hỗ trợ\. Điều kiện lọc áp dụng thống nhất cho danh sách và dữ liệu xuất Excel\.|
 |BR\-007|Trạng thái hóa đơn và kết quả kiểm tra được lấy từ INVOIC/RISK\. Hóa đơn có cảnh báo đã được ẩn cảnh báo được hiển thị theo trạng thái tương ứng do INVOIC cung cấp\.|
-|BR\-008|Mỗi tài khoản thuế có một hồ sơ kê khai và có thể lập nhiều tờ khai theo kỳ tháng hoặc quý\. Hệ thống không kiểm tra trùng kỳ: một kỳ có thể có nhiều tờ khai \(ví dụ tờ khai bổ sung\)\.|
+|BR\-008|Mỗi tài khoản thuế có một hồ sơ kê khai và có thể lập nhiều tờ khai theo kỳ tháng hoặc quý\. Hồ sơ kê khai gồm thông tin người nộp thuế, địa chỉ trụ sở và các thông tin liên quan phục vụ lập tờ khai\. Địa chỉ trụ sở và Tỉnh/Thành phố là thông tin bắt buộc; Xã/Phường/Đặc khu là thông tin không bắt buộc\. Hồ sơ kê khai không sử dụng trường Quận/Huyện\. Hệ thống không kiểm tra trùng kỳ: một kỳ có thể có nhiều tờ khai \(ví dụ tờ khai bổ sung\)\.|
 |BR\-009|Dữ liệu hóa đơn đưa vào tờ khai được xác định theo kỳ kê khai và tiêu chí ngày được lựa chọn: ngày lập hóa đơn hoặc ngày kê khai được gán\.|
 |BR\-010|Các chỉ tiêu trên tờ khai được hệ thống tự động tổng hợp theo cấu trúc biểu mẫu kê khai áp dụng; không tự bổ sung nhóm tổng hợp ngoài cấu trúc biểu mẫu đã xác định\. Hóa đơn có nhiều mức thuế suất được tổng hợp theo từng dòng hàng hóa, dịch vụ\. Sửa hoặc xóa một tờ khai không làm thay đổi các tờ khai khác\.|
 |BR\-011|Người dùng được phép nhập/chỉnh sửa thủ công mọi chỉ tiêu\. Khi một chỉ tiêu thay đổi, hệ thống tính lại các chỉ tiêu phụ thuộc theo mục 8\.2 và ghi đè giá trị hiện có của các chỉ tiêu này, kể cả giá trị người dùng đã sửa tay\.|
@@ -227,8 +227,8 @@ flowchart TD
 |\[22\]|Thuế GTGT còn được khấu trừ kỳ trước chuyển sang|Người dùng|Người dùng tự nhập giá trị theo hồ sơ kê khai kỳ trước; hệ thống không tự động lấy từ tờ khai kỳ liền trước|Nhập liệu|
 |\[23\]|Giá trị hàng hóa, dịch vụ mua vào|Hóa đơn mua vào|Tổng giá trị hàng hóa, dịch vụ mua vào trong kỳ|Tự động/ Có thể nhập liệu|
 |\[24\]|Thuế GTGT của hàng hóa, dịch vụ mua vào|Hóa đơn mua vào|Tổng thuế GTGT của hàng hóa, dịch vụ mua vào trong kỳ|Tự động / Có thể nhập liệu|
-|\[23a\]|Giá trị hàng hóa, dịch vụ nhập khẩu|Dữ liệu hàng hóa, dịch vụ nhập khẩu|Theo số liệu nhập khẩu được kê khai|Tự động / Có thể nhập liệu|
-|\[24a\]|Thuế GTGT của hàng hóa, dịch vụ nhập khẩu|Dữ liệu hàng hóa, dịch vụ nhập khẩu|Theo số liệu thuế GTGT hàng hóa, dịch vụ nhập khẩu|Tự động / Có thể nhập liệu|
+|\[23a\]|Giá trị hàng hóa, dịch vụ nhập khẩu|Người dùng|Người dùng nhập thủ công; hệ thống không tự động lấy hoặc tổng hợp từ nguồn dữ liệu khác|Nhập liệu|
+|\[24a\]|Thuế GTGT của hàng hóa, dịch vụ nhập khẩu|Người dùng|Người dùng nhập thủ công; hệ thống không tự động lấy hoặc tổng hợp từ nguồn dữ liệu khác|Nhập liệu|
 |\[25\]|Thuế GTGT của hàng hóa, dịch vụ mua vào được khấu trừ kỳ này|Hóa đơn mua vào|Tổng thuế GTGT đầu vào được khấu trừ trong kỳ; loại hóa đơn mua vào bị RISK loại \(BR\-013\)|Tự động / Có thể nhập liệu|
 |\[26\]|Hàng hóa, dịch vụ bán ra không chịu thuế GTGT|Hóa đơn bán ra|Tổng giá trị hàng hóa, dịch vụ bán ra thuộc nhóm không chịu thuế GTGT|Tự động/ Có thể nhập liệu|
 |\[27\]|Tổng giá trị hàng hóa, dịch vụ bán ra chịu thuế GTGT|\[29\], \[30\], \[32\], \[32a\]|\[27\] = \[29\] \+ \[30\] \+ \[32\] \+ \[32a\]|Tự động /Có thể nhập liệu|
