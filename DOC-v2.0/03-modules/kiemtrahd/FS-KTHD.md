@@ -14,7 +14,8 @@
 
 |Phiên bản|Ngày|Mô tả thay đổi|Người thực hiện|Trạng thái|
 |---|---|---|---|---|
-|v1\.0|30/11/2026|Tạo mới FS dựa trên BRD|BA|Draft|
+|v0.1|30/11/2026|Tạo mới FS dựa trên BRD|BA|Draft|
+|v0.2|25/12/2026|Sửa lại danh sách mẫu hóa đơn theo chuẩn TT91, Phụ lục I; mô tả lại bảng XmlData tại FR002|BA|Draft|
 
 ---
 
