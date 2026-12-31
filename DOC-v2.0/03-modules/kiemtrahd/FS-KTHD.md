@@ -16,7 +16,6 @@
 |---|---|---|---|---|
 |v0.1|30/11/2026|Tạo mới FS dựa trên BRD|BA|Draft|
 |v0.2|25/12/2026|Sửa lại danh sách mẫu hóa đơn theo chuẩn TT91, Phụ lục I; mô tả lại bảng XmlData tại FR002|BA|Draft|
-|v0.3|31/12/2026|Cập nhật tham chiếu BRD; sửa bảng giao diện FR-001 và cấu trúc XmlData; chuẩn hóa định dạng mã BR; loại bỏ nhãn xác nhận trong NFR|BA|Draft|
 
 ---
 
@@ -40,7 +39,7 @@
 
 |Tài liệu|Ghi chú|
 |---|---|
-|BRD – Module KTHD (v0.3)|Phạm vi, BR, rủi ro|
+|BRD – Module KTHD (v0.2)|Phạm vi, BR, rủi ro|
 |DOC\-04 Business Rules, DOC\-05 Use Cases, DOC\-06 SRS, DOC\-07 Acceptance Criteria \(kiemtrahd\)|Nguồn gốc cho FR/UC/AC|
 |AS\-IS: luồng PUBLIC\-03, PUBLIC\-04, INV\-02, MAIL\-02; danh mục trạng thái; phụ thuộc BE/API nhóm 03, 07|Endpoint, trạng thái `tthai`/`ttxly`, quy tắc MST|
 |Luật Quản lý thuế 108/2025/QH15; Luật Giao dịch điện tử 20/2023/QH15; NĐ 23/2025/NĐ-CP; NĐ 254/2026/NĐ-CP; TT 91/2026/TT-BTC; QĐ 1233/QĐ-CT|Cấu trúc XML, quy định hóa đơn|
@@ -125,7 +124,7 @@
 |Mã CQT|`dcma`|Boolean|`true`: đã được CQT cấp mã|
 ||`cqtcma`, `cqtcmatnky`|String|Mã CQT / mã tiếp nhận theo kỳ|
 ||`is_sco`|Boolean|Hóa đơn khởi tạo từ máy tính tiền|
-|Định danh|`owner_match`|Boolean|MST và tên người bán khớp CSDL Thuế|
+|Định danh|`owner_match`|Boolean|`true`: MST và tên người bán khớp CSDL Thuế|
 ||`owner_name`|String|Tên chính thức của người bán theo CSDL Thuế|
 
 ---
