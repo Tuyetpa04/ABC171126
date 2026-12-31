@@ -14,6 +14,7 @@
 |Ngày|M/S/X|Nội dung sửa đổi|Người sửa đổi|Phiên bản|
 |---|---|---|---|---|
 |01/12/2026|M|Tạo mới BRD module REPORT|BA|V0\.1 \(Draft\)|
+|29/12/2026|S|Sửa logic hóa đơn thiếu chi tiết; cập nhật hồ sơ kê khai (bỏ cấp huyện, bổ sung Xã/Phường/Đặc khu); xác định [23a]/[24a] nhập thủ công; cập nhật căn cứ pháp lý; bổ sung mẫu Tờ khai GTGT theo TT89|BA|V0\.2|
 
 # 1\. Căn cứ pháp lý \& Bối cảnh kinh doanh
 
