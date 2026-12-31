@@ -158,7 +158,7 @@ Bao gồm 8 nhóm chức năng \(UC–FR\) theo BRD\-TNCN:
 |**Post\-conditions**|Nội dung chứng từ hiển thị chính xác theo quy tắc ưu tiên; dữ liệu gốc trong kho không bị thay đổi khi chỉ xem\.|
 |**Phản hồi hệ thống**|Cửa sổ xem chi tiết chứng từ \(iframe PDF hoặc khung HTML\), Thông tin chứng từ và thanh nút thao tác\.|
 |**Quy tắc nghiệp vụ**|**TNCN\-BR\-005:** Thứ tự ưu tiên bản thể hiện: PDF đơn vị \(`has_pdf_don_vi`\) $\rightarrow$ PDF khác $\rightarrow$ HTML\. Việc ưu tiên hiển thị PDF đơn vị không xóa hay ghi đè tệp PDF gốc của CQT\.|
-|**Tiêu chí chấp nhận \(AC\)**|- **AC\-01:** Hiển thị bản thể hiện chứng từ kèm Thông tin đơn vị trả thu nhập, Thông tin người nộp thuế, Thông tin thuế TNCN\.<br>- **AC\-02:** Chứng từ chưa có chi tiết → hệ thống đồng bộ chi tiết **trước**, sau đó mới mở màn hình xem; đồng bộ lỗi → không mở màn hình và có thông báo\.<br>- **AC\-03:**** Chứng từ có PDF đơn vị $\rightarrow$ mở chi tiết hiển thị ngay bản PDF đơn vị\.<br>- **AC\-04:** Chứng từ không có PDF đơn vị nhưng có PDF CQT/hệ thống $\rightarrow$ hiển thị bản PDF đó\.<br>- **AC\-05:** Chứng từ không có bất kỳ tệp PDF nào $\rightarrow$ hiển thị bản thể hiện HTML\.|
+|**Tiêu chí chấp nhận \(AC\)**|- **AC\-01:** Hiển thị bản thể hiện chứng từ kèm Thông tin đơn vị trả thu nhập, Thông tin người nộp thuế, Thông tin thuế TNCN\.<br>- **AC\-02:** Chứng từ chưa có chi tiết → hệ thống đồng bộ chi tiết **trước**, sau đó mới mở màn hình xem; đồng bộ lỗi → không mở màn hình và có thông báo\.<br>- **AC\-03:** Chứng từ có PDF đơn vị $\rightarrow$ mở chi tiết hiển thị ngay bản PDF đơn vị\.<br>- **AC\-04:** Chứng từ không có PDF đơn vị nhưng có PDF CQT/hệ thống $\rightarrow$ hiển thị bản PDF đó\.<br>- **AC\-05:** Chứng từ không có bất kỳ tệp PDF nào $\rightarrow$ hiển thị bản thể hiện HTML\.|
 
 #### *Đặc tả giao diện *
 
@@ -200,9 +200,9 @@ Bao gồm 8 nhóm chức năng \(UC–FR\) theo BRD\-TNCN:
 |**Mã chức năng**|TNCN\-FR\-004|
 |**Tên chức năng**|Tải XML/PDF \(Đơn lẻ \& Hàng loạt\)|
 |**Mô tả ngắn**|Cho phép tải tệp XML hoặc PDF của 1 chứng từ \(tệp đơn lẻ\) hoặc nhiều chứng từ từ 2 đến 100 chứng từ \(tệp nén `.zip`\), kèm cửa sổ xử lý bổ sung dữ liệu thiếu qua SYNC\.|
-|**Trigger**|EU chọn **Tải XML** / **Tải xuống** trên 1 chứng từ, hoặc tích chọn **Tải nhiều XML** / **Tải nhiều PDF **trên danh sách chứng từ\.|
+|**Trigger**|EU chọn **Tải XML** / **Tải xuống** trên 1 chứng từ, hoặc tích chọn **Tải nhiều XML** / **Tải nhiều PDF** trên danh sách chứng từ\.|
 |**Pre\-conditions**|EU đang ở màn hình danh sách \(TNCN\-FR\-001\) hoặc màn hình xem chi tiết \(TNCN\-FR\-002\)\.|
-|**Luồng chính **<br>\(Tải hàng loạt\)|- **Bước 1:** EU chọn Tải nhiều XML hoặc Tải nhiều PDF\.<br>- **Bước 2:** EU tích chọn các chứng từ cần tải tối đa 100 chứng từ/lần<br>- **Bước 3:** EU nhấn **Tải hàng loạt**\.<br>- **Bước 4:** Hệ thống kiểm tra số lượng hợp lệ \($1 \le N \le 100$\) và phân nhóm các chứng từ theo trạng thái sẵn sàng \(nhánh XML kiểm tra trạng thái XML; nhánh PDF phân nhóm theo `assets.detail.done` / metadata PDF hiện có\)\.<br>- **Bước 5:** Hệ thống nén ZIP và tải về thiết bị ngay\. Tên tệp: TaiKhoanCQT\_TNCN\.|
+|**Luồng chính**<br>\(Tải hàng loạt\)|- **Bước 1:** EU chọn Tải nhiều XML hoặc Tải nhiều PDF\.<br>- **Bước 2:** EU tích chọn các chứng từ cần tải tối đa 100 chứng từ/lần<br>- **Bước 3:** EU nhấn **Tải hàng loạt**\.<br>- **Bước 4:** Hệ thống kiểm tra số lượng hợp lệ \($1 \le N \le 100$\) và phân nhóm các chứng từ theo trạng thái sẵn sàng \(nhánh XML kiểm tra trạng thái XML; nhánh PDF phân nhóm theo `assets.detail.done` / metadata PDF hiện có\)\.<br>- **Bước 5:** Hệ thống nén ZIP và tải về thiết bị ngay\. Tên tệp: TaiKhoanCQT\_TNCN\.|
 |**Luồng thay thế**|- **AF\-01 – Tải đơn lẻ:** EU nhấn Tải xuống tại xem chi tiết chứng từ hoặc Tải XML/Tải PDF tại chứng từ cụ thể trong danh sách → hệ thống tải tệp của chứng từ đó dưới file zip có tên TaiKhoanCQT\_KyHieuSoChungTu\.<br>- **AF\-02 – Có chứng từ thiếu dữ liệu \(XML/PDF\):** Hệ thống mở cửa sổ Danh sách chứng từ tải liệt kê từng dòng và trạng thái\. EU đồng bộ các dòng thiếu; trạng thái từng dòng được cập nhật\. EU nhấn Tải phần đã sẵn sàng; nếu còn dòng chưa xong, hệ thống hỏi xác nhận\. Phần tải được gồm các dòng đủ dữ liệu và các dòng thiếu đã đồng bộ thành công\.<br>- **AF\-03 – Dòng không tải được:** chứng từ không có tệp để nén vẫn được liệt kê trong file log `DanhSachChungTuChuaTaiDuoc.txt` đặt kèm trong gói ZIP chứa phần còn lại\.|
 |**Luồng ngoại lệ**|- **EX\-01 – Vượt 100 chứng từ: chặn và thông báo chỉ được tải tối đa 100 chứng từ/lần\.<br>- **EX\-02 – Chưa chọn chứng từ: cảnh báo yêu cầu chọn ít nhất 1 chứng từ\.<br>- **EX\-03 – Không còn dòng sẵn sàng: nếu sau xử lý không có dòng nào tải được, hệ thống không tạo ZIP dữ liệu; thông báo cho EU\.|
 |**Post\-conditions**|Gói `.zip` được lưu về thiết bị người dùng \(khi Tải\)\.|
@@ -249,7 +249,7 @@ Bao gồm 8 nhóm chức năng \(UC–FR\) theo BRD\-TNCN:
 |**Mô tả ngắn**|Thêm, xem/tải, sửa, xóa tệp đính kèm của chứng từ\.|
 |**Trigger**|EU chọn File đính kèm tại màn hình chi tiết\.|
 |**Pre\-conditions**|EU đang ở TNCN\-FR\-002\.|
-|**Luồng chính C **|- **Bước 1:** EU mở khu vực **File đính kèm** trong chi tiết chứng từ\.<br>- **Bước 2:** Hệ thống tải và hiển thị danh sách tệp đính kèm hiện có\.<br>- **Bước 3:** EU thực hiện một trong các thao tác:<br>\- **Thêm tệp:** Chọn tệp \($\le 5\text{ MB}$, định dạng hợp lệ, chặn tệp thực thi\), nhập mô tả \(tùy chọn\) và tải lên\.<br>\- **Sửa mô tả tệp:** Cập nhật nội dung mô tả của tệp đã tải lên\.<br>\- **Xem tệp:** Mở URL xem tệp từ dịch vụ hiển thị\.<br>\- **Xóa tệp:** Xác nhận xóa tệp khỏi chứng từ\.<br>- **Bước 4:** Sau khi thêm/sửa/xóa thành công, hệ thống nạp lại danh sách tệp đính kèm mới nhất\.|
+|**Luồng chính C**|- **Bước 1:** EU mở khu vực **File đính kèm** trong chi tiết chứng từ\.<br>- **Bước 2:** Hệ thống tải và hiển thị danh sách tệp đính kèm hiện có\.<br>- **Bước 3:** EU thực hiện một trong các thao tác:<br>\- **Thêm tệp:** Chọn tệp \($\le 5\text{ MB}$, định dạng hợp lệ, chặn tệp thực thi\), nhập mô tả \(tùy chọn\) và tải lên\.<br>\- **Sửa mô tả tệp:** Cập nhật nội dung mô tả của tệp đã tải lên\.<br>\- **Xem tệp:** Mở URL xem tệp từ dịch vụ hiển thị\.<br>\- **Xóa tệp:** Xác nhận xóa tệp khỏi chứng từ\.<br>- **Bước 4:** Sau khi thêm/sửa/xóa thành công, hệ thống nạp lại danh sách tệp đính kèm mới nhất\.|
 |**Luồng thay thế**||
 |**Luồng ngoại lệ**|- **EX\-01 – Dung lượng file vượt 5 MB: từ chối, thông báo vượt dung lượng tối đa\.<br>- **EX\-02 – File sai định dạng: từ chối, thông báo sai định dạng quy định\.<br>- **EX\-03 – Vượt 10 tệp/hóa đơn: từ chối, thông báo đã đạt giới hạn\.|
 |**Post\-conditions**|Tệp được lưu gắn với chứng từ khi thêm hoặc gỡ ra nếu xóa\.|
@@ -283,12 +283,12 @@ Bao gồm 8 nhóm chức năng \(UC–FR\) theo BRD\-TNCN:
 |**Mô tả ngắn**|Thêm, sửa, xóa ghi chú trên từng chứng từ\.|
 |**Trigger**|EU nhấn Ghi chú tại danh sách chức năng bổ sung hoặc chi tiết chứng từ\.|
 |**Pre\-conditions**|EU đang ở TNCN\-FR\-001 hoặc TNCN\-FR\-002\.|
-|**Luồng chính **|- **Bước 1:** EU nhấn **Ghi chú** trên danh sách hoặc chi tiết chứng từ\.<br>- **Bước 2:** Hệ thống mở hộp thoại hiển thị nội dung ghi chú hiện tại \(nếu có\)\.<br>- **Bước 3:** EU nhập hoặc chỉnh sửa nội dung \(tối đa 500 ký tự\) và nhấn **Lưu**\.<br>- **Bước 4:** Hệ thống lưu ghi chú và cập nhật hiển thị tại cột Ghi chú trên danh sách\.|
+|**Luồng chính**|- **Bước 1:** EU nhấn **Ghi chú** trên danh sách hoặc chi tiết chứng từ\.<br>- **Bước 2:** Hệ thống mở hộp thoại hiển thị nội dung ghi chú hiện tại \(nếu có\)\.<br>- **Bước 3:** EU nhập hoặc chỉnh sửa nội dung \(tối đa 500 ký tự\) và nhấn **Lưu**\.<br>- **Bước 4:** Hệ thống lưu ghi chú và cập nhật hiển thị tại cột Ghi chú trên danh sách\.|
 |**Luồng thay thế**|- **AF\-01 – Xóa ghi chú:** EU xóa trắng nội dung trong ô ghi chú và nhấn **Lưu** $\rightarrow$ hệ thống gỡ bỏ ghi chú của chứng từ\.<br>- **AF\-02 – Hủy nhập:** EU nhấn Đóng/Hủy → không lưu, giữ nội dung cũ\.|
 |**Luồng ngoại lệ**|**EX\-01 – Quá độ dài:** cảnh báo giới hạn ký tự, yêu cầu rút gọn trước khi lưu\.|
 |**Post\-conditions**|Ghi chú mới nhất được lưu cho chứng từ\.|
 |**Phản hồi hệ thống**|Thông báo lưu thành công; hiển thị nội dung ghi chú trên cột Ghi chú\.|
-|**Quy tắc nghiệp vụ**|**TNCN\-BR\-010:**một ghi chú nội bộ trên mỗi hóa đơn; giới hạn tối đa 500 ký tự; xóa trắng và lưu để gỡ ghi chú\.|
+|**Quy tắc nghiệp vụ**|**TNCN\-BR\-010:** một ghi chú nội bộ trên mỗi hóa đơn; giới hạn tối đa 500 ký tự; xóa trắng và lưu để gỡ ghi chú\.|
 |**Tiêu chí chấp nhận \(AC\)**|- **AC\-01:** Lưu ghi chú → biểu tượng đổi màu, nội dung xem lại đúng\.<br>- **AC\-02:** Nội dung vượt quá 500 ký tự → hệ thống không cho lưu và thông báo giới hạn\.<br>- **AC\-03:** Xóa trắng và Lưu → ghi chú bị gỡ, biểu tượng về trạng thái mặc định\.<br>- **AC\-04:** Đồng bộ lại hóa đơn không làm mất ghi chú\.|
 
 #### *Đặc tả giao diện *
