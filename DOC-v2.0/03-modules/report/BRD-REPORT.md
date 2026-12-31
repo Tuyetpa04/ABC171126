@@ -269,6 +269,58 @@ flowchart TD
 
 **Quy tắc ghi đè:** Khi người dùng sửa một chỉ tiêu, các chỉ tiêu phụ thuộc trong bảng trên được tính lại và ghi đè giá trị hiện có, kể cả giá trị đã sửa tay\. Chỉ tiêu được sửa trực tiếp giữ nguyên giá trị người dùng nhập\. Hệ thống không đánh dấu chỉ tiêu sửa tay\.
 
+
+## 8\.3\. **Ma trận chỉ tiêu và công thức tính 01/GTGT theo Thông tư 89/2026/TT-BTC (mẫu mới)**
+
+|Chỉ tiêu|Tên chỉ tiêu|Nguồn dữ liệu|Công thức / Quy tắc tính|Loại chỉ tiêu|
+|---|---|---|---|---|
+|[21]|Không phát sinh hoạt động mua, bán trong kỳ|Người dùng|Người dùng tích chọn khi không phát sinh hoạt động mua, bán trong kỳ|Nhập chọn|
+|[22]|Thuế GTGT còn được khấu trừ kỳ trước chuyển sang|Người dùng/Kỳ trước|Nhập theo hồ sơ kỳ trước (hoặc đối chiếu [43] kỳ liền trước nếu hỗ trợ)|Nhập liệu|
+|[23]|Giá trị hàng hóa, dịch vụ mua vào|Hóa đơn mua vào|Tổng giá trị hàng hóa, dịch vụ mua vào trong kỳ (bao gồm phần nhập khẩu [23a])|Tự động/Có thể nhập liệu|
+|[24]|Thuế GTGT của hàng hóa, dịch vụ mua vào|Hóa đơn mua vào|Tổng thuế GTGT đầu vào (bao gồm [24a])|Tự động/Có thể nhập liệu|
+|[23a]|Giá trị hàng hóa, dịch vụ nhập khẩu|Người dùng/Chứng từ nhập khẩu|Tách riêng phần nhập khẩu nằm trong [23], không cộng chồng|Nhập liệu|
+|[24a]|Thuế GTGT của hàng hóa, dịch vụ nhập khẩu|Người dùng/Chứng từ nhập khẩu|Tách riêng phần nhập khẩu nằm trong [24], không cộng chồng|Nhập liệu|
+|[25]|Thuế GTGT của hàng hóa, dịch vụ mua vào được khấu trừ kỳ này|Hóa đơn mua vào/RISK|Tổng thuế GTGT đầu vào được khấu trừ; loại hóa đơn bị RISK loại (BR-013)|Tự động/Có thể nhập liệu|
+|[26]|Hàng hóa, dịch vụ bán ra không chịu thuế GTGT|Hóa đơn bán ra|Tổng giá trị nhóm không chịu thuế|Tự động/Có thể nhập liệu|
+|[29]|Hàng hóa, dịch vụ bán ra chịu thuế suất 0%|Hóa đơn bán ra|Tổng giá trị nhóm 0%|Tự động/Có thể nhập liệu|
+|[30]|Hàng hóa, dịch vụ bán ra chịu thuế suất 5%|Hóa đơn bán ra|Tổng giá trị nhóm 5%|Tự động/Có thể nhập liệu|
+|[31]|Thuế GTGT của hàng hóa, dịch vụ bán ra chịu thuế suất 5%|Hóa đơn bán ra|Tổng thuế nhóm 5%|Tự động/Có thể nhập liệu|
+|[32]|Hàng hóa, dịch vụ bán ra chịu thuế suất 10%|Hóa đơn bán ra|Tổng giá trị nhóm 10%|Tự động/Có thể nhập liệu|
+|[33]|Thuế GTGT của hàng hóa, dịch vụ bán ra chịu thuế suất 10%|Hóa đơn bán ra|Tổng thuế nhóm 10%|Tự động/Có thể nhập liệu|
+|[32a]|Hàng hóa, dịch vụ bán ra không kê khai, tính nộp thuế GTGT|Hóa đơn bán ra|Đổi tên từ “không tính thuế” (TT80); tham gia [27]|Tự động/Có thể nhập liệu|
+|[32b]|Hàng hóa, dịch vụ bán ra không tính vào giá tính thuế GTGT|Hóa đơn/Chứng từ/Người dùng|Chỉ tiêu mới TT89: giá trị loại trừ khỏi giá tính thuế (thu hộ/chi hộ, phần đất trừ...); bị trừ khi tính [27]|Tự động/Có thể nhập liệu|
+|[27]|Tổng giá trị hàng hóa, dịch vụ bán ra chịu thuế GTGT|[29], [30], [32], [32a], [32b]|[27] = [29] + [30] + [32] + [32a] - [32b]|Tự động/Có thể nhập liệu|
+|[28]|Tổng thuế GTGT của hàng hóa, dịch vụ bán ra chịu thuế GTGT|[31], [33]|[28] = [31] + [33]|Tự động/Có thể nhập liệu|
+|[34a]|Hàng hóa, dịch vụ bán ra không thuộc phạm vi điều chỉnh|Hóa đơn/Chứng từ/Người dùng|Chỉ tiêu mới TT89: ngoài phạm vi điều chỉnh thuế GTGT; không vào [27], cộng thẳng vào [34]|Tự động/Có thể nhập liệu|
+|[34]|Tổng doanh thu hàng hóa, dịch vụ bán ra|[26], [27], [34a]|[34] = [26] + [27] + [34a]|Tự động/Có thể nhập liệu|
+|[35]|Tổng thuế GTGT của hàng hóa, dịch vụ bán ra|[28]|[35] = [28]|Tự động/Có thể nhập liệu|
+|[36]|Thuế GTGT phát sinh trong kỳ|[35], [25]|[36] = [35] - [25]|Tự động/Có thể nhập liệu|
+|[37]|Điều chỉnh giảm thuế GTGT còn được khấu trừ của các kỳ trước|Người dùng/Điều chỉnh/TT91|Số điều chỉnh giảm (khai bổ sung, quyết định, điều chỉnh trực tiếp kỳ này)|Nhập liệu|
+|[38]|Điều chỉnh tăng thuế GTGT còn được khấu trừ của các kỳ trước|Người dùng/Điều chỉnh/TT91|Số điều chỉnh tăng|Nhập liệu|
+|[39a]|Thuế GTGT nhận bàn giao được khấu trừ trong kỳ|Dữ liệu bàn giao|Theo số thuế GTGT nhận bàn giao được khấu trừ (tổ chức lại, dự án, đơn vị)|Nhập liệu|
+|[40a]|Thuế GTGT phải nộp của hoạt động sản xuất kinh doanh trong kỳ|[36], [22], [37], [38], [39a]|Nếu X >= 0 thì [40a] = X; X = [36] - [22] + [37] - [38] - [39a]|Tự động/Có thể nhập liệu|
+|[40b]|Thuế GTGT mua vào của dự án đầu tư được bù trừ với thuế GTGT còn phải nộp của hoạt động sản xuất kinh doanh cùng kỳ tính thuế|Người dùng/02/GTGT|Nhập/đối chiếu; kiểm tra/cảnh báo [40b] <= [40a] theo cấu hình nghiệp vụ|Nhập liệu|
+|[40]|Thuế GTGT còn phải nộp trong kỳ|[40a], [40b]|[40] = [40a] - [40b]|Tự động/Có thể nhập liệu|
+|[41]|Thuế GTGT chưa khấu trừ hết kỳ này|[36], [22], [37], [38], [39a]|Nếu X <= 0 thì tính theo biểu thức X, với X = [36] - [22] + [37] - [38] - [39a]|Tự động/Có thể nhập liệu|
+|[42]|Thuế GTGT đề nghị hoàn|Người dùng|Người dùng nhập giá trị; kiểm tra/cảnh báo [42] <= [41] theo cấu hình nghiệp vụ|Nhập liệu|
+|[43]|Thuế GTGT còn được khấu trừ chuyển kỳ sau|[41], [42]|[43] = [41] - [42]|Tự động/Có thể nhập liệu|
+
+**Ghi chú thông tin chung:** Bỏ chỉ tiêu [11b] Quận/Huyện; [11a] cập nhật theo mô hình Xã/Phường/Đặc khu.
+
+## 8\.4\. **Ma trận quan hệ phụ thuộc và tính toán lại theo Thông tư 89/2026/TT-BTC (mẫu mới)**
+
+|Chỉ tiêu đầu vào thay đổi|Chỉ tiêu cần tính lại|Công thức / Quy tắc liên quan|Ghi chú|
+|---|---|---|---|
+|[29], [30], [32], [32a], [32b]|[27], [34]|[27] = [29] + [30] + [32] + [32a] - [32b]; sau đó lan truyền [34]|[23] không nằm trong công thức [27]|
+|[31], [33]|[28], [35], [36]|[28] = [31] + [33]; [35] = [28]; [36] = [35] - [25]|Lan truyền xuống nhóm xác định nghĩa vụ|
+|[26], [27], [34a]|[34]|[34] = [26] + [27] + [34a]|Bổ sung [34a] vào chuỗi phụ thuộc [34]|
+|[25], [35]|[36]|[36] = [35] - [25]|Loại trừ hóa đơn RISK (BR-013) trước khi chốt [25]|
+|[36], [22], [37], [38], [39a]|[40a], [41]|X = [36] - [22] + [37] - [38] - [39a], xét dấu X|Hai chỉ tiêu loại trừ nhau; nếu đổi [41] thì tính lại [43]|
+|[40a], [40b]|[40]|[40] = [40a] - [40b]|Bổ sung quy tắc cảnh báo/chặn nếu [40b] > [40a] (hoặc giữ warning tùy BR)|
+|[41], [42]|[43]|[43] = [41] - [42]|Bổ sung quy tắc cảnh báo/chặn nếu [42] > [41]|
+
+**Quy tắc ghi đè:** Khi người dùng sửa một chỉ tiêu, các chỉ tiêu phụ thuộc trong bảng trên được tính lại và ghi đè giá trị hiện có, kể cả giá trị đã sửa tay. Chỉ tiêu được sửa trực tiếp giữ nguyên giá trị người dùng nhập. Hệ thống không đánh dấu chỉ tiêu sửa tay.
+
 # 9\. Tài liệu liên quan
 
 |Tài liệu|Ghi chú|
